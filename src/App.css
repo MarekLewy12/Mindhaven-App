@@ -1,38 +1,280 @@
-.App {
-  text-align: center;
+/*--------------------------------------------------------------
+# General
+--------------------------------------------------------------*/
+body {
+  font-family: "Open Sans", sans-serif;
+  color: #444444;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+a {
+  color: #2487ce;
+  text-decoration: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+a:hover {
+  color: #469fdf;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Raleway", sans-serif;
+}
+
+/*--------------------------------------------------------------
+# Header
+--------------------------------------------------------------*/
+
+#header {
+	transition: all 0.5s;
+	background: #fff;
+	z-index: 997;
+	padding: 15px 0;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+#header.header-scrolled {
+	border-color: #fff;
+	box-shadow: 0px 2px 15px rgba(18, 66, 101, 0.08);
+}
+
+#header .logo {
+	font-size: 17px;
+	margin: 0;
+	padding: 0;
+	line-height: 1;
+	font-weight: 300;
+	letter-spacing: 0.5px;
+	font-family: "Poppins", sans-serif;
+}
+
+/* color of logo */
+#header .logo a {
+	color: mediumpurple;
+}
+
+/* maybe add media? */
+
+
+
+
+/*--------------------------------------------------------------
+# Nav menu
+--------------------------------------------------------------*/
+
+.navbar {
+	padding: 0;
+}
+
+.navbar ul {
+	margin: 0;
+	padding: 0;
+	display: flex;
+	list-style: none;
+	align-items: center;
+}
+
+.navbar li {
+	position: relative;
+}
+
+.navbar a,
+.navbar a:focus {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 0 10px 30px;
+	font-size: 14px;
+	color: black;
+	white-space: nowrap;
+	transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar .active,
+.navbar .active:focus {
+  color: #2487ce;
+}
+
+.navbar .getstarted {
+	background: lightpink;
+	padding: 8px 20px;
+	border-radius: 4px;
+	margin-left: 30px;
+	color: black;
+}
+
+/**
+* Mobile Navigation
+*/
+.mobile-nav-toggle {
+  color: #124265;
+  font-size: 28px;
+  cursor: pointer;
+  display: none;
+  line-height: 0;
+  transition: 0.5s;
+}
+
+.mobile-nav-toggle.bi-x {
+  color: #fff;
+}
+
+/* navbar disappears when window is smaller */
+@media (max-width: 991px) {
+  .mobile-nav-toggle {
+    display: block;
+  }
+
+  .navbar ul {
+    display: none;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+
+/*--------------------------------------------------------------
+# Hero
+--------------------------------------------------------------*/
+
+#hero {
+	width: 100%;
+	height: 105vh;
+	position: relative;
 }
 
-.App-link {
-  color: #61dafb;
+#hero::before {
+	content: "";
+  background: url('../public/sunrise.jpg');
+  background-size: cover;
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  bottom: 0px;
+  left: 0px;
+  opacity: 0.5;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+#hero h4 {
+	margin-top: 25px;
+}
+
+
+#typed-text {
+  display: inline;
+  color: mediumpurple;
+}
+
+
+/* Icon boxes */
+
+#hero .icon-boxes {
+	margin-top: 6.25rem;
+	margin-bottom: 2rem;
+}
+
+#hero .icon-box {
+  padding: 30px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 29px 0 rgba(18, 66, 101, 0.08);
+  transition: all 0.3s ease-in-out;
+  border-radius: 8px;
+  z-index: 1;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+  background: linear-gradient(to bottom right, #EDE7F6, #FFE4E1);;
+}
+
+#hero .icon-box .icon {
+	font-size: 36px;
+	display: inline-block;
+	line-height: 1;
+	padding: 5px;
+	margin-bottom: 0px;
+
+}
+
+#hero .icon-box:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  box-shadow: 0 0 20px mediumpurple;
+}
+
+#hero .icon-box .title {
+  font-weight: 700;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+#hero .icon-box .description {
+  font-size: 15px;
+  line-height: 25px;
+  margin-bottom: 0;
+}
+
+
+.credit-text {
+	margin-bottom: 150px;
+}
+
+@media (min-width: 20px) and (max-width: 2028px) {
+  #hero {
+      height: auto !important;
   }
-  to {
-    transform: rotate(360deg);
+  .test {
+    margin-top: 10rem;
   }
+}
+
+
+.container {
+	display: flex;
+	flex-direction: column;
+}
+
+.text-centered {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+}
+
+.site_logo {
+	width: 400px;
+	height: 400px;
+	margin: 0 auto;
+}
+
+
+/*--------------------------------------------------------------
+# Main
+--------------------------------------------------------------*/
+
+.container_main {
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+
+}
+
+.container_main h4 {
+	margin-top: 2.5rem;
+}
+
+.articles-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+	grid-template-rows: repeat(2, 1fr);
+	padding: 80px;
+	gap: 3rem;
+}
+
+.container_generator {
+	display: flex;
+	align-items: center;
+	flex-direction: column;
 }
