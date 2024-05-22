@@ -1,6 +1,7 @@
 import React from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import InspirationalQuotes from "./components/Quotes";
 import './App.css';
 
 const App = () => {
@@ -8,7 +9,8 @@ const App = () => {
       <div className="App">
         <Header />
         <Hero />
-        {/* ... inne komponenty ... */}
+          <InspirationalQuotes />
+
       </div>
   );
 };

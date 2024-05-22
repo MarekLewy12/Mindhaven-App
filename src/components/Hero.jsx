@@ -1,5 +1,5 @@
 import React from 'react';
-import TypedText from './TypedText'; // Załóżmy, że masz komponent TypedText
+import TypedText from './TypedText';
 
 const Hero = () => {
     return (
@@ -12,8 +12,8 @@ const Hero = () => {
                 </div>
                 <div className="row icon-boxes">
                     <div className="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-                        <div className="icon-box">
-                            <div className="icon animate__animated animate__fadeIn" style={{animationDelay: '0.2s'}}>🫶
+                        <div className="icon-box animate__animated animate__fadeInDown" >
+                            <div className="icon animate__animated animate__fadeIn" style={{animationDelay: '1.2s'}}>🫶
                             </div>
                             <h4 className="title">100% pozytywnych treści</h4>
                             <p className="description">Wszystkie treści zamieszczone na tej stronie mają w 100%
@@ -21,8 +21,8 @@ const Hero = () => {
                         </div>
                     </div>
                     <div className="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-                        <div className="icon-box">
-                            <div className="icon animate__animated animate__fadeIn">😊
+                        <div className="icon-box animate__animated animate__fadeInDown" style={{animationDelay: '0.2s'}}>
+                            <div className="icon animate__animated animate__fadeIn" style={{animationDelay: '1.4s'}}>😊
                             </div>
                             <h4 className="title">Uśmiech gwarantowany!</h4>
                             <p className="description">Będąc w temacie uśmiechu - tutaj jest on gwarantowany, jeśli
@@ -31,8 +31,8 @@ const Hero = () => {
                     </div>
 
                     <div className="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-                        <div className="icon-box">
-                            <div className="icon animate__animated animate__fadeIn">🤗
+                        <div className="icon-box animate__animated animate__fadeInDown" style={{animationDelay: '0.4s'}}>
+                            <div className="icon animate__animated animate__fadeIn" style={{animationDelay: '1.6s'}}>🤗
                             </div>
                             <h4 className="title">Mój cel to sprawić Ci radość</h4>
                             <p className="description">Odpocznij, weź głęboki oddech, jesteś w miejscu w którym jesteś
@@ -41,8 +41,8 @@ const Hero = () => {
                     </div>
 
                     <div className="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-                        <div className="icon-box">
-                            <div className="icon animate__animated animate__fadeIn">🤩
+                        <div className="icon-box animate__animated animate__fadeInDown" style={{animationDelay: '0.6s'}}>
+                            <div className="icon animate__animated animate__fadeIn" style={{animationDelay: '1.8s'}}>🤩
                             </div>
                             <h4 className="title">Przeróżne narzędzia do polepszenia humoru</h4>
                             <p className="description">Od generatora pozytywnych artykułów aż po magiczny przycisk
