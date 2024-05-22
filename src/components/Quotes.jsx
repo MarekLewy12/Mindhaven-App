@@ -36,11 +36,13 @@ const InspirationalQuotes = () => {
 
 
     return (
-        <div className="container mt-4 text-center">
+        <div className="container text-center">
+            <h3 className="mb-4">Zacznijmy od przycisku pozytywności!</h3>
+            <p>Celem przycisku pozytywności jest przyniesienie ulgi. Jest to pierwsza próba wywołania uśmiechu!</p>
             <div className="card text-center shadow-lg">
                 <div className="card-body">
                     {!visible && (
-                        <h5 className="card-title">Kliknij przycisk żeby wyświetlić coś miłego!</h5>
+                        <h5 className="card-title">Hej! Kliknij! Niech stanie się magia.</h5>
                     )}
                     {visible && (
                         <blockquote className="blockquote mb-0 fade-in">

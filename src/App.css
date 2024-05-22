@@ -2,8 +2,23 @@
 # General
 --------------------------------------------------------------*/
 body {
-  font-family: "Open Sans", sans-serif;
-  color: #444444;
+	font-family: "Open Sans", sans-serif;
+	color: #444444;
+}
+
+/* Kolory sekcji */
+.section {
+	padding: 60px 0;
+}
+
+.section-light {
+	background-color: #ffd6d9;
+	background-image: linear-gradient(to right, #ffd6d9 0%, #ffecef 99%, #ffecef 100%);
+}
+
+.section-dark {
+	background-color: #4a4a4a;
+	color: white;
 }
 
 a {
@@ -332,3 +347,33 @@ h6 {
 	background: linear-gradient(to right, lightcoral 0%, purple 99%);
 	border: none;
 }
+
+.card {
+	background: linear-gradient(to right, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+	border: none;
+	border-radius: 15px;
+}
+
+.card-body {
+	padding: 2rem;
+}
+
+.card-title {
+	font-size: 1.25em;
+	color: #555;
+}
+
+.card-text {
+	font-size: 1em;
+	color: #777;
+}
+
+.btn-primary {
+	background-color: mediumpurple;
+	border: none;
+}
+
+.btn-primary:hover {
+	background-color: purple;
+}
+
