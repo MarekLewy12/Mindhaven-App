@@ -341,3 +341,38 @@ h6 {
 	background-color: purple;
 }
 
+.card-img-top {
+	height: 17rem;
+	width: 100%;
+}
+
+.card .pos-img {
+	height: 10rem;
+}
+
+/* Adding favorites */
+.favorite-button {
+	background: none;
+	border: none;
+	position: absolute;
+	right: 10px;
+	top: 10px;
+	font-size: 30px;
+	cursor: pointer;
+	color: white;
+	transition: transform 0.2s;
+	padding: 0;
+}
+
+.favorite-button:hover {
+	transform: scale(1.2);
+}
+
+.favorite-button:active {
+	transform: scale(1.5);
+}
+
+.favorite-button.favorited {
+	color: gold;
+}
+

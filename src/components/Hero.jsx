@@ -8,7 +8,7 @@ const Hero = () => {
                 <div className="text-centered">
                     <img className="animate__animated animate__rotateIn site_logo" src={`/logo_bg.png`} alt="logo" />
                     <h1>Poczuj się lepiej, ponieważ <TypedText /></h1>
-                    <h4>Zrelaksuj się, tutaj poczujesz spokój ducha</h4>
+                    <h4>Zrelaksuj się, tutaj poczujesz spokój ducha.</h4>
                 </div>
                 <div className="row icon-boxes">
                     <div className="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
