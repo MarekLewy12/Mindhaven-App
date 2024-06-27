@@ -11,7 +11,7 @@ const App = () => {
         <div className="App">
             <Header />
             <Hero />
-            <div className="section section-light">
+            <div className="section">
                 <div className="container mt-4 text-center">
                     <InspirationalQuotes/>
                 </div>

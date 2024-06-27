@@ -56,17 +56,17 @@ const PositiveArticles = () => {
 
     return (
         <div className="mt-5">
-            <h3 className="mb-4">10 Najbardziej Pozytywnych Artykułów z 2023 Roku</h3>
+            <h3 className="mb-4">Następnie przejdźmy do 10 pozytywnych artykułów.<br/>Miłego czytania!</h3>
             <div className="row">
                 {articles.map((article, index) => (
-                    <div className="col-md-6 mb-4" key={index}>
+                    <div className="col-md-6 mb-5" key={index}>
                         <div className="card h-100 d-flex flex-column">
                             <div className="card-body d-flex flex-column">
                                 <h5 className="card-title">{article.title}</h5>
                                 <p className="card-text">{article.description}</p>
                                 <div className="mt-auto">
                                 <a href={article.link} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
-                                    Czytaj więcej
+                                    Przejdź do artykułu
                                 </a>
                                 </div>
                             </div>

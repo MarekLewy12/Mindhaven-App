@@ -15,9 +15,9 @@ const TypedText = () => {
     const [isDeleting, setIsDeleting] = useState(false);
 
     useEffect(() => {
-        const typingDelay = 200;
-        const erasingDelay = 100;
-        const newTextDelay = 2000; // Delay between current and next text
+        const typingDelay = 70;
+        const erasingDelay = 70;
+        const newTextDelay = 4000; // Delay between current and next text
 
         let typingTimeout;
 

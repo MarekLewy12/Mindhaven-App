@@ -41,7 +41,7 @@ const PositiveGallery = () => {
     }
 
     return (
-        <div className="container mt-5">
+        <div className="container mt-2">
             <h3 className="mb-4">Galeria pozytywnych obrazów</h3>
             <p>Oto 12 pozytywnych obrazów wziętych z Pixabay! Możesz oznaczać je jako ulubione, żeby ich nie zgubić.
             <br/>Dodając obrazek do ulubionych, masz do niego dostęp zawsze kiedy tu wrócisz.

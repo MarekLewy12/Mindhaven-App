@@ -6,19 +6,10 @@ body {
 	color: #444444;
 }
 
-/* Kolory sekcji */
+/* Section colors */
 .section {
 	padding: 60px 0;
-}
-
-.section-light {
-	background-color: #ffd6d9;
-	background-image: linear-gradient(to right, #ffd6d9 0%, #ffecef 99%, #ffecef 100%);
-}
-
-.section-dark {
-	background-color: #4a4a4a;
-	color: white;
+	background-image: linear-gradient(to right, #dee2f4 0%, #fdfdfd 99%)
 }
 
 a {
@@ -46,9 +37,9 @@ h6 {
 
 #header {
 	transition: all 0.5s;
-	background: #fff;
+	background: #dff6f6;
 	z-index: 997;
-	padding: 15px 0;
+	padding: 13px 0;
 	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
@@ -63,13 +54,13 @@ h6 {
 	padding: 0;
 	line-height: 1;
 	font-weight: 300;
-	letter-spacing: 0.5px;
+	letter-spacing: 1px;
 	font-family: "Poppins", sans-serif;
 }
 
 /* color of logo */
 #header .logo a {
-	color: mediumpurple;
+	color: cadetblue;
 }
 
 /* maybe add media? */
@@ -116,16 +107,14 @@ h6 {
 }
 
 .navbar .getstarted {
-	background: lightpink;
+	background: #b0d4f6;
 	padding: 8px 20px;
 	border-radius: 4px;
 	margin-left: 30px;
 	color: black;
 }
 
-/**
-* Mobile Navigation
-*/
+/* Mobile navigation */
 .mobile-nav-toggle {
   color: #124265;
   font-size: 28px;
@@ -157,9 +146,10 @@ h6 {
 
 #hero {
 	width: 100%;
-	height: 105vh;
+	height: 100vh;
 	position: relative;
 }
+
 
 #hero::before {
 	content: "";
@@ -170,7 +160,7 @@ h6 {
   right: 0;
   bottom: 0;
   left: 0;
-  opacity: 0.5;
+  opacity: 0.4;
 }
 
 #hero h4 {
@@ -194,13 +184,14 @@ h6 {
 #hero .icon-box {
   padding: 30px;
   overflow: hidden;
-  background: #fff;
-  box-shadow: 0 0 29px 0 rgba(18, 66, 101, 0.08);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   transition: all 0.3s ease-in-out;
-  border-radius: 8px;
+	border: 2px solid mediumpurple; /* White border */
+  border-radius: 15px;
   z-index: 1;
   position: relative;
-  background: linear-gradient(to bottom right, #EDE7F6, #FFE4E1);;
+  background: linear-gradient(to bottom right, #aa9af3, #d7dcf4);
+
 }
 
 #hero .icon-box .icon {
@@ -215,7 +206,7 @@ h6 {
 #hero .icon-box:hover {
   transform: scale(1.05);
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-  box-shadow: 0 0 20px mediumpurple;
+  box-shadow: 0 0 20px mediumorchid;
 }
 
 #hero .icon-box .title {
@@ -268,30 +259,22 @@ h6 {
 # Main
 --------------------------------------------------------------*/
 
-.container_main {
-	display: flex;
-	align-items: center;
-	flex-direction: column;
+/*.container_main {*/
+/*	display: flex;*/
+/*	align-items: center;*/
+/*	flex-direction: column;*/
 
-}
+/*}*/
 
-.container_main h4 {
-	margin-top: 2.5rem;
-}
+/*.container_main h4 {*/
+/*	margin-top: 2.5rem;*/
+/*}*/
 
-.articles-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
-	grid-template-rows: repeat(2, 1fr);
-	padding: 80px;
-	gap: 3rem;
-}
-
-.container_generator {
-	display: flex;
-	align-items: center;
-	flex-direction: column;
-}
+/*.container_generator {*/
+/*	display: flex;*/
+/*	align-items: center;*/
+/*	flex-direction: column;*/
+/*}*/
 
 .quote-container {
 	font-size: 1.5em;
@@ -303,9 +286,15 @@ h6 {
 }
 
 .card {
-	background: linear-gradient(to right, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+	background: linear-gradient(to right, #bfa4ef 0%, #b0d4f6 99%);
 	border: none;
 	border-radius: 15px;
+	transition: transform 0.3s;
+}
+
+.card:hover {
+	transform: scale(1.05);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .card-body {
@@ -325,7 +314,7 @@ h6 {
 
 /* button in positive text generator */
 .quote-button {
-	background: linear-gradient(to right, lightcoral 0%, purple 99%);
+	background: linear-gradient(to right, #8093f0 0%, purple 99%);
 	border: none;
 }
 
@@ -374,4 +363,40 @@ h6 {
 .favorite-button.favorited {
 	color: gold;
 }
+
+
+.flex-container {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	text-align: left;
+}
+
+.flex-item {
+	flex: 1;
+	margin: 0 20px;
+}
+
+.flex-item.text {
+	max-width: 50%;
+}
+
+.flex-item.button {
+	text-align: right;
+}
+
+.section-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	flex-wrap: wrap;
+}
+
+
+
+
+
+
+
+
 
