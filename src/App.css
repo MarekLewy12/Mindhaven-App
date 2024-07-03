@@ -392,7 +392,42 @@ h6 {
 	flex-wrap: wrap;
 }
 
+/* Button for generating new images */
+.btn-generate {
+	display: flex;
+	background-color: mediumpurple;
+	border: none;
+	color: white;
+	max-width: 400px;
+	padding: 10px 20px;
+	cursor: pointer;
+	transition: background-color 0.3s ease;
+	align-self: center;
+}
 
+.btn-generate:hover {
+	background-color: white;
+}
+
+/* Animations for new images */
+.fade-enter {
+	opacity: 0;
+	transform: scale(0.9);
+}
+.fade-enter-active {
+	opacity: 1;
+	transform: scale(1);
+	transition: opacity 500ms, transform 500ms;
+}
+.fade-exit {
+	opacity: 1;
+	transform: scale(1);
+}
+.fade-exit-active {
+	opacity: 0;
+	transform: scale(0.9);
+	transition: opacity 500ms, transform 500ms;
+}
 
 
 
