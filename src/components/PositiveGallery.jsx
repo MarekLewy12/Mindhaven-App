@@ -11,7 +11,7 @@ const PositiveGallery = () => {
     });
     const [attemptsLeft, setAttemptsLeft] = useState((3));
 
-    const apiKey = process.env.REACT_APP_PIXABAY_API_KEY;
+    const apiKey = '22380597-bf51307854bd8f8375430fb22';
 
     useEffect(() => {
         fetchImages();
