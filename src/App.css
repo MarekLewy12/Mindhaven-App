@@ -430,8 +430,166 @@ h6 {
 }
 
 
+/*--------------------------------------------------------------
+# AI Chat Section
+--------------------------------------------------------------*/
 
+.ai-chat-section {
+	padding: 30px 0;
+	background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+	background-size: 400% 400%;
+	animation: gradient 8s ease infinite;
+	border-radius: 15px;
+	margin: 20px;
+}
 
+.ai-chat-card {
+	background: rgba(255, 255, 255, 0.2);
+	border-radius: 15px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+	padding: 2px;
+	max-width: 600px;
+	margin: 0 auto;
+	backdrop-filter: blur(5px);
+}
 
+.ai-chat-content {
+	background: white;
+	border-radius: 13px;
+	padding: 20px;
+}
 
+@keyframes gradient {
+	0% {
+		background-position: 0 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0 50%;
+	}
+}
 
+.ai-chat-section h3 {
+	color: white;
+	font-family: "Raleway", sans-serif;
+	margin-bottom: 20px;
+	text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.ai-chat-section .btn-primary {
+	background-color: mediumpurple;
+	border: none;
+	padding: 10px 20px;
+	font-size: 18px;
+	transition: background-color 0.3s;
+}
+
+.ai-chat-section .btn-primary:hover {
+	background-color: purple;
+}
+
+/* AI CHAT PAGE */
+
+.ai-chat-page {
+	min-height: 100vh;
+	background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+	background-size: 400% 400%;
+	animation: gradientBG 15s ease infinite;
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+}
+
+@keyframes gradientBG {
+	0% { background-position: 0% 50%; }
+	50% { background-position: 100% 50%; }
+	100% { background-position: 0% 50%; }
+}
+
+.ai-chat-intro {
+	background-color: rgba(255, 255, 255, 0.9);
+	border-radius: 10px;
+	padding: 20px;
+	margin-bottom: 20px;
+}
+
+.ai-chat-intro h1 {
+	color: #333;
+	font-size: 24px;
+	margin-bottom: 10px;
+}
+
+.ai-chat-intro select {
+	padding: 10px;
+	font-size: 16px;
+	border-radius: 5px;
+	border: 1px solid #ccc;
+}
+
+.chat-container {
+	flex-grow: 1;
+	overflow-y: auto;
+	background-color: rgba(255, 255, 255, 0.8);
+	border-radius: 10px;
+	padding: 20px;
+	margin-bottom: 20px;
+}
+
+.message {
+	margin-bottom: 15px;
+	padding: 10px;
+	border-radius: 10px;
+	max-width: 70%;
+}
+
+.message.user {
+	background-color: #dcf8c6;
+	align-self: flex-end;
+	margin-left: auto;
+}
+
+.message.ai {
+	background-color: #fff;
+	align-self: flex-start;
+}
+
+.message-emoji {
+	font-size: 20px;
+	margin-left: 5px;
+}
+
+.input-container {
+	display: flex;
+	margin-bottom: 20px;
+}
+
+.input-container textarea {
+	flex-grow: 1;
+	padding: 10px;
+	font-size: 16px;
+	border-radius: 5px;
+	border: 1px solid #ccc;
+	resize: vertical;
+}
+
+.input-container button, button {
+	padding: 10px 20px;
+	font-size: 16px;
+	background-color: #4CAF50;
+	color: white;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: background-color 0.3s;
+}
+
+.input-container button:hover, button:hover {
+	background-color: #45a049;
+}
+
+.input-container button:disabled {
+	background-color: #cccccc;
+	cursor: not-allowed;
+}

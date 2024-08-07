@@ -6,6 +6,7 @@ import InspirationalQuotes from "./components/Quotes";
 import PositiveArticles from "./components/PositiveArticles";
 import PositiveGallery from "./components/PositiveGallery";
 import AIChat from "./components/AIchat";
+import AichatSection from "./components/AichatSection";
 import './App.css';
 
 const App = () => {
@@ -22,10 +23,7 @@ const App = () => {
                                     <InspirationalQuotes/>
                                     <PositiveArticles/>
                                     <PositiveGallery/>
-                                    <div className="mt-4">
-                                        <h4>Potrzebujesz zrozumienia, wysłuchania?<br/>Porozmawiaj ze specjalnie przeszkolonym AI o swoich emocjach</h4>
-                                        <Link to="/ai-chat" className="btn btn-primary">Przejdź do AI</Link>
-                                    </div>
+                                    <AichatSection/>
                                 </div>
                             </div>
                         </>
