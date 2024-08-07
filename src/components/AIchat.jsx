@@ -69,6 +69,7 @@ const AIchat = () => {
 
     return (
         <div className="ai-chat-page">
+            <h1>Witaj w czacie AI!<br/>Tutaj możesz swobodnie porozmawiać o tym co dla Ciebie ważne. ❤️</h1>
             <div className="ai-chat-intro">
                 <h1>Witaj w czacie AI! Tutaj możesz porozmawiać ze swoim nowym przyjacielem...</h1>
                 <p>Wybierz osobowość AI:</p>
@@ -91,7 +92,7 @@ const AIchat = () => {
         <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyPress={handleKeyPress}
+            onKeyDown={handleKeyPress}
             placeholder="Wpisz swoją wiadomość..."
         />
                 <button onClick={sendMessage} disabled={isLoading}>

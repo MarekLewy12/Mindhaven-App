@@ -1,7 +1,7 @@
 /*--------------------------------------------------------------
 # General
 --------------------------------------------------------------*/
-body {
+body, html {
 	font-family: "Open Sans", sans-serif;
 	color: #444444;
 }
@@ -74,6 +74,7 @@ h6 {
 
 .navbar {
 	padding: 0;
+
 }
 
 .navbar ul {
@@ -148,6 +149,7 @@ h6 {
 	width: 100%;
 	height: 100vh;
 	position: relative;
+
 }
 
 
@@ -492,26 +494,30 @@ h6 {
 
 /* AI CHAT PAGE */
 
+* {
+	box-sizing: border-box;
+}
+
 .ai-chat-page {
-	min-height: 100vh;
 	background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
 	background-size: 400% 400%;
-	animation: gradientBG 15s ease infinite;
-	padding: 20px;
+	animation: gradientBG 8s ease infinite;
+	padding: 120px 70px 0 70px;
 	display: flex;
 	flex-direction: column;
+	text-align: center;
 }
 
 @keyframes gradientBG {
-	0% { background-position: 0% 50%; }
+	0% { background-position: 0 50%; }
 	50% { background-position: 100% 50%; }
-	100% { background-position: 0% 50%; }
+	100% { background-position: 0 50%; }
 }
 
 .ai-chat-intro {
 	background-color: rgba(255, 255, 255, 0.9);
 	border-radius: 10px;
-	padding: 20px;
+	padding: 40px;
 	margin-bottom: 20px;
 }
 
@@ -529,12 +535,8 @@ h6 {
 }
 
 .chat-container {
-	flex-grow: 1;
-	overflow-y: auto;
-	background-color: rgba(255, 255, 255, 0.8);
-	border-radius: 10px;
-	padding: 20px;
-	margin-bottom: 20px;
+	display: flex;
+	flex-direction: column;
 }
 
 .message {
@@ -542,6 +544,7 @@ h6 {
 	padding: 10px;
 	border-radius: 10px;
 	max-width: 70%;
+	text-align: left;
 }
 
 .message.user {
@@ -553,11 +556,6 @@ h6 {
 .message.ai {
 	background-color: #fff;
 	align-self: flex-start;
-}
-
-.message-emoji {
-	font-size: 20px;
-	margin-left: 5px;
 }
 
 .input-container {
@@ -592,4 +590,23 @@ h6 {
 .input-container button:disabled {
 	background-color: #cccccc;
 	cursor: not-allowed;
+}
+
+
+.fade-enter-active {
+	opacity: 1;
+	transition: opacity 150ms, transform 300ms;
+}
+
+.fade-exit-active {
+	opacity: 0;
+	transition: opacity 150ms, transform 300ms;
+}
+
+.main-content, .ai-chat-page {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	top: 0;
+	left: 0;
 }
