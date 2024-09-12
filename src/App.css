@@ -1,15 +1,16 @@
 /*--------------------------------------------------------------
 # General
 --------------------------------------------------------------*/
-body, html {
-	font-family: "Open Sans", sans-serif;
-	color: #444444;
+body,
+html {
+  font-family: "Open Sans", sans-serif;
+  color: #444444;
 }
 
 /* Section colors */
 .section {
-	padding: 60px 0;
-	background-image: linear-gradient(to right, #dee2f4 0%, #fdfdfd 99%)
+  padding: 60px 0;
+  background-image: linear-gradient(to right, #dee2f4 0%, #fdfdfd 99%);
 }
 
 a {
@@ -36,69 +37,65 @@ h6 {
 --------------------------------------------------------------*/
 
 #header {
-	transition: all 0.5s;
-	background: #dff6f6;
-	z-index: 997;
-	padding: 13px 0;
-	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.5s;
+  background: #dff6f6;
+  z-index: 997;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 #header.header-scrolled {
-	border-color: #fff;
-	box-shadow: 0 2px 15px rgba(18, 66, 101, 0.08);
+  border-color: #fff;
+  box-shadow: 0 2px 15px rgba(18, 66, 101, 0.08);
 }
 
 #header .logo {
-	font-size: 17px;
-	margin: 0;
-	padding: 0;
-	line-height: 1;
-	font-weight: 300;
-	letter-spacing: 1px;
-	font-family: "Poppins", sans-serif;
+  font-size: 17px;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: 1px;
+  font-family: "Poppins", sans-serif;
 }
 
 /* color of logo */
 #header .logo a {
-	color: cadetblue;
+  color: cadetblue;
 }
 
 /* maybe add media? */
-
-
-
 
 /*--------------------------------------------------------------
 # Nav menu
 --------------------------------------------------------------*/
 
 .navbar {
-	padding: 0;
-
+  padding: 0;
 }
 
 .navbar ul {
-	margin: 0;
-	padding: 0;
-	display: flex;
-	list-style: none;
-	align-items: center;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  list-style: none;
+  align-items: center;
 }
 
 .navbar li {
-	position: relative;
+  position: relative;
 }
 
 .navbar a,
 .navbar a:focus {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 10px 0 10px 30px;
-	font-size: 14px;
-	color: black;
-	white-space: nowrap;
-	transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 10px 30px;
+  font-size: 14px;
+  color: black;
+  white-space: nowrap;
+  transition: 0.3s;
 }
 
 .navbar a:hover,
@@ -108,11 +105,11 @@ h6 {
 }
 
 .navbar .getstarted {
-	background: #b0d4f6;
-	padding: 8px 20px;
-	border-radius: 4px;
-	margin-left: 30px;
-	color: black;
+  background: #b0d4f6;
+  padding: 8px 20px;
+  border-radius: 4px;
+  margin-left: 30px;
+  color: black;
 }
 
 /* Mobile navigation */
@@ -140,22 +137,19 @@ h6 {
   }
 }
 
-
 /*--------------------------------------------------------------
 # Hero
 --------------------------------------------------------------*/
 
 #hero {
-	width: 100%;
-	height: 100vh;
-	position: relative;
-
+  width: 100%;
+  height: 100vh;
+  position: relative;
 }
 
-
 #hero::before {
-	content: "";
-  background: url('../public/sunrise.jpg');
+  content: "";
+  background: url("../public/sunrise.jpg");
   background-size: cover;
   position: absolute;
   top: 0;
@@ -166,47 +160,43 @@ h6 {
 }
 
 #hero h4 {
-	margin-top: 25px;
+  margin-top: 25px;
 }
-
 
 #typed-text {
   display: inline;
   color: mediumpurple;
 }
 
-
 /* Icon boxes */
 
 #hero .icon-boxes {
-	margin-top: 6.25rem;
-	margin-bottom: 2rem;
+  margin-top: 6.25rem;
+  margin-bottom: 2rem;
 }
 
 #hero .icon-box {
   padding: 30px;
   overflow: hidden;
-	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s ease-in-out;
-	border: 2px solid mediumpurple; /* White border */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease-in-out;
+  border: 2px solid mediumpurple; /* White border */
   border-radius: 15px;
   z-index: 1;
   position: relative;
   background: linear-gradient(to bottom right, #aa9af3, #d7dcf4);
-
 }
 
 #hero .icon-box .icon {
-	font-size: 36px;
-	display: inline-block;
-	line-height: 1;
-	padding: 5px;
-	margin-bottom: 0;
-
+  font-size: 36px;
+  display: inline-block;
+  line-height: 1;
+  padding: 5px;
+  margin-bottom: 0;
 }
 
 #hero .icon-box:hover {
-  transform: scale(1.05);
+  transform: scale(1.1);
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
   box-shadow: 0 0 20px mediumorchid;
 }
@@ -223,39 +213,36 @@ h6 {
   margin-bottom: 0;
 }
 
-
 .credit-text {
-	margin-bottom: 150px;
+  margin-bottom: 150px;
 }
 
 @media (min-width: 20px) and (max-width: 2028px) {
   #hero {
-      height: auto !important;
+    height: auto !important;
   }
   .test {
     margin-top: 10rem;
   }
 }
 
-
 .container {
-	display: flex;
-	flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .text-centered {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	flex-direction: column;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
 }
 
 .site_logo {
-	width: 400px;
-	height: 400px;
-	margin: 0 auto;
+  width: 400px;
+  height: 400px;
+  margin: 0 auto;
 }
-
 
 /*--------------------------------------------------------------
 # Main
@@ -279,334 +266,339 @@ h6 {
 /*}*/
 
 .quote-container {
-	font-size: 1.5em;
-	font-style: italic;
-	margin: 20px;
-	padding: 20px;
-	border-left: 5px solid #2487ce;
-	background-color: #f0f8ff;
+  font-size: 1.5em;
+  font-style: italic;
+  margin: 20px;
+  padding: 20px;
+  border-left: 5px solid #2487ce;
+  background-color: #f0f8ff;
 }
 
 .card {
-	background: linear-gradient(to right, #bfa4ef 0%, #b0d4f6 99%);
-	border: none;
-	border-radius: 15px;
-	transition: transform 0.3s;
+  background: linear-gradient(to right, #bfa4ef 0%, #b0d4f6 99%);
+  border: none;
+  border-radius: 15px;
+  transition: transform 0.3s;
 }
 
 .card:hover {
-	transform: scale(1.05);
-	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transform: scale(1.03);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .card-body {
-	padding: 2rem;
+  padding: 2rem;
 }
 
 .emoji-container {
-	position: relative;
-	width: 100%;
-	height: 0;
+  position: relative;
+  width: 100%;
+  height: 0;
 }
 
 /* Hide emojies from showing before clicking the button */
 .emoji {
-	opacity: 0;
+  opacity: 0;
 }
 
 /* button in positive text generator */
 .quote-button {
-	background: linear-gradient(to right, #8093f0 0%, purple 99%);
-	border: none;
+  background: linear-gradient(to right, #8093f0 0%, purple 99%);
+  border: none;
 }
-
 
 /* button in articles */
 .btn-primary {
-	background-color: mediumpurple;
-	border: none;
+  background-color: mediumpurple;
+  border: none;
 }
 
 .btn-primary:hover {
-	background-color: purple;
+  background-color: purple;
 }
 
 .card-img-top {
-	height: 17rem;
-	width: 100%;
+  height: 17rem;
+  width: 100%;
 }
 
 .card .pos-img {
-	height: 10rem;
+  height: 10rem;
 }
 
 /* Adding favorites */
 .favorite-button {
-	background: none;
-	border: none;
-	position: absolute;
-	right: 10px;
-	top: 10px;
-	font-size: 30px;
-	cursor: pointer;
-	color: white;
-	transition: transform 0.2s;
-	padding: 0;
+  background: none;
+  border: none;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  font-size: 30px;
+  cursor: pointer;
+  color: white;
+  transition: transform 0.2s;
+  padding: 0;
 }
 
 .favorite-button:hover {
-	transform: scale(1.2);
+  transform: scale(1.4);
+  background: none;
 }
 
 .favorite-button:active {
-	transform: scale(1.5);
+  transform: scale(1.5);
 }
 
 .favorite-button.favorited {
-	color: gold;
+  color: gold;
 }
 
-
 .flex-container {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
 }
 
 .flex-item {
-	flex: 1;
-	margin: 0 20px;
+  flex: 1;
+  margin: 0 20px;
 }
 
 .flex-item.text {
-	max-width: 50%;
+  max-width: 50%;
 }
 
 .flex-item.button {
-	text-align: right;
+  text-align: right;
 }
 
-.section-row {
-	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
-	flex-wrap: wrap;
-}
+/* .section-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+} */
 
 /* Button for generating new images */
 .btn-generate {
-	display: flex;
-	background-color: mediumpurple;
-	border: none;
-	color: white;
-	max-width: 400px;
-	padding: 10px 20px;
-	cursor: pointer;
-	transition: background-color 0.3s ease;
-	align-self: center;
+  display: flex;
+  background-color: mediumpurple;
+  border: none;
+  color: white;
+  max-width: 400px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  align-self: center;
 }
 
 .btn-generate:hover {
-	background-color: white;
+  background-color: white;
 }
 
 /* Animations for new images */
 .fade-enter {
-	opacity: 0;
-	transform: scale(0.9);
+  opacity: 0;
+  transform: scale(0.9);
 }
 .fade-enter-active {
-	opacity: 1;
-	transform: scale(1);
-	transition: opacity 500ms, transform 500ms;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 500ms, transform 500ms;
 }
 .fade-exit {
-	opacity: 1;
-	transform: scale(1);
+  opacity: 1;
+  transform: scale(1);
 }
 .fade-exit-active {
-	opacity: 0;
-	transform: scale(0.9);
-	transition: opacity 500ms, transform 500ms;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 500ms, transform 500ms;
 }
-
 
 /*--------------------------------------------------------------
 # AI Chat Section
 --------------------------------------------------------------*/
 
 .ai-chat-section {
-	padding: 30px 0;
-	background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-	background-size: 400% 400%;
-	animation: gradient 8s ease infinite;
-	border-radius: 15px;
-	margin: 20px;
+  padding: 30px 0;
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradient 8s ease infinite;
+  border-radius: 15px;
+  margin: 20px;
 }
 
 .ai-chat-card {
-	background: rgba(255, 255, 255, 0.2);
-	border-radius: 15px;
-	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-	padding: 2px;
-	max-width: 600px;
-	margin: 0 auto;
-	backdrop-filter: blur(5px);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 2px;
+  max-width: 600px;
+  margin: 0 auto;
+  backdrop-filter: blur(5px);
 }
 
 .ai-chat-content {
-	background: white;
-	border-radius: 13px;
-	padding: 20px;
+  background: white;
+  border-radius: 13px;
+  padding: 20px;
 }
 
 @keyframes gradient {
-	0% {
-		background-position: 0 50%;
-	}
-	50% {
-		background-position: 100% 50%;
-	}
-	100% {
-		background-position: 0 50%;
-	}
+  0% {
+    background-position: 0 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
 }
 
 .ai-chat-section h3 {
-	color: white;
-	font-family: "Raleway", sans-serif;
-	margin-bottom: 20px;
-	text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  color: white;
+  font-family: "Raleway", sans-serif;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .ai-chat-section .btn-primary {
-	background-color: mediumpurple;
-	border: none;
-	padding: 10px 20px;
-	font-size: 18px;
-	transition: background-color 0.3s;
+  background-color: mediumpurple;
+  border: none;
+  padding: 10px 20px;
+  font-size: 18px;
+  transition: background-color 0.3s;
 }
 
 .ai-chat-section .btn-primary:hover {
-	background-color: purple;
+  background-color: purple;
 }
 
 /* AI CHAT PAGE */
 
 * {
-	box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 .ai-chat-page {
-	background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-	background-size: 400% 400%;
-	animation: gradientBG 8s ease infinite;
-	padding: 120px 70px 0 70px;
-	display: flex;
-	flex-direction: column;
-	text-align: center;
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientBG 8s ease infinite;
+  padding: 120px 70px 0 70px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
 }
 
 @keyframes gradientBG {
-	0% { background-position: 0 50%; }
-	50% { background-position: 100% 50%; }
-	100% { background-position: 0 50%; }
+  0% {
+    background-position: 0 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
 }
 
 .ai-chat-intro {
-	background-color: rgba(255, 255, 255, 0.9);
-	border-radius: 10px;
-	padding: 40px;
-	margin-bottom: 20px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 20px;
 }
 
 .ai-chat-intro h1 {
-	color: #333;
-	font-size: 24px;
-	margin-bottom: 10px;
+  color: #333;
+  font-size: 24px;
+  margin-bottom: 10px;
 }
 
 .ai-chat-intro select {
-	padding: 10px;
-	font-size: 16px;
-	border-radius: 5px;
-	border: 1px solid #ccc;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
 }
 
 .chat-container {
-	display: flex;
-	flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .message {
-	margin-bottom: 15px;
-	padding: 10px;
-	border-radius: 10px;
-	max-width: 70%;
-	text-align: left;
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 10px;
+  max-width: 70%;
+  text-align: left;
 }
 
 .message.user {
-	background-color: #dcf8c6;
-	align-self: flex-end;
-	margin-left: auto;
+  background-color: #dcf8c6;
+  align-self: flex-end;
+  margin-left: auto;
 }
 
 .message.ai {
-	background-color: #fff;
-	align-self: flex-start;
+  background-color: #fff;
+  align-self: flex-start;
 }
 
 .input-container {
-	display: flex;
-	margin-bottom: 20px;
+  display: flex;
+  margin-bottom: 20px;
 }
 
 .input-container textarea {
-	flex-grow: 1;
-	padding: 10px;
-	font-size: 16px;
-	border-radius: 5px;
-	border: 1px solid #ccc;
-	resize: vertical;
+  flex-grow: 1;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  resize: vertical;
 }
 
-.input-container button, button {
-	padding: 10px 20px;
-	font-size: 16px;
-	background-color: #4CAF50;
-	color: white;
-	border: none;
-	border-radius: 5px;
-	cursor: pointer;
-	transition: background-color 0.3s;
+.input-container button,
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
 }
 
-.input-container button:hover, button:hover {
-	background-color: #45a049;
+.input-container button:hover,
+button:hover {
+  background-color: #45a049;
 }
 
 .input-container button:disabled {
-	background-color: #cccccc;
-	cursor: not-allowed;
+  background-color: #cccccc;
+  cursor: not-allowed;
 }
 
-
 .fade-enter-active {
-	opacity: 1;
-	transition: opacity 150ms, transform 300ms;
+  opacity: 1;
+  transition: opacity 150ms, transform 300ms;
 }
 
 .fade-exit-active {
-	opacity: 0;
-	transition: opacity 150ms, transform 300ms;
+  opacity: 0;
+  transition: opacity 150ms, transform 300ms;
 }
 
-.main-content, .ai-chat-page {
-	position: absolute;
-	width: 100%;
-	height: 100%;
-	top: 0;
-	left: 0;
+.main-content,
+.ai-chat-page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
 }
