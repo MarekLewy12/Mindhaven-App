@@ -1,4 +1,5 @@
 import React from "react";
+import { Carousel, Card, Button } from "react-bootstrap";
 
 const PositiveArticles = () => {
   const articles = [
@@ -70,33 +71,43 @@ const PositiveArticles = () => {
   ];
 
   return (
-    <div className="mt-5">
-      <h3 className="mb-4">
-        Następnie przejdźmy do 10 pozytywnych artykułów.
-        <br />
-        Miłego czytania!
-      </h3>
-      <div className="row">
-        {articles.map((article, index) => (
-          <div className="col-md-6 mb-5" key={index}>
-            <div className="card h-100 d-flex flex-column">
-              <div className="card-body d-flex flex-column">
-                <h5 className="card-title">{article.title}</h5>
-                <p className="card-text">{article.description}</p>
-                <div className="mt-auto">
-                  <a
-                    href={article.link}
-                    className="btn btn-primary"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Przejdź do artykułu
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
+    <div className="container articles">
+      <div className="row g-5">
+        <div className="col-md-6 mb-5 d-flex flex-column justify-content-center align-items-center">
+          <h3 className="mb-4 display-6">
+            Następnie przejdźmy do 10 pozytywnych artykułów.
+          </h3>
+          <p className="lead">Miłego czytania!</p>
+        </div>
+        <div className="col-md-6">
+          <Carousel
+            className="article-carousel"
+            indicators={true}
+            interval={null}
+          >
+            {articles.map((article, index) => (
+              <Carousel.Item key={index}>
+                <Card className="h-100 shadow-sm">
+                  <Card.Body className="d-flex flex-column">
+                    <Card.Title className="h5 mb-3">{article.title}</Card.Title>
+                    <Card.Text className="flex-grow-1">
+                      {article.description}
+                    </Card.Text>
+                    <Button
+                      href={article.link}
+                      variant="primary"
+                      className="mt-3"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Przejdź do artykułu
+                    </Button>
+                  </Card.Body>
+                </Card>
+              </Carousel.Item>
+            ))}
+          </Carousel>
+        </div>
       </div>
     </div>
   );

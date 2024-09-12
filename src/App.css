@@ -602,3 +602,29 @@ button:hover {
   top: 0;
   left: 0;
 }
+
+.article-carousel .carousel-inner {
+  min-height: 350px;
+}
+
+.article-carousel .carousel-control-prev {
+  padding-right: 3rem;
+  padding-bottom: 18rem;
+}
+
+.article-carousel .carousel-control-next {
+  padding-left: 3rem;
+  padding-bottom: 18rem;
+}
+
+.article-carousel .carousel-indicators button {
+  background-color: lightblue;
+}
+
+.article-carousel .carousel-indicators .active {
+  background-color: blue;
+}
+
+.container + .articles {
+  margin-top: 8rem;
+}
