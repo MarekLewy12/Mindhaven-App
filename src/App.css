@@ -1,6 +1,7 @@
 /*--------------------------------------------------------------
 # General
 --------------------------------------------------------------*/
+
 body,
 html {
   font-family: "Open Sans", sans-serif;
@@ -9,8 +10,8 @@ html {
 
 /* Section colors */
 .section {
-  padding: 60px 0;
-  background-image: linear-gradient(to right, #dee2f4 0%, #fdfdfd 99%);
+  padding: 40px 0;
+  background-image: linear-gradient(to bottom, #e8f0fe, #cfe2f3);
 }
 
 a {
@@ -627,4 +628,60 @@ button:hover {
 
 .container + .articles {
   margin-top: 8rem;
+}
+
+/* MODAL */
+
+.modal-content {
+  background: linear-gradient(to right, #c6c5ef, #fbc7d4);
+  border: none;
+}
+
+.modal-content h6 {
+  color: darkcyan;
+}
+
+.orb {
+  height: 100px;
+  width: 100px;
+  border-radius: 200px;
+  background: #ff6347;
+  margin: auto;
+  margin-top: 120px;
+  margin-bottom: 120px;
+}
+
+.orb_1 {
+  animation-name: orb_1;
+  animation-duration: 12s;
+  animation-delay: 0s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+@keyframes orb_1 {
+  0% {
+    transform: scale(1);
+    background: #ff6347;
+  }
+  40% {
+    transform: scale(3);
+    background: #87ceeb;
+  }
+  60% {
+    transform: scale(3);
+    background: #4682b4;
+  }
+  90% {
+    transform: scale(1);
+    background: #ff6347;
+  }
+  100% {
+    transform: scale(1);
+    background: #ff6347;
+  }
+}
+
+.help-text {
+  color: #2a96bd;
 }
