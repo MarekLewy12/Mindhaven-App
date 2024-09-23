@@ -2,10 +2,16 @@
 # General
 --------------------------------------------------------------*/
 
-body,
-html {
-  font-family: "Open Sans", sans-serif;
+body {
+  font-family: "Playpen Sans", sans-serif;
   color: #444444;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 100px;
 }
 
 /* Section colors */
@@ -24,24 +30,15 @@ a:hover {
   text-decoration: none;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "Raleway", sans-serif;
-}
-
 /*--------------------------------------------------------------
 # Header
 --------------------------------------------------------------*/
 
 #header {
   transition: all 0.5s;
-  background: #dff6f6;
+  background: #fff;
   z-index: 997;
-  padding: 13px 0;
+  padding: 9px 0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
@@ -57,7 +54,6 @@ h6 {
   line-height: 1;
   font-weight: 300;
   letter-spacing: 1px;
-  font-family: "Poppins", sans-serif;
 }
 
 /* color of logo */
@@ -276,15 +272,14 @@ h6 {
 }
 
 .card {
-  background: linear-gradient(to right, #bfa4ef 0%, #b0d4f6 99%);
-  border: none;
-  border-radius: 15px;
-  transition: transform 0.3s;
+  background: none;
+  border: 2px solid mediumpurple;
+  border-radius: 0.5rem;
+  transition: 0.3s;
 }
 
 .card:hover {
-  transform: scale(1.03);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  background: lightpink;
 }
 
 .card-body {
@@ -460,7 +455,6 @@ h6 {
 
 .ai-chat-section h3 {
   color: white;
-  font-family: "Raleway", sans-serif;
   margin-bottom: 20px;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
@@ -610,12 +604,15 @@ button:hover {
 
 .article-carousel .carousel-control-prev {
   padding-right: 3rem;
-  padding-bottom: 18rem;
+  padding-bottom: 0;
+  padding-right: 0;
+  margin-bottom: 18rem;
 }
 
 .article-carousel .carousel-control-next {
-  padding-left: 3rem;
-  padding-bottom: 18rem;
+  padding-left: 0;
+  padding-bottom: 0;
+  margin-bottom: 18rem;
 }
 
 .article-carousel .carousel-indicators button {
@@ -628,6 +625,12 @@ button:hover {
 
 .container + .articles {
   margin-top: 8rem;
+}
+
+/* making arrows black */
+.carousel-control-next,
+.carousel-control-prev {
+  filter: invert(100%);
 }
 
 /* MODAL */

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
+import { Modal, Button } from "react-bootstrap";
 
 const PositiveGallery = () => {
   const [images, setImages] = useState([]);
@@ -9,6 +10,8 @@ const PositiveGallery = () => {
     return saved ? JSON.parse(saved) : [];
   });
   const [attemptsLeft, setAttemptsLeft] = useState(3);
+  const [showModal, setShowModal] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(null);
 
   const apiKey = process.env.REACT_APP_PIXABAY_API_KEY;
 
@@ -34,7 +37,6 @@ const PositiveGallery = () => {
     }
   };
 
-  // fetching new images
   const fetchNewImages = async () => {
     if (attemptsLeft > 0) {
       try {
@@ -51,17 +53,14 @@ const PositiveGallery = () => {
           () => 0.5 - Math.random()
         );
 
-        // filtering favorite images
         const filteredNewImages = newImagesShuffled.filter(
           (image) => !favorites.includes(image.id)
         );
 
-        // Keeping favorites
         const updatedImages = images.map((image) =>
           favorites.includes(image.id) ? image : filteredNewImages.pop()
         );
 
-        // Adding new images
         while (updatedImages.length < 12 && filteredNewImages.length > 0) {
           updatedImages.push(filteredNewImages.pop());
         }
@@ -87,57 +86,130 @@ const PositiveGallery = () => {
     });
   };
 
+  const openModal = (image) => {
+    setSelectedImage(image);
+    setShowModal(true);
+  };
+
+  const closeModal = () => {
+    setShowModal(false);
+    setSelectedImage(null);
+  };
+
   return (
-    <div className="container mt-2">
-      <h3 className="mb-4">Galeria pozytywnych obrazów</h3>
-      <p>
-        Oto 12 pozytywnych obrazów wziętych z Pixabay! Możesz oznaczać je jako
-        ulubione, żeby ich nie zgubić.
-        <br />
-        Dodając obrazek do ulubionych, masz do niego dostęp zawsze kiedy tu
-        wrócisz.
-        <br />
-        <br />
-        Dodatkowo możesz wygenerować nowe obrazki raz na jakiś czas. Bez obaw,
-        Twoje ulubione tu zostaną. 😉
-      </p>
-      <button className="btn btn-generate mb-4" onClick={fetchNewImages}>
-        Generuj nowe obrazki (Pozostało prób: {attemptsLeft})
-      </button>
-      <TransitionGroup className="row">
+    <div className="container mt-5">
+      <div className="row mb-4">
+        <div className="col-lg-8">
+          <h2 className="mb-4 display-6">Galeria pozytywnych obrazów</h2>
+          <div className="lead">
+            <p>
+              Oto 12 pozytywnych obrazów wziętych z Pixabay! Możesz oznaczać je
+              jako ulubione, żeby ich nie zgubić.
+            </p>
+            <p>
+              Dodając obrazek do ulubionych, masz do niego dostęp zawsze kiedy
+              tu wrócisz.
+            </p>
+            <p>
+              Dodatkowo możesz wygenerować nowe obrazki raz na jakiś czas. Bez
+              obaw, Twoje ulubione tu zostaną. 😉
+            </p>
+          </div>
+        </div>
+        <div className="col-lg-4 d-flex align-items-center justify-content-lg-end">
+          <Button
+            variant="primary"
+            onClick={fetchNewImages}
+            disabled={attemptsLeft === 0}
+          >
+            Generuj nowe obrazki (Pozostało prób: {attemptsLeft})
+          </Button>
+        </div>
+      </div>
+
+      <TransitionGroup className="row g-4">
         {images.map((image) => (
           <CSSTransition key={image.id} timeout={500} classNames="fade">
-            <div className="col-md-4 mb-4" key={image.id}>
-              <div className="card">
+            <div className="col-md-4 col-lg-3">
+              <div className="card h-100 shadow-sm">
                 <img
                   src={image.webformatURL}
-                  className="card-img-top"
+                  className="card-imgs-top"
                   alt={image.tags}
+                  onClick={() => openModal(image)}
+                  style={{
+                    cursor: "pointer",
+                    objectFit: "cover",
+                    height: "200px",
+                  }}
                 />
-                <div className="card-body pos-img">
-                  <p className="card-text">{image.tags}</p>
-                  <a
-                    href={image.pageURL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary"
-                  >
-                    Zobacz na Pixabay
-                  </a>
-                  <button
-                    className={`favorite-button ${
-                      favorites.includes(image.id) ? "favorited" : ""
-                    }`}
-                    onClick={() => toggleFavorites(image.id)}
-                  >
-                    ★
-                  </button>
+                <div className="card-body d-flex flex-column">
+                  <p className="card-text small">{image.tags}</p>
+                  <div className="mt-auto d-flex justify-content-between align-items-center">
+                    <Button
+                      variant="outline-primary"
+                      size="sm"
+                      onClick={() => openModal(image)}
+                    >
+                      Szczegóły
+                    </Button>
+                    <Button
+                      variant={
+                        favorites.includes(image.id)
+                          ? "warning"
+                          : "outline-warning"
+                      }
+                      size="sm"
+                      onClick={() => toggleFavorites(image.id)}
+                    >
+                      ★
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>
           </CSSTransition>
         ))}
       </TransitionGroup>
+
+      <Modal show={showModal} onHide={closeModal} size="lg">
+        {selectedImage && (
+          <>
+            <Modal.Header closeButton>
+              <Modal.Title>{selectedImage.tags}</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>
+              <img
+                src={selectedImage.largeImageURL}
+                alt={selectedImage.tags}
+                className="img-fluid"
+              />
+              <p className="mt-3">
+                <strong>Autor:</strong> {selectedImage.user}
+              </p>
+              <p>
+                <strong>Wyświetlenia:</strong> {selectedImage.views}
+              </p>
+              <p>
+                <strong>Pobrania:</strong> {selectedImage.downloads}
+              </p>
+            </Modal.Body>
+            <Modal.Footer>
+              <Button variant="secondary" onClick={closeModal}>
+                Zamknij
+              </Button>
+              <Button
+                variant="primary"
+                href={selectedImage.pageURL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Zobacz na Pixabay
+              </Button>
+            </Modal.Footer>
+          </>
+        )}
+      </Modal>
     </div>
   );
 };

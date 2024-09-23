@@ -34,7 +34,7 @@ const InspirationalQuotes = () => {
   };
 
   return (
-    <div className="container text-center">
+    <div id="goodbutton" className="container text-center">
       <div className="row g-5">
         <div className="col-md-6">
           <h3 className="mb-4 display-6">
