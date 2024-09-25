@@ -30,14 +30,12 @@ function AppContent() {
               element={
                 <div className="main-content">
                   <Hero />
-                  <div className="section">
-                    <div className="container-fluid text-center">
-                      <Greeting />
-                      <InspirationalQuotes />
-                      <PositiveArticles />
-                      <PositiveGallery />
-                      <AIChatSection />
-                    </div>
+                  <div className="container-fluid text-center">
+                    <Greeting />
+                    <InspirationalQuotes />
+                    <PositiveArticles />
+                    <PositiveGallery />
+                    <AIChatSection />
                   </div>
                 </div>
               }

@@ -6,18 +6,17 @@ body {
   font-family: "Playpen Sans", sans-serif;
   color: #444444;
   margin: 0;
-  padding: 0;
+  /* padding: 40px 0; */
   box-sizing: border-box;
+  background-image: linear-gradient(to bottom, #e8f0fe, #cfe2f3);
+}
+
+.main-content {
+  padding: 40px 0;
 }
 
 html {
   scroll-padding-top: 100px;
-}
-
-/* Section colors */
-.section {
-  padding: 40px 0;
-  background-image: linear-gradient(to bottom, #e8f0fe, #cfe2f3);
 }
 
 a {
@@ -416,167 +415,30 @@ a:hover {
 # AI Chat Section
 --------------------------------------------------------------*/
 
-.ai-chat-section {
-  padding: 30px 0;
-  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-  background-size: 400% 400%;
-  animation: gradient 8s ease infinite;
-  border-radius: 15px;
-  margin: 20px;
-}
-
-.ai-chat-card {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 15px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  padding: 2px;
-  max-width: 600px;
-  margin: 0 auto;
-  backdrop-filter: blur(5px);
-}
-
-.ai-chat-content {
-  background: white;
-  border-radius: 13px;
-  padding: 20px;
-}
-
-@keyframes gradient {
-  0% {
-    background-position: 0 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0 50%;
-  }
-}
-
-.ai-chat-section h3 {
-  color: white;
-  margin-bottom: 20px;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
-}
-
-.ai-chat-section .btn-primary {
-  background-color: mediumpurple;
-  border: none;
-  padding: 10px 20px;
-  font-size: 18px;
-  transition: background-color 0.3s;
-}
-
-.ai-chat-section .btn-primary:hover {
-  background-color: purple;
-}
-
-/* AI CHAT PAGE */
-
-* {
-  box-sizing: border-box;
-}
-
 .ai-chat-page {
-  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-  background-size: 400% 400%;
-  animation: gradientBG 8s ease infinite;
-  padding: 120px 70px 0 70px;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  text-align: center;
+  align-items: center;
+  /* margin-bottom: 2rem; */
 }
 
-@keyframes gradientBG {
-  0% {
-    background-position: 0 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0 50%;
-  }
+.ai-chat-page h1 {
+  font-size: 3rem;
 }
 
-.ai-chat-intro {
-  background-color: rgba(255, 255, 255, 0.9);
-  border-radius: 10px;
-  padding: 40px;
-  margin-bottom: 20px;
+.ai-chat-page h2 {
+  color: lightseagreen;
 }
 
-.ai-chat-intro h1 {
-  color: #333;
-  font-size: 24px;
-  margin-bottom: 10px;
+.ai-chat-page ol li::marker {
+  color: lightseagreen;
 }
 
-.ai-chat-intro select {
-  padding: 10px;
-  font-size: 16px;
-  border-radius: 5px;
-  border: 1px solid #ccc;
-}
-
-.chat-container {
-  display: flex;
-  flex-direction: column;
-}
-
-.message {
-  margin-bottom: 15px;
-  padding: 10px;
-  border-radius: 10px;
-  max-width: 70%;
-  text-align: left;
-}
-
-.message.user {
-  background-color: #dcf8c6;
-  align-self: flex-end;
-  margin-left: auto;
-}
-
-.message.ai {
-  background-color: #fff;
-  align-self: flex-start;
-}
-
-.input-container {
-  display: flex;
-  margin-bottom: 20px;
-}
-
-.input-container textarea {
-  flex-grow: 1;
-  padding: 10px;
-  font-size: 16px;
-  border-radius: 5px;
-  border: 1px solid #ccc;
-  resize: vertical;
-}
-
-.input-container button,
-button {
-  padding: 10px 20px;
-  font-size: 16px;
-  background-color: #4caf50;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-
-.input-container button:hover,
-button:hover {
-  background-color: #45a049;
-}
-
-.input-container button:disabled {
-  background-color: #cccccc;
-  cursor: not-allowed;
+.ai-chat-page .rules {
+  border: 2px solid lightseagreen;
+  border-radius: 20px;
+  padding: 1rem 1.5rem;
 }
 
 .fade-enter-active {
@@ -587,15 +449,6 @@ button:hover {
 .fade-exit-active {
   opacity: 0;
   transition: opacity 150ms, transform 300ms;
-}
-
-.main-content,
-.ai-chat-page {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
 }
 
 .article-carousel .carousel-inner {
