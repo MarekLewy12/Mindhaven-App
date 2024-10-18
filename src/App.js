@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import {
   BrowserRouter as Router,
   Route,
@@ -15,9 +15,11 @@ import PositiveGallery from "./components/PositiveGallery";
 import AIchat from "./pages/AIchat";
 import "./App.css";
 import AIChatSection from "./components/AichatSection";
+import { UserContext } from "./context/UserContext";
 
 function AppContent() {
   const location = useLocation();
+  const { name, mood } = useContext(UserContext);
 
   return (
     <div className="App">
@@ -32,10 +34,14 @@ function AppContent() {
                   <Hero />
                   <div className="container-fluid text-center">
                     <Greeting />
-                    <InspirationalQuotes />
-                    <PositiveArticles />
-                    <PositiveGallery />
-                    <AIChatSection />
+                    {name && mood && (
+                      <>
+                        <InspirationalQuotes />
+                        <PositiveArticles />
+                        <PositiveGallery />
+                        <AIChatSection />
+                      </>
+                    )}
                   </div>
                 </div>
               }

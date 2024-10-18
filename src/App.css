@@ -68,6 +68,11 @@ a:hover {
 
 .navbar {
   padding: 0;
+  min-width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
 }
 
 .navbar ul {
@@ -100,12 +105,23 @@ a:hover {
   color: #2487ce;
 }
 
-.navbar .getstarted {
+.navbar a.getstarted {
   background: #b0d4f6;
   padding: 8px 20px;
   border-radius: 4px;
   margin-left: 30px;
   color: black;
+  transition: transform 0.3s ease;
+}
+
+.navbar a.getstarted:hover {
+  background: #2487ce;
+  color: white;
+  transform: scale(1.1);
+}
+
+.navbar a.getstarted:active {
+  transform: scale(1.2);
 }
 
 /* Mobile navigation */
@@ -486,6 +502,21 @@ a:hover {
   filter: invert(100%);
 }
 
+/* GREETING */
+.bg-good-mood {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.bg-bad-mood {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.highlighted-name {
+  color: palevioletred;
+}
+
 /* MODAL */
 
 .modal-content {
@@ -502,9 +533,7 @@ a:hover {
   width: 100px;
   border-radius: 200px;
   background: #ff6347;
-  margin: auto;
-  margin-top: 120px;
-  margin-bottom: 120px;
+  margin: 120px auto;
 }
 
 .orb_1 {
@@ -540,4 +569,9 @@ a:hover {
 
 .help-text {
   color: #2a96bd;
+}
+
+.navbar ul li button.btn-right {
+display: flex;
+justify-self: end !important;
 }
