@@ -1,6 +1,16 @@
 import React, { useState, useContext, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Smile, Frown, Sun, Music, Book, Coffee, Heart } from "lucide-react";
+import {
+  Smile,
+  Frown,
+  Sun,
+  Music,
+  Book,
+  Coffee,
+  Heart,
+  Headphones,
+  Wind,
+} from "lucide-react";
 import WellnessModal from "./WellnessModal";
 import { UserContext } from "../context/UserContext";
 
@@ -9,14 +19,10 @@ const Greeting = () => {
   const [tempName, setTempName] = useState("");
   const [message, setMessage] = useState(""); // message for the user based on chosen mood
   const [visible, setVisible] = useState(false); // visibility of message after clicking button
-  const [bgColor, setBgColor] = useState("none"); // bg color for greeting section
-  const [shouldScroll, setShouldScroll] = useState(false); // scroll to message section
   const [selectedMood, setSelectedMood] = useState(null); // state to track selected mood
-  const [rememberName, setRememberName] = useState(false); // state to remember name (if user wants to)
   const [isSaving, setIsSaving] = useState(false); // state to track saving name to local storage
   const [saveMessage, setSaveMessage] = useState(""); // message for saving name to local storage
 
-  // getting name from local storage
   useEffect(() => {
     const storedName = localStorage.getItem("name");
     const storedMood = localStorage.getItem("mood");
@@ -27,16 +33,34 @@ const Greeting = () => {
       setMood(storedMood);
       setSelectedMood(storedMood);
       setVisible(storedMood === "bad");
-      setBgColor(storedMood === "good" ? "bg-good-mood" : "bg-bad-mood");
     }
   }, [setName, setMood]);
 
-  useEffect(() => {
-    if (shouldScroll) {
-      scrollToSection("message-section");
-      setShouldScroll(false);
-    }
-  }, [shouldScroll]);
+  const helpersSelf = [
+    { icon: <Sun size={24} />, text: "Krótki spacer na świeżym powietrzu" },
+    { icon: <Music size={24} />, text: "Posłuchaj swojej ulubionej muzyki" },
+    { icon: <Book size={24} />, text: "Poczytaj dobrą książkę" },
+    {
+      icon: <Coffee size={24} />,
+      text: "Napij się czegoś ciepłego i odpocznij",
+    },
+    { icon: <Heart size={24} />, text: "Zadbaj o swoje zdrowie i odpoczynek" },
+  ];
+
+  const helpersOthers = [
+    { icon: <Heart size={24} />, text: "Porozmawiaj z kimś ważnym dla Ciebie" },
+    { icon: <Coffee size={24} />, text: "Zaproś bliską osobę na kawę" },
+    { icon: <Heart size={24} />, text: "Zaproponuj pomoc komuś w potrzebie" },
+    {
+      icon: <Sun size={24} />,
+      text: "Spędź czas z bliskimi na świeżym powietrzu",
+    },
+  ];
+
+  const helpersKnowledge = [
+    { icon: <Headphones size={24} />, text: "Muzyka relaksacyjna" },
+    { icon: <Wind size={24} />, text: "Ćwiczenia oddechowe" },
+  ];
 
   function handleMessageChange(feeling) {
     setMood(feeling);
@@ -46,15 +70,12 @@ const Greeting = () => {
       setMessage(
         `Świetnie, ${name}! Cieszę się bardzo, że dobrze się czujesz. Oby tak pozostało! 🤞`,
       );
-      setBgColor("bg-good-mood");
     } else {
       setMessage(
         `${name}, dziękuję za szczerość. To normalne, że czasami czujemy się gorzej. Oto kilka rzeczy, które mogą Ci pomóc:`,
       );
       setVisible(true);
-      setBgColor("bg-bad-mood");
     }
-    setShouldScroll(true);
   }
 
   function scrollToSection(sectionId) {
@@ -78,7 +99,6 @@ const Greeting = () => {
     }
   }
 
-  // saving name to local storage
   function handleSaveName() {
     setIsSaving(true);
     setTimeout(() => {
@@ -89,20 +109,9 @@ const Greeting = () => {
     }, 3000);
   }
 
-  const helpers = [
-    { icon: <Sun size={24} />, text: "Krótki spacer na świeżym powietrzu" },
-    { icon: <Music size={24} />, text: "Posłuchaj swojej ulubionej muzyki" },
-    { icon: <Book size={24} />, text: "Poczytaj dobrą i wciągającą książkę" },
-    {
-      icon: <Coffee size={24} />,
-      text: "Zrób sobie przerwę na relaksującą herbatę",
-    },
-    { icon: <Heart size={24} />, text: "Porozmawiaj z kimś ważnym dla Ciebie" },
-  ];
-
   return (
-    <div id="greeting-section" className={`mb-4 p-4 mt-4 rounded ${bgColor}`}>
-      <h1 id="message-section" className="display-3">
+    <div id="greeting-section" className={`mb-4 p-5 mt-5`}>
+      <h1 id="message-section" className="display-4">
         Cześć{" "}
         {name && (
           <motion.span
@@ -110,84 +119,172 @@ const Greeting = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
+            style={{ fontSize: "3rem" }}
           >
             {name}
           </motion.span>
         )}
         ! Miło Cię widzieć.🫶
       </h1>
-      <p className="mt-4">Jak masz na imię?</p>
+      <p className="mt-3" style={{ fontSize: "1.5rem" }}>
+        Jak masz na imię?
+      </p>
       <div className="d-flex align-items-baseline justify-content-center">
         <input
           type="text"
-          className="w-25 form-control d-inline mb-4"
+          className="form-control w-50 mb-4"
           id="nameInput"
           value={tempName}
           placeholder="Wpisz proszę swoje imię"
           onChange={handleTempNameChange}
           onKeyDown={handleKeyDown}
+          style={{ fontSize: "1.2rem", padding: "10px" }}
         ></input>
-        <button className="btn btn-primary ms-2" onClick={handleNameSubmit}>
+        <button
+          className="btn btn-primary ms-3"
+          onClick={handleNameSubmit}
+          style={{ fontSize: "1.5rem" }}
+        >
           Zatwierdź
         </button>
       </div>
-      {/* Mood choice */}
-      <p className="lead">Jak się dziś czujesz?</p>
+      <p className="lead" style={{ fontSize: "1.6rem" }}>
+        Jak się dziś czujesz?
+      </p>
       <div className="d-flex justify-content-center">
         <button
-          className={`btn mx-2 d-flex align-items-center ${
-            selectedMood === "good" ? "btn-success" : "btn-outline-success"
-          }`}
+          className={`btn mx-2 d-flex align-items-center ${selectedMood === "good" ? "btn-success" : "btn-outline-success"}`}
           onClick={() => handleMessageChange("good")}
           disabled={!name}
+          style={{ fontSize: "1.4rem", padding: "10px 20px" }}
         >
-          Dobrze <Smile className="ms-1" />
+          Dobrze <Smile className="ms-2" size={30} />
         </button>
         <button
-          className={`btn mx-2 d-flex align-items-center ${
-            selectedMood === "bad" ? "btn-danger" : "btn-outline-danger"
-          }`}
+          className={`btn mx-2 d-flex align-items-center ${selectedMood === "bad" ? "btn-danger" : "btn-outline-danger"}`}
           onClick={() => handleMessageChange("bad")}
           disabled={!name}
+          style={{ fontSize: "1.4rem", padding: "10px 20px" }}
         >
-          Kiepsko <Frown className="ms-1" />
+          Kiepsko <Frown className="ms-2" size={30} />
         </button>
       </div>
-      <p className="mt-3">{message}</p>
+      <p className="mt-3" style={{ fontSize: "1.3rem" }}>
+        {message}
+      </p>
+
       {visible && (
-        <ul className="list-unstyled mt-3 d-flex flex-column align-items-center">
-          {helpers.map((help, index) => (
-            <motion.li
-              key={index}
-              className="mb-2 d-flex align-items-center"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.2 }}
-            >
-              {help.icon}
-              <span className="ms-2 help-text">{help.text}</span>
-            </motion.li>
-          ))}
-        </ul>
+        <div className="mt-4">
+          <div className="row">
+            <div className="col-md-4" style={{ color: "purple" }}>
+              <h5>Co powinieneś zrobić dla siebie:</h5>
+              <ul className="list-unstyled">
+                {helpersSelf.map((help, index) => (
+                  <motion.li
+                    key={index}
+                    className="mb-3 d-flex align-items-center"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.2 }}
+                  >
+                    {help.icon}
+                    <span className="ms-3">{help.text}</span>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+            <div className="col-md-4" style={{ color: "darkgreen" }}>
+              <h5>Co powinieneś zrobić dla innych:</h5>
+              <ul className="list-unstyled">
+                {helpersOthers.map((help, index) => (
+                  <motion.li
+                    key={index}
+                    className="mb-3 d-flex align-items-center"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.2 }}
+                  >
+                    {help.icon}
+                    <span className="ms-3">{help.text}</span>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+            <div className="col-md-4" style={{ color: "darkblue" }}>
+              <h5>Co możesz zrobić teraz:</h5>
+              <ul className="list-unstyled">
+                <motion.li
+                  className="mb-3 d-flex align-items-center"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.2 }}
+                >
+                  <button
+                    className="btn btn-outline-primary d-flex align-items-center"
+                    style={{ fontSize: "1.2rem" }}
+                  >
+                    <Headphones className="me-2" /> Muzyka relaksacyjna
+                  </button>
+                </motion.li>
+                <motion.li
+                  className="mb-3 d-flex align-items-center"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.4 }}
+                >
+                  <button
+                    className="btn btn-outline-primary d-flex align-items-center"
+                    style={{ fontSize: "1.2rem" }}
+                  >
+                    <Wind className="me-2" /> Ćwiczenia oddechowe
+                  </button>
+                </motion.li>
+              </ul>
+            </div>
+          </div>
+        </div>
       )}
+
       {mood && (
         <React.Fragment>
-          <p>Sprawdź co jeszcze może pomóc Twojemu samopoczuciu:</p>
-          <button
-            className="btn btn-primary"
-            data-bs-toggle="modal"
-            data-bs-target="#wellnessModal"
-          >
-            Uruchom modal pozytywnych treści
-          </button>
-          <p className="mt-4">
-            Jeśli chcesz, strona może zapamiętać Twoje imię, w ten sposób nie
-            musisz go uzupełniać ponownie jak wrócisz!
+          <div className="d-flex flex-column justify-content-center align-items-center mt-5">
+            <p
+              style={{
+                fontSize: "1.6rem",
+                marginBottom: "20px",
+                textAlign: "center",
+              }}
+            >
+              Narzędzia w tej aplikacji pozwolą Ci zadbać o swoje samopoczucie,
+              poczujesz się bardziej wypoczęty, zrelaksowany i gotowy na
+              wyzwania każdego dnia. Znajdziesz tu praktyczne porady, muzykę
+              relaksacyjną, ćwiczenia oddechowe oraz inspirujące treści, które
+              pomogą Ci osiągnąć wewnętrzny spokój.
+            </p>
+            <button
+              className="btn btn-lg btn-warning"
+              onClick={() => scrollToSection("tools-section")}
+              style={{ fontSize: "1.6rem", padding: "15px 30px" }}
+            >
+              Przejdź do narzędzi
+            </button>
+          </div>
+        </React.Fragment>
+      )}
+
+      <WellnessModal name={name} />
+
+      {mood && (
+        <div className="mt-4 text-center">
+          <p style={{ fontSize: "1.4rem" }}>
+            Jeśli chcesz, strona może zapamiętać Twoje imię, abyś nie musiał go
+            wpisywać ponownie.
           </p>
           <button
             className="btn btn-secondary"
             onClick={handleSaveName}
             disabled={isSaving}
+            style={{ fontSize: "1.5rem", padding: "10px 20px" }}
           >
             {isSaving ? (
               <span
@@ -199,11 +296,13 @@ const Greeting = () => {
               "Zapisz imię"
             )}
           </button>
-          {saveMessage && <p className="mt-2 text-success">{saveMessage}</p>}
-        </React.Fragment>
+          {saveMessage && (
+            <p className="mt-2 text-success" style={{ fontSize: "1.4rem" }}>
+              {saveMessage}
+            </p>
+          )}
+        </div>
       )}
-      {/* MODAL */}
-      <WellnessModal name={name} />
     </div>
   );
 };

@@ -286,6 +286,14 @@ a:hover {
   background-color: #f0f8ff;
 }
 
+.blockquote {
+  margin-bottom: 1.5rem;
+}
+
+.blockquote-footer {
+  margin-top: 0.5rem;
+}
+
 .card {
   background: none;
   border: 2px solid mediumpurple;
@@ -504,13 +512,39 @@ a:hover {
 
 /* GREETING */
 .bg-good-mood {
-  background-color: #d4edda;
+  background-color: #d9fbe4;
   color: #155724;
 }
 
 .bg-bad-mood {
-  background-color: #f8d7da;
+  background-color: #faedef;
   color: #721c24;
+}
+
+.highlighted-name {
+  color: palevioletred;
+  font-size: 2rem; /* Zwiększenie czcionki dla name */
+}
+
+.help-text {
+  color: #2a96bd;
+}
+
+.btn:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.list-unstyled {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.list-unstyled li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .highlighted-name {
