@@ -27,8 +27,14 @@ function AppContent() {
         <CSSTransition
           key={location.pathname}
           classNames="fade"
-          timeout={400}
+          timeout={500}
           onExited={() => setTimeout(() => window.scrollTo(0, 0), 0)}
+          onEntered={() => {
+            if (location.pathname === "/") {
+              const event = new Event("scrollToGreeting");
+              window.dispatchEvent(event);
+            }
+          }}
         >
           <Routes location={location}>
             <Route path="/" element={<MainPage />} />

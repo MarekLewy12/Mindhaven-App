@@ -416,23 +416,24 @@ a:hover {
 }
 
 /* Animations for new images */
+/* src/App.css */
 .fade-enter {
   opacity: 0;
-  transform: scale(0.9);
+  transform: translateY(-20px);
 }
 .fade-enter-active {
   opacity: 1;
-  transform: scale(1);
-  transition: opacity 500ms, transform 500ms;
+  transform: translateY(0);
+  transition: opacity 400ms, transform 400ms;
 }
 .fade-exit {
   opacity: 1;
-  transform: scale(1);
+  transform: translateY(0);
 }
 .fade-exit-active {
   opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 500ms, transform 500ms;
+  transform: translateY(20px);
+  transition: opacity 400ms, transform 400ms;
 }
 
 /*--------------------------------------------------------------
@@ -512,7 +513,7 @@ a:hover {
 
 /* GREETING */
 .bg-good-mood {
-  background-color: #d9fbe4;
+  background-color: #ecfbf1;
   color: #155724;
 }
 
@@ -523,11 +524,14 @@ a:hover {
 
 .highlighted-name {
   color: palevioletred;
-  font-size: 2rem; /* Zwiększenie czcionki dla name */
 }
 
 .help-text {
   color: #2a96bd;
+}
+
+.btn {
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .btn:hover {
@@ -549,6 +553,7 @@ a:hover {
 
 .highlighted-name {
   color: palevioletred;
+  text-transform: capitalize;
 }
 
 /* MODAL */
@@ -601,11 +606,37 @@ a:hover {
   }
 }
 
-.help-text {
-  color: #2a96bd;
+.helper-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
-.navbar ul li button.btn-right {
-display: flex;
-justify-self: end !important;
+.helper-column {
+  background-color: #f9f9f9;
+  border: 3px solid lightpink;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease;
+}
+
+.helper-column:hover {
+    background-color: #fbe9ed;
+}
+
+.helper-column.others .helper-item {
+  color: darkblue;
+}
+
+
+.helper-column h5 {
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.save-name {
+  border-bottom: 3px solid lightpink;
 }
