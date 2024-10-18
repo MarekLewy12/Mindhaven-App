@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Card, Button } from "react-bootstrap";
+import { Card, Button, Container } from "react-bootstrap";
 
 const ToolsSection = () => {
   const tools = [
@@ -43,27 +43,47 @@ const ToolsSection = () => {
   ];
 
   return (
-    <div id="tools-section" className="tools-section mt-4">
-      <h3 className="mb-4">Moje narzędzia dla Ciebie</h3>
-      <div className="row">
-        {tools.map((tool, index) => (
-          <div className="col-md-4 mb-4" key={index}>
-            <Card className="h-100">
-              <Card.Body className="d-flex flex-column">
-                <Card.Title>{tool.title}</Card.Title>
-                <Card.Text className="flex-grow-1">
-                  {tool.description}
-                </Card.Text>
-                <Link to={tool.link}>
-                  <Button variant="primary" className="w-100 mt-auto">
-                    Przejdź
-                  </Button>
-                </Link>
-              </Card.Body>
-            </Card>
+    <div id="tools-section" className="ai-chat-page mt-4">
+      <Container>
+        <div className="text-center mb-4">
+          <img
+            src="logo_bg.png"
+            alt="Logo aplikacji"
+            width="300"
+            height="auto"
+            className="mt-4"
+          />
+
+          <h2 className="mb-4">Moje narzędzia dla Ciebie</h2>
+          <p className="display-7">
+            Tutaj znajdziesz starannie przygotowane przeze mnie narzędzia do
+            poprawy Twojego samopoczucia, zdrowia psychicznego i ogólnie do
+            poprawy Twojego dnia.
+            <br />
+            <br />
+            Miłego korzystania! 😊
+          </p>
+          <div className="row">
+            {tools.map((tool, index) => (
+              <div className="col-md-4 mb-4" key={index}>
+                <Card className="h-100">
+                  <Card.Body className="d-flex flex-column">
+                    <Card.Title>{tool.title}</Card.Title>
+                    <Card.Text className="flex-grow-1">
+                      {tool.description}
+                    </Card.Text>
+                    <Link to={tool.link}>
+                      <Button variant="primary" className="w-100 mt-auto">
+                        Przejdź
+                      </Button>
+                    </Link>
+                  </Card.Body>
+                </Card>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+      </Container>
     </div>
   );
 };
