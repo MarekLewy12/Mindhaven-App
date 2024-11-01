@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 
 const TypedText = () => {
   const possibleWords = [
@@ -13,8 +13,33 @@ const TypedText = () => {
   const [wordsIndex, setWordsIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const typedTextRef = useRef(null);
+
+  // turning the component off when it's not visible
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+        ([entry]) => {
+            setIsVisible(entry.isIntersecting);
+        },
+        { threshold: 0.1 }
+        );
+
+        if (typedTextRef.current) {
+        observer.observe(typedTextRef.current);
+        }
+
+        return () => {
+        if (typedTextRef.current) {
+            observer.unobserve(typedTextRef.current);
+        }
+        };
+    }, []);
+
 
   useEffect(() => {
+    if (!isVisible) return;
+
     const typingDelay = 70;
     const erasingDelay = 70;
     const newTextDelay = 4000; // Delay between current and next text
@@ -49,7 +74,7 @@ const TypedText = () => {
     };
   }, [wordsIndex, charIndex, isDeleting, possibleWords]);
 
-  return <span id="typed-text">{typedText}</span>;
+  return <span id="typed-text" ref={typedTextRef}>{typedText}</span>;
 };
 
 export default TypedText;

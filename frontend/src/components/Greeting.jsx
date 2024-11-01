@@ -123,11 +123,10 @@ const Greeting = () => {
       <p className="mt-3" style={{ fontSize: "1.5rem" }}>
         Jak masz na imię?
       </p>
-
-      <div className="d-flex align-items-baseline justify-content-center">
+      <div className="d-flex flex-column flex-md-row align-items-baseline justify-content-center">
         <input
           type="text"
-          className="form-control w-50 mb-4"
+          className="form-control w-60 mb-4"
           id="nameInput"
           value={tempName}
           placeholder="Wpisz proszę swoje imię"
@@ -137,7 +136,7 @@ const Greeting = () => {
           disabled={!!name}
         ></input>
         <button
-          className="btn btn-primary ms-3"
+          className="btn btn-primary ms-3 mb-3 mb-md-0"
           onClick={handleNameSubmit}
           style={{ fontSize: "1.5rem" }}
           disabled={!!name}
@@ -145,7 +144,10 @@ const Greeting = () => {
           Zatwierdź
         </button>
         {name && mood && (
-          <button onClick={resetData} className="btn btn-warning ms-3">
+          <button
+            onClick={resetData}
+            className="btn btn-warning ms-3 mb-3 mb-md-0"
+          >
             Reset danych
           </button>
         )}
@@ -223,19 +225,19 @@ const Greeting = () => {
       {mood && (
         <React.Fragment>
           <div className="d-flex flex-column justify-content-center align-items-center mt-5">
-            <p
-              style={{
-                fontSize: "1.6rem",
-                marginBottom: "20px",
-                textAlign: "center",
-              }}
-            >
+            <p className="tool-intro">
               Narzędzia w mojej aplikacji pozwolą Ci zadbać o swoje
-              samopoczucie, poczujesz się bardziej wypoczęty(-a),
-              zrelaksowany(-a) i gotowy(-a) na wyzwania każdego dnia. Znajdziesz
-              tu praktyczne porady, muzykę relaksacyjną, ćwiczenia oddechowe
-              oraz inspirujące treści, które pomogą Ci osiągnąć wewnętrzny
-              spokój.
+              samopoczucie. Poczujesz się bardziej:
+            </p>
+            <ul className="tool-list">
+              <li>wypoczęty(-a),</li>
+              <li>zrelaksowany(-a),</li>
+              <li>gotowy(-a) na wyzwania każdego dnia.</li>
+            </ul>
+            <p className="tool-intro">
+              Znajdziesz tu praktyczne porady, muzykę relaksacyjną, ćwiczenia
+              oddechowe oraz inspirujące treści, które pomogą Ci osiągnąć
+              wewnętrzny spokój.
             </p>
             <>
               <Link

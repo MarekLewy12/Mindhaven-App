@@ -26,8 +26,8 @@ export const helpersOthers = [
     icon: <Sun size={24} />,
     text: "Spędź czas z bliskimi na świeżym powietrzu",
   },
+  { icon: <Book size={24} />, text: "Podziel się swoją ulubioną książką" }, // Nowy element
 ];
-
 export const helpersKnowledge = [
   {
     icon: (

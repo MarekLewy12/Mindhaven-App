@@ -11,6 +11,7 @@
     "file-saver": "^2.0.5",
     "framer-motion": "^11.5.4",
     "lucide-react": "^0.441.0",
+    "prettier": "^3.3.3",
     "react": "^18.2.0",
     "react-bootstrap": "^2.10.4",
     "react-bootstrap-icons": "^1.11.4",
@@ -47,5 +48,10 @@
   },
   "devDependencies": {
     "react-router-dom": "^6.26.0"
-  }
+  },
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
 }

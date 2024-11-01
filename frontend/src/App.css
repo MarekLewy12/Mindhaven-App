@@ -512,13 +512,58 @@ a:hover {
 }
 
 /* GREETING */
+
+/*#greeting-section {*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+/*    align-items: center;*/
+/*    justify-content: center;*/
+/*    height: 100vh;*/
+/*    background: linear-gradient(to right, #c6c5ef, #fbc7d4);*/
+/*}*/
+
+#greeting-section input {
+  padding: 10px;
+  margin: 5px 0;
+  width: 100%;
+  max-width: 300px;
+}
+
+@media (max-width: 768px) {
+  #greeting-section input{
+    width: 90%;
+  }
+}
+
+.tool-intro {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  text-align: center;
+  line-height: 1.5;
+  padding: 0 10px;
+}
+
+.tool-list {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  text-align: center;
+  line-height: 1.5;
+  padding: 0 10px;
+  list-style-type: disc;
+  list-style-position: inside;
+}
+
+.tool-list li {
+  margin-bottom: 10px;
+}
+
 .bg-good-mood {
-  background-color: #ecfbf1;
+  background: linear-gradient(to right, #c6c5ef, #fbc7d4);
   color: #155724;
 }
 
 .bg-bad-mood {
-  background-color: #faedef;
+  background: linear-gradient(to right, #c6c5ef, #fbc7d4);
   color: #721c24;
 }
 
@@ -608,7 +653,7 @@ a:hover {
 
 .helper-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 20px;
 }
 
@@ -637,6 +682,55 @@ a:hover {
   margin-bottom: 15px;
 }
 
+.helper-column .helper-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid lightcoral;
+}
+
+.helper-column .helper-item:last-child {
+  border-bottom: none;
+}
+
+.helper-column .helper-item span:not(:empty) {
+  flex-grow: 1;
+  margin-left: 10px;
+}
+
+.helper-column .helper-item svg {
+  min-width: 24px;
+  min-height: 24px;
+}
+
+@media (max-width: 768px) {
+  .helper-column {
+    padding: 10px;
+  }
+
+  .helper-column .helper-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .helper-column .helper-item span {
+    margin-left: 0;
+    margin-top: 5px;
+  }
+}
+
 .save-name {
   border-bottom: 3px solid lightpink;
 }
+
+/*@media (max-width: 1024px) {*/
+/*  .helper-grid {*/
+/*    grid-template-columns: repeat(2, 1fr);*/
+/*  }*/
+/*}*/
+
+/*@media (max-width: 768px) {*/
+/*  .helper-grid {*/
+/*    grid-template-columns: repeat(1, 1fr);*/
+/*  }*/
+/*}*/
