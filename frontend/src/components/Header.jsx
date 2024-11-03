@@ -1,11 +1,13 @@
 import { React, useContext, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { UserContext } from "../context/UserContext";
 
 const Header = () => {
   const { name, setName, mood, setMood } = useContext(UserContext);
   const [isDataStored, setIsDataStored] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const navigate = useNavigate();
+
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -31,6 +33,13 @@ const Header = () => {
     }, 2000);
   }
 
+  // help in case of emergent need
+  function handleEmergencyHelp() {
+    setName("Anonim");
+    setMood("emergency");
+    navigate("/ai-chat");
+  }
+
   return (
     <header id="header" className="fixed-top">
       <div className="container d-flex align-items-center justify-content-between">
@@ -39,24 +48,29 @@ const Header = () => {
         </h1>
         <nav id="navbar" className="navbar mt-2">
           <ul className="mx-auto">
-            <li>
-              <Link className="nav-link scrollto active" to="/">
-                Część główna
-              </Link>
-            </li>
             {!mood && !name && (
-              <li>
-                <Link
-                  className="getstarted scrollto"
-                  to="/#greeting-section"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection("greeting-section");
-                  }}
-                >
-                  Rozpocznij
-                </Link>
-              </li>
+              <>
+                <li>
+                  <Link
+                    className="getstarted scrollto"
+                    to="/#greeting-section"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection("greeting-section");
+                    }}
+                  >
+                    Rozpocznij
+                  </Link>
+                </li>
+                <li>
+                  <button
+                    className="btn btn-danger ms-3"
+                    onClick={handleEmergencyHelp}
+                  >
+                    Potrzebuję nagłej pomocy
+                  </button>
+                </li>
+              </>
             )}
             {mood && name && (
               <>
@@ -88,13 +102,13 @@ const Header = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link className="nav-link scrollto" to="/ai-chat">
-                    Wsparcie AI
+                  <Link className="nav-link scrollto" to="/#about">
+                    O stronie
                   </Link>
                 </li>
                 <li>
-                  <Link className="nav-link scrollto" to="/#about">
-                    O stronie
+                  <Link className="nav-link scrollto ai-support" to="/ai-chat">
+                    Wsparcie AI
                   </Link>
                 </li>
               </>

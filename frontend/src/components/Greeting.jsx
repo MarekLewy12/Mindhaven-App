@@ -173,10 +173,13 @@ const Greeting = () => {
           Kiepsko <Frown className="ms-2" size={30} />
         </button>
       </div>
+      <p className="mb-4" style={{ color: "darkmagenta" }}>
+        W <Link to="/ai-chat">czacie AI</Link> możesz dokładniej oznajmić jak
+        się czujesz i otrzymać stosowną pomoc.
+      </p>
       <p className="mt-3" style={{ fontSize: "1.3rem" }}>
         {message}
       </p>
-
       {visible && (
         <div className="mt-4 helper-grid">
           <HelperColumn
@@ -191,7 +194,6 @@ const Greeting = () => {
           <HelperColumn title="Przydatne opcje:" helpers={helpersKnowledge} />
         </div>
       )}
-
       {mood && (
         <div className="mt-4 text-center save-name">
           <p style={{ fontSize: "1.4rem" }}>
@@ -221,7 +223,6 @@ const Greeting = () => {
           )}
         </div>
       )}
-
       {mood && (
         <React.Fragment>
           <div className="d-flex flex-column justify-content-center align-items-center mt-5">
@@ -251,7 +252,6 @@ const Greeting = () => {
           </div>
         </React.Fragment>
       )}
-
       <WellnessModal name={name} />
     </div>
   );
