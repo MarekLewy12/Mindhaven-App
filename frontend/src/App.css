@@ -544,17 +544,29 @@ a:hover {
 }
 
 .ai-response-container {
-  max-width: 600px;
+  max-width: 1000px;
+  min-height: 300px;
   margin: 0 auto;
   text-align: center;
 }
 
 .ai-response {
   background-color: #f8f9fa;
-  padding: 20px;
+  padding: 30px;
   border-radius: 10px;
   margin-bottom: 20px;
+  max-height: 800px;
+  overflow-y: auto;
+  white-space: pre-wrap;
 }
+
+@media (min-width: 768px) {
+  .ai-response {
+    max-width: 80%;
+    margin: 0 auto;
+  }
+}
+
 
 .response-buttons-container {
   display: flex;

@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import { Container, Row, Col, Button, Form } from "react-bootstrap";
+import { Container, Row, Col, Button, Form, Spinner } from "react-bootstrap";
 import {
   ChatDots,
   PersonCircle,
@@ -51,19 +51,35 @@ const AIchat = () => {
     setUserMessage(e.target.value);
   };
 
-  const handleSendMessage = () => {
-    console.log("Wiadomość użytkownika:", userMessage);
+  const handleSendMessage = async () => {
+    console.log("User message:", userMessage);
     setLoading(true);
-    // try {
-    // API call will be here
-    //   const response = await fetchYourAIResponse(userMessage, selectedMood, selectedNeed);
-    //   setAiResponse(response);
-    // } catch (error) {
-    //   console.error("Błąd podczas pobierania odpowiedzi AI:", error);
-    //   setAiResponse("Przepraszam, wystąpił błąd. Spróbuj ponownie.");
-    // }
-    setLoading(false);
-    setStep(4);
+
+    try {
+      const response = await fetch("http://localhost:5000/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          mood: selectedMood,
+          need: selectedNeed,
+          message: userMessage,
+        }),
+      });
+
+      const data = await response.json();
+      console.log("AI response:", data.message);
+      setAiResponse(data.message);
+    } catch (error) {
+      console.error("Error connecting to backend:", error);
+      setAiResponse(
+        "Przepraszam, wystąpił błąd podczas łączenia z serwerem. Spróbuj ponownie później.",
+      );
+    } finally {
+      setLoading(false);
+      setStep(4);
+    }
   };
 
   const handleSendAnotherMessage = () => {
@@ -290,8 +306,19 @@ const AIchat = () => {
                       variant="primary"
                       onClick={handleSendMessage}
                       className="mt-3"
+                      disabled={loading}
                     >
-                      Wyślij
+                      {loading ? (
+                        <Spinner
+                          as="span"
+                          animation="border"
+                          size="sm"
+                          role="status"
+                          aria-hidden="true"
+                          className="me-2"
+                        />
+                      ) : null}
+                      {loading ? "Wysyłanie..." : "Wyślij"}
                     </Button>
                   </Form>
                   <p className="text-center text-muted mt-2">
