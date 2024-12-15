@@ -60,9 +60,9 @@ const QuotesPage = () => {
   return (
     <div className="ai-chat-page">
       <Container>
-        <div className="text-center my-5">
+        <div className="text-center">
           <img
-            src="logo_bg.png"
+            src="logo_bg_no_margins.png"
             alt="Logo aplikacji"
             width="300"
             height="auto"
@@ -70,14 +70,18 @@ const QuotesPage = () => {
           />
           <h1 className="display-4">Inspirujące cytaty</h1>
           <p className="lead">
-            Znajdź inspirację i motywację w naszych starannie wyselekcjonowanych
+            Znajdź inspirację i motywację w moich starannie wyselekcjonowanych
             cytatach.
+          </p>
+          <p>
+            Znajdziesz tutaj również mały bonus w postaci przycisku
+            pozytywności!
           </p>
         </div>
 
         <Row className="mb-5">
           <Col md={6} className="mb-4 mb-md-0">
-            <div className="bg-white rounded-3 p-4 h-100 shadow-sm">
+            <div className="bg-white rounded-3 p-4 h-100 shadow-sm purple-border">
               <h2 className="h4 mb-3">Dlaczego warto czytać cytaty?</h2>
               <ul className="list-unstyled">
                 <li className="mb-2">
@@ -96,7 +100,7 @@ const QuotesPage = () => {
             </div>
           </Col>
           <Col md={6}>
-            <div className="bg-white rounded-3 p-4 h-100 shadow-sm">
+            <div className="bg-white rounded-3 p-4 h-100 shadow-sm purple-border">
               <h2 className="h4 mb-3">Jak korzystać z cytatów?</h2>
               <ul className="list-unstyled">
                 <li className="mb-2">
@@ -116,13 +120,12 @@ const QuotesPage = () => {
           </Col>
         </Row>
 
-        <div className="bg-white rounded-3 p-4 shadow-sm mb-4">
-          <h4 className="mb-3">Inspirujące cytaty</h4>
+        <div className="bg-white rounded-3 p-4 shadow-sm mb-4 purple-border">
           <InspirationalQuotes />
         </div>
 
-        <div className="bg-light rounded-3 p-4 shadow-sm mb-4">
-          <h4 className="mb-3">Wspierające cytaty 💪</h4>
+        <div className="bg-light rounded-3 p-4 shadow-sm mb-4 purple-border">
+          <h4 className="mb-3 text-center">Wspierające cytaty 💪</h4>
           <ul className="list-unstyled">
             <AnimatePresence>
               {quotes.map((quote, index) => (
@@ -155,8 +158,8 @@ const QuotesPage = () => {
           </ul>
         </div>
 
-        <div className="bg-white rounded-3 p-4 shadow-sm mb-4">
-          <h4 className="mb-3">Dodaj swój cytat</h4>
+        <div className="bg-white rounded-3 p-4 shadow-sm mb-4 purple-border">
+          <h4 className="mb-3 text-center">Dodaj swój cytat</h4>
           <form onSubmit={handleAddQuote}>
             <div className="mb-3">
               <label htmlFor="quoteText" className="form-label">

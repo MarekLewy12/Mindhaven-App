@@ -584,6 +584,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding-top: 5rem;
   /*padding-bottom: 100px;*/
   /* margin-bottom: 2rem; */
 }
@@ -887,3 +888,11 @@ a:hover {
 /*    grid-template-columns: repeat(1, 1fr);*/
 /*  }*/
 /*}*/
+
+.bg-purple-gradient {
+    background: linear-gradient(to right, #dca4ed, #7da1f4);
+}
+
+.purple-border {
+  border: 2px solid mediumpurple;
+}

@@ -108,13 +108,13 @@ const AIchat = () => {
       <Container>
         <div className="text-center mb-4">
           <img
-            src="logo_bg.png"
+            src="logo_bg_no_margins.png"
             alt="Logo aplikacji"
             width="300"
             height="auto"
             className="mt-4"
           />
-          <h1 className="display-4 mb-3">
+          <h1 className="display-4 m-3">
             Witaj w czacie AI {getGreetingName()}
             <span role="img" aria-label="wave" className="waving-hand">
               👋

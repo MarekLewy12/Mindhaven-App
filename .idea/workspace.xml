@@ -4,23 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="590f83c7-b77d-4d2c-9efa-dcd8890dcc91" name="Changes" comment="feat: add UI for chat page">
-      <change afterPath="$PROJECT_DIR$/backend/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/server.js" afterDir="false" />
+    <list default="true" id="590f83c7-b77d-4d2c-9efa-dcd8890dcc91" name="Changes" comment="feat: implement calls to openAI API for mental support">
+      <change afterPath="$PROJECT_DIR$/frontend/public/logo_bg_no_margins.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/node_modules/.package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend/node_modules/.package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/node_modules/cookie/HISTORY.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/node_modules/cookie/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/node_modules/cookie/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/node_modules/cookie/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend/node_modules/cookie/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/node_modules/express/History.md" beforeDir="false" afterPath="$PROJECT_DIR$/backend/node_modules/express/History.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/node_modules/express/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend/node_modules/express/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/App.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/Greeting.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/Greeting.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/Hero.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/Hero.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/PositiveGallery.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/PositiveGallery.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/Quotes.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/Quotes.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/pages/AIchat.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/pages/AIchat.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/pages/QuotesPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/pages/QuotesPage.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,6 +45,7 @@
     &quot;accountId&quot;: &quot;35003e27-de20-4a7f-8ae2-3c009729631b&quot;
   }
 }</component>
+  <component name="PhpWorkspaceProjectConfiguration" interpreter_name="C:\PHP\php.exe" />
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
 }</component>
@@ -64,6 +58,7 @@
   "keyToString": {
     "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "master",
     "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
@@ -71,23 +66,37 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "npm.start.executor": "Run",
     "prettierjs.PrettierConfiguration.Package": "D:\\positive-app\\frontend\\node_modules\\prettier",
-    "settings.editor.selected.configurable": "settings.javascript.prettier",
+    "settings.editor.selected.configurable": "com.github.copilot.settings.ApplicationConfigurable",
     "ts.external.directory.path": "C:\\Program Files\\JetBrains\\PhpStorm 2024.2.4\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\positive-app\frontend\public" />
       <recent name="C:\Projekty\Positive\Positive-App\frontend\public" />
       <recent name="D:\positive-app\positive-app\frontend\frontend" />
     </key>
   </component>
+  <component name="RunManager">
+    <configuration name="start" type="js.build_tools.npm" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/frontend/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="start" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-5c90d61e3bab-JavaScript-PS-242.23726.107" />
-        <option value="bundled-php-predefined-a98d8de5180a-90914f2295cb-com.jetbrains.php.sharedIndexes-PS-242.23726.107" />
+        <option value="bundled-js-predefined-d6986cc7102b-e768b9ed790e-JavaScript-PS-243.21565.202" />
+        <option value="bundled-php-predefined-a98d8de5180a-5fbe0c30323e-com.jetbrains.php.sharedIndexes-PS-243.21565.202" />
       </set>
     </attachedChunks>
   </component>
@@ -102,7 +111,8 @@
       <workItem from="1730489537274" duration="454000" />
       <workItem from="1730490078965" duration="334000" />
       <workItem from="1730490428910" duration="4610000" />
-      <workItem from="1730670802332" duration="4344000" />
+      <workItem from="1730670802332" duration="4457000" />
+      <workItem from="1734294694612" duration="4425000" />
     </task>
     <task id="LOCAL-00001" summary="feat: add UI for chat page">
       <option name="closed" value="true" />
@@ -112,7 +122,15 @@
       <option name="project" value="LOCAL" />
       <updated>1730670699413</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="feat: implement calls to openAI API for mental support">
+      <option name="closed" value="true" />
+      <created>1730675302076</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1730675302076</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -121,7 +139,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="feat: improve Tools Page" />
     <MESSAGE value="feat: add UI for chat page" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add UI for chat page" />
+    <MESSAGE value="feat: implement calls to openAI API for mental support" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: implement calls to openAI API for mental support" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

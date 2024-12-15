@@ -50,15 +50,15 @@ const PositiveGallery = () => {
           },
         });
         const newImagesShuffled = new_response.data.hits.sort(
-          () => 0.5 - Math.random()
+          () => 0.5 - Math.random(),
         );
 
         const filteredNewImages = newImagesShuffled.filter(
-          (image) => !favorites.includes(image.id)
+          (image) => !favorites.includes(image.id),
         );
 
         const updatedImages = images.map((image) =>
-          favorites.includes(image.id) ? image : filteredNewImages.pop()
+          favorites.includes(image.id) ? image : filteredNewImages.pop(),
         );
 
         while (updatedImages.length < 12 && filteredNewImages.length > 0) {
@@ -97,32 +97,38 @@ const PositiveGallery = () => {
   };
 
   return (
-    <div className="container mt-5">
-      <div className="row mb-4">
-        <div className="col-lg-8">
-          <h2 className="mb-4 display-6">Galeria pozytywnych obrazów</h2>
-          <div className="lead">
-            <p>
-              Oto 12 pozytywnych obrazów wziętych z Pixabay! Możesz oznaczać je
-              jako ulubione, żeby ich nie zgubić.
-            </p>
-            <p>
-              Dodając obrazek do ulubionych, masz do niego dostęp zawsze kiedy
-              tu wrócisz.
-            </p>
-            <p>
-              Dodatkowo możesz wygenerować nowe obrazki raz na jakiś czas. Bez
-              obaw, Twoje ulubione tu zostaną. 😉
-            </p>
-          </div>
-        </div>
-        <div className="col-lg-4 d-flex align-items-center justify-content-lg-end">
+    <div className="container mt-5 mb-5">
+      <div className="text-center">
+        <img
+          src="logo_bg_no_margins.png"
+          alt="Logo aplikacji"
+          width="300"
+          height="auto"
+          className="mt-4"
+        />
+        <h2 className="mb-4 mt-4 display-6">Galeria pozytywnych obrazów</h2>
+      </div>
+      <div className="lead">
+        <p>
+          Oto 12 pozytywnych obrazów wziętych z Pixabay! Możesz oznaczać je jako
+          ulubione, żeby ich nie zgubić.
+        </p>
+        <p>
+          Dodając obrazek do ulubionych, masz do niego dostęp{" "}
+          <span style={{ color: "darkmagenta" }}>zawsze</span> kiedy tu wrócisz.
+        </p>
+        <p>
+          Dodatkowo możesz wygenerować nowe obrazki raz na jakiś czas. Bez obaw,
+          Twoje ulubione tu zostaną. 😉
+        </p>
+        <div className="m-4 d-flex align-items-center justify-content-lg-center">
           <Button
             variant="primary"
             onClick={fetchNewImages}
             disabled={attemptsLeft === 0}
           >
-            Generuj nowe obrazki (Pozostało prób: {attemptsLeft})
+            Generuj nowe obrazki <br />
+            (Pozostało prób: {attemptsLeft})
           </Button>
         </div>
       </div>
@@ -134,16 +140,17 @@ const PositiveGallery = () => {
               <div className="card h-100 shadow-sm">
                 <img
                   src={image.webformatURL}
-                  className="card-imgs-top"
+                  className="card-img-top"
                   alt={image.tags}
                   onClick={() => openModal(image)}
                   style={{
                     cursor: "pointer",
                     objectFit: "cover",
-                    height: "200px",
+                    height: "300px",
+                    width: "100%",
                   }}
                 />
-                <div className="card-body d-flex flex-column">
+                <div className="card-body d-flex flex-column bg-purple-gradient rounded-bottom">
                   <p className="card-text small">{image.tags}</p>
                   <div className="mt-auto d-flex justify-content-between align-items-center">
                     <Button

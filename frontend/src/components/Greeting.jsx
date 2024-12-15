@@ -226,20 +226,6 @@ const Greeting = () => {
       {mood && (
         <React.Fragment>
           <div className="d-flex flex-column justify-content-center align-items-center mt-5">
-            <p className="tool-intro">
-              Narzędzia w mojej aplikacji pozwolą Ci zadbać o swoje
-              samopoczucie. Poczujesz się bardziej:
-            </p>
-            <ul className="tool-list">
-              <li>wypoczęty(-a),</li>
-              <li>zrelaksowany(-a),</li>
-              <li>gotowy(-a) na wyzwania każdego dnia.</li>
-            </ul>
-            <p className="tool-intro">
-              Znajdziesz tu praktyczne porady, muzykę relaksacyjną, ćwiczenia
-              oddechowe oraz inspirujące treści, które pomogą Ci osiągnąć
-              wewnętrzny spokój.
-            </p>
             <>
               <Link
                 to="/tools"
