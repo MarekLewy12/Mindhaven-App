@@ -17,6 +17,6 @@ Aplikacja zawiera kilka funkcji, które mają pomóc użytkownikowi w poprawie s
 ## Jakie technologie zostały użyte?
 Użyłem następujących technologii:
 - Frontend: React.Js
-- Backend: Node.Js
+- Backend: Spring Boot 
 
 ### Aplikacja jest budowana od zera!
