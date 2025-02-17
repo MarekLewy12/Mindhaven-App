@@ -10,7 +10,7 @@ const wellnessAdvice = [
   "Jeśli nikt Tobie tego dzisiaj nie powiedział, kocham Cię! 💛",
 ];
 
-const WellnessModal = ({ name }) => {
+const WellnessModal = () => {
   return (
     <div
       className="modal fade"
@@ -23,8 +23,7 @@ const WellnessModal = ({ name }) => {
         <div className="modal-content">
           <div className="modal-header border-secondary">
             <h5 className="modal-title" id="wellnessModalLabel">
-              Wsparcie dla Twojego samopoczucia,{" "}
-              {`${name || "drogi użytkowniku"}`}
+              Wsparcie dla Twojego samopoczucia 💞
             </h5>
             <button
               type="button"

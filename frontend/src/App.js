@@ -13,6 +13,7 @@ import PositiveGalleryPage from "./pages/PositiveGalleryPage";
 import AIchat from "./pages/AIchat";
 import MainPage from "./pages/MainPage";
 import ToolsPage from "./pages/ToolsPage";
+import GratitudeJournal from "./components/GratitudeJournal";
 import "./App.css";
 import { UserContext } from "./context/UserContext";
 
@@ -46,6 +47,7 @@ function AppContent() {
             />
             <Route path="/positive-gallery" element={<PositiveGalleryPage />} />
             <Route path="/ai-chat" element={<AIchat />} />
+            <Route path="/gratitude-journal" element={<GratitudeJournal />} />
           </Routes>
         </CSSTransition>
       </SwitchTransition>

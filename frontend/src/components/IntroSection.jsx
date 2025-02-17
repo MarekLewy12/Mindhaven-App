@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import WellnessModal from "./WellnessModal";
 
 const IntroSection = () => {
   return (
@@ -27,12 +28,13 @@ const IntroSection = () => {
               <Link to="/tools" className="btn btn-lg btn-primary me-3 mb-2">
                 Przejdź do narzędzi
               </Link>
-              <Link
-                to="/registration"
-                className="btn btn-lg btn-outline-secondary mb-2"
+              <button
+                className="btn btn-lg btn-success me-3 mb-2"
+                data-bs-toggle="modal"
+                data-bs-target="#wellnessModal"
               >
-                Stwórz swoje konto
-              </Link>
+                Wsparcie dla Twojego samopoczucia
+              </button>
             </div>
           </div>
           <div className="col-md-6 d-flex justify-content-center">
@@ -46,6 +48,7 @@ const IntroSection = () => {
           </div>
         </div>
       </div>
+      <WellnessModal />
     </section>
   );
 };
