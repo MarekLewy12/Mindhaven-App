@@ -108,7 +108,7 @@ const PositiveGallery = () => {
         />
         <h2 className="mb-4 mt-4 display-6">Galeria pozytywnych obrazów</h2>
       </div>
-      <div className="lead">
+      <div className="lead text-centered">
         <p>
           Oto 12 pozytywnych obrazów wziętych z Pixabay! Możesz oznaczać je jako
           ulubione, żeby ich nie zgubić.
@@ -150,8 +150,7 @@ const PositiveGallery = () => {
                     width: "100%",
                   }}
                 />
-                <div className="card-body d-flex flex-column bg-purple-gradient rounded-bottom">
-                  <p className="card-text small">{image.tags}</p>
+                <div className="card-body d-flex flex-column rounded-bottom">
                   <div className="mt-auto d-flex justify-content-between align-items-center">
                     <Button
                       variant="outline-primary"
@@ -183,7 +182,7 @@ const PositiveGallery = () => {
         {selectedImage && (
           <>
             <Modal.Header closeButton>
-              <Modal.Title>{selectedImage.tags}</Modal.Title>
+              {/*<Modal.Title>{selectedImage.tags}</Modal.Title>*/}
             </Modal.Header>
             <Modal.Body>
               <img

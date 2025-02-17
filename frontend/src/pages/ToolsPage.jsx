@@ -7,8 +7,8 @@ const ToolsPage = () => {
 
   return (
     <div className="tools-content">
-      <div className="container-fluid text-center">
-        {name && mood && <ToolsSection />}
+      <div className="text-center">
+        <ToolsSection />
       </div>
     </div>
   );

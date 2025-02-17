@@ -58,7 +58,7 @@ const QuotesPage = () => {
   };
 
   return (
-    <div className="ai-chat-page">
+    <div className="page-layout">
       <Container>
         <div className="text-center">
           <img

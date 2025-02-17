@@ -1,0 +1,53 @@
+import React from "react";
+import { Link } from "react-router-dom";
+
+const IntroSection = () => {
+  return (
+    <section id="intro" className="py-5">
+      <div className="container">
+        <div className="row align-items-center">
+          <div className="col-md-6">
+            <div className="mb-4">
+              <h2 className="display-4 fw-bold text-primary">
+                Poznaj moją aplikację Positive!
+              </h2>
+              <p className="lead text-secondary">
+                Ta aplikacja to efekt mojej pasji do pozytywnego myślenia i
+                rozwoju osobistego. Znajdziesz tu codzienną dawkę inspiracji,
+                narzędzia, które pomogą Ci poprawić samopoczucie, oraz artykuły,
+                które rozświetlą każdy Twój dzień.
+              </p>
+              <p className="text-muted">
+                Rozpocznij swoją podróż już teraz, korzystając z dostępnych
+                narzędzi lub stwórz swoje konto, aby otrzymywać najnowsze
+                aktualizacje i wyjątkowe treści.
+              </p>
+            </div>
+            <div className="d-flex flex-wrap">
+              <Link to="/tools" className="btn btn-lg btn-primary me-3 mb-2">
+                Przejdź do narzędzi
+              </Link>
+              <Link
+                to="/registration"
+                className="btn btn-lg btn-outline-secondary mb-2"
+              >
+                Stwórz swoje konto
+              </Link>
+            </div>
+          </div>
+          <div className="col-md-6 d-flex justify-content-center">
+            <img
+              src="heart-icon.png"
+              alt="Inspirujący obraz"
+              width={400}
+              height={400}
+              className="img-fluid"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default IntroSection;

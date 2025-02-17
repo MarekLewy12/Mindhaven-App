@@ -104,7 +104,7 @@ const AIchat = () => {
   };
 
   return (
-    <div className="ai-chat-page">
+    <div className="page-layout">
       <Container>
         <div className="text-center mb-4">
           <img

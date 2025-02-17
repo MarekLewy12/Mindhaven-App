@@ -1,11 +1,20 @@
 import React from "react";
+import { Link, useNavigate } from "react-router-dom";
 import TypedText from "./TypedText";
+import { ChevronDown } from "lucide-react";
 
 const Hero = () => {
+  const scrollToIntro = () => {
+    const element = document.getElementById("intro");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <section id="hero" className="d-flex align-items-center">
       <div className="container position-relative">
-        <div className="text-centered ">
+        <div className="text-centered">
           <img
             className="animate__animated animate__rotateIn site_logo"
             src={`/logo_bg.png`}
@@ -15,6 +24,9 @@ const Hero = () => {
             Poczuj się lepiej, ponieważ <TypedText />
           </h1>
           <h4>Zrelaksuj się, tutaj poczujesz spokój ducha.</h4>
+          <div className="scroll-arrow" onClick={scrollToIntro}>
+            <ChevronDown size={48} color="#2487ce" />
+          </div>
         </div>
         <div className="row icon-boxes">
           <div className="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">

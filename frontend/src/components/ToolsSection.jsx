@@ -43,18 +43,18 @@ const ToolsSection = () => {
   ];
 
   return (
-    <div id="tools-section" className="ai-chat-page mt-4">
+    <div id="tools-section" className="page-layout mt-4">
       <Container>
         <div className="text-center mb-4">
           <img
-            src="logo_bg.png"
+            src="logo_bg_no_margins.png"
             alt="Logo aplikacji"
             width="300"
             height="auto"
             className="mt-4"
           />
 
-          <h2 className="mb-4">Moje narzędzia dla Ciebie</h2>
+          <h2 className="mb-4 mt-4">Moje narzędzia dla Ciebie</h2>
           <p className="display-7">
             Tutaj znajdziesz starannie przygotowane przeze mnie narzędzia do
             poprawy Twojego samopoczucia, zdrowia psychicznego i ogólnie do

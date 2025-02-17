@@ -1,42 +1,17 @@
-import React, { useContext, useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
-import Greeting from "../components/Greeting";
+import React from "react";
 import Hero from "../components/Hero";
-import { UserContext } from "../context/UserContext";
+import IntroSection from "../components/IntroSection";
+import AdditionalInfo from "../components/AdditionalInfo";
+import AISupportInfo from "../components/AISupportInfo";
 
 const MainPage = () => {
-  const { mood } = useContext(UserContext);
-  const greetingRef = useRef(null);
-  const location = useLocation();
-  const prevLocationRef = useRef(location);
-
-  useEffect(() => {
-    const handleScrollToGreeting = () => {
-      if (greetingRef.current) {
-        greetingRef.current.scrollIntoView({ behavior: "smooth" });
-      }
-    };
-
-    window.addEventListener("scrollToGreeting", handleScrollToGreeting);
-
-    return () => {
-      window.removeEventListener("scrollToGreeting", handleScrollToGreeting);
-    };
-  }, []);
-
   return (
-    <div
-      className={`main-content ${
-        mood === "good" ? "bg-good-mood" : mood === "bad" ? "bg-bad-mood" : ""
-      }`}
-    >
+    <React.Fragment>
       <Hero />
-      <div className="container-fluid text-center">
-        <div ref={greetingRef}>
-          <Greeting />
-        </div>
-      </div>
-    </div>
+      <IntroSection />
+      <AdditionalInfo />
+      <AISupportInfo />
+    </React.Fragment>
   );
 };
 

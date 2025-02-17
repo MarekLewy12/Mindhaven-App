@@ -6,7 +6,7 @@ import {
   useLocation,
 } from "react-router-dom";
 import { CSSTransition, SwitchTransition } from "react-transition-group";
-import Header from "./components/Header";
+import Navbar from "./components/Navbar";
 import QuotesPage from "./pages/QuotesPage";
 import PositiveArticlesPage from "./pages/PositiveArticlesPage";
 import PositiveGalleryPage from "./pages/PositiveGalleryPage";
@@ -22,7 +22,7 @@ function AppContent() {
 
   return (
     <div className="App">
-      <Header />
+      <Navbar />
       <SwitchTransition mode="out-in">
         <CSSTransition
           key={location.pathname}
