@@ -1,11 +1,15 @@
 import React, { useState } from "react";
 import { Button, Form, ProgressBar } from "react-bootstrap";
+import Slider from "rc-slider";
+import "rc-slider/assets/index.css";
 
 const WellBeingQuiz = () => {
   const questions = [
     {
       id: 1,
-      question: "Jak się dzisiaj czujesz emocjonalnie?",
+      question: "Jak się dzisiaj czujesz?",
+      description: "Oceń swój ogólny nastrój i samopoczucie",
+      icon: "😊",
       type: "rating",
       min: 1,
       max: 10,
@@ -13,6 +17,8 @@ const WellBeingQuiz = () => {
     {
       id: 2,
       question: "Jak oceniasz poziom swojej energii?",
+      description: "Oceń swoją energię i motywację do działania",
+      icon: "⚡",
       type: "rating",
       min: 1,
       max: 10,
@@ -20,6 +26,8 @@ const WellBeingQuiz = () => {
     {
       id: 3,
       question: "Jak bardzo odczuwasz stres w tym dniu?",
+      description: "Oceń swój poziom stresu i napięcia",
+      icon: "😰",
       type: "rating",
       min: 1,
       max: 10,
@@ -27,6 +35,8 @@ const WellBeingQuiz = () => {
     {
       id: 4,
       question: "Jak oceniasz jakość swojego snu w ostatniej nocy?",
+      description: "Oceń jakość swojego snu i regenerację",
+      icon: "😴",
       type: "rating",
       min: 1,
       max: 10,
@@ -34,6 +44,8 @@ const WellBeingQuiz = () => {
     {
       id: 5,
       question: "Jak jesteś zadowolony z relacji z bliskimi?",
+      description: "Oceń jakość swoich relacji z rodziną i przyjaciółmi",
+      icon: "❤️",
       type: "rating",
       min: 1,
       max: 10,
@@ -45,11 +57,11 @@ const WellBeingQuiz = () => {
   const [completed, setCompleted] = useState(false);
   const [feedback, setFeedback] = useState([]);
 
-  const handleAnswerChange = (e) => {
-    setAnswers({
-      ...answers,
-      [questions[currentQuestion].id]: parseInt(e.target.value, 10),
-    });
+  const getEmoji = (value) => {
+    if (value <= 3) return "😢";
+    if (value <= 5) return "😕";
+    if (value <= 7) return "🙂";
+    return "😄";
   };
 
   const getFeedback = (questionId, rating) => {
@@ -100,6 +112,13 @@ const WellBeingQuiz = () => {
           return "Bardzo mnie cieszy, że masz dobre relacje z bliskimi. To ważne, aby mieć wsparcie ze strony innych.";
         }
     }
+  };
+
+  const handleAnswerChange = (e) => {
+    setAnswers({
+      ...answers,
+      [questions[currentQuestion].id]: parseInt(e.target.value, 10),
+    });
   };
 
   const handleNextQuestion = () => {
@@ -179,17 +198,54 @@ const WellBeingQuiz = () => {
                   className="mb-3 text-center"
                 >
                   <Form.Label>
-                    <strong>{questions[currentQuestion].question}</strong>
+                    <h3>{questions[currentQuestion].question}</h3>
                   </Form.Label>
-                  <Form.Control
-                    type="range"
-                    min={questions[currentQuestion].min}
-                    max={questions[currentQuestion].max}
-                    value={answers[questions[currentQuestion].id] || 5}
-                    onChange={handleAnswerChange}
-                  />
+                  <p className="lead">
+                    {questions[currentQuestion].description}{" "}
+                    {questions[currentQuestion].icon}
+                  </p>
+                  <div
+                    className="slider-container"
+                    style={{ padding: "20px 10px" }}
+                  >
+                    <Slider
+                      min={questions[currentQuestion].min}
+                      max={questions[currentQuestion].max}
+                      value={answers[questions[currentQuestion].id] || 5}
+                      onChange={(value) => {
+                        setAnswers({
+                          ...answers,
+                          [questions[currentQuestion].id]: value,
+                        });
+                      }}
+                      railStyle={{ backgroundColor: "#e9ecef", height: 10 }}
+                      trackStyle={{ backgroundColor: "#007bff", height: 10 }}
+                      handleStyle={{
+                        borderColor: "#007bff",
+                        height: 24,
+                        width: 24,
+                        marginTop: -7,
+                        backgroundColor: "#b382f3",
+                        opacity: 1,
+                      }}
+                      marks={{
+                        1: {
+                          style: { right: "90%", transform: "translateY(25%)" },
+                          label: "Słabo",
+                        },
+                        10: {
+                          style: { left: "90%", transform: "translateY(25%)" },
+                          label: "Świetnie",
+                        },
+                      }}
+                      step={1}
+                    />
+                  </div>
                   <div className="mt-2">
-                    Ocena: {answers[questions[currentQuestion].id] || 5}
+                    <h4>
+                      Ocena: {answers[questions[currentQuestion].id] || 5}{" "}
+                      {getEmoji(answers[questions[currentQuestion].id] || 5)}
+                    </h4>
                   </div>
                 </Form.Group>
                 <div className="d-flex justify-content-between">

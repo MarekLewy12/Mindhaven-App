@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 
 const AISupportInfo = () => {
   return (
-    <section id="ai-support-info" className="py-5 bg-white">
+    <section id="feature-info" className="py-5 ai-variant">
       <div className="container">
         <div className="row align-items-center">
           <div className="col-md-6">

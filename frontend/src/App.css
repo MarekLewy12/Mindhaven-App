@@ -9,6 +9,7 @@ body {
   box-sizing: border-box;
   min-height: 100vh;
   background: linear-gradient(120deg, #f3e7ff 0%, #e8f0ff 50%, #f0e7ff 100%) fixed;
+
 }
 
 .main-content {
@@ -788,6 +789,15 @@ a.create-account {
   color: darkcyan;
 }
 
+.modal-body {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .orb {
   height: 100px;
   width: 100px;
@@ -919,12 +929,28 @@ a.create-account {
   border: 2px solid mediumpurple;
 }
 
-#ai-support-info {
-  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+#feature-info {
   padding: 60px 0;
-  border-top: 5px solid #64b5f6;
-  border-bottom: 5px solid #64b5f6;
+  position: relative;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#feature-info::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(to right, #8e31f3, #3ac9f4);
+}
+
+#feature-info.quiz-variant {
+  background: linear-gradient(135deg, #e3f2fd 0%, #e9bbfb 100%);
+}
+
+#feature-info.ai-variant {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
 }
 
 @keyframes gradientShift {
@@ -939,7 +965,7 @@ a.create-account {
   }
 }
 
-#ai-support-info h2 {
+#feature-info h2 {
   font-size: 4rem;
   font-weight: 700;
   color: transparent;
@@ -950,7 +976,7 @@ a.create-account {
   animation: gradientShift 3s ease infinite;
 }
 
-#ai-support-info p {
+#feature-info p {
   font-size: 1.1rem;
   line-height: 1.6;
 }
@@ -974,5 +1000,28 @@ a.create-account {
   font-size: 1.2rem;
 }
 
+.slider-container .rc-slider {
+  margin: 20px 0;
+}
 
+.slider-container .rc-slider-mark-text {
+  font-size: 14px;
+  color: #666;
+}
 
+.slider-container .rc-slider-handle:hover {
+  border-color: #0056b3;
+}
+
+.slider-container .rc-slider-handle:active {
+  border-color: #004085;
+  box-shadow: 0 0 5px rgba(0,123,255,0.5);
+}
+
+.slider-container .rc-slider-dot {
+  display: none;
+}
+
+.slider-container .rc-slider-dot-active {
+  display: none;
+}
