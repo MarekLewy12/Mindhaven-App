@@ -15,11 +15,9 @@ import MainPage from "./pages/MainPage";
 import ToolsPage from "./pages/ToolsPage";
 import GratitudeJournal from "./components/GratitudeJournal";
 import "./App.css";
-import { UserContext } from "./context/UserContext";
 
 function AppContent() {
   const location = useLocation();
-  const { name, mood } = useContext(UserContext);
 
   return (
     <div className="App">

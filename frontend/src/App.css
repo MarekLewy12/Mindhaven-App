@@ -156,6 +156,23 @@ a.create-account {
   transition: background-color 0.3s, color 0.3s, transform 0.3s;
 }
 
+.navbar .nav-link.tools-button {
+  font-weight: bold;
+  color: #fff;
+  background: #2196F3;
+  background: -webkit-linear-gradient(to right, #00BCD4, #2196F3);
+  background: linear-gradient(to right, #00BCD4, #2196F3);
+  border-radius: 5px;
+  padding: 10px 20px;
+  margin-left: 15px;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.navbar .nav-link.tools-button:hover {
+  color: #fff;
+  transform: scale(1.05);
+}
+
 .navbar .nav-link.ai-support:hover {
   /*background: linear-gradient(to right, #feb47b, #ff7e5f);*/
   color: #fff;
