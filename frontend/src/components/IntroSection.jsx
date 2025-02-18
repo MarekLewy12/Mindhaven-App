@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import WellnessModal from "./WellnessModal";
+import WellBeingQuiz from "./WellBeingQuiz";
 
 const IntroSection = () => {
   return (
@@ -17,6 +18,11 @@ const IntroSection = () => {
                 rozwoju osobistego. Znajdziesz tu codzienną dawkę inspiracji,
                 narzędzia, które pomogą Ci poprawić samopoczucie, oraz artykuły,
                 które rozświetlą każdy Twój dzień.
+              </p>
+              <p className="lead highlighted-text">
+                Zdaję sobie sprawę z tego jak istotne jest zdrowie psychiczne,
+                dlatego celem mojej aplikacji jest przekazanie Tobie w 100%
+                treści pozytywnych i inspirujących.
               </p>
               <p className="text-muted">
                 Rozpocznij swoją podróż już teraz, korzystając z dostępnych
@@ -35,6 +41,13 @@ const IntroSection = () => {
               >
                 Wsparcie dla Twojego samopoczucia
               </button>
+              <button
+                className="btn btn-lg btn-info me-3 mb-2"
+                data-bs-toggle="modal"
+                data-bs-target="#wellBeingQuiz"
+              >
+                Test samopoczucia
+              </button>
             </div>
           </div>
           <div className="col-md-6 d-flex justify-content-center">
@@ -49,6 +62,7 @@ const IntroSection = () => {
         </div>
       </div>
       <WellnessModal />
+      <WellBeingQuiz />
     </section>
   );
 };
