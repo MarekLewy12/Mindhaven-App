@@ -13,7 +13,7 @@ import PositiveGalleryPage from "./pages/PositiveGalleryPage";
 import AIchat from "./pages/AIchat";
 import MainPage from "./pages/MainPage";
 import ToolsPage from "./pages/ToolsPage";
-import GratitudeJournal from "./components/GratitudeJournal";
+import GratitudeJournalPage from "./pages/GratitudeJournalPage";
 import "./App.css";
 
 function AppContent() {
@@ -28,12 +28,6 @@ function AppContent() {
           classNames="fade"
           timeout={500}
           onExited={() => setTimeout(() => window.scrollTo(0, 0), 0)}
-          onEntered={() => {
-            if (location.pathname === "/") {
-              const event = new Event("scrollToGreeting");
-              window.dispatchEvent(event);
-            }
-          }}
         >
           <Routes location={location}>
             <Route path="/" element={<MainPage />} />
@@ -45,7 +39,10 @@ function AppContent() {
             />
             <Route path="/positive-gallery" element={<PositiveGalleryPage />} />
             <Route path="/ai-chat" element={<AIchat />} />
-            <Route path="/gratitude-journal" element={<GratitudeJournal />} />
+            <Route
+              path="/gratitude-journal"
+              element={<GratitudeJournalPage />}
+            />
           </Routes>
         </CSSTransition>
       </SwitchTransition>

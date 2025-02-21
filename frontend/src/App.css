@@ -8,7 +8,7 @@ body {
   margin: 0;
   box-sizing: border-box;
   min-height: 100vh;
-  background: linear-gradient(120deg, #f3e7ff 0%, #e8f0ff 50%, #f0e7ff 100%) fixed;
+  background-color: white;
 
 }
 
@@ -664,7 +664,7 @@ a.create-account {
 }
 
 .page-layout h2 {
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 700;
   color: cornflowerblue;
 }

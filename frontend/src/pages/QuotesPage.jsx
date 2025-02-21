@@ -82,7 +82,7 @@ const QuotesPage = () => {
         <Row className="mb-5">
           <Col md={6} className="mb-4 mb-md-0">
             <div className="bg-white rounded-3 p-4 h-100 shadow-sm purple-border">
-              <h2 className="h4 mb-3">Dlaczego warto czytać cytaty?</h2>
+              <h2 className="mb-3">Dlaczego warto czytać cytaty?</h2>
               <ul className="list-unstyled">
                 <li className="mb-2">
                   <InfoCircle className="me-2" />
@@ -160,6 +160,9 @@ const QuotesPage = () => {
 
         <div className="bg-white rounded-3 p-4 shadow-sm mb-4 purple-border">
           <h4 className="mb-3 text-center">Dodaj swój cytat</h4>
+          <p className="text-center text-info">
+            Dodane przez Ciebie cytaty nie znikną po odświeżeniu strony!
+          </p>
           <form onSubmit={handleAddQuote}>
             <div className="mb-3">
               <label htmlFor="quoteText" className="form-label">

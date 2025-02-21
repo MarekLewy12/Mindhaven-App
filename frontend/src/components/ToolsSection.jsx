@@ -66,7 +66,7 @@ const ToolsSection = () => {
           <div className="row">
             {tools.map((tool, index) => (
               <div className="col-md-4 mb-4" key={index}>
-                <Card className="h-100">
+                <Card className="h-100 shadow border border-primary">
                   <Card.Body className="d-flex flex-column">
                     <Card.Title>{tool.title}</Card.Title>
                     <Card.Text className="flex-grow-1">
