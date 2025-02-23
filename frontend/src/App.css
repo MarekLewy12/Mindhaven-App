@@ -655,6 +655,7 @@ a.create-account {
   flex-direction: column;
   align-items: center;
   padding-top: 5rem;
+  margin-bottom: 1rem;
   /*padding-bottom: 100px;*/
   /* margin-bottom: 2rem; */
 }
@@ -1041,4 +1042,34 @@ a.create-account {
 
 .slider-container .rc-slider-dot-active {
   display: none;
+}
+
+.animated-border {
+  position: relative;
+  border-radius: 10px;
+  padding: 4px;
+  background: linear-gradient(90deg, #dca4ed, #7da1f4, #ff69b4, #dca4ed);
+  background-size: 300% 100%;
+  animation: shimmer 4s linear infinite;
+}
+
+.animated-border > div {
+  background: white;
+  border-radius: 6px;
+  padding: 20px;
+  height: 100%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
+}
+
+.form-label {
+  color: #8e31f3;
+  font-weight: 500;
 }

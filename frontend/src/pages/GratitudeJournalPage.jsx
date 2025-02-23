@@ -1,68 +1,73 @@
-import React from "react";
+import React, { useState } from "react";
 import { Col, Container, Row } from "react-bootstrap";
 import { InfoCircle, Star } from "react-bootstrap-icons";
 import FileUploader from "../components/FileUploader";
+import Header from "../components/gratitude/Header";
+import InfoSection from "../components/gratitude/InfoSection";
+import Stats from "../components/gratitude/Stats";
+import MemoryCard from "../components/gratitude/MemoryCard";
+import AddMemory from "../components/gratitude/AddMemory";
 
 const GratitudeJournalPage = () => {
+  const [posts, setPosts] = useState([]); // Array of posts
+  const [newPost, setNewPost] = useState({
+    // New post object
+    title: "",
+    text: "",
+    details: "",
+    image: null,
+    imagePreview: null,
+  });
+  const [searchTerm, setSearchTerm] = useState(""); // Search term for filtering posts
+  const [filter, setFilter] = useState("all"); // Filter for filtering posts
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (newPost.text.trim()) {
+      setPosts([
+        {
+          ...newPost,
+          id: Date.now(),
+          date: new Date().toLocaleDateString(),
+        },
+        ...posts,
+      ]);
+      setNewPost({
+        title: "",
+        text: "",
+        details: "",
+        image: null,
+        imagePreview: false,
+      });
+    }
+  };
+
   return (
     <div className="page-layout">
       <Container>
-        <div className="text-center">
-          <img
-            src="logo_bg_no_margins.png"
-            alt="Logo aplikacji"
-            width="300"
-            height="auto"
-            className="mt-4"
-          />
-          <h1 className="display-4">Dziennik wdzięczności</h1>
-          <p className="lead">
-            Zapisuj codziennie rzeczy, za które jesteś wdzięczny/a, aby docenić
-            małe chwile i cieszyć się życiem.
-          </p>
+        <Header />
+        <InfoSection />
+        <Stats />
+        <div className="animated-border mx-auto mb-4 mt-4">
+          <div>
+            <h2>Twoje wspomnienia</h2>
+          </div>
         </div>
+        <div className="mb-4">
+          <AddMemory
+            onSubmit={handleSubmit}
+            newPost={newPost}
+            setNewPost={setNewPost}
+          />
 
-        <Row className="mb-5">
-          <Col md={6} className="mb-4 mb-md-0">
-            <div className="bg-white rounded-3 p-4 h-100 shadow-sm purple-border">
-              <h2>Dlaczego warto prowadzić dziennik wdzięczności?</h2>
-              <ul className="list-unstyled">
-                <li>
-                  <InfoCircle className="me-2" />
-                  Pomaga docenić małe chwile
-                </li>
-                <li>
-                  <InfoCircle className="me-2" />
-                  Poprawia nastrój i samopoczucie
-                </li>
-                <li>
-                  <InfoCircle className="me-2" />
-                  Uczy wdzięczności i pozytywnego myślenia
-                </li>
-              </ul>
-            </div>
-          </Col>
-          <Col md={6}>
-            <div className="bg-white rounded-3 p-4 h-100 shadow-sm purple-border">
-              <h2>Jak prowadzić dziennik wdzięczności?</h2>
-              <ul className="list-unstyled">
-                <li>
-                  <Star className="me-2" />
-                  Zapisuj codziennie 3-5 rzeczy, za które jesteś wdzięczny/a
-                </li>
-                <li>
-                  <Star className="me-2" />
-                  Wpisuj zarówno małe jak i duże wydarzenia
-                </li>
-                <li>
-                  <Star className="me-2" />
-                  Znajdź na to regularną porę, np. wieczorem przed snem
-                </li>
-              </ul>
-            </div>
-          </Col>
-        </Row>
-        <FileUploader />
+          <Row xs={1} md={2} lg={3} className="g-4 mt-4">
+            {posts.map((post) => (
+              <Col key={post.id}>
+                <MemoryCard post={post} onSelect={() => {}} animate={true} />
+              </Col>
+            ))}
+          </Row>
+        </div>
       </Container>
     </div>
   );
