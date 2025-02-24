@@ -6,6 +6,10 @@ import com.example.positivebackend.dto.RegisterRequest;
 import com.example.positivebackend.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -16,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final UserService userService;
+    private final AuthenticationManager authenticationManager;
 
     // Endpoint do rejestracji użytkownika
     @PostMapping("/register")
@@ -26,9 +31,12 @@ public class AuthController {
 
             // Zwrócenie odpowiedzi z kodem 200
             return ResponseEntity.ok("Użytkownik został zarejestrowany");
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             // Zwrócenie odpowiedzi z kodem 400
-            return ResponseEntity.internalServerError().body("Wystąpił błąd podczas rejestracji użytkownika");
+            return ResponseEntity.badRequest().body(e.getMessage());
+        } catch (Exception e) {
+            // Zwrócenie odpowiedzi z kodem 500
+            return ResponseEntity.internalServerError().body("Wystąpił błąd podczas rejestracji");
         }
     }
 
@@ -36,9 +44,18 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<?> loginUser(@RequestBody AuthRequest request) {
         try {
-            // przekazanie do serwisu
-            AuthResponse response = userService.loginUser(request);
-            return ResponseEntity.ok(response); // jeśli się udało
+            Authentication authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(
+                            request.getUsername(),
+                            request.getPassword()
+                    )
+            );
+
+            AuthResponse response = userService.generateAuthResponse(request.getUsername());
+            return ResponseEntity.ok(response);
+
+        } catch (AuthenticationException e) {
+            return ResponseEntity.badRequest().body("Nieprawidłowe dane logowania");
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body("Nieprawidłowe dane logowania");
         }

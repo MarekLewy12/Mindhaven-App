@@ -40,31 +40,43 @@ public class UserService {
         userRepository.save(user);
     }
 
-    // Logowanie
-    public AuthResponse loginUser(AuthRequest request) {
-        User user = userRepository.findByUsername(request.getUsername());
-        if (user == null) {
-            throw new IllegalArgumentException("Użytownik nie istnieje");
-        }
+//    // Logowanie
+//    public AuthResponse loginUser(AuthRequest request) {
+//        User user = userRepository.findByUsername(request.getUsername());
+//        if (user == null) {
+//            throw new IllegalArgumentException("Użytownik nie istnieje");
+//        }
+//
+//        // sprawdzenie poprawności hasła
+//        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+//            throw new IllegalArgumentException("Nieprawidłowe hasło");
+//        }
+//
+//        // Utworzenie obiektu UserDetails
+//        UserDetails userDetails = org.springframework.security.core.userdetails.User
+//                .withUsername(user.getUsername())
+//                .password(user.getPassword())
+//                .roles("USER")
+//                .build();
+//
+//        // generowanie tokena
+//        String token = jwtService.generateToken(userDetails);
+//
+//        // zwrócenie odpowiedzi zawierającej token i nazwę użytkownika
+//        return new AuthResponse(token, user.getUsername());
+//
+//    }
 
-        // sprawdzenie poprawności hasła
-        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            throw new IllegalArgumentException("Nieprawidłowe hasło");
-        }
-
-        // Utworzenie obiektu UserDetails
+    // Metoda do generowania odpowiedzi z tokenem JWT
+    public AuthResponse generateAuthResponse(String username) {
+        User user = userRepository.findByUsername(username);
         UserDetails userDetails = org.springframework.security.core.userdetails.User
                 .withUsername(user.getUsername())
                 .password(user.getPassword())
                 .roles("USER")
                 .build();
-
-        // generowanie tokena
         String token = jwtService.generateToken(userDetails);
-
-        // zwrócenie odpowiedzi zawierającej token i nazwę użytkownika
         return new AuthResponse(token, user.getUsername());
-
     }
 
     // Metoda do pobierania użytkownika po nazwie użytkownika
