@@ -1,5 +1,7 @@
 package com.example.positivebackend.controller;
 
+import com.example.positivebackend.dto.AuthRequest;
+import com.example.positivebackend.dto.AuthResponse;
 import com.example.positivebackend.dto.RegisterRequest;
 import com.example.positivebackend.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +29,18 @@ public class AuthController {
         } catch (Exception e) {
             // Zwrócenie odpowiedzi z kodem 400
             return ResponseEntity.internalServerError().body("Wystąpił błąd podczas rejestracji użytkownika");
+        }
+    }
+
+    // Endpoint do logowania użytkownika
+    @PostMapping("/login")
+    public ResponseEntity<?> loginUser(@RequestBody AuthRequest request) {
+        try {
+            // przekazanie do serwisu
+            AuthResponse response = userService.loginUser(request);
+            return ResponseEntity.ok(response); // jeśli się udało
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body("Nieprawidłowe dane logowania");
         }
     }
 

@@ -25,6 +25,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable) // Wyłączenie CSRF TODO: Włączyć w produkcyjnej wersji
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/register").permitAll() // Endpoint rejestracji publiczny
+                        .requestMatchers("/api/auth/login").permitAll() // Endpoint logowania publiczny
                         .anyRequest().authenticated() // Wszystkie inne endpointy wymagają uwierzytelnienia
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)); // Ustawienie sesji na bezstanową

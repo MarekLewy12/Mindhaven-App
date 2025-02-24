@@ -1,9 +1,12 @@
 package com.example.positivebackend.service;
 
+import com.example.positivebackend.dto.AuthRequest;
+import com.example.positivebackend.dto.AuthResponse;
 import com.example.positivebackend.model.User;
 import com.example.positivebackend.repository.UserRepository;
 import com.example.positivebackend.dto.RegisterRequest;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -12,6 +15,7 @@ import org.springframework.stereotype.Service;
 public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     // Metoda do rejestracji użytkownika
     public void registerUser(RegisterRequest request) {
@@ -34,6 +38,33 @@ public class UserService {
 
         // Zapisanie użytkownika w bazie danych
         userRepository.save(user);
+    }
+
+    // Logowanie
+    public AuthResponse loginUser(AuthRequest request) {
+        User user = userRepository.findByUsername(request.getUsername());
+        if (user == null) {
+            throw new IllegalArgumentException("Użytownik nie istnieje");
+        }
+
+        // sprawdzenie poprawności hasła
+        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+            throw new IllegalArgumentException("Nieprawidłowe hasło");
+        }
+
+        // Utworzenie obiektu UserDetails
+        UserDetails userDetails = org.springframework.security.core.userdetails.User
+                .withUsername(user.getUsername())
+                .password(user.getPassword())
+                .roles("USER")
+                .build();
+
+        // generowanie tokena
+        String token = jwtService.generateToken(userDetails);
+
+        // zwrócenie odpowiedzi zawierającej token i nazwę użytkownika
+        return new AuthResponse(token, user.getUsername());
+
     }
 
     // Metoda do pobierania użytkownika po nazwie użytkownika
