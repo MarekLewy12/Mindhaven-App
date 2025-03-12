@@ -1,5 +1,6 @@
-import { React } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
+
 const Navbar = () => {
   return (
     <header id="header" className="fixed-top">
@@ -7,7 +8,7 @@ const Navbar = () => {
         <h1 className="logo">
           <Link to="/">Positive! by Marek Lewandowski</Link>
         </h1>
-        <nav id="navbar" className="navbar mt-2">
+        <nav id="navbar" className="navbar mt-2 position-relative">
           <ul className="mx-auto">
             <>
               <li>
@@ -44,6 +45,13 @@ const Navbar = () => {
                 </Link>
               </li>
             </>
+          </ul>
+          <ul className="login-button-container">
+            <li>
+              <Link className="nav-link scrollto create-account" to="/auth">
+                Logowanie
+              </Link>
+            </li>
           </ul>
           <i className="bi bi-list mobile-nav-toggle"></i>
         </nav>

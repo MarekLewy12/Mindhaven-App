@@ -971,6 +971,21 @@ a.create-account {
   background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
 }
 
+#feature-info.gratitude-variant {
+  background: linear-gradient(135deg, #fff7f9 0%, #ffe6eb 100%);
+}
+
+#feature-info.gratitude-variant h2 {
+  font-size: 4rem;
+  font-weight: 700;
+  color: transparent;
+  background: linear-gradient(90deg, #ff6b6b, #ffa1a1);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gradientShift 3s ease infinite;
+}
+
 @keyframes gradientShift {
   0% {
     background-position: 0% 50%;
@@ -1072,4 +1087,108 @@ a.create-account {
 .form-label {
   color: #8e31f3;
   font-weight: 500;
+}
+
+
+/* AUTH PAGE */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 3rem 0;
+  background-color: #f8f9fa;
+}
+
+.auth-logo {
+  width: 200px;
+  height: auto;
+  margin: 1rem auto 0;
+}
+
+.auth-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: none;
+  background-color: white;
+}
+
+.auth-nav {
+  display: flex;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background-color: #f0f2f5;
+}
+
+.auth-nav .nav-link {
+  border-radius: 0;
+  color: #666;
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+}
+
+.auth-nav .nav-link.active {
+  background: linear-gradient(to right, #8b89f8, #f87999);
+  color: white;
+}
+
+.auth-button {
+  background: linear-gradient(to right, #8b89f8, #f87999);
+  border: none;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(to right, #7a78e7, #e76888);
+}
+
+.auth-button:active {
+  transform: translateY(0);
+}
+
+.form-control {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ddd;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 3px rgba(139, 137, 248, 0.2);
+  border-color: #8b89f8;
+}
+
+.form-label {
+  color: #555;
+  font-weight: 500;
+}
+
+.no-hover-effect:hover {
+  background: white !important;
+}
+
+.login-button-container {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+    transform: translateY(-50%);
+
+
+}
+
+.navbar .nav-link.create-account {
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(to right, #7a78e7, #e76888);
+  border-radius: 5px;
+  padding: 10px 20px;
+  margin-left: 15px;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.navbar .nav-link.create-account:hover {
+  color: #fff;
+  transform: scale(1.05);
 }

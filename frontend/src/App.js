@@ -14,6 +14,7 @@ import AIchat from "./pages/AIchat";
 import MainPage from "./pages/MainPage";
 import ToolsPage from "./pages/ToolsPage";
 import GratitudeJournalPage from "./pages/GratitudeJournalPage";
+import AuthPage from "./pages/AuthPage";
 import "./App.css";
 
 function AppContent() {
@@ -31,6 +32,7 @@ function AppContent() {
         >
           <Routes location={location}>
             <Route path="/" element={<MainPage />} />
+            <Route path="/auth" element={<AuthPage />} />
             <Route path="/tools" element={<ToolsPage />} />
             <Route path="/quotes" element={<QuotesPage />} />
             <Route
