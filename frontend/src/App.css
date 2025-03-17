@@ -49,10 +49,10 @@ a:hover {
 
 #header .logo {
   font-size: 17px;
-  margin: 0;
+  /*margin: 0;*/
   padding: 0;
   line-height: 1;
-  font-weight: 300;
+  /*font-weight: 300;*/
   letter-spacing: 1px;
 }
 
@@ -69,7 +69,6 @@ a:hover {
 
 .navbar {
   padding: 0;
-  min-width: 100vw;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -86,6 +85,7 @@ a:hover {
 
 .navbar li {
   position: relative;
+  margin: 0;
 }
 
 .navbar a,
@@ -156,16 +156,35 @@ a.create-account {
   transition: background-color 0.3s, color 0.3s, transform 0.3s;
 }
 
-.navbar .nav-link.tools-button {
-  font-weight: bold;
-  color: #fff;
-  background: #2196F3;
-  background: -webkit-linear-gradient(to right, #00BCD4, #2196F3);
-  background: linear-gradient(to right, #00BCD4, #2196F3);
-  border-radius: 5px;
-  padding: 10px 20px;
-  margin-left: 15px;
-  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+.nav-link.tools-button {
+  font-weight: 600;
+  color: #fff !important;
+  background: linear-gradient(45deg, #5a7bd8, #4a90e2);
+  border: none;
+  border-radius: 30px !important;
+  padding: 10px 25px !important;
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+  transition: all 0.3s ease !important;
+  margin-left: 1rem;
+}
+
+.nav-link.tools-button:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 7px 20px rgba(74, 144, 226, 0.5);
+  background: linear-gradient(45deg, #4a90e2, #2a62cf);
+}
+
+.nav-link.tools-button:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 3px 10px rgba(122, 120, 231, 0.4);
+}
+
+/* Zachowanie istniejących stylów mobilnych */
+@media (max-width: 991px) {
+  .navbar .nav-link.tools-button {
+    margin: 15px;
+    text-align: center;
+  }
 }
 
 .navbar .nav-link.tools-button:hover {
@@ -944,7 +963,8 @@ a.create-account {
 }
 
 .purple-border {
-  border: 2px solid mediumpurple;
+  border: 3px solid #9b7adc !important;
+  transition: border-color 0.3s ease;
 }
 
 #feature-info {
@@ -1169,26 +1189,193 @@ a.create-account {
   background: white !important;
 }
 
-.login-button-container {
-  position: absolute;
-  right: 1rem;
-  top: 50%;
-    transform: translateY(-50%);
-
-
+.nav-link.create-account {
+  font-weight: 600;
+  color: #fff !important;
+  background: linear-gradient(45deg, #7a78e7, #e76888);
+  border: none;
+  border-radius: 30px !important;
+  padding: 10px 25px !important;
+  box-shadow: 0 4px 15px rgba(122, 120, 231, 0.3);
+  transition: all 0.3s ease !important;
+  margin-left: 1rem;
 }
 
-.navbar .nav-link.create-account {
-  font-weight: bold;
-  color: #fff;
-  background: linear-gradient(to right, #7a78e7, #e76888);
-  border-radius: 5px;
-  padding: 10px 20px;
-  margin-left: 15px;
-  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+.nav-link.create-account:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 7px 20px rgba(122, 120, 231, 0.5);
+  background: linear-gradient(45deg, #6a68d7, #d75878);
 }
 
-.navbar .nav-link.create-account:hover {
-  color: #fff;
-  transform: scale(1.05);
+.nav-link.create-account:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 3px 10px rgba(122, 120, 231, 0.4);
+}
+
+
+
+#header {
+  transition: all 0.5s;
+  z-index: 997;
+  padding: 15px 0;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+  background: #fff;
+}
+
+#header.header-scrolled {
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-nav-toggle {
+  display: none;
+  color: #124265;
+  font-size: 28px;
+  cursor: pointer;
+  line-height: 0;
+  transition: 0.3s;
+  position: relative;
+  z-index: 9999;
+}
+
+.mobile-nav-toggle.active {
+  color: #7F00FF;
+}
+
+.mobile-nav-toggle i {
+  transition: transform 0.3s ease;
+}
+
+.mobile-nav-toggle.active i {
+  transform: rotate(180deg);
+}
+
+.mobile-nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  transition: all 0.4s;
+  opacity: 0;
+  animation: fadeIn 0.3s forwards;
+  backdrop-filter: blur(2px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 991px) {
+  .mobile-nav-toggle {
+    display: block;
+    position: relative;
+    z-index: 997;
+  }
+
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    bottom: 0;
+    width: 280px;
+    min-width: auto;
+    background-color: white;
+    overflow-y: auto;
+    transition: 0.4s ease-in-out;
+    z-index: 999;
+    padding: 15px 0;
+    box-shadow: 0 0 15px rgba(22, 61, 115, 0.1);
+  }
+
+  .navbar.mobile-nav-active {
+    left: 0;
+  }
+
+  .close-mobile-menu {
+    position: absolute;
+    top: 0px;
+    right: 5px;
+    background: none;
+    border: none;
+    font-size: 42px;
+    color: #7F00FF;
+    cursor: pointer;
+    z-index: 1000;
+    /*padding: 5px;*/
+  }
+
+  .close-mobile-menu:hover {
+    color: #124265;
+  }
+
+
+  .navbar ul {
+    display: block;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+  }
+
+  .navbar li {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .navbar.mobile-nav-active li {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .navbar li:nth-child(1) { transition-delay: 0.1s; }
+  .navbar li:nth-child(2) { transition-delay: 0.15s; }
+  .navbar li:nth-child(3) { transition-delay: 0.2s; }
+  .navbar li:nth-child(4) { transition-delay: 0.25s; }
+  .navbar li:nth-child(5) { transition-delay: 0.3s; }
+  .navbar li:nth-child(6) { transition-delay: 0.35s; }
+  .navbar li:nth-child(7) { transition-delay: 0.4s; }
+
+  .navbar a,
+  .navbar a:focus {
+    display: block;
+    padding: 15px 25px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #124265;
+    border-bottom: 1px solid #e9ecef;
+    transition: 0.3s;
+  }
+
+  .navbar a:hover,
+  .navbar .active,
+  .navbar .active:focus {
+    background-color: rgba(127, 0, 255, 0.08);
+    color: #7F00FF;
+  }
+
+  .navbar .nav-link.tools-button,
+  .navbar .nav-link.ai-support {
+    margin: 15px;
+    border-radius: 5px;
+    text-align: center;
+  }
+
+  #header .logo {
+    transition: transform 0.3s ease;
+  }
+
+  #header .logo:hover {
+    transform: scale(1.03);
+  }
+}
+
+html, body {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
 }

@@ -95,14 +95,6 @@ const AIchat = () => {
     setStep(1);
   };
 
-  const getGreetingName = () => {
-    if (!name || name.toLowerCase() === "anonim") {
-      return "";
-    } else {
-      return name;
-    }
-  };
-
   return (
     <div className="page-layout">
       <Container>
@@ -115,7 +107,7 @@ const AIchat = () => {
             className="mt-4"
           />
           <h1 className="display-4 m-3">
-            Witaj w czacie AI {getGreetingName()}
+            Witaj w czacie AI
             <span role="img" aria-label="wave" className="waving-hand">
               👋
             </span>
@@ -132,7 +124,7 @@ const AIchat = () => {
         </div>
         <Row className="mb-5">
           <Col md={6} className="mb-4 mb-md-0">
-            <div className="bg-white rounded-3 p-4 h-100 shadow-sm">
+            <div className="bg-white rounded-3 purple-border p-4 h-100 shadow-sm">
               <h2 className="h4 mb-3">Jak to działa?</h2>
               <ol>
                 <li className="mb-2">
@@ -149,7 +141,7 @@ const AIchat = () => {
             </div>
           </Col>
           <Col md={6}>
-            <div className="bg-white rounded-3 p-4 h-100 shadow-sm">
+            <div className="bg-white rounded-3 purple-border p-4 h-100 shadow-sm">
               <h2 className="h4 mb-3">Dlaczego warto skorzystać?</h2>
               <ul className="list-unstyled text-start">
                 <li className="mb-2">
