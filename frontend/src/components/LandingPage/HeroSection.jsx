@@ -51,7 +51,7 @@ const HeroSection = () => {
           <Col lg={5} className="text-center mt-5 mt-lg-0">
             <motion.div className="position-relative" variants={itemVariants}>
               <motion.img
-                src="/logo_bg_no_margins.png"
+                src="/positive_new_logo.png"
                 alt="Logo Positive"
                 className="animate__animated animate__rotateIn site_logo"
                 whileHover={{

@@ -326,8 +326,8 @@ a.create-account {
 }
 
 .site_logo {
-  width: 450px;
-  height: 450px;
+  min-width: 650px;
+  min-height: 650px;
   filter:
           drop-shadow(0 4px 16px #b88ffd66)
           drop-shadow(0 0 48px #fff3);
