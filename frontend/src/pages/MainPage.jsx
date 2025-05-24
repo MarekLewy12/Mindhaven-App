@@ -1,5 +1,5 @@
 import React from "react";
-import Hero from "../components/Hero";
+import HeroSection from "../components/LandingPage/HeroSection";
 import IntroSection from "../components/IntroSection";
 import AdditionalInfo from "../components/AdditionalInfo";
 import WellBeingQuizInfo from "../components/WellBeingQuizInfo";
@@ -9,12 +9,12 @@ import GratitudeJournalInfo from "../components/gratitude/GratitudeJournalInfo";
 const MainPage = () => {
   return (
     <React.Fragment>
-      <Hero />
-      <IntroSection />
-      <AdditionalInfo />
-      <WellBeingQuizInfo />
-      <GratitudeJournalInfo />
-      <AISupportInfo />
+      <HeroSection />
+      {/*<IntroSection />*/}
+      {/*<AdditionalInfo />*/}
+      {/*<WellBeingQuizInfo />*/}
+      {/*<GratitudeJournalInfo />*/}
+      {/*<AISupportInfo />*/}
     </React.Fragment>
   );
 };
