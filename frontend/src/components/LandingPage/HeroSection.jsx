@@ -1,6 +1,7 @@
 import React from "react";
 import { Container, Row, Col, Button, Badge } from "react-bootstrap";
 import { motion } from "framer-motion";
+import UpdatesButton from "../UpdatesButton";
 
 const HeroSection = () => {
   const itemVariants = {
@@ -49,7 +50,7 @@ const HeroSection = () => {
             <Badge
               bg="light"
               text="dark"
-              className="mb-3 px-3 py-2 rounded-pill"
+              className="mb-3 px-3 py-2 rounded-pill animated-badge"
             >
               <i className="bi bi-stars me-1"></i> Nowa wersja
             </Badge>
@@ -97,7 +98,7 @@ const HeroSection = () => {
               variants={itemVariants}
             >
               <Button size="lg" className="cta-gradient">
-                <i className="bi bi-rocket-takeoff me-2"></i>
+                <i className="bi bi-rocket me-2"></i>
                 Zacznij teraz
               </Button>
               <Button size="lg" variant="outline-light" className="cta-outline">
@@ -122,6 +123,7 @@ const HeroSection = () => {
           </Col>
         </Row>
       </Container>
+      <UpdatesButton />
     </section>
   );
 };
