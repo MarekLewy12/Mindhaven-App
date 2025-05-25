@@ -8,6 +8,39 @@ const HeroSection = () => {
     visible: { y: 0, opacity: 1, transition: { duration: 0.8 } },
   };
 
+  const features = [
+    {
+      emoji: "💪",
+      title: "Zdobywanie odznak",
+      description: "Odbierz nagrody za ciężką pracę i osiągnięcia",
+    },
+    {
+      emoji: "📈",
+      title: "Śledzenie postępów",
+      description: "Monitoruj swój rozwój dzień po dniu",
+    },
+    {
+      emoji: "🎯",
+      title: "Personalne cele",
+      description: "Wyznaczaj i osiągaj swoje własne cele",
+    },
+    {
+      emoji: "🌟",
+      title: "Pozytywne nawyki",
+      description: "Buduj rutyny, które poprawią Twoje życie",
+    },
+    {
+      emoji: "🧠",
+      title: "Wsparcie AI",
+      description: "Inteligentne porady dostosowane do Twoich potrzeb",
+    },
+    {
+      emoji: "📝",
+      title: "Wdzięczny feed",
+      description: "Zapisuj chwile, za które jesteś wdzięczny",
+    },
+  ];
+
   return (
     <section id="hero" className="hero-section">
       <Container>
@@ -18,7 +51,7 @@ const HeroSection = () => {
               text="dark"
               className="mb-3 px-3 py-2 rounded-pill"
             >
-              <i className="bi bi-stars me-1"></i> Nowa wersja dostępna
+              <i className="bi bi-stars me-1"></i> Nowa wersja
             </Badge>
 
             <motion.h1 className="hero-heading" variants={itemVariants}>
@@ -32,6 +65,32 @@ const HeroSection = () => {
               Cię do codziennych, małych kroków ku lepszemu samopoczuciu i
               budowaniu pozytywnych nawyków.
             </motion.p>
+
+            <motion.div className="features-grid mt-4" variants={itemVariants}>
+              <Row>
+                {features.map((feature, index) => (
+                  <Col md={6} lg={4} key={index} className="mb-3">
+                    <motion.div
+                      className="feature-card"
+                      whileHover={{
+                        y: -8,
+                        scale: 1.02,
+                        boxShadow: "0 15px 30px rgba(255,255,255,0.2)",
+                      }}
+                      whileTap={{ scale: 0.98 }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                    >
+                      <div className="feature-emoji">{feature.emoji}</div>
+                      <h5 className="feature-title">{feature.title}</h5>
+                      <p className="feature-description">
+                        {feature.description}
+                      </p>
+                      <div className="feature-gradient-border"></div>
+                    </motion.div>
+                  </Col>
+                ))}
+              </Row>
+            </motion.div>
 
             <motion.div
               className="d-flex flex-wrap gap-3 mt-4"

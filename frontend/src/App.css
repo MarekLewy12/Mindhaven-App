@@ -146,13 +146,16 @@ a.create-account {
 .navbar .nav-link.ai-support {
   font-weight: bold;
   color: #fff;
-  background: #7F00FF;
-  background: -webkit-linear-gradient(to right, #E100FF, #7F00FF);
-  background: linear-gradient(to right, #E100FF, #7F00FF);
+  background: #7f00ff;
+  background: -webkit-linear-gradient(to right, #e100ff, #7f00ff);
+  background: linear-gradient(to right, #e100ff, #7f00ff);
   border-radius: 5px;
   padding: 10px 20px;
   margin-left: 15px;
-  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    transform 0.3s;
 }
 
 .nav-link.tools-button {
@@ -233,17 +236,8 @@ a.create-account {
   overflow: hidden;
   display: flex;
   align-items: center;
-  padding: 2rem 0;
+  padding: 9rem 0 4rem 0;
   background: linear-gradient(120deg, #6a93f8 0%, #b88ffd 50%, #ffe3fa 100%);
-
-}
-
-#hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='1'/%3E%3C/g%3E%3C/svg%3E");
-  z-index: -1;
 }
 
 .hero-heading {
@@ -281,6 +275,49 @@ a.create-account {
   line-height: 1.6;
   font-weight: 400;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.features-grid {
+  margin-bottom: 1.5rem;
+}
+
+.feature-card {
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 1.2rem;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.1s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.feature-emoji {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.feature-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.feature-description {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .features-grid {
+    margin-top: 1rem;
+  }
 }
 
 .cta-gradient {
@@ -328,15 +365,11 @@ a.create-account {
 .site_logo {
   min-width: 650px;
   min-height: 650px;
-  filter:
-          drop-shadow(0 4px 16px #b88ffd66)
-          drop-shadow(0 0 48px #fff3);
+  filter: drop-shadow(0 4px 16px #b88ffd66) drop-shadow(0 0 48px #fff3);
   transition: filter 0.4s;
 }
 .site_logo:hover {
-  filter:
-          drop-shadow(0 6px 24px #b88ffd88)
-          drop-shadow(0 0 64px #fff6);
+  filter: drop-shadow(0 6px 24px #b88ffd88) drop-shadow(0 0 64px #fff6);
 }
 /* Scroll arrow */
 .scroll-arrow {
@@ -357,7 +390,11 @@ a.create-account {
 }
 
 @keyframes bounce {
-  0%, 20%, 50%, 80%, 100% {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
     transform: translateX(-50%) translateY(0);
   }
   40% {
@@ -414,7 +451,10 @@ a.create-account {
   display: inline-block;
   margin-top: 20px;
   cursor: pointer;
-  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .scroll-arrow:hover {
@@ -566,7 +606,9 @@ a.create-account {
   top: 10px;
   font-size: 30px;
   cursor: pointer;
-  transition: transform 0.2s, background 0.2s;
+  transition:
+    transform 0.2s,
+    background 0.2s;
 }
 
 .favorite-button:hover {
@@ -634,7 +676,9 @@ a.create-account {
 .fade-enter-active {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 400ms, transform 400ms;
+  transition:
+    opacity 400ms,
+    transform 400ms;
 }
 .fade-exit {
   opacity: 1;
@@ -643,7 +687,9 @@ a.create-account {
 .fade-exit-active {
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 400ms, transform 400ms;
+  transition:
+    opacity 400ms,
+    transform 400ms;
 }
 
 /*--------------------------------------------------------------
@@ -659,14 +705,30 @@ a.create-account {
 }
 
 @keyframes wave-animation {
-  0% { transform: rotate( 0.0deg) }
-  10% { transform: rotate(14.0deg) }
-  20% { transform: rotate(-8.0deg) }
-  30% { transform: rotate(14.0deg) }
-  40% { transform: rotate(-4.0deg) }
-  50% { transform: rotate(10.0deg) }
-  60% { transform: rotate( 0.0deg) }
-  100% { transform: rotate( 0.0deg) }
+  0% {
+    transform: rotate(0deg);
+  }
+  10% {
+    transform: rotate(14deg);
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+  30% {
+    transform: rotate(14deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+  60% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
 }
 
 .step-content {
@@ -685,7 +747,9 @@ a.create-account {
   padding: 15px 25px;
   margin: 10px;
   min-width: 180px;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .mood-btn svg {
@@ -707,7 +771,9 @@ a.create-account {
   border-radius: 50px;
   padding: 15px 25px;
   margin: 10px;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .need-btn:hover {
@@ -761,7 +827,6 @@ a.create-account {
   }
 }
 
-
 .response-buttons-container {
   display: flex;
   justify-content: center;
@@ -771,7 +836,6 @@ a.create-account {
 .response-buttons-container .btn {
   margin: 10px;
 }
-
 
 .page-layout {
   min-height: 100vh;
@@ -812,7 +876,9 @@ a.create-account {
 .fade-enter-active {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 300ms ease-out, transform 300ms ease-out;
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
 }
 
 .fade-exit {
@@ -820,11 +886,12 @@ a.create-account {
   transform: translateY(0);
 }
 
-
 .fade-exit-active {
   opacity: 0;
   transform: translateY(-20px);
-  transition: opacity 300ms ease-out, transform 300ms ease-out;
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
 }
 
 .article-carousel .carousel-inner {
@@ -895,13 +962,17 @@ a.create-account {
 }
 
 .btn {
-  transition: background-color 0.3s ease, transform 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .btn:hover {
   opacity: 0.8;
   transform: scale(1.05);
-  transition: opacity 0.3s, transform 0.3s;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
 }
 
 .list-unstyled {
@@ -936,8 +1007,14 @@ a.create-account {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .orb {
@@ -996,13 +1073,12 @@ a.create-account {
 }
 
 .helper-column:hover {
-    background-color: #fbe9ed;
+  background-color: #fbe9ed;
 }
 
 .helper-column.others .helper-item {
   color: darkblue;
 }
-
 
 .helper-column h5 {
   color: #333;
@@ -1064,7 +1140,7 @@ a.create-account {
 /*}*/
 
 .bg-purple-gradient {
-    background: linear-gradient(to right, #dca4ed, #7da1f4);
+  background: linear-gradient(to right, #dca4ed, #7da1f4);
 }
 
 .purple-border {
@@ -1079,7 +1155,7 @@ a.create-account {
 }
 
 #feature-info::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -1143,7 +1219,9 @@ a.create-account {
   background: rgba(255, 255, 255, 0.9);
   border: none;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 #tools-section .card:hover {
@@ -1153,7 +1231,7 @@ a.create-account {
 
 .highlighted-text {
   background-color: #f8ebf4;
-  border-left: 5px solid #E91E63;
+  border-left: 5px solid #e91e63;
   padding: 1rem;
   font-size: 1.2rem;
 }
@@ -1173,7 +1251,7 @@ a.create-account {
 
 .slider-container .rc-slider-handle:active {
   border-color: #004085;
-  box-shadow: 0 0 5px rgba(0,123,255,0.5);
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
 }
 
 .slider-container .rc-slider-dot {
@@ -1213,7 +1291,6 @@ a.create-account {
   color: #8e31f3;
   font-weight: 500;
 }
-
 
 /* AUTH PAGE */
 .auth-page {
@@ -1261,7 +1338,9 @@ a.create-account {
   border: none;
   padding: 0.75rem;
   border-radius: 0.5rem;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .auth-button:hover {
@@ -1317,8 +1396,6 @@ a.create-account {
   box-shadow: 0 3px 10px rgba(122, 120, 231, 0.4);
 }
 
-
-
 #header {
   transition: all 0.5s;
   z-index: 997;
@@ -1343,7 +1420,7 @@ a.create-account {
 }
 
 .mobile-nav-toggle.active {
-  color: #7F00FF;
+  color: #7f00ff;
 }
 
 .mobile-nav-toggle i {
@@ -1369,8 +1446,12 @@ a.create-account {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 991px) {
@@ -1406,7 +1487,7 @@ a.create-account {
     background: none;
     border: none;
     font-size: 42px;
-    color: #7F00FF;
+    color: #7f00ff;
     cursor: pointer;
     z-index: 1000;
     /*padding: 5px;*/
@@ -1415,7 +1496,6 @@ a.create-account {
   .close-mobile-menu:hover {
     color: #124265;
   }
-
 
   .navbar ul {
     display: block;
@@ -1430,7 +1510,9 @@ a.create-account {
     width: 100%;
     opacity: 0;
     transform: translateX(-20px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
   }
 
   .navbar.mobile-nav-active li {
@@ -1438,13 +1520,27 @@ a.create-account {
     transform: translateX(0);
   }
 
-  .navbar li:nth-child(1) { transition-delay: 0.1s; }
-  .navbar li:nth-child(2) { transition-delay: 0.15s; }
-  .navbar li:nth-child(3) { transition-delay: 0.2s; }
-  .navbar li:nth-child(4) { transition-delay: 0.25s; }
-  .navbar li:nth-child(5) { transition-delay: 0.3s; }
-  .navbar li:nth-child(6) { transition-delay: 0.35s; }
-  .navbar li:nth-child(7) { transition-delay: 0.4s; }
+  .navbar li:nth-child(1) {
+    transition-delay: 0.1s;
+  }
+  .navbar li:nth-child(2) {
+    transition-delay: 0.15s;
+  }
+  .navbar li:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+  .navbar li:nth-child(4) {
+    transition-delay: 0.25s;
+  }
+  .navbar li:nth-child(5) {
+    transition-delay: 0.3s;
+  }
+  .navbar li:nth-child(6) {
+    transition-delay: 0.35s;
+  }
+  .navbar li:nth-child(7) {
+    transition-delay: 0.4s;
+  }
 
   .navbar a,
   .navbar a:focus {
@@ -1461,7 +1557,7 @@ a.create-account {
   .navbar .active,
   .navbar .active:focus {
     background-color: rgba(127, 0, 255, 0.08);
-    color: #7F00FF;
+    color: #7f00ff;
   }
 
   .navbar .nav-link.tools-button,
@@ -1480,7 +1576,8 @@ a.create-account {
   }
 }
 
-html, body {
+html,
+body {
   overflow-x: hidden;
   scroll-behavior: smooth;
 }
