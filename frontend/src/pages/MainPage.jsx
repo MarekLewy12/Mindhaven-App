@@ -10,10 +10,10 @@ const MainPage = () => {
   return (
     <React.Fragment>
       <HeroSection />
-      {/*<IntroSection />*/}
-      {/*<AdditionalInfo />*/}
+      <IntroSection />
+      {/* <AdditionalInfo /> */}
       {/*<WellBeingQuizInfo />*/}
-      {/*<GratitudeJournalInfo />*/}
+      {/* <GratitudeJournalInfo /> */}
       {/*<AISupportInfo />*/}
     </React.Fragment>
   );

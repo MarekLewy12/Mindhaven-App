@@ -4,51 +4,71 @@ import WellnessModal from "./WellnessModal";
 
 const IntroSection = () => {
   return (
-    <section id="intro" className="py-5">
-      <div className="container">
+    <section
+      id="intro"
+      className="py-5 intro-bg position-relative overflow-hidden"
+    >
+      <div className="container position-relative">
         <div className="row align-items-center">
-          <div className="col-md-6">
-            <div className="mb-4">
-              <h2 className="display-4 fw-bold text-primary">
-                Poznaj moją aplikację Positive!
-              </h2>
-              <p className="lead">
-                Ta aplikacja to efekt mojej pasji do pozytywnego myślenia i
-                rozwoju osobistego. Znajdziesz tu codzienną dawkę inspiracji,
-                narzędzia, które pomogą Ci poprawić samopoczucie, oraz artykuły,
-                które rozświetlą każdy Twój dzień.
+          <div className="col-lg-6 order-2 order-lg-1">
+            <div className="intro-content">
+              <div className="badge bg-primary-soft text-primary mb-3 px-3 py-2 rounded-pill">
+                ✨ Twoje centrum dobrostanu
+              </div>
+
+              <h1 className="display-3 fw-bold mb-4 text-gradient">
+                Witaj w <span className="text-primary">Positive!</span>
+              </h1>
+
+              <p className="lead fs-4 mb-4 text-dark-75">
+                Ta aplikacja powstała z pasji i troski o dobrostan psychiczny.
+                <strong className="text-primary">
+                  {" "}
+                  Dla Ciebie, na Twoich zasadach.
+                </strong>
               </p>
-              <p className="lead highlighted-text">
-                Zdaję sobie sprawę z tego jak istotne jest zdrowie psychiczne,
-                dlatego celem mojej aplikacji jest przekazanie Tobie w 100%
-                treści pozytywnych i inspirujących.
+
+              <div className="highlight-box p-4 mb-4 rounded-3">
+                <p className="mb-0 fw-medium text-dark">
+                  💚 Zdaję sobie sprawę z tego jak istotne jest zdrowie
+                  psychiczne. <br /> <br /> Dlatego otrzymujesz w 100%
+                  <span className="text-primary fw-bold">
+                    {" "}
+                    treści pozytywne i inspirujące.
+                  </span>
+                </p>
+              </div>
+
+              <p className="text-muted mb-5 fs-5">
+                🚀 Stwórz swoje konto aby rozpocząć swoję przygodę już dziś!
               </p>
-              <p className="text-muted mt-4">
-                Rozpocznij swoją podróż już teraz, korzystając z dostępnych
-                narzędzi lub stwórz swoje konto, aby otrzymywać najnowsze
-                aktualizacje i wyjątkowe treści.
-              </p>
-            </div>
-            <div className="d-flex flex-wrap">
-              <Link to="/tools" className="btn btn-lg btn-primary me-3 mb-2">
-                Przejdź do narzędzi
-              </Link>
-              <button
-                className="btn btn-lg btn-success me-3 mb-2"
-                data-bs-toggle="modal"
-                data-bs-target="#wellnessModal"
-              >
-                Wsparcie dla Twojego samopoczucia
-              </button>
+
+              <div className="d-flex flex-column flex-sm-row gap-3 align-items-baseline">
+                <Link
+                  to="/tools"
+                  className="btn btn-primary btn-lg rounded-pill shadow-sm hover-lift"
+                >
+                  <i className="bi bi-tools me-2"></i>
+                  Załóż swoje konto
+                </Link>
+                <button
+                  className="btn btn-outline-success btn-lg rounded-pill shadow-sm hover-lift"
+                  data-bs-toggle="modal"
+                  data-bs-target="#wellnessModal"
+                >
+                  <i className="bi bi-heart me-2"></i>
+                  Wsparcie dla Twojego samopoczucia
+                </button>
+              </div>
             </div>
           </div>
-          <div className="col-md-6 d-flex justify-content-center">
+
+          <div className="col-lg-6 order-1 order-lg-2 text-center mb-5 mb-lg-0">
             <img
               src="heart-icon.png"
               alt="Inspirujący obraz"
-              width={400}
-              height={400}
-              className="img-fluid"
+              className="img-fluid intro-image animate-float"
+              style={{ maxWidth: "400px", width: "100%" }}
             />
           </div>
         </div>
