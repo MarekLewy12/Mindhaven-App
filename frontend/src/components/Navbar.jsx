@@ -70,35 +70,8 @@ const Navbar = () => {
             {/*  </Link>*/}
             {/*</li>*/}
             <li>
-              <Link
-                className="nav-link"
-                to="/positive-gallery"
-                onClick={closeMenu}
-              >
-                Pozytywne obrazy
-              </Link>
-            </li>
-            <li>
-              <Link
-                className="nav-link"
-                to="/gratitude-journal"
-                onClick={closeMenu}
-              >
-                Dziennik wdzięczności
-              </Link>
-            </li>
-            <li>
               <Link className="nav-link" to="/#about" onClick={closeMenu}>
-                O stronie
-              </Link>
-            </li>
-            <li>
-              <Link
-                className="nav-link tools-button"
-                to="/tools"
-                onClick={closeMenu}
-              >
-                Narzędzia
+                O badaniu
               </Link>
             </li>
             <li>
