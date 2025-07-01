@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: marek
+      POSTGRES_PASSWORD: maropostgres
+      POSTGRES_DB: positive
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./dbdata:/var/lib/postgresql/data
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:3000"
+    working_dir: /app
+    restart: unless-stopped
