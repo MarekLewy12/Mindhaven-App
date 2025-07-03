@@ -38,7 +38,6 @@ INSTALLED_APPS = [
     'corsheaders',
     
     # Local apps
-    'hello',
 ]
 
 MIDDLEWARE = [
