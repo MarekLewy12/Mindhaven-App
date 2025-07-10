@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
+from django.conf import settings
 
 class CustomUserManager(BaseUserManager):
     """Manager dla niestandardowego modelu użytkownika"""
@@ -20,7 +21,7 @@ class CustomUserManager(BaseUserManager):
         extra_fields.setdefault('is_superuser', True)
         return self.create_user(email, username, password, **extra_fields)
     
-
+# ---- UŻYTKOWNIK ----
 class CustomUser(AbstractBaseUser, PermissionsMixin):
     """Niestandardowy model użytkownika używający email jako głównego identyfikatora"""
     
@@ -41,4 +42,30 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return self.email
+    
+# ---- PROFIL UŻYTKOWNIKA ----
+class PathChoices(models.TextChoices):
+    OAZA_SPOKOJU = 'OAZA_SPOKOJU', 'Oaza Spokoju'
+    PEWNY_KROK = 'PEWNY_KROK', 'Pewny Krok'
+    SZTUKA_OPTYMIZMU = 'SZTUKA_OPTYMIZMU', 'Sztuka Optymizmu'
 
+class UserProfile(models.Model):
+    """
+    Profil użytkownika powiazany z użytkownkiem.
+    Przechowuje dodatkowe informacje o użytkowniku
+    """
+
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='profile')
+    display_name = models.CharField(max_length=100)
+    birth_year = models.PositiveIntegerField(null=True, blank=True)
+    selected_path = models.CharField(
+        max_length=32,
+        choices=PathChoices.choices,
+        null=True,
+        blank=True,
+    )
+    study_consent = models.BooleanField(default=False)
+    avatar_url = models.URLField(max_length=200, null=True, blank=True)
+
+    def __str__(self):
+        return f'Profil {self.user.email} - {self.display_name}'
