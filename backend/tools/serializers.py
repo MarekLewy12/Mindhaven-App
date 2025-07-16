@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import StressJournal, RelaxationTechnique
+from .models import StressJournal, RelaxationTechnique, RelaxationExerciseHistory
 
 class StressJournalSerializer(serializers.ModelSerializer):
     class Meta:
@@ -12,3 +12,9 @@ class RelaxationTechniqueSerializer(serializers.ModelSerializer):
         model = RelaxationTechnique
         fields = '__all__'
         read_only_fields = ['created_at']
+
+class RelaxationExerciseHistorySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = RelaxationExerciseHistory
+        fields = '__all__'
+        read_only_fields = ['user', 'completed_at', 'ai_technique', 'ai_recommendation']

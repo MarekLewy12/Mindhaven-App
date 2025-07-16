@@ -3,6 +3,7 @@ from rest_framework.test import APITestCase
 from rest_framework import status
 from users.models import CustomUser
 from .models import StressJournal, StressLevel
+from tools.models import RelaxationTechnique, RelaxationExerciseHistory
 
 class StressJournalAPITests(APITestCase):
 
@@ -106,3 +107,109 @@ class StressJournalAPITests(APITestCase):
         response = self.client.delete(self.detail_url)
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
         self.assertEqual(StressJournal.objects.count(), 1)
+
+class RelaxationExerciseHistoryIsolationTest(APITestCase):
+    def setUp(self):
+        # dwóch użytkowników i jedno ćwiczenie
+        self.user_a = CustomUser.objects.create_user(email='a@a.pl', username='usera', password='pass')
+        self.user_b = CustomUser.objects.create_user(email='b@b.pl', username='userb', password='pass')
+        self.technique = RelaxationTechnique.objects.create(
+            name="Test", description="desc", instructions="instr", duration_minutes=5,
+            category="mindfulness", difficulty_level=1
+        )
+        # user_a dodaje wpis
+        self.entry_a = RelaxationExerciseHistory.objects.create(
+            user=self.user_a,
+            technique=self.technique,
+            stress_before=7,
+            stress_after=4,
+        )
+        # user_b dodaje wpis
+        self.entry_b = RelaxationExerciseHistory.objects.create(
+            user=self.user_b,
+            technique=self.technique,
+            stress_before=5,
+            stress_after=2,
+        )
+        self.url = reverse('relaxationexercisehistory-list')
+
+    def test_user_sees_only_their_entries(self):
+        # jako user_a
+        self.client.force_authenticate(self.user_a)
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 200)
+        # user_a widzi TYLKO swój wpis
+        self.assertEqual(len(response.data['results']), 1)
+        self.assertEqual(response.data['results'][0]['user'], self.user_a.id)
+        self.assertEqual(response.data['results'][0]['id'], self.entry_a.id)
+
+        # jako user_b
+        self.client.force_authenticate(self.user_b)
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.data['results']), 1)
+        self.assertEqual(response.data['results'][0]['user'], self.user_b.id)
+        self.assertEqual(response.data['results'][0]['id'], self.entry_b.id)
+
+
+
+class RelaxationExerciseHistoryNoAccessToForeignEntryTest(APITestCase):
+    def setUp(self):
+        self.user_a = CustomUser.objects.create_user(email='a@a.pl', username='usera', password='pass')
+        self.user_b = CustomUser.objects.create_user(email='b@b.pl', username='userb', password='pass')
+        self.technique = RelaxationTechnique.objects.create(
+            name="Test", description="desc", instructions="instr", duration_minutes=5,
+            category="mindfulness", difficulty_level=1
+        )
+        self.entry_a = RelaxationExerciseHistory.objects.create(  # wpis użytkownika a
+            user=self.user_a,
+            technique=self.technique,
+            stress_before=7,
+            stress_after=4,
+        )
+        # url zawierający id wpisu użytkownika a - user_b wykorzysta ten url do próby dostępu
+        self.detail_url = reverse('relaxationexercisehistory-detail', kwargs={'pk': self.entry_a.id})
+
+    def test_cannot_access_foreign_entry_by_id(self):
+        # user_b próbuje uzyskać dostęp do wpisu user_a
+        self.client.force_authenticate(self.user_b)
+        # szczegóły
+        response = self.client.get(self.detail_url)
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        # edycja
+        response = self.client.patch(self.detail_url, {'notes': 'Zmiana'}, format='json')
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        # usunięcie
+        response = self.client.delete(self.detail_url)
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        # zaden z tych przypadków nie powinien być dozwolony
+
+
+class RelaxationExerciseHistoryReadOnlyFieldsTest(APITestCase):
+    def setUp(self):
+        self.user = CustomUser.objects.create_user(email='test@a.pl', username='usera', password='pass')
+        self.other_user = CustomUser.objects.create_user(email='x@x.pl', username='userb', password='pass')
+        self.technique = RelaxationTechnique.objects.create(
+            name="Test", description="desc", instructions="instr", duration_minutes=5,
+            category="mindfulness", difficulty_level=1
+        )
+        self.url = reverse('relaxationexercisehistory-list')
+
+    def test_cannot_set_readonly_fields_on_create(self):
+        self.client.force_authenticate(self.user)
+        data = {
+            'technique': self.technique.id,
+            'stress_before': 8,
+            'stress_after': 5,
+            'user': self.other_user.id,
+            'completed_at': '2000-01-01T12:00:00Z',
+            'ai_technique': self.technique.id,
+            'ai_recommendation': "fejkowe dane",
+        }
+        response = self.client.post(self.url, data, format='json')
+        self.assertEqual(response.status_code, 201)
+        obj = RelaxationExerciseHistory.objects.get(id=response.data['id'])
+        self.assertEqual(obj.user, self.user)
+        self.assertNotEqual(obj.completed_at.year, 2000)
+        self.assertIsNone(obj.ai_technique)
+        self.assertIsNone(obj.ai_recommendation)
