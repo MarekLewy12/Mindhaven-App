@@ -1,6 +1,6 @@
 from rest_framework import viewsets, permissions
-from .models import StressJournal, RelaxationTechnique, RelaxationExerciseHistory
-from .serializers import StressJournalSerializer, RelaxationTechniqueSerializer, RelaxationExerciseHistorySerializer
+from .models import StressJournal, RelaxationTechnique, RelaxationExerciseHistory, ConfidenceBuilder
+from .serializers import StressJournalSerializer, RelaxationTechniqueSerializer, RelaxationExerciseHistorySerializer, ConfidenceBuilderSerializer
 
 class StressJournalViewSet(viewsets.ModelViewSet):
     serializer_class = StressJournalSerializer
@@ -25,6 +25,16 @@ class RelaxationExerciseHistoryViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         return RelaxationExerciseHistory.objects.filter(user=self.request.user).order_by('-completed_at')
+    
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
+
+class ConfidenceBuilderViewSet(viewsets.ModelViewSet):
+    serializer_class = ConfidenceBuilderSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return ConfidenceBuilder.objects.filter(user=self.request.user).order_by('-created_at')
     
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
