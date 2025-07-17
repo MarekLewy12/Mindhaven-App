@@ -93,3 +93,22 @@ class ConfidenceBuilder(models.Model):
 
     def __str__(self):
         return f'{self.user.email} | {self.success_title} | {self.created_at}'
+    
+class InnerCriticReframer(models.Model):
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='inner_critic_entries')
+    critic_statement = models.TextField()
+    context = models.TextField(blank=True, null=True)
+    user_reframed_narrative = models.TextField(blank=True, null=True)
+    ai_enabled = models.BooleanField(default=False)
+    ai_response = models.TextField(blank=True, null=True)
+    ai_reframed_narrative = models.TextField(blank=True, null=True)
+    ai_feedback = models.CharField(
+        max_length=11,
+        choices=AIFeedback.choices,
+        default=AIFeedback.NO_FEEDBACK
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f'{self.user.email} | {self.critic_statement[:50]}... | {self.created_at}'
