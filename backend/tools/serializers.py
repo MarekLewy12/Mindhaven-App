@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import StressJournal, RelaxationTechnique, RelaxationExerciseHistory, ConfidenceBuilder
+from .models import StressJournal, RelaxationTechnique, RelaxationExerciseHistory, ConfidenceBuilder, InnerCriticReframer
 
 class StressJournalSerializer(serializers.ModelSerializer):
     class Meta:
@@ -24,3 +24,9 @@ class ConfidenceBuilderSerializer(serializers.ModelSerializer):
         model = ConfidenceBuilder
         fields = '__all__'
         read_only_fields = ['user', 'created_at', 'updated_at', 'ai_response']
+
+class InnerCriticReframerSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = InnerCriticReframer
+        fields = '__all__'
+        read_only_fields = ['user', 'created_at', 'updated_at', 'ai_response', 'ai_reframed_narrative']

@@ -3,7 +3,7 @@ from rest_framework.test import APITestCase
 from rest_framework import status
 from users.models import CustomUser
 from .models import StressJournal, StressLevel
-from tools.models import RelaxationTechnique, RelaxationExerciseHistory, ConfidenceBuilder
+from tools.models import RelaxationTechnique, RelaxationExerciseHistory, ConfidenceBuilder, InnerCriticReframer
 
 class StressJournalAPITests(APITestCase):
 
@@ -390,3 +390,187 @@ class ConfidenceBuilderAPITests(APITestCase):
         response = self.client.post(self.list_create_url, data, format='json')
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn('success_title', response.data)
+
+
+# --- Inner Critic Reframer ---
+class InnerCriticReframerAPITests(APITestCase):
+    def setUp(self):
+        self.user_a = CustomUser.objects.create_user(email='user_a@example.com', username='user_a', password='password123')
+        self.user_b = CustomUser.objects.create_user(email='user_b@example.com', username='user_b', password='password456')
+
+        self.entry_a = InnerCriticReframer.objects.create(
+            user=self.user_a,
+            critic_statement="Jestem beznadziejny w pracy",
+            context="Po trudnym dniu w biurze",
+            user_reframed_narrative="Miałem trudny dzień, ale to normalne i można się z tego uczyć"
+        )
+
+        self.list_create_url = reverse('innercriticreframer-list')
+        self.detail_url_a = reverse('innercriticreframer-detail', kwargs={'pk': self.entry_a.pk})
+
+    # --- Testy uwierzytelniania i uprawnień ---
+
+    def test_unauthenticated_user_cannot_access(self):
+        """Sprawdza, czy niezalogowani użytkownicy otrzymują błąd 401 Unauthorized."""
+        response = self.client.get(self.list_create_url)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+    # --- Testy tworzenia (CREATE) ---
+
+    def test_authenticated_user_can_create_entry(self):
+        """Sprawdza, czy zalogowany użytkownik może utworzyć nowy wpis."""
+        self.client.force_authenticate(user=self.user_b)
+        data = {
+            "critic_statement": "Nigdy nie będę dobry w tym co robię",
+            "context": "Podczas nauki nowego języka programowania",
+            "user_reframed_narrative": "Nauka wymaga czasu i każdy błąd to okazja do rozwoju"
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(InnerCriticReframer.objects.count(), 2)
+        new_entry = InnerCriticReframer.objects.get(id=response.data['id'])
+        self.assertEqual(new_entry.user, self.user_b)
+
+    def test_user_field_is_set_automatically_on_create(self):
+        """Sprawdza, czy pole 'user' jest automatycznie ustawiane na zalogowanego użytkownika."""
+        self.client.force_authenticate(user=self.user_a)
+        data = {
+            "critic_statement": "Zawsze się mylę",
+            "context": "Test automatycznego ustawiania użytkownika",
+            "user": self.user_b.id  # próba nadpisania użytkownika
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        new_entry = InnerCriticReframer.objects.get(id=response.data['id'])
+        self.assertEqual(new_entry.user, self.user_a)
+
+    def test_readonly_fields_are_ignored_on_create(self):
+        """Sprawdza, czy pola tylko do odczytu są ignorowane podczas tworzenia."""
+        self.client.force_authenticate(user=self.user_a)
+        data = {
+            "critic_statement": "Test pól read-only",
+            "context": "Testowy kontekst",
+            "created_at": "2000-01-01T00:00:00Z",
+            "updated_at": "2000-01-01T00:00:00Z",
+            "ai_response": "To nie powinno zostać zapisane",
+            "ai_reframed_narrative": "To też nie powinno zostać zapisane"
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        new_entry = InnerCriticReframer.objects.get(id=response.data['id'])
+        self.assertNotEqual(new_entry.created_at.year, 2000)
+        self.assertIsNone(new_entry.ai_response)
+        self.assertIsNone(new_entry.ai_reframed_narrative)
+
+    # --- Testy odczytu (LIST/DETAIL) ---
+
+    def test_user_can_only_see_their_own_entries(self):
+        """Sprawdza, czy użytkownik widzi tylko swoje wpisy (izolacja danych)."""
+        # Użytkownik A powinien widzieć jeden wpis
+        self.client.force_authenticate(user=self.user_a)
+        response_a = self.client.get(self.list_create_url)
+        self.assertEqual(response_a.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response_a.data['results']), 1)
+        self.assertEqual(response_a.data['results'][0]['id'], self.entry_a.id)
+
+        # Użytkownik B nie powinien widzieć żadnych wpisów
+        self.client.force_authenticate(user=self.user_b)
+        response_b = self.client.get(self.list_create_url)
+        self.assertEqual(response_b.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response_b.data['results']), 0)
+
+    def test_user_cannot_access_another_users_entry_by_id(self):
+        """Sprawdza, czy użytkownik dostaje błąd 404 przy próbie dostępu do wpisu innego użytkownika po ID."""
+        self.client.force_authenticate(user=self.user_b)
+        response = self.client.get(self.detail_url_a)
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    # --- Testy aktualizacji (UPDATE) ---
+
+    def test_user_can_update_their_own_entry(self):
+        """Sprawdza, czy użytkownik może zaktualizować swój własny wpis."""
+        self.client.force_authenticate(user=self.user_a)
+        update_data = {"critic_statement": "Zaktualizowana myśl krytyczna"}
+        response = self.client.patch(self.detail_url_a, update_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.entry_a.refresh_from_db()
+        self.assertEqual(self.entry_a.critic_statement, "Zaktualizowana myśl krytyczna")
+
+    def test_user_cannot_update_another_users_entry(self):
+        """Sprawdza, czy użytkownik nie może zaktualizować wpisu innego użytkownika (otrzymuje 404)."""
+        self.client.force_authenticate(user=self.user_b)
+        update_data = {"critic_statement": "Próba włamania"}
+        response = self.client.patch(self.detail_url_a, update_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_readonly_fields_are_ignored_on_update(self):
+        """Sprawdza, czy pola tylko do odczytu nie mogą być zmienione podczas aktualizacji."""
+        self.client.force_authenticate(user=self.user_a)
+        original_created_at = self.entry_a.created_at
+        update_data = {
+            "critic_statement": "Nowa myśl krytyczna",
+            "user": self.user_b.id,
+            "created_at": "2000-01-01T00:00:00Z",
+            "ai_response": "Próba nadpisania AI",
+            "ai_reframed_narrative": "Próba nadpisania AI reframed"
+        }
+        response = self.client.patch(self.detail_url_a, update_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.entry_a.refresh_from_db()
+        self.assertEqual(self.entry_a.user, self.user_a)
+        self.assertEqual(self.entry_a.created_at, original_created_at)
+        self.assertIsNone(self.entry_a.ai_response)
+        self.assertIsNone(self.entry_a.ai_reframed_narrative)
+
+    # --- Testy usuwania (DELETE) ---
+
+    def test_user_can_delete_their_own_entry(self):
+        """Sprawdza, czy użytkownik może usunąć swój własny wpis."""
+        self.client.force_authenticate(user=self.user_a)
+        response = self.client.delete(self.detail_url_a)
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertEqual(InnerCriticReframer.objects.count(), 0)
+
+    def test_user_cannot_delete_another_users_entry(self):
+        """Sprawdza, czy użytkownik nie może usunąć wpisu innego użytkownika (otrzymuje 404)."""
+        self.client.force_authenticate(user=self.user_b)
+        response = self.client.delete(self.detail_url_a)
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(InnerCriticReframer.objects.count(), 1)
+
+    # --- Testy walidacji ---
+
+    def test_create_entry_with_missing_required_fields(self):
+        """Sprawdza, czy tworzenie wpisu bez wymaganych pól zwraca błąd 400 Bad Request."""
+        self.client.force_authenticate(user=self.user_a)
+        data = {
+            "context": "Brakuje głównego pola"
+            # brakuje critic_statement - pole wymagane
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('critic_statement', response.data)
+
+    def test_create_entry_with_empty_critic_statement(self):
+        """Sprawdza, czy tworzenie wpisu z pustą myślą krytyczną kończy się niepowodzeniem."""
+        self.client.force_authenticate(user=self.user_a)
+        data = {
+            "critic_statement": "",  # puste pole wymagane
+            "context": "Testowy kontekst"
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('critic_statement', response.data)
+
+    def test_create_entry_with_only_required_field(self):
+        """Sprawdza, czy można utworzyć wpis tylko z wymaganym polem critic_statement."""
+        self.client.force_authenticate(user=self.user_a)
+        data = {
+            "critic_statement": "Minimalna myśl krytyczna"
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        new_entry = InnerCriticReframer.objects.get(id=response.data['id'])
+        self.assertEqual(new_entry.critic_statement, "Minimalna myśl krytyczna")
+        self.assertIsNone(new_entry.context)
+        self.assertIsNone(new_entry.user_reframed_narrative)
