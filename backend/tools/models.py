@@ -112,3 +112,27 @@ class InnerCriticReframer(models.Model):
 
     def __str__(self):
         return f'{self.user.email} | {self.critic_statement[:50]}... | {self.created_at}'
+    
+
+# ---- SZTUKA OPTYMIZMU ----
+class PositivePerspective(models.Model):
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='positive_perspectives')
+    challenge_description = models.TextField()
+    initial_thoughts = models.TextField(blank=True, null=True)
+    reframed_perspective = models.TextField()
+    positive_aspects = models.TextField(blank=True, null=True)
+    gratitude_notes = models.TextField(blank=True, null=True)
+    future_possibilities = models.TextField(blank=True, null=True)
+    optimism_level = models.PositiveSmallIntegerField()
+    ai_enabled = models.BooleanField(default=False)
+    ai_response = models.TextField(blank=True, null=True)
+    ai_feedback = models.CharField(
+        max_length=11,
+        choices=AIFeedback.choices,
+        default=AIFeedback.NO_FEEDBACK
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f'{self.user.email} | {self.reframed_perspective[:50]}... | {self.created_at}'
