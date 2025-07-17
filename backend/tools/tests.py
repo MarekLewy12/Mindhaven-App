@@ -3,7 +3,7 @@ from rest_framework.test import APITestCase
 from rest_framework import status
 from users.models import CustomUser
 from .models import StressJournal, StressLevel
-from tools.models import RelaxationTechnique, RelaxationExerciseHistory, ConfidenceBuilder, InnerCriticReframer
+from tools.models import RelaxationTechnique, RelaxationExerciseHistory, ConfidenceBuilder, InnerCriticReframer, PositivePerspective
 
 class StressJournalAPITests(APITestCase):
 
@@ -574,3 +574,214 @@ class InnerCriticReframerAPITests(APITestCase):
         self.assertEqual(new_entry.critic_statement, "Minimalna myśl krytyczna")
         self.assertIsNone(new_entry.context)
         self.assertIsNone(new_entry.user_reframed_narrative)
+
+
+# --- Positive Perspective  ---
+class PositivePerspectiveAPITests(APITestCase):
+    def setUp(self):
+        """Przygotowanie środowiska dla testów API Positive Perspective."""
+        self.user_a = CustomUser.objects.create_user(email='user_a@example.com', username='user_a', password='password123')
+        self.user_b = CustomUser.objects.create_user(email='user_b@example.com', username='user_b', password='password456')
+
+        self.entry_a = PositivePerspective.objects.create(
+            user=self.user_a,
+            challenge_description="Trudności w pracy zdalnej",
+            initial_thoughts="Wszystko idzie źle i nie nadążam",
+            reframed_perspective="To jest okazja do nauki nowych umiejętności i lepszej organizacji",
+            positive_aspects="Więcej czasu z rodziną, brak dojazdów do pracy",
+            gratitude_notes="Jestem wdzięczny za możliwość pracy z domu",
+            future_possibilities="Mogę rozwinąć lepsze nawyki pracy i work-life balance",
+            optimism_level=7
+        )
+
+        self.list_create_url = reverse('positiveperspective-list')
+        self.detail_url_a = reverse('positiveperspective-detail', kwargs={'pk': self.entry_a.pk})
+
+    # --- Testy uwierzytelniania i uprawnień ---
+
+    def test_unauthenticated_user_cannot_access(self):
+        """Sprawdza, czy niezalogowani użytkownicy otrzymują błąd 401 Unauthorized."""
+        response = self.client.get(self.list_create_url)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+    # --- Testy tworzenia (CREATE) ---
+
+    def test_authenticated_user_can_create_entry(self):
+        """Sprawdza, czy zalogowany użytkownik może utworzyć nowy wpis."""
+        self.client.force_authenticate(user=self.user_b)
+        data = {
+            "challenge_description": "Stres przed egzaminem",
+            "initial_thoughts": "Nie zdam tego egzaminu",
+            "reframed_perspective": "To jest szansa na pokazanie swojej wiedzy i nauki",
+            "positive_aspects": "Dobre przygotowanie, wsparcie przyjaciół",
+            "optimism_level": 6
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(PositivePerspective.objects.count(), 2)
+        new_entry = PositivePerspective.objects.get(id=response.data['id'])
+        self.assertEqual(new_entry.user, self.user_b)
+
+    def test_user_field_is_set_automatically_on_create(self):
+        """Sprawdza, czy pole 'user' jest automatycznie ustawiane na zalogowanego użytkownika."""
+        self.client.force_authenticate(user=self.user_a)
+        data = {
+            "challenge_description": "Test automatycznego ustawiania użytkownika",
+            "reframed_perspective": "Wszystko pójdzie dobrze",
+            "optimism_level": 8,
+            "user": self.user_b.id  # próba nadpisania użytkownika
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        new_entry = PositivePerspective.objects.get(id=response.data['id'])
+        self.assertEqual(new_entry.user, self.user_a)
+
+    def test_readonly_fields_are_ignored_on_create(self):
+        """Sprawdza, czy pola tylko do odczytu są ignorowane podczas tworzenia."""
+        self.client.force_authenticate(user=self.user_a)
+        data = {
+            "challenge_description": "Test pól read-only",
+            "reframed_perspective": "Pozytywne myślenie",
+            "optimism_level": 5,
+            "created_at": "2000-01-01T00:00:00Z",
+            "updated_at": "2000-01-01T00:00:00Z",
+            "ai_response": "To nie powinno zostać zapisane"
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        new_entry = PositivePerspective.objects.get(id=response.data['id'])
+        self.assertNotEqual(new_entry.created_at.year, 2000)
+        self.assertIsNone(new_entry.ai_response)
+
+    # --- Testy odczytu (LIST/DETAIL) ---
+
+    def test_user_can_only_see_their_own_entries(self):
+        """Sprawdza, czy użytkownik widzi tylko swoje wpisy (izolacja danych)."""
+        # Użytkownik A powinien widzieć jeden wpis
+        self.client.force_authenticate(user=self.user_a)
+        response_a = self.client.get(self.list_create_url)
+        self.assertEqual(response_a.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response_a.data['results']), 1)
+        self.assertEqual(response_a.data['results'][0]['id'], self.entry_a.id)
+
+        # Użytkownik B nie powinien widzieć żadnych wpisów
+        self.client.force_authenticate(user=self.user_b)
+        response_b = self.client.get(self.list_create_url)
+        self.assertEqual(response_b.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response_b.data['results']), 0)
+
+    def test_user_cannot_access_another_users_entry_by_id(self):
+        """Sprawdza, czy użytkownik dostaje błąd 404 przy próbie dostępu do wpisu innego użytkownika po ID."""
+        self.client.force_authenticate(user=self.user_b)
+        response = self.client.get(self.detail_url_a)
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    # --- Testy aktualizacji (UPDATE) ---
+
+    def test_user_can_update_their_own_entry(self):
+        """Sprawdza, czy użytkownik może zaktualizować swój własny wpis."""
+        self.client.force_authenticate(user=self.user_a)
+        update_data = {"reframed_perspective": "Zaktualizowana pozytywna perspektywa"}
+        response = self.client.patch(self.detail_url_a, update_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.entry_a.refresh_from_db()
+        self.assertEqual(self.entry_a.reframed_perspective, "Zaktualizowana pozytywna perspektywa")
+
+    def test_user_cannot_update_another_users_entry(self):
+        """Sprawdza, czy użytkownik nie może zaktualizować wpisu innego użytkownika (otrzymuje 404)."""
+        self.client.force_authenticate(user=self.user_b)
+        update_data = {"reframed_perspective": "Próba włamania"}
+        response = self.client.patch(self.detail_url_a, update_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_readonly_fields_are_ignored_on_update(self):
+        """Sprawdza, czy pola tylko do odczytu nie mogą być zmienione podczas aktualizacji."""
+        self.client.force_authenticate(user=self.user_a)
+        original_created_at = self.entry_a.created_at
+        update_data = {
+            "reframed_perspective": "Nowa perspektywa",
+            "user": self.user_b.id,
+            "created_at": "2000-01-01T00:00:00Z",
+            "ai_response": "Próba nadpisania AI"
+        }
+        response = self.client.patch(self.detail_url_a, update_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.entry_a.refresh_from_db()
+        self.assertEqual(self.entry_a.user, self.user_a)
+        self.assertEqual(self.entry_a.created_at, original_created_at)
+        self.assertIsNone(self.entry_a.ai_response)
+
+    # --- Testy usuwania (DELETE) ---
+
+    def test_user_can_delete_their_own_entry(self):
+        """Sprawdza, czy użytkownik może usunąć swój własny wpis."""
+        self.client.force_authenticate(user=self.user_a)
+        response = self.client.delete(self.detail_url_a)
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertEqual(PositivePerspective.objects.count(), 0)
+
+    def test_user_cannot_delete_another_users_entry(self):
+        """Sprawdza, czy użytkownik nie może usunąć wpisu innego użytkownika (otrzymuje 404)."""
+        self.client.force_authenticate(user=self.user_b)
+        response = self.client.delete(self.detail_url_a)
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(PositivePerspective.objects.count(), 1)
+
+    # --- Testy walidacji ---
+
+    def test_create_entry_with_missing_required_fields(self):
+        """Sprawdza, czy tworzenie wpisu bez wymaganych pól zwraca błąd 400 Bad Request."""
+        self.client.force_authenticate(user=self.user_a)
+        data = {
+            "challenge_description": "Opis wyzwania"
+            # brakuje reframed_perspective i optimism_level - pola wymagane
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('reframed_perspective', response.data)
+        self.assertIn('optimism_level', response.data)
+
+    def test_create_entry_with_empty_required_fields(self):
+        """Sprawdza, czy tworzenie wpisu z pustymi wymaganymi polami kończy się niepowodzeniem."""
+        self.client.force_authenticate(user=self.user_a)
+        data = {
+            "challenge_description": "",  # puste pole wymagane
+            "reframed_perspective": "",   # puste pole wymagane
+            "optimism_level": None        # brak wartości
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('challenge_description', response.data)
+        self.assertIn('reframed_perspective', response.data)
+        self.assertIn('optimism_level', response.data)
+
+    def test_create_entry_with_only_required_fields(self):
+        """Sprawdza, czy można utworzyć wpis tylko z wymaganymi polami."""
+        self.client.force_authenticate(user=self.user_a)
+        data = {
+            "challenge_description": "Minimalne wyzwanie",
+            "reframed_perspective": "Minimalna pozytywna perspektywa",
+            "optimism_level": 5
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        new_entry = PositivePerspective.objects.get(id=response.data['id'])
+        self.assertEqual(new_entry.challenge_description, "Minimalne wyzwanie")
+        self.assertEqual(new_entry.reframed_perspective, "Minimalna pozytywna perspektywa")
+        self.assertEqual(new_entry.optimism_level, 5)
+        self.assertIsNone(new_entry.initial_thoughts)
+        self.assertIsNone(new_entry.positive_aspects)
+        self.assertIsNone(new_entry.gratitude_notes)
+        self.assertIsNone(new_entry.future_possibilities)
+
+    def test_create_entry_with_invalid_optimism_level(self):
+        """Sprawdza, czy tworzenie wpisu z nieprawidłowym poziomem optymizmu kończy się niepowodzeniem."""
+        self.client.force_authenticate(user=self.user_a)
+        data = {
+            "challenge_description": "Test walidacji",
+            "reframed_perspective": "Pozytywna perspektywa",
+            "optimism_level": -1  # nieprawidłowa wartość (powinna być dodatnia)
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('optimism_level', response.data)

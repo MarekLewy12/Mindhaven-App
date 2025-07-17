@@ -1,6 +1,6 @@
 from rest_framework import viewsets, permissions
-from .models import StressJournal, RelaxationTechnique, RelaxationExerciseHistory, ConfidenceBuilder, InnerCriticReframer
-from .serializers import StressJournalSerializer, RelaxationTechniqueSerializer, RelaxationExerciseHistorySerializer, ConfidenceBuilderSerializer, InnerCriticReframerSerializer
+from .models import StressJournal, RelaxationTechnique, RelaxationExerciseHistory, ConfidenceBuilder, InnerCriticReframer, PositivePerspective
+from .serializers import StressJournalSerializer, RelaxationTechniqueSerializer, RelaxationExerciseHistorySerializer, ConfidenceBuilderSerializer, InnerCriticReframerSerializer, PositivePerspectiveSerializer
 
 class StressJournalViewSet(viewsets.ModelViewSet):
     serializer_class = StressJournalSerializer
@@ -45,6 +45,16 @@ class InnerCriticReframerViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         return InnerCriticReframer.objects.filter(user=self.request.user).order_by('-created_at')
+    
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
+
+class PositivePerspectiveViewSet(viewsets.ModelViewSet):
+    serializer_class = PositivePerspectiveSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return PositivePerspective.objects.filter(user=self.request.user).order_by('-created_at')
     
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
