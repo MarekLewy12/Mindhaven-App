@@ -24,4 +24,5 @@ urlpatterns = [
     path('api/v1/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/v1/', include('users.urls')),
     path('api/v1/tools/', include('tools.urls')),
+    path('api/v1/gamification/', include('gamification.urls')),
 ]
