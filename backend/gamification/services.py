@@ -50,6 +50,10 @@ def add_experience(user, xp):
         user_experience.xp_to_next_level = 0
     
     user_experience.save()
+    
+    # Automatyczne sprawdzenie i przyznanie odznak po dodaniu doświadczenia
+    check_and_award_badges(user)
+    
     return user_experience
 
 TOOL_MODEL_MAP = {

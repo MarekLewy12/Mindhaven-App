@@ -2,7 +2,7 @@ from django.test import TestCase
 from django.contrib.auth import get_user_model
 from rest_framework.test import APIClient
 from rest_framework import status
-from .models import AchievementBadge, UserBadge, BadgeRarity
+from .models import AchievementBadge, UserBadge, BadgeRarity, ExperienceLevel
 from tools.models import StressJournal, ConfidenceBuilder
 
 User = get_user_model()
@@ -20,6 +20,14 @@ class BadgeIntegrationTestCase(TestCase):
         
         # Logowanie użytkownika
         self.client.force_authenticate(user=self.user)
+        
+        # Utworzenie pierwszego poziomu doświadczenia
+        self.level1 = ExperienceLevel.objects.create(
+            level_number=1,
+            required_xp=0,
+            name="Nowicjusz",
+            description="Pierwszy poziom"
+        )
         
         # Utworzenie odznaki testowej
         self.stress_badge = AchievementBadge.objects.create(
@@ -134,3 +142,4 @@ class BadgeIntegrationTestCase(TestCase):
         badge_names = [ub.badge.name for ub in user_badges]
         self.assertIn("Początkujący Dziennikarz Stresu", badge_names)
         self.assertIn("Budowniczy Pewności", badge_names)
+
