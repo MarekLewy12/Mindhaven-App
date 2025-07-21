@@ -11,3 +11,6 @@ class UserExperienceSerializer(serializers.ModelSerializer):
         model = UserExperience
         fields = '__all__'
         read_only_fields = ('user', 'last_xp_gained', 'updated_at')
+
+class AddExperienceSerializer(serializers.Serializer):
+    xp = serializers.IntegerField(min_value=1)
