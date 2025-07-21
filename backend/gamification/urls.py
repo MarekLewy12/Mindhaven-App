@@ -1,9 +1,11 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import ExperienceLevelViewSet, AddExperienceView
+from .views import ExperienceLevelViewSet, AddExperienceView, AchievementBadgeViewSet, UserBadgeViewSet
 
 router = DefaultRouter()
 router.register(r'levels', ExperienceLevelViewSet, basename='experiencelevel')
+router.register(r'badges', AchievementBadgeViewSet, basename='achievementbadge')
+router.register(r'user-badges', UserBadgeViewSet, basename='userbadge')
 
 urlpatterns = [
     path('', include(router.urls)),

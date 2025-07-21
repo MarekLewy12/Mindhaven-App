@@ -1,5 +1,7 @@
 from django.utils import timezone
-from .models import UserExperience, ExperienceLevel
+
+from tools.models import ConfidenceBuilder, StressJournal, InnerCriticReframer, PositivePerspective, RelaxationExerciseHistory
+from .models import UserExperience, ExperienceLevel, AchievementBadge, UserBadge
 
 def add_experience(user, xp):
     """
@@ -49,3 +51,36 @@ def add_experience(user, xp):
     
     user_experience.save()
     return user_experience
+
+TOOL_MODEL_MAP = {
+    "StressJournal": StressJournal,
+    "ConfidenceBuilder": ConfidenceBuilder,
+    "InnerCriticReframer": InnerCriticReframer,
+    "PositivePerspective": PositivePerspective,
+    "RelaxationExerciseHistory": RelaxationExerciseHistory,
+}
+
+
+def check_and_award_badges(user):
+    """
+    Sprawdza, czy użytkownik spełnia warunki do zdobycia odznak i przyznaje je
+    """
+    awarded = []
+    for badge in AchievementBadge.objects.all():
+        criteria = badge.criteria
+        tool = criteria.get("tool")
+        badge_type = criteria.get("type")
+        threshold = criteria.get("threshold")
+
+        if tool in TOOL_MODEL_MAP and badge_type == "count":
+            Model = TOOL_MODEL_MAP[tool]
+            count = Model.objects.filter(user=user).count()
+            if count >= threshold:
+                user_badge, created = UserBadge.objects.get_or_create(
+                    user=user,
+                    badge=badge
+                )
+                if created:
+                    awarded.append(user_badge)
+    return awarded
+         

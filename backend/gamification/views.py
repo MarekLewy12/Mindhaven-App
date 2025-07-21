@@ -1,9 +1,9 @@
 from rest_framework import viewsets, permissions
-from .models import ExperienceLevel, UserExperience
-from .serializers import ExperienceLevelSerializer, UserExperienceSerializer, AddExperienceSerializer
+from .models import AchievementBadge, ExperienceLevel, UserBadge, UserExperience
+from .serializers import ExperienceLevelSerializer, UserExperienceSerializer, AddExperienceSerializer, AchievementBadgeSerializer, UserBadgeSerializer
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from .services import add_experience
+from .services import add_experience, check_and_award_badges
 
 class ExperienceLevelViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = ExperienceLevel.objects.all().order_by('level_number')
@@ -19,6 +19,8 @@ class UserExperienceViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
+        # Sprawdź i przyznaj odznaki po utworzeniu doświadczenia użytkownika
+        check_and_award_badges(self.request.user)
 
 class AddExperienceView(APIView):
     permission_classes = [permissions.IsAuthenticated]
@@ -31,3 +33,15 @@ class AddExperienceView(APIView):
         if user_experience:
             return Response(UserExperienceSerializer(user_experience).data, status=200)
         return Response({"detail": "Invalid experience points."}, status=400)
+
+class AchievementBadgeViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = AchievementBadge.objects.all().order_by('id')
+    serializer_class = AchievementBadgeSerializer
+    permission_classes = [permissions.AllowAny]
+
+class UserBadgeViewSet(viewsets.ReadOnlyModelViewSet):
+    serializer_class = UserBadgeSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return UserBadge.objects.filter(user=self.request.user).select_related('badge').order_by('-earned_at')

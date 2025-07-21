@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import ExperienceLevel, UserExperience
+from .models import ExperienceLevel, UserExperience, AchievementBadge, UserBadge
 
 class ExperienceLevelSerializer(serializers.ModelSerializer):
     class Meta:
@@ -14,3 +14,18 @@ class UserExperienceSerializer(serializers.ModelSerializer):
 
 class AddExperienceSerializer(serializers.Serializer):
     xp = serializers.IntegerField(min_value=1)
+
+class AchievementBadgeSerializer(serializers.ModelSerializer):
+    rarity_display = serializers.CharField(source='get_rarity_display', read_only=True)
+
+    class Meta:
+        model = AchievementBadge
+        fields = ['id', 'name', 'description', 'rarity', 'rarity_display', 'icon_url', 'criteria', 'created_at']
+
+class UserBadgeSerializer(serializers.ModelSerializer):
+    badge = AchievementBadgeSerializer(read_only=True)
+
+    class Meta:
+        model = UserBadge
+        fields = ['id', 'user', 'badge', 'earned_at', 'progress_data']
+        read_only_fields = ('user', 'earned_at')

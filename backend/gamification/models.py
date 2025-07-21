@@ -1,6 +1,7 @@
 from django.db import models
 from users.models import CustomUser
 
+# --- XP ---
 class ExperienceLevel(models.Model):
     level_number = models.IntegerField(unique=True)
     required_xp = models.IntegerField()
@@ -23,3 +24,34 @@ class UserExperience(models.Model):
 
     def __str__(self):
         return f'{self.user.email} | XP: {self.total_xp} | Poziom: {self.current_level.level_number}'
+
+# --- ODZNAKI ---
+class BadgeRarity(models.TextChoices):
+    COMMON = 'COMMON', 'Pospolita'
+    UNCOMMON = 'UNCOMMON', 'Niepospolita'
+    RARE = 'RARE', 'Rzadka'
+    EPIC = 'EPIC', 'Epicka'
+    LEGENDARY = 'LEGENDARY', 'Legendarna'
+
+class AchievementBadge(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    description = models.TextField()
+    rarity = models.CharField(max_length=10, choices=BadgeRarity.choices, default=BadgeRarity.COMMON)
+    icon_url = models.URLField(max_length=500, blank=True, null=True)
+    criteria = models.JSONField(help_text="Warunki zdobycia (opis, liczby, typ narzędzia itp.)")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.name} ({self.get_rarity_display()})"
+
+class UserBadge(models.Model):
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='badges')
+    badge = models.ForeignKey(AchievementBadge, on_delete=models.CASCADE, related_name='user_badges')
+    earned_at = models.DateTimeField(auto_now_add=True)
+    progress_data = models.JSONField(blank=True, null=True, help_text="Progres do zdobycia odznaki")
+
+    class Meta:
+        unique_together = ('user', 'badge')
+
+    def __str__(self):
+        return f"{self.user.email} - {self.badge.name}"
