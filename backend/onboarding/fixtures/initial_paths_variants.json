@@ -1,0 +1,63 @@
+[
+  {
+    "model": "onboarding.path",
+    "pk": 1,
+    "fields": {
+      "code_name": "OAZA_SPOKOJU",
+      "display_name": "Oaza Spokoju",
+      "description": "Ścieżka redukcji stresu, mindfulness i wewnętrznego balansu."
+    }
+  },
+  {
+    "model": "onboarding.path",
+    "pk": 2,
+    "fields": {
+      "code_name": "PEWNY_KROK",
+      "display_name": "Pewny Krok",
+      "description": "Budowanie pewności siebie poprzez sukcesy i pozytywny dialog wewnętrzny."
+    }
+  },
+  {
+    "model": "onboarding.path",
+    "pk": 3,
+    "fields": {
+      "code_name": "SZTUKA_OPTYMIZMU",
+      "display_name": "Sztuka Optymizmu",
+      "description": "Kultywowanie optymizmu i nadziei, skupienie na dobrych chwilach."
+    }
+  },
+
+  {
+    "model": "onboarding.gamificationvariant",
+    "pk": 1,
+    "fields": {
+      "variant_type": "POINTS_AND_LEVELS",
+      "display_name": "Punkty & poziomy",
+      "description": "Zbieraj XP i awansuj.",
+      "config": { "levels": [100, 300, 600] },
+      "is_active": true
+    }
+  },
+  {
+    "model": "onboarding.gamificationvariant",
+    "pk": 2,
+    "fields": {
+      "variant_type": "BADGES_AND_ACHIEVEMENTS",
+      "display_name": "Odznaki & osiągnięcia",
+      "description": "Odblokowuj odznaki za kamienie milowe.",
+      "config": { "badges": ["starter", "streak5", "guru"] },
+      "is_active": true
+    }
+  },
+  {
+    "model": "onboarding.gamificationvariant",
+    "pk": 3,
+    "fields": {
+      "variant_type": "NARRATIVE_JOURNEY",
+      "display_name": "Narracyjna podróż",
+      "description": "Przechodź rozdziały fabuły wraz z postępem.",
+      "config": { "chapters": 10 },
+      "is_active": true
+    }
+  }
+]
