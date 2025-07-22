@@ -7,3 +7,6 @@ djangorestframework-simplejwt>=5.2.2
 celery==5.4.0
 redis==5.0.4
 django-celery-beat==2.6.0
+python-dotenv
+openai
+anthropic

@@ -4,6 +4,11 @@ from tools.models import ConfidenceBuilder, StressJournal, InnerCriticReframer, 
 from .models import UserExperience, ExperienceLevel, AchievementBadge, UserBadge, UserStoryProgress, StoryChapter
 from onboarding.models import GamificationUserAssignment, VariantType
 
+from abc import ABC, abstractmethod
+from openai import OpenAI
+from anthropic import Anthropic
+import os
+
 ACTION_REWARDS = {
     'ADD_STRESS_JOURNAL': {
         'base_xp': 10,
@@ -166,3 +171,136 @@ def check_and_update_narrative_progress(user):
             progress.current_chapter = next_chapter
             progress.progress_in_chapter = {}
             progress.save()
+
+# --- SERWISY AI ---
+
+class AIModelService(ABC):
+    """
+    Abstrakcyjna klasa bazowa dla usług AI
+    """
+    def __init__(self, api_key=None):
+        self.api_key = api_key or self._get_default_api_key()
+        if not self.api_key:
+            raise ValueError(f"Brak klucza API dla serwisu {self.__class__.__name__}")
+        self.client = self._initialize_client()
+    
+    @abstractmethod
+    def _get_default_api_key(self):
+        """
+        Metoda abstrakcyjna do pobrania domyślnego klucza API
+        """
+        pass
+
+    @abstractmethod
+    def _initialize_client(self):
+        """
+        Metoda abstrakcyjna do inicjalizacji klienta API
+        """
+        pass
+
+    @abstractmethod
+    def generate_response(self, system_prompt, user_prompt):
+        """
+        Główna metoda do generowania odpowiedzi na podstawie podanych promptów
+        """
+        pass
+
+
+class OpenAIService(AIModelService):
+    """
+    Serwis do komunikacji z OpenAI API
+    """
+    def _get_default_api_key(self):
+        return os.getenv('OPENAI_API_KEY', None)
+    
+    def _initialize_client(self):
+        return OpenAI(api_key=self.api_key)
+    
+    def generate_response(self, system_prompt, user_prompt):
+        try:
+            response = self.client.chat.completions.create(
+                model="gpt-4o",
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt}
+                ],
+                max_tokens=500,
+                temperature=0.7
+            )
+            return response.choices[0].message.content.strip()
+        except Exception as e:
+            print(f"Błąd API OpenAI: {e}")
+            return "Wystąpił problem z połączeniem z asystentem AI (OpenAI)."
+
+class DeepseekService(AIModelService):
+    """
+    Serwis do komunikacji z Deepseek API
+    """
+    def _get_default_api_key(self):
+        return os.getenv('DEEPESEEK_API_KEY', None)
+    
+    def _initialize_client(self):
+        return OpenAI(api_key=self.api_key, base_url="https://api.deepseek.com/v1")
+
+    
+    def generate_response(self, system_prompt, user_prompt):
+        try:
+            response = self.client.chat.completions.create(
+                model="deepseek-chat",
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt}
+                ],
+                max_tokens=500,
+                temperature=0.7
+            )
+            return response.choices[0].message.content.strip()
+        except Exception as e:
+            print(f"Błąd API Deepseek: {e}")
+            return "Wystąpił problem z połączeniem z asystentem AI (Deepseek)."
+        
+
+class ClaudeService(AIModelService):
+    """Konkretna implementacja serwisu dla modeli Anthropic (Claude)."""
+    def _get_default_api_key(self):
+        return os.getenv('ANTHROPIC_API_KEY')
+
+    def _initialize_client(self):
+        return Anthropic(api_key=self.api_key)
+
+    def generate_response(self, system_prompt, user_prompt):
+        try:
+            message = self.client.messages.create(
+                model="claude-3-sonnet-20240229",
+                max_tokens=500,
+                temperature=0.7,
+                system=system_prompt,
+                messages=[
+                    {"role": "user", "content": user_prompt}
+                ]
+            )
+            return message.content[0].text
+        except Exception as e:
+            print(f"Błąd API Anthropic: {e}")
+            return "Wystąpił problem z połączeniem z asystentem AI (Claude)."
+        
+
+class AIServiceFactory:
+    """
+    Fabryka do tworzenia instancji serwisów AI na podstawie preferencji użytkownika.
+    """
+    _services = {
+        "gpt": OpenAIService,
+        "deepseek": DeepseekService,
+        "claude": ClaudeService,
+    }
+
+    @staticmethod
+    def create_service(model_name):
+        """
+        Tworzy instancję serwisu AI na podstawie nazwy modelu.
+        """
+        service_class = AIServiceFactory._services.get(model_name)
+        if not service_class:
+            raise ValueError(f"Nieobsługiwany model AI: {model_name}")
+        return service_class()
