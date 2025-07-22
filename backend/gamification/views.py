@@ -1,8 +1,9 @@
 from rest_framework import viewsets, permissions
-from .models import AchievementBadge, ExperienceLevel, UserBadge, UserExperience
-from .serializers import ExperienceLevelSerializer, UserExperienceSerializer, AddExperienceSerializer, AchievementBadgeSerializer, UserBadgeSerializer
+from .models import AchievementBadge, ExperienceLevel, UserBadge, UserExperience, UserStoryProgress, StoryChapter
+from .serializers import ExperienceLevelSerializer, UserExperienceSerializer, AddExperienceSerializer, AchievementBadgeSerializer, UserBadgeSerializer, UserStoryProgressSerializer
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from rest_framework.generics import RetrieveAPIView
 from .services import add_experience, check_and_award_badges
 
 class ExperienceLevelViewSet(viewsets.ReadOnlyModelViewSet):
@@ -45,3 +46,19 @@ class UserBadgeViewSet(viewsets.ReadOnlyModelViewSet):
 
     def get_queryset(self):
         return UserBadge.objects.filter(user=self.request.user).select_related('badge').order_by('-earned_at')
+
+class NarrativeStatusView(RetrieveAPIView):
+    serializer_class = UserStoryProgressSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_object(self):
+        first_chapter = StoryChapter.objects.order_by('chapter_number').first()
+
+        obj, created = UserStoryProgress.objects.get_or_create(
+            user=self.request.user,
+            defaults={
+                'current_chapter': first_chapter,
+            }
+        )
+
+        return obj

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import ExperienceLevel, UserExperience, AchievementBadge, UserBadge
+from .models import ExperienceLevel, UserExperience, AchievementBadge, UserBadge, UserStoryProgress, StoryChapter
 
 class ExperienceLevelSerializer(serializers.ModelSerializer):
     class Meta:
@@ -29,3 +29,15 @@ class UserBadgeSerializer(serializers.ModelSerializer):
         model = UserBadge
         fields = ['id', 'user', 'badge', 'earned_at', 'progress_data']
         read_only_fields = ('user', 'earned_at')
+
+class StoryChapterSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = StoryChapter
+        fields = ['chapter_number', 'title', 'description']
+
+class UserStoryProgressSerializer(serializers.ModelSerializer):
+    chapter = StoryChapterSerializer(read_only=True)
+
+    class Meta:
+        model = UserStoryProgress
+        fields = ['current_chapter', 'progress_in_chapter', 'updated_at']

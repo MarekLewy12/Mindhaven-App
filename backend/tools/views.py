@@ -1,7 +1,16 @@
 from rest_framework import viewsets, permissions
-from .models import StressJournal, RelaxationTechnique, RelaxationExerciseHistory, ConfidenceBuilder, InnerCriticReframer, PositivePerspective
-from .serializers import StressJournalSerializer, RelaxationTechniqueSerializer, RelaxationExerciseHistorySerializer, ConfidenceBuilderSerializer, InnerCriticReframerSerializer, PositivePerspectiveSerializer
-from gamification.services import check_and_award_badges
+
+from .models import (ConfidenceBuilder, InnerCriticReframer,
+                     PositivePerspective, RelaxationExerciseHistory,
+                     RelaxationTechnique, StressJournal)
+from .serializers import (ConfidenceBuilderSerializer,
+                          InnerCriticReframerSerializer,
+                          PositivePerspectiveSerializer,
+                          RelaxationExerciseHistorySerializer,
+                          RelaxationTechniqueSerializer,
+                          StressJournalSerializer)
+
+from gamification.services import check_and_award_badges, check_and_update_narrative_progress
 
 class StressJournalViewSet(viewsets.ModelViewSet):
     serializer_class = StressJournalSerializer
@@ -14,6 +23,8 @@ class StressJournalViewSet(viewsets.ModelViewSet):
         serializer.save(user=self.request.user)
         # Sprawdź i przyznaj odznaki po utworzeniu nowego wpisu w dzienniku stresu
         check_and_award_badges(self.request.user)
+        # Sprawdź i zaktualizuj postęp narracji
+        check_and_update_narrative_progress(self.request.user)
 
 class RelaxationTechniqueViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = RelaxationTechniqueSerializer
@@ -33,6 +44,8 @@ class RelaxationExerciseHistoryViewSet(viewsets.ModelViewSet):
         serializer.save(user=self.request.user)
         # Sprawdź i przyznaj odznaki po ukończeniu ćwiczenia relaksacyjnego
         check_and_award_badges(self.request.user)
+        # Sprawdź i zaktualizuj postęp narracji
+        check_and_update_narrative_progress(self.request.user)
 
 class ConfidenceBuilderViewSet(viewsets.ModelViewSet):
     serializer_class = ConfidenceBuilderSerializer
@@ -45,6 +58,8 @@ class ConfidenceBuilderViewSet(viewsets.ModelViewSet):
         serializer.save(user=self.request.user)
         # Sprawdź i przyznaj odznaki po utworzeniu nowego ćwiczenia budowania pewności siebie
         check_and_award_badges(self.request.user)
+        # Sprawdź i zaktualizuj postęp narracji
+        check_and_update_narrative_progress(self.request.user)
 
 class InnerCriticReframerViewSet(viewsets.ModelViewSet):
     serializer_class = InnerCriticReframerSerializer
@@ -57,6 +72,8 @@ class InnerCriticReframerViewSet(viewsets.ModelViewSet):
         serializer.save(user=self.request.user)
         # Sprawdź i przyznaj odznaki po utworzeniu nowego przeprogramowania wewnętrznego krytyka
         check_and_award_badges(self.request.user)
+        # Sprawdź i zaktualizuj postęp narracji
+        check_and_update_narrative_progress(self.request.user)
 
 class PositivePerspectiveViewSet(viewsets.ModelViewSet):
     serializer_class = PositivePerspectiveSerializer
@@ -69,3 +86,5 @@ class PositivePerspectiveViewSet(viewsets.ModelViewSet):
         serializer.save(user=self.request.user)
         # Sprawdź i przyznaj odznaki po utworzeniu nowej pozytywnej perspektywy
         check_and_award_badges(self.request.user)
+        # Sprawdź i zaktualizuj postęp narracji
+        check_and_update_narrative_progress(self.request.user)

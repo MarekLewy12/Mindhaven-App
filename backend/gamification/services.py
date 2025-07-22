@@ -1,7 +1,8 @@
 from django.utils import timezone
 
 from tools.models import ConfidenceBuilder, StressJournal, InnerCriticReframer, PositivePerspective, RelaxationExerciseHistory
-from .models import UserExperience, ExperienceLevel, AchievementBadge, UserBadge
+from .models import UserExperience, ExperienceLevel, AchievementBadge, UserBadge, UserStoryProgress, StoryChapter
+from onboarding.models import GamificationUserAssignment, VariantType
 
 def add_experience(user, xp):
     """
@@ -87,4 +88,46 @@ def check_and_award_badges(user):
                 if created:
                     awarded.append(user_badge)
     return awarded
-         
+
+def check_and_update_narrative_progress(user):
+    """
+    Sprawdza postęp użytkownika w narracji i aktualizuje jego status jeśli spełnia warunki
+    """
+    # sprawdzenie czy użytkownik jest w wariance grywalizacji wykorzystującej narrację
+    try:
+        assignment = user.gamification_assignment
+        if assignment.variant.variant_type != VariantType.NARRATIVE_JOURNEY:
+            return
+    except GamificationUserAssignment.DoesNotExist:
+        return
+    
+    # pobranie pierwszego rozdziału
+    first_chapter = StoryChapter.objects.order_by('chapter_number').first()
+    if not first_chapter:
+        return 
+
+    progress, created = UserStoryProgress.objects.get_or_create(
+        user=user,
+        defaults={'current_chapter': first_chapter}
+    )
+
+    # znalezienie następnego rozdziału do odblokowania
+    next_chapter_number = progress.current_chapter.chapter_number + 1
+    next_chapter = StoryChapter.objects.filter(chapter_number=next_chapter_number).first()
+
+    if not next_chapter:
+        return
+
+    criteria = next_chapter.unlock_criteria
+    tool_name = criteria.get("tool")
+    required_count = criteria.get("count")
+
+    if tool_name in TOOL_MODEL_MAP and required_count is not None:
+        Model = TOOL_MODEL_MAP[tool_name]
+        current_count = Model.objects.filter(user=user).count()
+
+        if current_count >= required_count:
+            # Użytkownik spełnia warunki do odblokowania następnego rozdziału
+            progress.current_chapter = next_chapter
+            progress.progress_in_chapter = {}
+            progress.save()
