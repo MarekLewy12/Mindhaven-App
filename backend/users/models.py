@@ -43,6 +43,16 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     def __str__(self):
         return self.email
     
+
+class AIModelChoices(models.TextChoices):
+    """
+    Definiuje dostępne modele AI jako wybór
+    """
+    GPT_4o = "gpt-4o", "OpenAI GPT-4o (Zbalansowany)"
+    DEEPSEEK = "deepseek", "Deepseek (Szybki i Ekonomiczny)"
+    CLAUDE_3_SONNET = "claude-3-sonnet", "Claude 3 Sonnet (Empatyczny)"
+
+    
 # ---- PROFIL UŻYTKOWNIKA ----
 class PathChoices(models.TextChoices):
     OAZA_SPOKOJU = 'OAZA_SPOKOJU', 'Oaza Spokoju'
@@ -66,6 +76,13 @@ class UserProfile(models.Model):
     )
     study_consent = models.BooleanField(default=False)
     avatar_url = models.URLField(max_length=200, null=True, blank=True)
+
+    ai_model_preference = models.CharField(
+        max_length=20,
+        choices=AIModelChoices.choices,
+        default=AIModelChoices.GPT_4o,
+        help_text="Preferowany model AI do interakcji w aplikacji"
+    )
 
     def __str__(self):
         return f'Profil {self.user.email} - {self.display_name}'
