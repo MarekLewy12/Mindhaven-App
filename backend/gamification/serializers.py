@@ -36,7 +36,7 @@ class StoryChapterSerializer(serializers.ModelSerializer):
         fields = ['chapter_number', 'title', 'description']
 
 class UserStoryProgressSerializer(serializers.ModelSerializer):
-    chapter = StoryChapterSerializer(read_only=True)
+    current_chapter = StoryChapterSerializer(read_only=True)
 
     class Meta:
         model = UserStoryProgress
