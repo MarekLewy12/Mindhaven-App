@@ -57,6 +57,9 @@ class ConfidenceBuilderViewSet(viewsets.ModelViewSet):
     def perform_create(self, serializer):
         instance = serializer.save(user=self.request.user)
 
+        if instance.ai_enabled:
+            generate_ai_response_task.delay('ConfidenceBuilder', instance.id)
+
         process_activity(
             user=self.request.user,
             action_type='ADD_CONFIDENCE_BUILDER',
@@ -87,5 +90,8 @@ class PositivePerspectiveViewSet(viewsets.ModelViewSet):
     
     def perform_create(self, serializer):
         instance = serializer.save(user=self.request.user)
+
+        if instance.ai_enabled:
+            generate_ai_response_task.delay('PositivePerspective', instance.id)
 
         process_activity(user=self.request.user, action_type='ADD_POSITIVE_PERSPECTIVE', instance=instance)

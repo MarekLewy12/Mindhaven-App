@@ -785,3 +785,98 @@ class PositivePerspectiveAPITests(APITestCase):
         response = self.client.post(self.list_create_url, data, format='json')
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn('optimism_level', response.data)
+
+
+from unittest.mock import patch
+
+class AITaskInvocationTests(APITestCase):
+    """Test sprawdzający, czy zadania Celery dla AI są wywoływane poprawnie."""
+
+    def setUp(self):
+        self.user = CustomUser.objects.create_user(
+            email='test@example.com',
+            username='testuser',
+            password='password123'
+        )
+        self.confidence_builder_url = reverse('confidencebuilder-list')
+        self.positive_perspective_url = reverse('positiveperspective-list')
+
+    @patch('tools.views.generate_ai_response_task.delay')
+    def test_confidence_builder_with_ai_enabled_calls_celery_task(self, mock_task):
+        """Sprawdza, czy tworzenie ConfidenceBuilder z ai_enabled=True wywołuje zadanie Celery."""
+        self.client.force_authenticate(user=self.user)
+        
+        data = {
+            'success_title': 'Mój sukces',
+            'success_description': 'Opis sukcesu',
+            'strengths_identified': 'Moje mocne strony',
+            'confidence_boost': 8,
+            'ai_enabled': True
+        }
+        
+        response = self.client.post(self.confidence_builder_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdź czy zadanie Celery zostało wywołane
+        mock_task.assert_called_once()
+        args = mock_task.call_args[0]
+        self.assertEqual(args[0], 'ConfidenceBuilder')
+        self.assertIsInstance(args[1], int)  # ID nowo utworzonego obiektu
+
+    @patch('tools.views.generate_ai_response_task.delay')
+    def test_confidence_builder_with_ai_disabled_does_not_call_celery_task(self, mock_task):
+        """Sprawdza, czy tworzenie ConfidenceBuilder z ai_enabled=False nie wywołuje zadania Celery."""
+        self.client.force_authenticate(user=self.user)
+        
+        data = {
+            'success_title': 'Mój sukces',
+            'success_description': 'Opis sukcesu',
+            'strengths_identified': 'Moje mocne strony',
+            'confidence_boost': 8,
+            'ai_enabled': False
+        }
+        
+        response = self.client.post(self.confidence_builder_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdź czy zadanie Celery NIE zostało wywołane
+        mock_task.assert_not_called()
+
+    @patch('tools.views.generate_ai_response_task.delay')
+    def test_positive_perspective_with_ai_enabled_calls_celery_task(self, mock_task):
+        """Sprawdza, czy tworzenie PositivePerspective z ai_enabled=True wywołuje zadanie Celery."""
+        self.client.force_authenticate(user=self.user)
+        
+        data = {
+            'challenge_description': 'Trudna sytuacja',
+            'reframed_perspective': 'Pozytywna perspektywa',
+            'optimism_level': 7,
+            'ai_enabled': True
+        }
+        
+        response = self.client.post(self.positive_perspective_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdź czy zadanie Celery zostało wywołane
+        mock_task.assert_called_once()
+        args = mock_task.call_args[0]
+        self.assertEqual(args[0], 'PositivePerspective')
+        self.assertIsInstance(args[1], int)  # ID nowo utworzonego obiektu
+
+    @patch('tools.views.generate_ai_response_task.delay')
+    def test_positive_perspective_with_ai_disabled_does_not_call_celery_task(self, mock_task):
+        """Sprawdza, czy tworzenie PositivePerspective z ai_enabled=False nie wywołuje zadania Celery."""
+        self.client.force_authenticate(user=self.user)
+        
+        data = {
+            'challenge_description': 'Trudna sytuacja',
+            'reframed_perspective': 'Pozytywna perspektywa',
+            'optimism_level': 7,
+            'ai_enabled': False
+        }
+        
+        response = self.client.post(self.positive_perspective_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdź czy zadanie Celery NIE zostało wywołane
+        mock_task.assert_not_called()

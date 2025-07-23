@@ -27,6 +27,11 @@ def get_prompts_for_instance(instance):
         user_prompt = f"Osiągnąłem sukces: '{instance.success_title}'. Opis: '{instance.success_description}'. Zidentyfikowane mocne strony: '{instance.strengths_identified}'. Pomóż mi zobaczyć, jak mogę to wykorzystać do budowania dalszej pewności siebie."
         return system_prompt, user_prompt
 
+    if model_name == 'PositivePerspective':
+        system_prompt = "Jesteś optymistycznym coachem, który pomaga znajdować pozytywne aspekty w trudnych sytuacjach. Twoja odpowiedź ma inspirować i pokazywać nowe perspektywy. Odpowiedz po polsku w ciepłym, motywującym tonie."
+        user_prompt = f"Trudna sytuacja: '{instance.challenge_description}'. Moje początkowe myśli: '{instance.initial_thoughts or 'brak'}'. Moja przepracowana perspektywa: '{instance.reframed_perspective}'. Pomóż mi zobaczyć jeszcze więcej pozytywów w tej sytuacji i zasugeruj powody do wdzięczności."
+        return system_prompt, user_prompt
+
     # TODO: Dodać prompty dla innych narzędzi
     
     return None, None
