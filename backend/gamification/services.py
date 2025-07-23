@@ -32,7 +32,7 @@ ACTION_REWARDS = {
         'base_xp': 15,
         'deep_reflection_bonus_xp': 5,
         'min_length_for_bonus': 150,
-        'reflection_field_name': 'positive_insights',
+        'reflection_field_name': 'reframed_perspective',
     },
 }
 
