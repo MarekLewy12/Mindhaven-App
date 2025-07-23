@@ -22,7 +22,18 @@ ACTION_REWARDS = {
         'min_length_for_bonus': 150,
         'reflection_field_name': 'success_description',
     },
-    # TODO: dodanie narzędzi 
+    'ADD_INNER_CRITIC_REFRAMER': {
+        'base_xp': 20,
+        'deep_reflection_bonus_xp': 10,
+        'min_length_for_bonus': 200,
+        'reflection_field_name': 'user_reframed_narrative',
+    },
+    'ADD_POSITIVE_PERSPECTIVE': {
+        'base_xp': 15,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'positive_insights',
+    },
 }
 
 def process_activity(user, action_type, **kwargs):
@@ -64,10 +75,13 @@ def add_experience(user, xp_to_add):
     first_level = ExperienceLevel.objects.order_by('level_number').first()
     if not first_level:
         return None
+    
+    next_level_init = ExperienceLevel.objects.filter(level_number=first_level.level_number + 1).first()
+    init_xp_to_next_level = next_level_init.required_xp if next_level_init else 0
 
     experience, created = UserExperience.objects.get_or_create(
         user=user,
-        defaults={'current_level': first_level, 'total_xp': 0}
+        defaults={'current_level': first_level, 'total_xp': 0, 'xp_to_next_level': init_xp_to_next_level}
     )
 
     # Dodajemy punkty

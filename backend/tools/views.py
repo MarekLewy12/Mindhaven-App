@@ -10,6 +10,7 @@ from .serializers import (ConfidenceBuilderSerializer,
                           RelaxationExerciseHistorySerializer,
                           RelaxationTechniqueSerializer,
                           StressJournalSerializer)
+from .tasks import generate_ai_response_task
 
 class StressJournalViewSet(viewsets.ModelViewSet):
     serializer_class = StressJournalSerializer
@@ -71,8 +72,11 @@ class InnerCriticReframerViewSet(viewsets.ModelViewSet):
     
     def perform_create(self, serializer):
         instance = serializer.save(user=self.request.user)
- 
-        process_activity(user=self.request.user, action_type=None, instance=instance)
+
+        if instance.ai_enabled:
+            generate_ai_response_task.delay('InnerCriticReframer', instance.id)
+
+        process_activity(user=self.request.user, action_type='ADD_INNER_CRITIC_REFRAMER', instance=instance)
 
 class PositivePerspectiveViewSet(viewsets.ModelViewSet):
     serializer_class = PositivePerspectiveSerializer
@@ -84,4 +88,4 @@ class PositivePerspectiveViewSet(viewsets.ModelViewSet):
     def perform_create(self, serializer):
         instance = serializer.save(user=self.request.user)
 
-        process_activity(user=self.request.user, action_type=None, instance=instance)
+        process_activity(user=self.request.user, action_type='ADD_POSITIVE_PERSPECTIVE', instance=instance)

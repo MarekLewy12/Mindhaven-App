@@ -1,7 +1,72 @@
-# TEST CELERY
 from celery import shared_task
+from django.apps import apps
+from gamification.services import AIServiceFactory
+import logging
 
-@shared_task
-def add(x, y):
-    print(f"Add task received: {x} + {y}")
-    return x + y
+logger = logging.getLogger(__name__)
+
+# Modele
+MODEL_MAP = {
+    'StressJournal': 'tools.StressJournal',
+    'ConfidenceBuilder': 'tools.ConfidenceBuilder',
+    'InnerCriticReframer': 'tools.InnerCriticReframer',
+    'PositivePerspective': 'tools.PositivePerspective',
+}
+
+def get_prompts_for_instance(instance):
+    """funkcja do generowania promptów na podstawie typu instancji."""
+    model_name = instance.__class__.__name__
+
+    if model_name == 'InnerCriticReframer':
+        system_prompt = "Jesteś empatycznym, wspierającym coachem. Twoim zadaniem jest pomóc użytkownikowi przeformułować jego krytyczną myśl na bardziej konstruktywną i życzliwą. Odpowiedz w języku polskim, w ciepłym, spokojnym tonie."
+        user_prompt = f"Moja krytyczna myśl to: '{instance.critic_statement}'. Kontekst sytuacji: '{instance.context or 'brak'}'. Zaproponuj alternatywną, wspierającą perspektywę."
+        return system_prompt, user_prompt
+    
+    if model_name == 'ConfidenceBuilder':
+        system_prompt = "Jesteś wspierającym mentorem, który pomaga dostrzegać i doceniać własne sukcesy. Twoja odpowiedź ma być motywująca i wzmacniająca. Odpowiedz po polsku."
+        user_prompt = f"Osiągnąłem sukces: '{instance.success_title}'. Opis: '{instance.success_description}'. Zidentyfikowane mocne strony: '{instance.strengths_identified}'. Pomóż mi zobaczyć, jak mogę to wykorzystać do budowania dalszej pewności siebie."
+        return system_prompt, user_prompt
+
+    # TODO: Dodać prompty dla innych narzędzi
+    
+    return None, None
+
+@shared_task(bind=True, max_retries=3, default_retry_delay=300)
+def generate_ai_response_task(self, model_name, instance_id):
+    """
+    Asynchroniczne zadanie do generowania odpowiedzi AI dla dowolnego modelu narzędzia.
+    """
+    try:
+        model_path = MODEL_MAP.get(model_name)
+        if not model_path:
+            logger.error(f"Nie znaleziono modelu o nazwie: {model_name}")
+            return
+
+        Model = apps.get_model(model_path)
+        instance = Model.objects.get(pk=instance_id)
+        
+        logger.info(f"Rozpoczynam generowanie odpowiedzi AI dla {model_name} o ID: {instance_id}")
+
+        model_preference = instance.user.profile.ai_model_preference
+        service_name = {"gpt-4o": "gpt", "deepseek": "deepseek", "claude-3-sonnet": "claude"}.get(model_preference, "gpt")
+        ai_service = AIServiceFactory.create_service(service_name)
+        
+        system_prompt, user_prompt = get_prompts_for_instance(instance)
+        if not system_prompt:
+            logger.warning(f"Brak zdefiniowanych promptów dla modelu {model_name}")
+            return
+            
+        ai_response_text = ai_service.generate_response(system_prompt, user_prompt)
+
+        if ai_response_text:
+            instance.ai_response = ai_response_text
+            if hasattr(instance, 'ai_reframed_narrative'):
+                 instance.ai_reframed_narrative = ai_response_text
+            instance.save(update_fields=['ai_response'] if not hasattr(instance, 'ai_reframed_narrative') else ['ai_response', 'ai_reframed_narrative'])
+            logger.info(f"Pomyślnie zapisano odpowiedź AI dla {model_name} o ID: {instance_id}")
+
+    except Model.DoesNotExist:
+        logger.error(f"Obiekt {model_name} o ID {instance_id} nie istnieje.")
+    except Exception as e:
+        logger.error(f"Błąd podczas generowania odpowiedzi AI dla {model_name} ID {instance_id}: {e}")
+        self.retry(exc=e)

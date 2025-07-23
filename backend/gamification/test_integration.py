@@ -2,7 +2,9 @@ from django.test import TestCase
 from django.contrib.auth import get_user_model
 from rest_framework.test import APIClient
 from rest_framework import status
-from .models import AchievementBadge, UserBadge, BadgeRarity, ExperienceLevel
+
+from onboarding.models import GamificationVariant, GamificationUserAssignment
+from .models import AchievementBadge, UserBadge, BadgeRarity, ExperienceLevel, UserExperience
 from tools.models import StressJournal, ConfidenceBuilder
 
 User = get_user_model()
@@ -27,6 +29,28 @@ class BadgeIntegrationTestCase(TestCase):
             required_xp=0,
             name="Nowicjusz",
             description="Pierwszy poziom"
+        )
+
+        # Drugi poziom doświadczenia
+        self.level2 = ExperienceLevel.objects.create(
+            level_number=2,
+            required_xp=100,
+            name="Uczeń",
+            description="Drugi poziom"
+        )
+
+        # Utworzenie wariantu gamifikacji
+        self.gamification_variant = GamificationVariant.objects.create(
+            variant_type="POINTS_AND_LEVELS",
+            display_name="Podstawowy",
+            description="Podstawowa wersja gamifikacji",
+            config={}
+        )
+
+        # Przypisanie wariantu do użytkownika
+        GamificationUserAssignment.objects.create(
+            user=self.user,
+            variant=self.gamification_variant
         )
         
         # Utworzenie odznaki testowej
@@ -143,3 +167,34 @@ class BadgeIntegrationTestCase(TestCase):
         self.assertIn("Początkujący Dziennikarz Stresu", badge_names)
         self.assertIn("Budowniczy Pewności", badge_names)
 
+    def test_xp_awarded_for_stress_journal_entry(self):
+        """Test: Punkty XP są przyznawane po utworzeniu wpisu w Dzienniku Stresu."""
+        # Za krótki opis użytkownik powinien dostać tylko punkty bazowe
+        data_short = {
+            "situation_description": "Krótki opis.",
+            "stress_level": "MEDIUM",
+            "coping_strategy": "Test",
+            "strategy_effectiveness": 5
+        }
+        response_short = self.client.post('/api/v1/tools/stressjournal/', data_short)
+        self.assertEqual(response_short.status_code, status.HTTP_201_CREATED)
+
+        experience = UserExperience.objects.get(user=self.user)
+        self.assertEqual(experience.total_xp, 10) # 10 punktów bazowych za wpis
+
+        # Długi opis powinien dać dodatkowe punkty
+        data_long = {
+            "situation_description": "To jest bardzo, bardzo długi i refleksyjny opis sytuacji stresowej. Musi on mieć ponad 150 znaków, aby system mógł poprawnie przyznać dodatkowe punkty za głęboką refleksję, co właśnie teraz testujemy.",
+            "stress_level": "HIGH",
+            "coping_strategy": "Test bonusu",
+            "strategy_effectiveness": 8
+        }
+        response_long = self.client.post('/api/v1/tools/stressjournal/', data_long)
+        self.assertEqual(response_long.status_code, status.HTTP_201_CREATED)
+
+        experience.refresh_from_db()
+        
+        # Oczekiwania: 10 (z pierwszej akcji) + 10 (baza za drugą) + 5 (bonus za drugą) = 25
+        self.assertEqual(experience.total_xp, 25)
+
+        print(f"\nTest przyznawania XP zakończony sukcesem! Końcowe XP: {experience.total_xp}")
