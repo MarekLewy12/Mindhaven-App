@@ -136,3 +136,32 @@ class PositivePerspective(models.Model):
 
     def __str__(self):
         return f'{self.user.email} | {self.reframed_perspective[:50]}... | {self.created_at}'
+    
+
+# ---- DZIENNIK DOBRYCH CHWIL ----
+class GoodMomentsJournal(models.Model):
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='good_moments_entries')
+    title = models.CharField(max_length=200)
+    content = models.TextField()
+    category = models.CharField(max_length=50, blank=True, null=True)
+    tags = models.JSONField(blank=True, null=True, help_text="Lista tagów jako tablica stringów")
+    image_url = models.URLField(max_length=500, blank=True, null=True)
+    inspiration_source = models.CharField(max_length=200, blank=True, null=True)
+    is_favorite = models.BooleanField(default=False)
+    
+    ai_enabled = models.BooleanField(default=False)
+    ai_response = models.TextField(blank=True, null=True)
+    ai_feedback = models.CharField(
+        max_length=11,
+        choices=AIFeedback.choices,
+        default=AIFeedback.NO_FEEDBACK
+    )
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.user.email} | {self.title[:50]}... | {self.created_at}'

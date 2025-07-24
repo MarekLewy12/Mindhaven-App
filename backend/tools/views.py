@@ -3,13 +3,14 @@ from rest_framework import permissions, viewsets
 from gamification.services import process_activity
 from .models import (ConfidenceBuilder, InnerCriticReframer,
                      PositivePerspective, RelaxationExerciseHistory,
-                     RelaxationTechnique, StressJournal)
+                     RelaxationTechnique, StressJournal, GoodMomentsJournal)
 from .serializers import (ConfidenceBuilderSerializer,
                           InnerCriticReframerSerializer,
                           PositivePerspectiveSerializer,
                           RelaxationExerciseHistorySerializer,
                           RelaxationTechniqueSerializer,
-                          StressJournalSerializer)
+                          StressJournalSerializer,
+                          GoodMomentsJournalSerializer)
 from .tasks import generate_ai_response_task
 
 class StressJournalViewSet(viewsets.ModelViewSet):
@@ -95,3 +96,18 @@ class PositivePerspectiveViewSet(viewsets.ModelViewSet):
             generate_ai_response_task.delay('PositivePerspective', instance.id)
 
         process_activity(user=self.request.user, action_type='ADD_POSITIVE_PERSPECTIVE', instance=instance)
+
+class GoodMomentsJournalViewSet(viewsets.ModelViewSet):
+    serializer_class = GoodMomentsJournalSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return GoodMomentsJournal.objects.filter(user=self.request.user).order_by('-created_at')
+    
+    def perform_create(self, serializer):
+        instance = serializer.save(user=self.request.user)
+
+        if instance.ai_enabled:
+            generate_ai_response_task.delay('GoodMomentsJournal', instance.id)
+
+        process_activity(user=self.request.user, action_type='ADD_GOOD_MOMENTS_JOURNAL', instance=instance)

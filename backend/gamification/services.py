@@ -34,6 +34,12 @@ ACTION_REWARDS = {
         'min_length_for_bonus': 150,
         'reflection_field_name': 'reframed_perspective',
     },
+    'ADD_GOOD_MOMENTS_JOURNAL': {
+        'base_xp': 15,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'content',
+    }
 }
 
 def process_activity(user, action_type, **kwargs):
@@ -42,15 +48,15 @@ def process_activity(user, action_type, **kwargs):
     """
     try:
         assignment = user.gamification_assignment
-        if assignment.variant.variant_type == VariantType.POINTS_AND_LEVELS:
+        variant_type = assignment.variant.variant_type
+
+        if variant_type == VariantType.POINTS_AND_LEVELS:
             config = ACTION_REWARDS.get(action_type)
             if config:
                 total_xp = config.get('base_xp', 0)
-
+                instance = kwargs.get('instance')
                 reflection_field = config.get('reflection_field_name')
                 min_length = config.get('min_length_for_bonus')
-                
-                instance = kwargs.get('instance')
 
                 if instance and reflection_field and min_length:
                     content = getattr(instance, reflection_field, "")
@@ -59,10 +65,16 @@ def process_activity(user, action_type, **kwargs):
                 
                 if total_xp > 0:
                     add_experience(user, total_xp)
+
+        elif variant_type == VariantType.BADGES_AND_ACHIEVEMENTS:
+            check_and_award_badges(user)
+
+        elif variant_type == VariantType.NARRATIVE_JOURNEY:
+            check_and_update_narrative_progress(user)
+
     except GamificationUserAssignment.DoesNotExist:
         pass
-    check_and_award_badges(user)
-    check_and_update_narrative_progress(user)
+
 
 def add_experience(user, xp_to_add):
     """
