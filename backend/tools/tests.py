@@ -3,7 +3,7 @@ from rest_framework.test import APITestCase
 from rest_framework import status
 from users.models import CustomUser
 from .models import StressJournal, StressLevel
-from tools.models import RelaxationTechnique, RelaxationExerciseHistory, ConfidenceBuilder, InnerCriticReframer, PositivePerspective
+from tools.models import RelaxationTechnique, RelaxationExerciseHistory, ConfidenceBuilder, InnerCriticReframer, PositivePerspective, GoodMomentsJournal
 
 class StressJournalAPITests(APITestCase):
 
@@ -880,3 +880,346 @@ class AITaskInvocationTests(APITestCase):
         
         # Sprawdź czy zadanie Celery NIE zostało wywołane
         mock_task.assert_not_called()
+
+
+class GoodMomentsJournalAPITests(APITestCase):
+    """
+    Testy dla API Good Moments Journal - Dziennik Dobrych Chwil
+    """
+
+    def setUp(self):
+        """
+        Przygotowanie środowiska przed każdym testem.
+        """
+        # Użytkownik A
+        self.user_a = CustomUser.objects.create_user(
+            email='user_a@example.com',
+            username='user_a',
+            password='password123'
+        )
+
+        # Użytkownik B
+        self.user_b = CustomUser.objects.create_user(
+            email='user_b@example.com',
+            username='user_b',
+            password='password456'
+        )
+
+        # Wpis w dzienniku stworzony przez Użytkownika A
+        self.entry_a = GoodMomentsJournal.objects.create(
+            user=self.user_a,
+            title="Piękny zachód słońca",
+            content="Dzisiaj widziałem niesamowity zachód słońca. Kolory nieba były tak wspaniałe, że poczułem wdzięczność za to, że mogę być świadkiem takiej piękna.",
+            category="natura",
+            tags=["wdzięczność", "piękno", "natura"],
+            is_favorite=True
+        )
+
+        # Wpis w dzienniku stworzony przez Użytkownika B
+        self.entry_b = GoodMomentsJournal.objects.create(
+            user=self.user_b,
+            title="Miły rozmowa z przyjacielem",
+            content="Spotkałem się z przyjacielem na kawie. Rozmawialiśmy o naszych planach i marzeniach.",
+            category="relacje",
+            tags=["przyjaźń", "rozmowa"],
+            is_favorite=False
+        )
+
+        # Adresy URL dla API
+        self.list_create_url = reverse('goodmomentsjournal-list')
+        self.detail_url_a = reverse('goodmomentsjournal-detail', kwargs={'pk': self.entry_a.pk})
+        self.detail_url_b = reverse('goodmomentsjournal-detail', kwargs={'pk': self.entry_b.pk})
+
+    def test_unauthenticated_user_cannot_access_journal(self):
+        """Sprawdza, czy niezalogowany użytkownik nie ma dostępu do dziennika."""
+        response = self.client.get(self.list_create_url)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_authenticated_user_can_create_entry(self):
+        """Sprawdza, czy zalogowany użytkownik może utworzyć wpis."""
+        self.client.force_authenticate(user=self.user_a)
+        data = {
+            'title': 'Nowy wspaniały moment',
+            'content': 'Dzisiaj otrzymałem miłą wiadomość od rodziny.',
+            'category': 'rodzina',
+            'tags': ['rodzina', 'radość', 'miłość'],
+            'is_favorite': True
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(GoodMomentsJournal.objects.count(), 3)
+        new_entry = GoodMomentsJournal.objects.get(pk=response.data['id'])
+        self.assertEqual(new_entry.user, self.user_a)
+        self.assertEqual(new_entry.title, 'Nowy wspaniały moment')
+        self.assertEqual(new_entry.category, 'rodzina')
+        self.assertEqual(new_entry.tags, ['rodzina', 'radość', 'miłość'])
+        self.assertTrue(new_entry.is_favorite)
+
+    def test_user_can_only_see_their_own_entries(self):
+        """Sprawdza, czy użytkownik widzi tylko swoje wpisy (IZOLACJA DANYCH)."""
+        # User A powinien widzieć tylko swój wpis
+        self.client.force_authenticate(user=self.user_a)
+        response_a = self.client.get(self.list_create_url)
+        self.assertEqual(response_a.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response_a.data['results']), 1)
+        self.assertEqual(response_a.data['results'][0]['title'], self.entry_a.title)
+        self.assertEqual(response_a.data['results'][0]['user'], self.user_a.id)
+
+        # User B powinien widzieć tylko swój wpis
+        self.client.force_authenticate(user=self.user_b)
+        response_b = self.client.get(self.list_create_url)
+        self.assertEqual(response_b.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response_b.data['results']), 1)
+        self.assertEqual(response_b.data['results'][0]['title'], self.entry_b.title)
+        self.assertEqual(response_b.data['results'][0]['user'], self.user_b.id)
+
+    def test_user_cannot_access_another_users_entry_by_id(self):
+        """Sprawdza, czy użytkownik nie może uzyskać dostępu do wpisu innego użytkownika przez ID (IZOLACJA DANYCH)."""
+        self.client.force_authenticate(user=self.user_b)
+        response = self.client.get(self.detail_url_a)
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_user_can_update_their_own_entry(self):
+        """Sprawdza, czy użytkownik może zaktualizować swój wpis."""
+        self.client.force_authenticate(user=self.user_a)
+        update_data = {
+            'title': 'Zaktualizowany tytuł',
+            'content': 'Zaktualizowana treść wpisu',
+            'category': 'refleksje',
+            'is_favorite': False
+        }
+        response = self.client.patch(self.detail_url_a, update_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.entry_a.refresh_from_db()
+        self.assertEqual(self.entry_a.title, 'Zaktualizowany tytuł')
+        self.assertEqual(self.entry_a.content, 'Zaktualizowana treść wpisu')
+        self.assertEqual(self.entry_a.category, 'refleksje')
+        self.assertFalse(self.entry_a.is_favorite)
+
+    def test_user_cannot_update_another_users_entry(self):
+        """Sprawdza, czy użytkownik nie może zaktualizować wpisu kogoś innego (IZOLACJA DANYCH)."""
+        self.client.force_authenticate(user=self.user_b)
+        update_data = {'title': 'Próba ataku'}
+        response = self.client.patch(self.detail_url_a, update_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        # Sprawdź, że wpis nie został zmieniony
+        self.entry_a.refresh_from_db()
+        self.assertEqual(self.entry_a.title, "Piękny zachód słońca")
+
+    def test_user_can_delete_their_own_entry(self):
+        """Sprawdza, czy użytkownik może usunąć swój wpis."""
+        self.client.force_authenticate(user=self.user_a)
+        response = self.client.delete(self.detail_url_a)
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertEqual(GoodMomentsJournal.objects.count(), 1)
+        self.assertFalse(GoodMomentsJournal.objects.filter(pk=self.entry_a.pk).exists())
+
+    def test_user_cannot_delete_another_users_entry(self):
+        """Sprawdza, czy użytkownik nie może usunąć wpisu kogoś innego (IZOLACJA DANYCH)."""
+        self.client.force_authenticate(user=self.user_b)
+        response = self.client.delete(self.detail_url_a)
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(GoodMomentsJournal.objects.count(), 2)
+        self.assertTrue(GoodMomentsJournal.objects.filter(pk=self.entry_a.pk).exists())
+
+    def test_entry_creation_validates_required_fields(self):
+        """Sprawdza walidację wymaganych pól podczas tworzenia wpisu."""
+        self.client.force_authenticate(user=self.user_a)
+        
+        # Test bez tytułu
+        data = {'content': 'Test content'}
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('title', response.data)
+
+        # Test bez contentu
+        data = {'title': 'Test title'}
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('content', response.data)
+
+    def test_entry_creation_with_optional_fields(self):
+        """Sprawdza, czy można utworzyć wpis z opcjonalnymi polami."""
+        self.client.force_authenticate(user=self.user_a)
+        data = {
+            'title': 'Test z wszystkimi polami',
+            'content': 'Treść wpisu',
+            'category': 'testowa',
+            'tags': ['tag1', 'tag2', 'tag3'],
+            'image_url': 'https://example.com/image.jpg',
+            'inspiration_source': 'Książka XYZ',
+            'is_favorite': True
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        entry = GoodMomentsJournal.objects.get(pk=response.data['id'])
+        self.assertEqual(entry.category, 'testowa')
+        self.assertEqual(entry.tags, ['tag1', 'tag2', 'tag3'])
+        self.assertEqual(entry.image_url, 'https://example.com/image.jpg')
+        self.assertEqual(entry.inspiration_source, 'Książka XYZ')
+        self.assertTrue(entry.is_favorite)
+
+    def test_entries_are_ordered_by_created_at_desc(self):
+        """Sprawdza, czy wpisy są sortowane od najnowszych."""
+        self.client.force_authenticate(user=self.user_a)
+        
+        # Utwórz kolejny wpis
+        data = {
+            'title': 'Najnowszy wpis',
+            'content': 'Najnowsza treść'
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Pobierz listę wpisów
+        response = self.client.get(self.list_create_url)
+        results = response.data['results']
+        
+        # Sprawdź kolejność (najnowszy powinien być pierwszy)
+        self.assertEqual(results[0]['title'], 'Najnowszy wpis')
+        self.assertEqual(results[1]['title'], 'Piękny zachód słońca')
+
+    @patch('tools.views.generate_ai_response_task.delay')
+    def test_entry_with_ai_enabled_calls_celery_task(self, mock_task):
+        """Sprawdza, czy tworzenie wpisu z ai_enabled=True wywołuje zadanie Celery."""
+        self.client.force_authenticate(user=self.user_a)
+        
+        data = {
+            'title': 'Test z AI',
+            'content': 'Testowa treść dla AI',
+            'ai_enabled': True
+        }
+        
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdź czy zadanie Celery zostało wywołane
+        mock_task.assert_called_once()
+        args = mock_task.call_args[0]
+        self.assertEqual(args[0], 'GoodMomentsJournal')
+        self.assertIsInstance(args[1], int)  # ID nowo utworzonego obiektu
+
+    @patch('tools.views.generate_ai_response_task.delay')
+    def test_entry_with_ai_disabled_does_not_call_celery_task(self, mock_task):
+        """Sprawdza, czy tworzenie wpisu z ai_enabled=False nie wywołuje zadania Celery."""
+        self.client.force_authenticate(user=self.user_a)
+        
+        data = {
+            'title': 'Test bez AI',
+            'content': 'Testowa treść bez AI',
+            'ai_enabled': False
+        }
+        
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdź czy zadanie Celery NIE zostało wywołane
+        mock_task.assert_not_called()
+
+    def test_user_cannot_set_readonly_fields(self):
+        """Sprawdza, czy użytkownik nie może ustawić pól tylko do odczytu."""
+        self.client.force_authenticate(user=self.user_a)
+        
+        # Próba ustawienia pól read_only podczas tworzenia
+        data = {
+            'title': 'Test readonly fields',
+            'content': 'Test content',
+            'user': self.user_b.id,  # read_only
+            'ai_response': 'Fake AI response',  # read_only
+            'created_at': '2023-01-01T00:00:00Z',  # read_only
+            'updated_at': '2023-01-01T00:00:00Z'   # read_only
+        }
+        
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        entry = GoodMomentsJournal.objects.get(pk=response.data['id'])
+        # Sprawdź, że user został automatycznie przypisany do zalogowanego użytkownika
+        self.assertEqual(entry.user, self.user_a)  # nie user_b!
+        # Sprawdź, że ai_response nie zostało ustawione
+        self.assertIsNone(entry.ai_response)
+
+    def test_ai_feedback_choices(self):
+        """Sprawdza, czy można ustawić różne wartości ai_feedback."""
+        self.client.force_authenticate(user=self.user_a)
+        
+        from tools.models import AIFeedback
+        
+        # Test z HELPFUL
+        update_data = {'ai_feedback': AIFeedback.HELPFUL}
+        response = self.client.patch(self.detail_url_a, update_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.entry_a.refresh_from_db()
+        self.assertEqual(self.entry_a.ai_feedback, AIFeedback.HELPFUL)
+        
+        # Test z NOT_HELPFUL
+        update_data = {'ai_feedback': AIFeedback.NOT_HELPFUL}
+        response = self.client.patch(self.detail_url_a, update_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.entry_a.refresh_from_db()
+        self.assertEqual(self.entry_a.ai_feedback, AIFeedback.NOT_HELPFUL)
+
+    def test_tags_field_accepts_json_array(self):
+        """Sprawdza, czy pole tags akceptuje tablicę JSON."""
+        self.client.force_authenticate(user=self.user_a)
+        
+        data = {
+            'title': 'Test z tagami',
+            'content': 'Treść z tagami',
+            'tags': ['tag1', 'tag2', 'tag3']
+        }
+        
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        entry = GoodMomentsJournal.objects.get(pk=response.data['id'])
+        self.assertEqual(entry.tags, ['tag1', 'tag2', 'tag3'])
+
+    def test_image_url_validation(self):
+        """Sprawdza walidację pola image_url."""
+        self.client.force_authenticate(user=self.user_a)
+        
+        # Poprawny URL
+        data = {
+            'title': 'Test z obrazkiem',
+            'content': 'Treść z obrazkiem',
+            'image_url': 'https://example.com/image.jpg'
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Niepoprawny URL
+        data = {
+            'title': 'Test z niepoprawnym URL',
+            'content': 'Treść z niepoprawnym URL',
+            'image_url': 'not-a-valid-url'
+        }
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('image_url', response.data)
+
+    def test_entry_str_representation(self):
+        """Sprawdza poprawność reprezentacji string modelu."""
+        expected_str = f'{self.entry_a.user.email} | {self.entry_a.title[:50]}... | {self.entry_a.created_at}'
+        self.assertEqual(str(self.entry_a), expected_str)
+
+    @patch('tools.views.process_activity')
+    def test_entry_creation_calls_gamification_activity(self, mock_process_activity):
+        """Sprawdza, czy tworzenie wpisu wywołuje system grywalizacji."""
+        self.client.force_authenticate(user=self.user_a)
+        
+        data = {
+            'title': 'Test grywalizacji',
+            'content': 'Treść dla grywalizacji'
+        }
+        
+        response = self.client.post(self.list_create_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdź czy funkcja grywalizacji została wywołana
+        mock_process_activity.assert_called_once()
+        call_args = mock_process_activity.call_args
+        self.assertEqual(call_args[1]['user'], self.user_a)
+        self.assertEqual(call_args[1]['action_type'], 'ADD_GOOD_MOMENTS_JOURNAL')
+        self.assertIn('instance', call_args[1])
