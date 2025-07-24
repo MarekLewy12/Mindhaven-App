@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from .models import CustomUser
-from gamification.services import process_activity
+from gamification.services import process_activity, ACTION_REWARDS
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
@@ -23,3 +24,22 @@ class RegisterSerializer(serializers.ModelSerializer):
         )
 
         return user
+    
+class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
+    def validate(self, attrs):
+        data = super().validate(attrs)
+
+        # Sprawdź czy to pierwsze logowanie
+        user = self.user
+        if not user.first_login_rewarded:
+            # Przyznaj XP za pierwsze logowanie
+            process_activity(user, 'FIRST_LOGIN')
+
+            # Oznacz, że nagroda została przyznana
+            user.first_login_rewarded = True
+            self.user.save(update_fields=['first_login_rewarded'])
+
+            # info dla frontendu
+            data['first_login_reward_xp'] = ACTION_REWARDS['FIRST_LOGIN']['base_xp']
+
+        return data
