@@ -25,6 +25,6 @@ class CustomUserAdmin(BaseUserAdmin):
 
 @admin.register(UserProfile)
 class UserProfileAdmin(admin.ModelAdmin):
-    list_display = ('user', 'display_name', 'birth_year', 'selected_path', 'study_consent')
-    search_fields = ('display_name',)
-    list_filter = ('selected_path', 'study_consent')
+    list_display = ('user', 'display_name', 'birth_year', 'study_consent', 'ai_model_preference')
+    search_fields = ('display_name', 'user__email')
+    list_filter = ('study_consent', 'ai_model_preference')

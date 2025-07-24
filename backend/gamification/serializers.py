@@ -20,7 +20,7 @@ class AchievementBadgeSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = AchievementBadge
-        fields = ['id', 'name', 'description', 'rarity', 'rarity_display', 'icon_url', 'criteria', 'created_at']
+        fields = ['id', 'code_name', 'display_name', 'description', 'rarity', 'rarity_display', 'icon_url', 'criteria', 'created_at']
 
 class UserBadgeSerializer(serializers.ModelSerializer):
     badge = AchievementBadgeSerializer(read_only=True)

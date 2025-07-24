@@ -11,6 +11,7 @@ MODEL_MAP = {
     'ConfidenceBuilder': 'tools.ConfidenceBuilder',
     'InnerCriticReframer': 'tools.InnerCriticReframer',
     'PositivePerspective': 'tools.PositivePerspective',
+    'GoodMomentsJournal': 'tools.GoodMomentsJournal',
 }
 
 def get_prompts_for_instance(instance):
@@ -30,6 +31,11 @@ def get_prompts_for_instance(instance):
     if model_name == 'PositivePerspective':
         system_prompt = "Jesteś optymistycznym coachem, który pomaga znajdować pozytywne aspekty w trudnych sytuacjach. Twoja odpowiedź ma inspirować i pokazywać nowe perspektywy. Odpowiedz po polsku w ciepłym, motywującym tonie."
         user_prompt = f"Trudna sytuacja: '{instance.challenge_description}'. Moje początkowe myśli: '{instance.initial_thoughts or 'brak'}'. Moja przepracowana perspektywa: '{instance.reframed_perspective}'. Pomóż mi zobaczyć jeszcze więcej pozytywów w tej sytuacji i zasugeruj powody do wdzięczności."
+        return system_prompt, user_prompt
+    
+    if model_name == 'GoodMomentsJournal':
+        system_prompt = "Jesteś empatycznym, wspierającym przyjacielem. Twoim zadaniem jest celebrowanie małych radości razem z użytkownikiem. Odpowiedz w języku polskim, w ciepłym, entuzjastycznym, ale nienachalnym tonie. Skup się na wzmocnieniu pozytywnych emocji."
+        user_prompt = f"Użytkownik podzielił się ze mną swoim dobrym momentem. Tytuł: '{instance.title}'. Treść: '{instance.content}'. Napisz krótki, ciepły i autentyczny komentarz, który sprawi, że użytkownik poczuje się zauważony i doceniony. Nie dawaj rad, po prostu ciesz się razem z nim."
         return system_prompt, user_prompt
 
     # TODO: Dodać prompty dla innych narzędzi
