@@ -9,7 +9,9 @@ from openai import OpenAI
 from anthropic import Anthropic
 import os
 
+# KONFIGURACJA NAGRÓD ZA AKTYWNOŚCI
 ACTION_REWARDS = {
+    # NAGRODY ZA WPISY I UŻYWANIE NARZĘDZI
     'ADD_STRESS_JOURNAL': {
         'base_xp': 10,
         'deep_reflection_bonus_xp': 5,
@@ -39,7 +41,14 @@ ACTION_REWARDS = {
         'deep_reflection_bonus_xp': 5,
         'min_length_for_bonus': 150,
         'reflection_field_name': 'content',
-    }
+    },
+    # NAGRODY ZA AKTYWNOŚCI SYSTEMOWE
+    'USER_REGISTRATION': {
+        'base_xp': 25,
+    },
+    'FIRST_LOGIN': {
+        'base_xp': 15,
+    },
 }
 
 def process_activity(user, action_type, **kwargs):

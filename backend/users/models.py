@@ -30,6 +30,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     is_active = models.BooleanField(default=True)
     is_verified = models.BooleanField(default=False)
     last_login = models.DateTimeField(null=True, blank=True)
+    first_login_rewarded = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -54,18 +55,26 @@ class AIModelChoices(models.TextChoices):
 
     
 # ---- PROFIL UŻYTKOWNIKA ----
+class PathChoices(models.TextChoices):
+    OAZA_SPOKOJU = 'OAZA_SPOKOJU', 'Oaza Spokoju'
+    PEWNY_KROK = 'PEWNY_KROK', 'Pewny Krok'
+    SZTUKA_OPTYMIZMU = 'SZTUKA_OPTYMIZMU', 'Sztuka Optymizmu'
+
 class UserProfile(models.Model):
     """
-    Profil użytkownika powiązany z użytkownikiem.
-    Przechowuje dodatkowe informacje o użytkowniku.
-    
-    Informacja o wybranej ścieżce jest przechowywana 
-    w modelu UserPathSelection (aplikacja onboarding).
+    Profil użytkownika powiazany z użytkownkiem.
+    Przechowuje dodatkowe informacje o użytkowniku
     """
 
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='profile')
     display_name = models.CharField(max_length=100)
     birth_year = models.PositiveIntegerField(null=True, blank=True)
+    selected_path = models.CharField(
+        max_length=32,
+        choices=PathChoices.choices,
+        null=True,
+        blank=True,
+    )
     study_consent = models.BooleanField(default=False)
     avatar_url = models.URLField(max_length=200, null=True, blank=True)
 

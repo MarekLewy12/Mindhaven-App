@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from .models import CustomUser
+from gamification.services import process_activity
 
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
@@ -14,4 +15,11 @@ class RegisterSerializer(serializers.ModelSerializer):
             username=validated_data['username'],
             password=validated_data['password']
         )
+
+        # Nagroda za rejestrację
+        process_activity(
+            user=user,
+            action_type='USER_REGISTRATION'
+        )
+
         return user
