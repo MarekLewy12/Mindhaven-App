@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'tools',
     'gamification',
     'onboarding',
+    'analytics',
 ]
 
 MIDDLEWARE = [
