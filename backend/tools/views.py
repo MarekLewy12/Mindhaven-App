@@ -12,6 +12,8 @@ from .serializers import (ConfidenceBuilderSerializer,
                           StressJournalSerializer,
                           GoodMomentsJournalSerializer)
 from .tasks import generate_ai_response_task
+from analytics.services import log_user_activity
+from analytics.models import ActivityType
 
 class StressJournalViewSet(viewsets.ModelViewSet):
     serializer_class = StressJournalSerializer
@@ -23,10 +25,17 @@ class StressJournalViewSet(viewsets.ModelViewSet):
     def perform_create(self, serializer):
         instance = serializer.save(user=self.request.user)
         
-        process_activity(
+        xp_awarded = process_activity(
             user=self.request.user,
             action_type='ADD_STRESS_JOURNAL',
             instance=instance
+        )
+
+        log_user_activity(
+            user=self.request.user,
+            activity_type=ActivityType.STRESS_JOURNAL_ENTRY,
+            activity_data={'journal_entry_id': instance.id},
+            xp_earned=xp_awarded
         )
 
 class RelaxationTechniqueViewSet(viewsets.ReadOnlyModelViewSet):

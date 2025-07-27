@@ -76,3 +76,48 @@ class UserActivity(models.Model):
 
     def __str__(self):
         return f"{self.user.email} - {self.get_activity_type_display()} @ {self.created_at.strftime('%Y-%m-%d %H:%M')}"
+    
+
+class ResearchMetrics(models.Model):
+    """
+    Zagregowane, okresowe metryki aktywności i skuteczności dla każdego użytkownika.
+    Obliczane na podstawie UserActivity.
+    """
+    # kontekst podsumowania, -> użytkownik, ścieżka, wariant grywalizacji
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='research_metrics'
+    )
+    path = models.ForeignKey(Path, on_delete=models.CASCADE)
+    variant = models.ForeignKey(GamificationVariant, on_delete=models.CASCADE)
+
+    # Ramy czasowe, których dotyczy podsumowanie
+    period_start = models.DateField()
+    period_end = models.DateField()
+
+    # Metryki Zaangażowania i Aktywności
+    days_active = models.PositiveIntegerField(default=0) # Liczba dni aktywnych w okresie
+    total_sessions = models.PositiveIntegerField(default=0) # Liczba sesji aktywności
+    total_entries = models.PositiveIntegerField(default=0) # Liczba wpisów w dziennikach
+    completion_rate = models.FloatField(default=0.0) # Procent ukończenia zadań lub aktywności
+    
+    # Metryki Skuteczności
+    avg_stress_reduction = models.FloatField(null=True, blank=True) # Średni spadek stresu
+    avg_confidence_boost = models.FloatField(null=True, blank=True) # Średni wzrost pewności siebie
+    avg_optimism_increase = models.FloatField(null=True, blank=True) # Średni wzrost optymizmu
+
+    # Metryki Użycia
+    feature_usage = models.JSONField(default=dict) # Słownik z użyciem funkcji, np. {'stress_journal': 10, 'relaxation_techniques': 5}
+
+    # Metadane
+    calculated_at = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        ordering = ['-period_end', 'user']
+        verbose_name = "Research Metric"
+        verbose_name_plural = "Research Metrics"
+        unique_together = ('user', 'path', 'variant', 'period_end') # Unikalność metryk dla użytkownika, ścieżki i wariantu w danym okresie
+
+    def __str__(self):
+        return f"Metrics for {self.user.email} ending {self.period_end}"

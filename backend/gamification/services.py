@@ -55,6 +55,7 @@ def process_activity(user, action_type, **kwargs):
     """
     Główna funkcja przetwarzająca aktywność użytkownika i przyznająca nagrody.
     """
+    total_xp_earned = 0
     try:
         assignment = user.gamification_assignment
         variant_type = assignment.variant.variant_type
@@ -74,6 +75,7 @@ def process_activity(user, action_type, **kwargs):
                 
                 if total_xp > 0:
                     add_experience(user, total_xp)
+                    total_xp_earned = total_xp
 
         elif variant_type == VariantType.BADGES_AND_ACHIEVEMENTS:
             check_and_award_badges(user)
@@ -83,6 +85,8 @@ def process_activity(user, action_type, **kwargs):
 
     except GamificationUserAssignment.DoesNotExist:
         pass
+
+    return total_xp_earned
 
 
 def add_experience(user, xp_to_add):
