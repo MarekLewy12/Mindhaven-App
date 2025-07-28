@@ -97,10 +97,11 @@ class ResearchMetrics(models.Model):
     period_end = models.DateField()
 
     # Metryki Zaangażowania i Aktywności
-    days_active = models.PositiveIntegerField(default=0) # Liczba dni aktywnych w okresie
-    total_sessions = models.PositiveIntegerField(default=0) # Liczba sesji aktywności
-    total_entries = models.PositiveIntegerField(default=0) # Liczba wpisów w dziennikach
-    completion_rate = models.FloatField(default=0.0) # Procent ukończenia zadań lub aktywności
+    days_active = models.PositiveIntegerField(default=0, help_text="Liczba dni aktywnych w okresie")
+    total_sessions = models.PositiveIntegerField(default=0, help_text="Liczba sesji aktywności")
+    total_entries = models.PositiveIntegerField(default=0, help_text="Liczba wpisów w dziennikach")
+    regularity_index = models.FloatField(default=0.0, help_text="Wskaźnik regularności (dni aktywne / dni w okresie)")
+    engagement_depth = models.FloatField(default=0.0, help_text="Średnia liczba wpisów na aktywny dzień")
     
     # Metryki Skuteczności
     avg_stress_reduction = models.FloatField(null=True, blank=True) # Średni spadek stresu
