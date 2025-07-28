@@ -55,7 +55,14 @@ class RelaxationExerciseHistoryViewSet(viewsets.ModelViewSet):
     def perform_create(self, serializer):
         instance = serializer.save(user=self.request.user)
 
-        process_activity(user=self.request.user, action_type=None, instance=instance)
+        xp_awarded = process_activity(user=self.request.user, action_type='COMPLETE_RELAXATION', instance=instance)
+
+        log_user_activity(
+            user=self.request.user,
+            activity_type=ActivityType.RELAXATION_COMPLETED,
+            activity_data={'exercise_id': instance.id},
+            xp_earned=xp_awarded
+        )
 
 class ConfidenceBuilderViewSet(viewsets.ModelViewSet):
     serializer_class = ConfidenceBuilderSerializer
@@ -70,10 +77,17 @@ class ConfidenceBuilderViewSet(viewsets.ModelViewSet):
         if instance.ai_enabled:
             generate_ai_response_task.delay('ConfidenceBuilder', instance.id)
 
-        process_activity(
+        xp_awarded = process_activity(
             user=self.request.user,
             action_type='ADD_CONFIDENCE_BUILDER',
             instance=instance
+        )
+
+        log_user_activity(
+            user=self.request.user,
+            activity_type=ActivityType.CONFIDENCE_BUILDER_ENTRY,
+            activity_data={'journal_entry_id': instance.id},
+            xp_earned=xp_awarded
         )
 
 class InnerCriticReframerViewSet(viewsets.ModelViewSet):
@@ -89,7 +103,14 @@ class InnerCriticReframerViewSet(viewsets.ModelViewSet):
         if instance.ai_enabled:
             generate_ai_response_task.delay('InnerCriticReframer', instance.id)
 
-        process_activity(user=self.request.user, action_type='ADD_INNER_CRITIC_REFRAMER', instance=instance)
+        xp_awarded = process_activity(user=self.request.user, action_type='ADD_INNER_CRITIC_REFRAMER', instance=instance)
+
+        log_user_activity(
+            user=self.request.user,
+            activity_type=ActivityType.INNER_CRITIC_REFRAMER_ENTRY,
+            activity_data={'journal_entry_id': instance.id},
+            xp_earned=xp_awarded
+        )
 
 class PositivePerspectiveViewSet(viewsets.ModelViewSet):
     serializer_class = PositivePerspectiveSerializer
@@ -104,7 +125,14 @@ class PositivePerspectiveViewSet(viewsets.ModelViewSet):
         if instance.ai_enabled:
             generate_ai_response_task.delay('PositivePerspective', instance.id)
 
-        process_activity(user=self.request.user, action_type='ADD_POSITIVE_PERSPECTIVE', instance=instance)
+        xp_awarded = process_activity(user=self.request.user, action_type='ADD_POSITIVE_PERSPECTIVE', instance=instance)
+
+        log_user_activity(
+            user=self.request.user,
+            activity_type=ActivityType.POSITIVE_PERSPECTIVE_ENTRY,
+            activity_data={'journal_entry_id': instance.id},
+            xp_earned=xp_awarded
+        )
 
 class GoodMomentsJournalViewSet(viewsets.ModelViewSet):
     serializer_class = GoodMomentsJournalSerializer
@@ -119,4 +147,11 @@ class GoodMomentsJournalViewSet(viewsets.ModelViewSet):
         if instance.ai_enabled:
             generate_ai_response_task.delay('GoodMomentsJournal', instance.id)
 
-        process_activity(user=self.request.user, action_type='ADD_GOOD_MOMENTS_JOURNAL', instance=instance)
+        xp_awarded = process_activity(user=self.request.user, action_type='ADD_GOOD_MOMENTS_JOURNAL', instance=instance)
+
+        log_user_activity(
+            user=self.request.user,
+            activity_type=ActivityType.GOOD_MOMENT_ADDED,
+            activity_data={'journal_entry_id': instance.id},
+            xp_earned=xp_awarded
+        )

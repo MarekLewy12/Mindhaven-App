@@ -3,6 +3,8 @@ from django.utils import timezone
 from tools.models import ConfidenceBuilder, StressJournal, InnerCriticReframer, PositivePerspective, RelaxationExerciseHistory
 from .models import UserExperience, ExperienceLevel, AchievementBadge, UserBadge, UserStoryProgress, StoryChapter
 from onboarding.models import GamificationUserAssignment, VariantType
+from analytics.services import log_user_activity
+from analytics.models import ActivityType
 
 from abc import ABC, abstractmethod
 from openai import OpenAI
@@ -69,7 +71,7 @@ def process_activity(user, action_type, **kwargs):
                 min_length = config.get('min_length_for_bonus')
 
                 if instance and reflection_field and min_length:
-                    content = getattr(instance, reflection_field, "")
+                    content = getattr(instance, reflection_field, "") or ""
                     if len(content) >= min_length:
                         total_xp += config.get('deep_reflection_bonus_xp', 0)
                 
@@ -115,6 +117,7 @@ def add_experience(user, xp_to_add):
 
     # Logika sprawdzania awansu na wyższy poziom
     all_levels = ExperienceLevel.objects.order_by('level_number')
+    previous_level = experience.current_level
     new_level = experience.current_level
 
     for level in all_levels:
@@ -122,6 +125,9 @@ def add_experience(user, xp_to_add):
             new_level = level
         else:
             break
+    
+    # Sprawdzenie czy nastąpił awans na nowy poziom
+    level_up_occurred = new_level.level_number > previous_level.level_number
     
     experience.current_level = new_level
 
@@ -134,6 +140,21 @@ def add_experience(user, xp_to_add):
         experience.xp_to_next_level = 0
     
     experience.save()
+    
+    # Logowanie awansu na nowy poziom
+    if level_up_occurred:
+        log_user_activity(
+            user=user,
+            activity_type=ActivityType.LEVEL_UP,
+            activity_data={
+                'previous_level': previous_level.level_number,
+                'new_level': new_level.level_number,
+                'total_xp': experience.total_xp,
+                'xp_gained': xp_to_add
+            },
+            xp_earned=0  # XP już zostało przyznane wcześniej
+        )
+    
     return experience
 
 TOOL_MODEL_MAP = {
@@ -166,6 +187,19 @@ def check_and_award_badges(user):
                 )
                 if created:
                     awarded.append(user_badge)
+                    
+                    # Logowanie zdobycia odznaki
+                    log_user_activity(
+                        user=user,
+                        activity_type=ActivityType.BADGE_EARNED,
+                        activity_data={
+                            'badge_id': badge.id,
+                            'badge_code_name': badge.code_name,
+                            'badge_rarity': badge.rarity,
+                            'criteria_met': {'tool': tool, 'count': count, 'threshold': threshold}
+                        },
+                        xp_earned=0
+                    )
     return awarded
 
 def check_and_update_narrative_progress(user):
@@ -207,9 +241,23 @@ def check_and_update_narrative_progress(user):
 
         if current_count >= required_count:
             # Użytkownik spełnia warunki do odblokowania następnego rozdziału
+            previous_chapter = progress.current_chapter
             progress.current_chapter = next_chapter
             progress.progress_in_chapter = {}
             progress.save()
+            
+            # Logowanie postępu w narracji
+            log_user_activity(
+                user=user,
+                activity_type=ActivityType.STORY_PROGRESS,
+                activity_data={
+                    'previous_chapter_number': previous_chapter.chapter_number,
+                    'new_chapter_number': next_chapter.chapter_number,
+                    'chapter_title': next_chapter.title,
+                    'unlock_criteria_met': {'tool': tool_name, 'count': current_count, 'required': required_count}
+                },
+                xp_earned=0
+            )
 
 # --- SERWISY AI ---
 

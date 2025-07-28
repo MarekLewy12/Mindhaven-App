@@ -19,6 +19,11 @@ class AnalyticsIntegrationTests(APITestCase):
         self.login_url = reverse('token_obtain_pair')
         self.select_path_url = reverse('select-path')
         self.stress_journal_url = reverse('stressjournal-list')
+        self.confidence_builder_url = reverse('confidencebuilder-list')
+        self.inner_critic_reframer_url = reverse('innercriticreframer-list')
+        self.positive_perspective_url = reverse('positiveperspective-list')
+        self.good_moments_journal_url = reverse('goodmomentsjournal-list') 
+        self.relaxation_exercise_url = reverse('relaxationexercisehistory-list')
 
         # Dane testowego użytkownika
         self.user_data = {
@@ -93,3 +98,333 @@ class AnalyticsIntegrationTests(APITestCase):
         self.assertIsNotNone(last_activity.path)
         self.assertIsNotNone(last_activity.variant)
         self.assertEqual(last_activity.activity_data['journal_entry_id'], response.data['id'])
+
+    def test_confidence_builder_logs_activity(self):
+        """Test sprawdzający, czy wpis w Konstruktorze Pewności Siebie jest logowany."""
+        # Rejestracja i logowanie
+        self.client.post(self.register_url, self.user_data, format='json')
+        response = self.client.post(self.login_url, self.user_data, format='json')
+        token = response.data['access']
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
+        
+        # Wybór ścieżki
+        user = User.objects.get(email=self.user_data['email'])
+        self.client.post(self.select_path_url, {'path_id': self.path.id}, format='json')
+        
+        # Tworzenie wpisu w Konstruktorze Pewności Siebie
+        confidence_data = {
+            'success_title': 'Moje osiągnięcie',
+            'success_description': 'Udało mi się coś osiągnąć',
+            'strengths_identified': 'Jestem wytrwały',
+            'confidence_boost': 8
+        }
+        response = self.client.post(self.confidence_builder_url, confidence_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdzenie logowania aktywności
+        self.assertTrue(
+            UserActivity.objects.filter(user=user, activity_type=ActivityType.CONFIDENCE_BUILDER_ENTRY).exists()
+        )
+        
+        activity = UserActivity.objects.filter(user=user, activity_type=ActivityType.CONFIDENCE_BUILDER_ENTRY).first()
+        self.assertEqual(activity.activity_data['journal_entry_id'], response.data['id'])
+
+    def test_inner_critic_reframer_logs_activity(self):
+        """Test sprawdzający, czy wpis w Rozbrajaczu Wewnętrznego Krytyka jest logowany."""
+        # Rejestracja i logowanie
+        self.client.post(self.register_url, self.user_data, format='json')
+        response = self.client.post(self.login_url, self.user_data, format='json')
+        token = response.data['access']
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
+        
+        # Wybór ścieżki
+        user = User.objects.get(email=self.user_data['email'])
+        self.client.post(self.select_path_url, {'path_id': self.path.id}, format='json')
+        
+        # Tworzenie wpisu w Rozbrajaczu Wewnętrznego Krytyka
+        critic_data = {
+            'critic_statement': 'Jestem bezużyteczny',
+            'context': 'Po niepowodzeniu w pracy'
+        }
+        response = self.client.post(self.inner_critic_reframer_url, critic_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdzenie logowania aktywności
+        self.assertTrue(
+            UserActivity.objects.filter(user=user, activity_type=ActivityType.INNER_CRITIC_REFRAMER_ENTRY).exists()
+        )
+        
+        activity = UserActivity.objects.filter(user=user, activity_type=ActivityType.INNER_CRITIC_REFRAMER_ENTRY).first()
+        self.assertEqual(activity.activity_data['journal_entry_id'], response.data['id'])
+
+    def test_positive_perspective_logs_activity(self):
+        """Test sprawdzający, czy wpis w Pozytywnej Perspektywie jest logowany."""
+        # Rejestracja i logowanie
+        self.client.post(self.register_url, self.user_data, format='json')
+        response = self.client.post(self.login_url, self.user_data, format='json')
+        token = response.data['access']
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
+        
+        # Wybór ścieżki
+        user = User.objects.get(email=self.user_data['email'])
+        self.client.post(self.select_path_url, {'path_id': self.path.id}, format='json')
+        
+        # Tworzenie wpisu w Pozytywnej Perspektywie
+        perspective_data = {
+            'challenge_description': 'Trudne zadanie w pracy',
+            'reframed_perspective': 'To szansa na naukę',
+            'optimism_level': 7
+        }
+        response = self.client.post(self.positive_perspective_url, perspective_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdzenie logowania aktywności
+        self.assertTrue(
+            UserActivity.objects.filter(user=user, activity_type=ActivityType.POSITIVE_PERSPECTIVE_ENTRY).exists()
+        )
+        
+        activity = UserActivity.objects.filter(user=user, activity_type=ActivityType.POSITIVE_PERSPECTIVE_ENTRY).first()
+        self.assertEqual(activity.activity_data['journal_entry_id'], response.data['id'])
+
+    def test_good_moments_journal_logs_activity(self):
+        """Test sprawdzający, czy wpis w Dzienniku Dobrych Chwil jest logowany."""
+        # Rejestracja i logowanie
+        self.client.post(self.register_url, self.user_data, format='json')
+        response = self.client.post(self.login_url, self.user_data, format='json')
+        token = response.data['access']
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
+        
+        # Wybór ścieżki
+        user = User.objects.get(email=self.user_data['email'])
+        self.client.post(self.select_path_url, {'path_id': self.path.id}, format='json')
+        
+        # Tworzenie wpisu w Dzienniku Dobrych Chwil
+        moment_data = {
+            'title': 'Piękny zachód słońca',
+            'content': 'Widziałem dzisiaj wspaniały zachód słońca'
+        }
+        response = self.client.post(self.good_moments_journal_url, moment_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdzenie logowania aktywności
+        self.assertTrue(
+            UserActivity.objects.filter(user=user, activity_type=ActivityType.GOOD_MOMENT_ADDED).exists()
+        )
+        
+        activity = UserActivity.objects.filter(user=user, activity_type=ActivityType.GOOD_MOMENT_ADDED).first()
+        self.assertEqual(activity.activity_data['journal_entry_id'], response.data['id'])
+
+    def test_relaxation_exercise_logs_activity(self):
+        """Test sprawdzający, czy ukończenie ćwiczenia relaksacyjnego jest logowane."""
+        # Import i utworzenie techniki relaksacyjnej
+        from tools.models import RelaxationTechnique
+        technique = RelaxationTechnique.objects.create(
+            name='Oddychanie przeponowe',
+            description='Spokojne oddychanie',
+            instructions='Oddychaj głęboko przeponą',
+            duration_minutes=10,
+            category='oddychanie',
+            difficulty_level=1
+        )
+        
+        # Rejestracja i logowanie
+        self.client.post(self.register_url, self.user_data, format='json')
+        response = self.client.post(self.login_url, self.user_data, format='json')
+        token = response.data['access']
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
+        
+        # Wybór ścieżki
+        user = User.objects.get(email=self.user_data['email'])
+        self.client.post(self.select_path_url, {'path_id': self.path.id}, format='json')
+        
+        # Ukończenie ćwiczenia relaksacyjnego
+        exercise_data = {
+            'technique': technique.id,
+            'stress_before': 8,
+            'stress_after': 4
+        }
+        response = self.client.post(self.relaxation_exercise_url, exercise_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdzenie logowania aktywności
+        self.assertTrue(
+            UserActivity.objects.filter(user=user, activity_type=ActivityType.RELAXATION_COMPLETED).exists()
+        )
+        
+        activity = UserActivity.objects.filter(user=user, activity_type=ActivityType.RELAXATION_COMPLETED).first()
+        self.assertEqual(activity.activity_data['exercise_id'], response.data['id'])
+
+    def test_badge_earned_logs_activity(self):
+        """Test sprawdzający, czy zdobycie odznaki jest logowane."""
+        # Import modeli gamifikacji
+        from gamification.models import AchievementBadge, UserBadge
+        from gamification.services import check_and_award_badges
+        
+        # Utworzenie odznaki testowej  
+        badge = AchievementBadge.objects.create(
+            code_name='STRESS_WARRIOR_BRONZE',
+            display_name='Wojownik Stresu - Brąz',
+            description='Napisz 3 wpisy w Dzienniku Stresu',
+            rarity='COMMON',
+            criteria={'tool': 'StressJournal', 'type': 'count', 'threshold': 3}
+        )
+        
+        # Utworzenie wariantu odznak
+        badge_variant = GamificationVariant.objects.create(
+            variant_type=VariantType.BADGES_AND_ACHIEVEMENTS,
+            display_name="Wariant Odznak",
+            description="Opis wariantu odznak",
+            config={},
+            is_active=True
+        )
+        
+        # Rejestracja i logowanie
+        self.client.post(self.register_url, self.user_data, format='json')
+        response = self.client.post(self.login_url, self.user_data, format='json')
+        token = response.data['access']
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
+        
+        # Wybór ścieżki
+        user = User.objects.get(email=self.user_data['email'])
+        self.client.post(self.select_path_url, {'path_id': self.path.id}, format='json')
+        
+        # Manualnie przypisanie wariantu odznak
+        from onboarding.models import GamificationUserAssignment
+        assignment = GamificationUserAssignment.objects.get(user=user)
+        assignment.variant = badge_variant
+        assignment.save()
+        
+        # Utworzenie 3 wpisów w Dzienniku Stresu (aby spełnić warunki odznaki)
+        stress_entry_data = {
+            'situation_description': 'Testowa sytuacja stresowa.',
+            'stress_level': StressLevel.MEDIUM,
+            'coping_strategy': 'Testowa strategia',
+            'strategy_effectiveness': 5
+        }
+        
+        for i in range(3):
+            stress_entry_data['situation_description'] = f'Sytuacja stresowa {i+1}'
+            self.client.post(self.stress_journal_url, stress_entry_data, format='json')
+        
+        # Sprawdzenie logowania zdobycia odznaki
+        self.assertTrue(
+            UserActivity.objects.filter(user=user, activity_type=ActivityType.BADGE_EARNED).exists()
+        )
+        
+        activity = UserActivity.objects.filter(user=user, activity_type=ActivityType.BADGE_EARNED).first()
+        self.assertEqual(activity.activity_data['badge_code_name'], 'STRESS_WARRIOR_BRONZE')
+        self.assertEqual(activity.activity_data['badge_rarity'], 'COMMON')
+
+    def test_level_up_logs_activity(self):
+        """Test sprawdzający, czy awans na nowy poziom jest logowany."""
+        # Import modeli gamifikacji
+        from gamification.models import ExperienceLevel
+        
+        # Utworzenie poziomów doświadczenia
+        level1 = ExperienceLevel.objects.create(
+            level_number=1,
+            name='Początkujący',
+            required_xp=0
+        )
+        level2 = ExperienceLevel.objects.create(
+            level_number=2,
+            name='Zaawansowany',
+            required_xp=50  # próg na 50 XP
+        )
+        
+        # Rejestracja i logowanie
+        self.client.post(self.register_url, self.user_data, format='json')
+        response = self.client.post(self.login_url, self.user_data, format='json')
+        token = response.data['access']
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
+        
+        # Wybór ścieżki
+        user = User.objects.get(email=self.user_data['email'])
+        self.client.post(self.select_path_url, {'path_id': self.path.id}, format='json')
+        
+        # Utworzenie 5 wpisów w Dzienniku Stresu (każdy daje 10 XP, razem 50 XP - wystarczy do awansu)
+        stress_entry_data = {
+            'situation_description': 'Testowa sytuacja stresowa.',
+            'stress_level': StressLevel.MEDIUM,
+            'coping_strategy': 'Testowa strategia',
+            'strategy_effectiveness': 5
+        }
+        
+        for i in range(5):
+            stress_entry_data['situation_description'] = f'Długa sytuacja stresowa {i+1} - wystarczająco długa aby zdobyć bazowe XP'
+            self.client.post(self.stress_journal_url, stress_entry_data, format='json')
+        
+        # Sprawdzenie logowania awansu na nowy poziom
+        self.assertTrue(
+            UserActivity.objects.filter(user=user, activity_type=ActivityType.LEVEL_UP).exists()
+        )
+        
+        activity = UserActivity.objects.filter(user=user, activity_type=ActivityType.LEVEL_UP).first()
+        self.assertEqual(activity.activity_data['previous_level'], 1)
+        self.assertEqual(activity.activity_data['new_level'], 2)
+
+    def test_story_progress_logs_activity(self):
+        """Test sprawdzający, czy postęp w narracji jest logowany."""
+        # Import modeli gamifikacji
+        from gamification.models import StoryChapter
+        
+        # Utworzenie rozdziałów narracji
+        chapter1 = StoryChapter.objects.create(
+            chapter_number=1,
+            title='Początek Podróży',
+            description='Pierwsza część historii',
+            unlock_criteria={'tool': 'StressJournal', 'count': 1}
+        )
+        chapter2 = StoryChapter.objects.create(
+            chapter_number=2,
+            title='Rozwój Historii',
+            description='Druga część historii',
+            unlock_criteria={'tool': 'StressJournal', 'count': 2}
+        )
+        
+        # Utworzenie wariantu narracyjnego
+        narrative_variant = GamificationVariant.objects.create(
+            variant_type=VariantType.NARRATIVE_JOURNEY,
+            display_name="Wariant Narracyjny",
+            description="Opis wariantu narracyjnego",
+            config={},
+            is_active=True
+        )
+        
+        # Rejestracja i logowanie
+        self.client.post(self.register_url, self.user_data, format='json')
+        response = self.client.post(self.login_url, self.user_data, format='json')
+        token = response.data['access']
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
+        
+        # Wybór ścieżki z wariantem narracyjnym
+        user = User.objects.get(email=self.user_data['email'])
+        self.client.post(self.select_path_url, {'path_id': self.path.id}, format='json')
+        
+        # Manualnie przypisanie wariantu narracyjnego
+        from onboarding.models import GamificationUserAssignment
+        assignment = GamificationUserAssignment.objects.get(user=user)
+        assignment.variant = narrative_variant
+        assignment.save()
+        
+        # Utworzenie 2 wpisów w Dzienniku Stresu (aby spełnić warunki odblokowania rozdziału 2)
+        stress_entry_data = {
+            'situation_description': 'Testowa sytuacja stresowa.',
+            'stress_level': StressLevel.MEDIUM,
+            'coping_strategy': 'Testowa strategia',
+            'strategy_effectiveness': 5
+        }
+        
+        for i in range(2):
+            stress_entry_data['situation_description'] = f'Sytuacja stresowa {i+1}'
+            self.client.post(self.stress_journal_url, stress_entry_data, format='json')
+        
+        # Sprawdzenie logowania postępu w narracji
+        self.assertTrue(
+            UserActivity.objects.filter(user=user, activity_type=ActivityType.STORY_PROGRESS).exists()
+        )
+        
+        activity = UserActivity.objects.filter(user=user, activity_type=ActivityType.STORY_PROGRESS).first()
+        self.assertEqual(activity.activity_data['previous_chapter_number'], 1)
+        self.assertEqual(activity.activity_data['new_chapter_number'], 2)
+        self.assertEqual(activity.activity_data['chapter_title'], 'Rozwój Historii')
