@@ -1,10 +1,16 @@
+from django.test import TestCase
 from django.urls import reverse
 from rest_framework.test import APITestCase
 from rest_framework import status
 from django.contrib.auth import get_user_model
-from onboarding.models import Path, GamificationVariant, VariantType
-from tools.models import StressLevel
+from onboarding.models import GamificationUserAssignment, Path, GamificationVariant, UserPathSelection, VariantType
+from analytics.models import UserActivity, ResearchMetrics, ActivityType
+from tools.models import StressLevel, RelaxationExerciseHistory, ConfidenceBuilder, PositivePerspective, StressJournal
 from .models import UserActivity, ActivityType
+from datetime import timedelta
+from django.utils import timezone
+
+from .tasks import calculate_weekly_metrics_for_user
 
 User = get_user_model()
 
@@ -428,3 +434,150 @@ class AnalyticsIntegrationTests(APITestCase):
         self.assertEqual(activity.activity_data['previous_chapter_number'], 1)
         self.assertEqual(activity.activity_data['new_chapter_number'], 2)
         self.assertEqual(activity.activity_data['chapter_title'], 'Rozwój Historii')
+
+
+class CalculateWeeklyMetricsTest(TestCase):
+    """
+    Testy dla zadania asynchronicznego obliczania tygodniowych metryk dla użytkownika.
+    """
+
+    def setUp(self):
+        # Tworzenie testowego użytkownika
+        self.user = User.objects.create_user(
+            email='test@example.com',
+            username='testuser',
+            password='testpassword'
+        )
+        self.path = Path.objects.create(
+            code_name="TEST_PATH",
+            display_name="Ścieżka Testowa",
+            description="Opis ścieżki"
+        )
+        self.variant = GamificationVariant.objects.create(
+            variant_type=VariantType.POINTS_AND_LEVELS,
+            display_name="Wariant Testowy",
+            description="Opis wariantu",
+            config={},
+            is_active=True
+        )
+        # --- Czasy aktywności użytkownika ---
+        # PIERWSZY DZIEŃ
+        self.first_activity_time = (timezone.now() - timedelta(days=4)).replace(hour=10, minute=0, second=0)
+        self.second_activity_time = (timezone.now() - timedelta(days=4)).replace(hour=10, minute=5, second=0)
+
+        # DRUGI DZIEŃ
+        self.third_activity_time = (timezone.now() - timedelta(days=2)).replace(hour=18, minute=0, second=0)
+        self.fourth_activity_time = (timezone.now() - timedelta(days=2)).replace(hour=18, minute=10, second=0)
+
+        # TRZECI DZIEŃ
+        self.fifth_activity_time = (timezone.now() - timedelta(days=1)).replace(hour=20, minute=0, second=0)
+        self.sixth_activity_time = (timezone.now() - timedelta(days=1)).replace(hour=20, minute=3, second=0)
+
+        # Przypisanie ścieżki i wariantu do użytkownika
+        UserPathSelection.objects.create(user=self.user, path=self.path)
+        GamificationUserAssignment.objects.create(user=self.user, variant=self.variant)
+
+        # Stworzenie historii aktywności użytkownika
+
+        # PIERWSZY DZIEŃ
+        UserActivity.objects.create(
+            user=self.user,
+            activity_type=ActivityType.STRESS_JOURNAL_ENTRY,
+            activity_data={},
+            path=self.path,
+            variant=self.variant,
+            created_at=self.first_activity_time
+        )
+
+        UserActivity.objects.create(
+            user=self.user,
+            activity_type=ActivityType.CONFIDENCE_BUILDER_ENTRY,
+            activity_data={'confidence_boost': 8},
+            path=self.path,
+            variant=self.variant,
+            created_at=self.second_activity_time
+        )
+
+        # DRUGI DZIEŃ
+        UserActivity.objects.create(
+            user=self.user,
+            activity_type=ActivityType.RELAXATION_COMPLETED,
+            activity_data={'stress_before': 7, 'stress_after': 3},
+            path=self.path,
+            variant=self.variant,
+            created_at=self.third_activity_time
+        )
+
+        UserActivity.objects.create(
+            user=self.user,
+            activity_type=ActivityType.STRESS_JOURNAL_ENTRY,
+            activity_data={},
+            path=self.path,
+            variant=self.variant,
+            created_at=self.fourth_activity_time
+        )
+
+        # TRZECI DZIEŃ
+        UserActivity.objects.create(
+            user=self.user,
+            activity_type=ActivityType.POSITIVE_PERSPECTIVE_ENTRY,
+            activity_data={'optimism_level': 7},
+            path=self.path,
+            variant=self.variant,
+            created_at=self.fifth_activity_time
+        )
+
+        # BADGE
+        UserActivity.objects.create(
+            user=self.user,
+            activity_type=ActivityType.BADGE_EARNED,
+            activity_data={'badge_code_name': 'TEST_BADGE', 'badge_rarity': 'COMMON'},
+            path=self.path,
+            variant=self.variant,
+            created_at=self.sixth_activity_time
+        )
+
+    def test_calculate_weekly_metrics_for_user_returns_correct_results(self):
+        """
+        Test sprawdzający, czy zadanie asynchroniczne poprawnie oblicza tygodniowe metryki dla użytkownika.
+        """
+        # Wywołanie zadania asynchronicznego
+        calculate_weekly_metrics_for_user(self.user.id)
+
+        metrics = ResearchMetrics.objects.filter(user=self.user).latest('calculated_at')
+
+        # Dni aktywności
+        self.assertEqual(metrics.days_active, 3)
+
+        # Liczba sesji
+        self.assertEqual(metrics.total_sessions, 3)
+
+        # Liczba wpisów do narzędzi
+        self.assertEqual(metrics.total_entries, 4)
+
+        # Regularność (aktywnych dni / 7)
+        self.assertAlmostEqual(metrics.regularity_index, 3 / 7.0, places=3)
+
+        # Głębokość zaangażowania (wpisów / dni)
+        self.assertAlmostEqual(metrics.engagement_depth, 4 / 3.0, places=3)
+
+        # Średnia redukcja stresu z ćwiczeń relaksacyjnych
+        self.assertEqual(metrics.avg_stress_reduction, 4.0)
+
+        # Średni wzrost pewności siebie
+        self.assertEqual(metrics.avg_confidence_boost, 8.0)
+
+        # Średni poziom optymizmu
+        self.assertEqual(metrics.avg_optimism_increase, 7.0)
+
+        # Użycie funkcji (feature_usage)
+        expected_feature_usage = {
+            'STRESS_JOURNAL_ENTRY': 2,
+            'CONFIDENCE_BUILDER_ENTRY': 1,
+            'INNER_CRITIC_REFRAMER_ENTRY': 0,
+            'POSITIVE_PERSPECTIVE_ENTRY': 1,
+            'GOOD_MOMENT_ADDED': 0,
+            'RELAXATION_COMPLETED': 1
+        }
+        self.assertEqual(metrics.feature_usage, expected_feature_usage)
+        self.assertIsNotNone(metrics.calculated_at)

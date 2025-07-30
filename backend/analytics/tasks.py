@@ -1,4 +1,5 @@
-from datetime import timezone
+from datetime import timedelta
+from django.utils import timezone
 from celery import shared_task
 import logging
 from users.models import CustomUser
@@ -23,7 +24,7 @@ def calculate_weekly_metrics_for_user(self, user_id):
     logger.info(f"Rozpoczynam obliczanie tygodniowych metryk dla użytkownika: {user.email}")
 
     # Pobranie aktywności użytkownika z ostatniego tygodnia i innych danych
-    one_week_ago = timezone.now() - timezone.timedelta(days=7)
+    one_week_ago = timezone.now() - timedelta(days=7)
     try:
         path = user.path_selection.path
     except UserPathSelection.DoesNotExist:
