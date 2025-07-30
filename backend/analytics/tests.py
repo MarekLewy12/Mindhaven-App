@@ -5,10 +5,11 @@ from rest_framework import status
 from django.contrib.auth import get_user_model
 from onboarding.models import GamificationUserAssignment, Path, GamificationVariant, UserPathSelection, VariantType
 from analytics.models import UserActivity, ResearchMetrics, ActivityType
-from tools.models import StressLevel, RelaxationExerciseHistory, ConfidenceBuilder, PositivePerspective, StressJournal
+from tools.models import RelaxationTechnique, StressLevel, RelaxationExerciseHistory, ConfidenceBuilder, PositivePerspective, StressJournal
 from .models import UserActivity, ActivityType
 from datetime import timedelta
 from django.utils import timezone
+from freezegun import freeze_time
 
 from .tasks import calculate_weekly_metrics_for_user
 
@@ -438,11 +439,12 @@ class AnalyticsIntegrationTests(APITestCase):
 
 class CalculateWeeklyMetricsTest(TestCase):
     """
-    Testy dla zadania asynchronicznego obliczania tygodniowych metryk dla użytkownika.
+    Testy dla zadania asynchronicznego obliczania tygodniowych metryk
+    dla użytkownika.
     """
 
     def setUp(self):
-        # Tworzenie testowego użytkownika
+        # Użytkownik, ścieżka, wariant
         self.user = User.objects.create_user(
             email='test@example.com',
             username='testuser',
@@ -460,87 +462,132 @@ class CalculateWeeklyMetricsTest(TestCase):
             config={},
             is_active=True
         )
-        # --- Czasy aktywności użytkownika ---
-        # PIERWSZY DZIEŃ
-        self.first_activity_time = (timezone.now() - timedelta(days=4)).replace(hour=10, minute=0, second=0)
-        self.second_activity_time = (timezone.now() - timedelta(days=4)).replace(hour=10, minute=5, second=0)
-
-        # DRUGI DZIEŃ
-        self.third_activity_time = (timezone.now() - timedelta(days=2)).replace(hour=18, minute=0, second=0)
-        self.fourth_activity_time = (timezone.now() - timedelta(days=2)).replace(hour=18, minute=10, second=0)
-
-        # TRZECI DZIEŃ
-        self.fifth_activity_time = (timezone.now() - timedelta(days=1)).replace(hour=20, minute=0, second=0)
-        self.sixth_activity_time = (timezone.now() - timedelta(days=1)).replace(hour=20, minute=3, second=0)
-
-        # Przypisanie ścieżki i wariantu do użytkownika
         UserPathSelection.objects.create(user=self.user, path=self.path)
         GamificationUserAssignment.objects.create(user=self.user, variant=self.variant)
 
-        # Stworzenie historii aktywności użytkownika
+        # Czasy aktywności
+        base_time = timezone.now().replace(hour=12, minute=0, second=0, microsecond=0)
 
-        # PIERWSZY DZIEŃ
-        UserActivity.objects.create(
-            user=self.user,
-            activity_type=ActivityType.STRESS_JOURNAL_ENTRY,
-            activity_data={},
-            path=self.path,
-            variant=self.variant,
-            created_at=self.first_activity_time
+        self.first_activity_time = (base_time - timedelta(days=4)).replace(hour=10, minute=0)
+        self.second_activity_time = (base_time - timedelta(days=4)).replace(hour=10, minute=5)
+        self.third_activity_time = (base_time - timedelta(days=2)).replace(hour=18, minute=0)
+        self.fourth_activity_time = (base_time - timedelta(days=2)).replace(hour=18, minute=10)
+        self.fifth_activity_time = (base_time - timedelta(days=1)).replace(hour=20, minute=0)
+        self.sixth_activity_time = (base_time - timedelta(days=1)).replace(hour=20, minute=3)
+
+        # Pomocnicze dane
+        # Relaksacyjna technika
+        self.technique = RelaxationTechnique.objects.create(
+            name='Oddychanie przeponowe',
+            description='Technika oddechu przeponowego',
+            instructions='Skup się na oddechu, wykonuj wdech nosem i wolny wydech ustami',
+            duration_minutes=10,
+            category='breathing',
+            difficulty_level=1
         )
 
-        UserActivity.objects.create(
-            user=self.user,
-            activity_type=ActivityType.CONFIDENCE_BUILDER_ENTRY,
-            activity_data={'confidence_boost': 8},
-            path=self.path,
-            variant=self.variant,
-            created_at=self.second_activity_time
-        )
+        # Pierwszy dzień
+        # 1. Wpis do StressJournal + UserActivity
+        with freeze_time(self.first_activity_time):
+            sj_entry_1 = StressJournal.objects.create(
+                user=self.user,
+                situation_description='Sytuacja stresowa (test)',
+                stress_level=StressLevel.MEDIUM,
+                coping_strategy='Oddychanie',
+                strategy_effectiveness=5
+            )
+            UserActivity.objects.create(
+                user=self.user,
+                activity_type=ActivityType.STRESS_JOURNAL_ENTRY,
+                activity_data={'journal_entry_id': sj_entry_1.id},
+                path=self.path,
+                variant=self.variant,
+            )
 
-        # DRUGI DZIEŃ
-        UserActivity.objects.create(
-            user=self.user,
-            activity_type=ActivityType.RELAXATION_COMPLETED,
-            activity_data={'stress_before': 7, 'stress_after': 3},
-            path=self.path,
-            variant=self.variant,
-            created_at=self.third_activity_time
-        )
+        # 2. Wpis do ConfidenceBuilder + UserActivity
+        with freeze_time(self.second_activity_time):
+            cb_entry = ConfidenceBuilder.objects.create(
+                user=self.user,
+                success_title='Mały sukces',
+                success_description='Udało mi się ukończyć zadanie',
+                strengths_identified='Wytrwałość',
+                confidence_boost=8
+            )
+            UserActivity.objects.create(
+                user=self.user,
+                activity_type=ActivityType.CONFIDENCE_BUILDER_ENTRY,
+                activity_data={'journal_entry_id': cb_entry.id, 'confidence_boost': 8},
+                path=self.path,
+                variant=self.variant,
+            )
 
-        UserActivity.objects.create(
-            user=self.user,
-            activity_type=ActivityType.STRESS_JOURNAL_ENTRY,
-            activity_data={},
-            path=self.path,
-            variant=self.variant,
-            created_at=self.fourth_activity_time
-        )
+        # Drugi dzień
+        # 3. Ćwiczenie relaksacyjne + UserActivity
+        with freeze_time(self.third_activity_time):
+            relax_entry = RelaxationExerciseHistory.objects.create(
+                user=self.user,
+                technique=self.technique,
+                stress_before=7,
+                stress_after=3,
+            )
+            UserActivity.objects.create(
+                user=self.user,
+                activity_type=ActivityType.RELAXATION_COMPLETED,
+                activity_data={
+                    'exercise_id': relax_entry.id,
+                    'stress_before': 7,
+                    'stress_after': 3
+                },
+                path=self.path,
+                variant=self.variant,
+            )
 
-        # TRZECI DZIEŃ
-        UserActivity.objects.create(
-            user=self.user,
-            activity_type=ActivityType.POSITIVE_PERSPECTIVE_ENTRY,
-            activity_data={'optimism_level': 7},
-            path=self.path,
-            variant=self.variant,
-            created_at=self.fifth_activity_time
-        )
+        # 4. Drugi wpis do StressJournal + UserActivity
+        with freeze_time(self.fourth_activity_time):
+            sj_entry_2 = StressJournal.objects.create(
+                user=self.user,
+                situation_description='Kolejna stresująca sytuacja',
+                stress_level=StressLevel.HIGH,
+                coping_strategy='Krótki spacer',
+                strategy_effectiveness=6
+            )
+            UserActivity.objects.create(
+                user=self.user,
+                activity_type=ActivityType.STRESS_JOURNAL_ENTRY,
+                activity_data={'journal_entry_id': sj_entry_2.id},
+                path=self.path,
+                variant=self.variant,
+            )
 
-        # BADGE
-        UserActivity.objects.create(
-            user=self.user,
-            activity_type=ActivityType.BADGE_EARNED,
-            activity_data={'badge_code_name': 'TEST_BADGE', 'badge_rarity': 'COMMON'},
-            path=self.path,
-            variant=self.variant,
-            created_at=self.sixth_activity_time
-        )
+        # Trzeci dzień
+        # 5. Wpis do PositivePerspective + UserActivity
+        with freeze_time(self.fifth_activity_time):
+            pp_entry = PositivePerspective.objects.create(
+                user=self.user,
+                challenge_description='Trudne zadanie w pracy',
+                reframed_perspective='To okazja do nauki',
+                optimism_level=7
+            )
+            UserActivity.objects.create(
+                user=self.user,
+                activity_type=ActivityType.POSITIVE_PERSPECTIVE_ENTRY,
+                activity_data={'journal_entry_id': pp_entry.id, 'optimism_level': 7},
+                path=self.path,
+                variant=self.variant,
+            )
+
+        # 6. Odznaka
+        with freeze_time(self.sixth_activity_time):
+            UserActivity.objects.create(
+                user=self.user,
+                activity_type=ActivityType.BADGE_EARNED,
+                activity_data={'badge_code_name': 'TEST_BADGE', 'badge_rarity': 'COMMON'},
+                path=self.path,
+                variant=self.variant,
+            )
 
     def test_calculate_weekly_metrics_for_user_returns_correct_results(self):
-        """
-        Test sprawdzający, czy zadanie asynchroniczne poprawnie oblicza tygodniowe metryki dla użytkownika.
-        """
+        """Test sprawdzający, czy zadanie asynchroniczne poprawnie oblicza tygodniowe metryki."""
         # Wywołanie zadania asynchronicznego
         calculate_weekly_metrics_for_user(self.user.id)
 

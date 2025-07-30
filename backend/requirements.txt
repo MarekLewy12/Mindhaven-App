@@ -11,3 +11,4 @@ django-celery-beat==2.6.0
 python-dotenv
 openai
 anthropic
+freezegun

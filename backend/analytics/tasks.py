@@ -24,7 +24,8 @@ def calculate_weekly_metrics_for_user(self, user_id):
     logger.info(f"Rozpoczynam obliczanie tygodniowych metryk dla użytkownika: {user.email}")
 
     # Pobranie aktywności użytkownika z ostatniego tygodnia i innych danych
-    one_week_ago = timezone.now() - timedelta(days=7)
+    today = timezone.localdate()
+    week_ago = today - timedelta(days=6)
     try:
         path = user.path_selection.path
     except UserPathSelection.DoesNotExist:
@@ -37,18 +38,15 @@ def calculate_weekly_metrics_for_user(self, user_id):
         logger.error(f"Użytkownik {user.email} nie ma przypisanego wariantu grywalizacji.")
         return
 
-    period_start = one_week_ago.date()
-    period_end = timezone.now().date()
-    
     # Pobranie obiektu aktywności użytkownika z ostatniego tygodnia
-    user_activities = UserActivity.objects.filter(user=user, created_at__gte=one_week_ago)
+    user_activities = UserActivity.objects.filter(user=user, created_at__date__gte=week_ago)
 
     if not user_activities.exists():
         logger.info(f"Brak aktywności użytkownika {user.email} w ostatnim tygodniu.")
         return
     
     # days_active (liczba dni aktywnych)
-    days_active = user_activities.dates('created_at', 'day').count()
+    days_active = user_activities.values('created_at__date').distinct().count()
     logger.info(f"Liczba dni aktywnych dla użytkownika {user.email}: {days_active}")
 
     # total_sessions (liczba sesji aktywności)
@@ -95,7 +93,7 @@ def calculate_weekly_metrics_for_user(self, user_id):
     # avg_stress_reduction 
     stress_reduction_data = RelaxationExerciseHistory.objects.filter(
         user=user,
-        completed_at__gte=one_week_ago
+        completed_at__date__gte=week_ago
     ).aggregate(
         avg_reduction=Avg(F('stress_before') - F('stress_after'))
     )
@@ -107,7 +105,7 @@ def calculate_weekly_metrics_for_user(self, user_id):
     # avg_confidence_boost
     confidence_data = ConfidenceBuilder.objects.filter(
         user=user,
-        created_at__gte=one_week_ago
+        created_at__date__gte=week_ago
     ).aggregate(
         avg_boost=Avg('confidence_boost')
     )
@@ -119,7 +117,7 @@ def calculate_weekly_metrics_for_user(self, user_id):
     # avg_optimism_increase
     optimism_data = PositivePerspective.objects.filter(
         user=user,
-        created_at__gte=one_week_ago
+        created_at__date__gte=week_ago
     ).aggregate(
         avg_increase=Avg('optimism_level')
     )
@@ -156,9 +154,9 @@ def calculate_weekly_metrics_for_user(self, user_id):
         user=user,
         path=path,
         variant=variant,
-        period_end=period_end,
+        period_end=today,
         defaults={
-            'period_start': period_start,
+            'period_start': week_ago,
             'days_active': days_active,
             'total_sessions': total_sessions,
             'total_entries': total_entries,
