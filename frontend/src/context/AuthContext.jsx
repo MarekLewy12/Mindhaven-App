@@ -1,9 +1,10 @@
 import React, {
   createContext,
+  useContext,
   useState,
-  UseContext,
   useEffect,
   useMemo,
+  useCallback,
 } from "react";
 import axios from "axios";
 
@@ -14,33 +15,79 @@ export const AuthProvider = ({ children }) => {
   const [authTokens, setAuthTokens] = useState(() =>
     localStorage.getItem("authTokens")
       ? JSON.parse(localStorage.getItem("authTokens"))
-      : null,
+      : null
   );
 
-  const [user, setUser] = useState(() =>
-    localStorage.getItem("authTokens") ? "Użytkownik" : null,
-  );
-
+  const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   const API_URL = process.env.REACT_APP_API_URL;
 
-  // FUNKCJE
+  const axiosInstance = axios.create({
+    baseURL: API_URL,
+  });
+
+  // interceptor, "szkolenie" dla axios aby zawsze dodawał najświeższe tokeny
+  useEffect(() => {
+    const requestInterceptor = axiosInstance.interceptors.request.use(
+      (config) => {
+        // pobranie tokenów
+        const tokens = localStorage.getItem("authTokens")
+          ? JSON.parse(localStorage.getItem("authTokens"))
+          : null;
+        if (tokens) {
+          config.headers.Authorization = `Bearer ${tokens.access}`; // dodanie tokena do nagłówka
+        }
+        return config;
+      },
+      (error) => {
+        return Promise.reject(error);
+      }
+    );
+
+    return () => {
+      axiosInstance.interceptors.request.eject(requestInterceptor);
+    };
+  }, []);
+
+  // Funkcja do pobierania profilu -> zoptymalizowana poprzez useCallback aby uniknąć niepotrzebnych renderów
+  const fetchProfile = useCallback(async () => {
+    if (authTokens) {
+      try {
+        const response = await axiosInstance.get("/profile/");
+        if (response.status === 200) {
+          setProfile(response.data);
+        }
+      } catch (error) {
+        setError("Błąd pobierania profilu: " + error.message);
+        // TODO: Możliwa potrzeba odświeżenia tokenów
+        logoutUser();
+      }
+    }
+  }, [authTokens]);
+
+  // Pobranie profilu przy pierwszym renderze
+  useEffect(() => {
+    fetchProfile();
+  }, [fetchProfile]);
+
   const loginUser = async (email, password) => {
     // Logowanie użytkownika, zapisanie tokenów
     setLoading(true);
     setError(null);
     try {
-      const response = await axios.post(`${API_URL}/token/`, {
+      const response = await axios.post(`${API_URL}/login/`, {
         email,
         password,
       });
       if (response.status === 200) {
         // Jeżeli serwer zwrócił informację, że wszystko jest okej - zapisanie do localstorage tokenów i tymczaswo usera
         setAuthTokens(response.data);
-        setUser("Zalogowany user");
         localStorage.setItem("authTokens", JSON.stringify(response.data));
+
+        await fetchProfile();
+
         return true;
       }
     } catch (error) {
@@ -76,13 +123,14 @@ export const AuthProvider = ({ children }) => {
   const logoutUser = () => {
     // Wylogowanie użytkownika, usunięcie tokenów
     setAuthTokens(null);
-    setUser(null);
+    setProfile(null);
     localStorage.removeItem("authTokens");
   };
 
   const contextData = useMemo(
     () => ({
-      user,
+      profile,
+      setProfile, // aby móc aktualizować profil
       authTokens,
       loginUser,
       registerUser,
@@ -90,7 +138,7 @@ export const AuthProvider = ({ children }) => {
       loading,
       error,
     }),
-    [user, authTokens, loading, error],
+    [profile, authTokens, loading, error]
   );
 
   return (
@@ -100,7 +148,7 @@ export const AuthProvider = ({ children }) => {
 
 export const useAuth = () => {
   // Hook do używania kontekstu autoryzacji
-  const context = React.useContext(AuthContext);
+  const context = useContext(AuthContext);
   if (context === undefined) {
     throw new Error("useAuth powinno być używane wewnątrz AuthProvider");
   }
