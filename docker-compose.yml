@@ -34,6 +34,8 @@ services:
     working_dir: /app
     volumes:
       - ./backend:/app
+    env_file:
+      - ./backend/.env
     depends_on:
       - db
       - redis
