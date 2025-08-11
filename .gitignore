@@ -15,8 +15,7 @@ dbdata/
 db-backup/
 *.sql
 
-# VSCode / IDE
-.vscode/
+# IDE
 .idea/
 .DS_Store
 *.log
