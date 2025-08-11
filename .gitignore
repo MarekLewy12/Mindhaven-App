@@ -20,5 +20,3 @@ db-backup/
 .idea/
 .DS_Store
 *.log
-
-context/
