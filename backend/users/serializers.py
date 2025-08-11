@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import CustomUser
+from .models import CustomUser, UserProfile
 from gamification.services import process_activity, ACTION_REWARDS
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
@@ -19,6 +19,8 @@ class RegisterSerializer(serializers.ModelSerializer):
             username=validated_data['username'],
             password=validated_data['password']
         )
+
+        UserProfile.objects.create(user=user, display_name=user.username) # Tworzenie profilu dla nowego użytkownika
 
         # Nagroda za rejestrację
         xp_awarded = process_activity(
@@ -50,3 +52,9 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
             data['first_login_reward_xp'] = ACTION_REWARDS['FIRST_LOGIN']['base_xp']
 
         return data
+
+class UserProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserProfile
+        fields = ('display_name', 'birth_year', 'selected_path', 'study_consent')
+        read_only_fields = ['display_name', 'birth_year', 'study_consent']
