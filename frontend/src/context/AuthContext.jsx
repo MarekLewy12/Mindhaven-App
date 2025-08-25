@@ -98,7 +98,7 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const registerUser = async (email, username, password) => {
+  const registerUser = async (email, username, password, studyConsent) => {
     // Rejestracja użytkownika, zapisanie tokenów
     setLoading(true);
     setError(null);
@@ -107,14 +107,17 @@ export const AuthProvider = ({ children }) => {
         email,
         username,
         password,
+        studyConsent: studyConsent,
       });
       if (response.status === 201) {
         // localstorage
         await loginUser(email, password);
         // Jeżeli rejestracja się powiodła, to automatyczne logowanie użytkownika
+        return true;
       }
     } catch (error) {
       setError("Błąd rejestracji: " + error.message);
+      return false;
     } finally {
       setLoading(false);
     }
