@@ -1,8 +1,9 @@
-from rest_framework.generics import CreateAPIView
+from rest_framework.generics import CreateAPIView, ListAPIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from .serializers import PathSelectSerializer, PathStatusSerializer
+from .serializers import PathSelectSerializer, PathStatusSerializer, PathListSerializer
+from .models import Path
 
 class PathSelectView(CreateAPIView):
     serializer_class = PathSelectSerializer
@@ -18,3 +19,10 @@ class PathStatusView(APIView):
     def get(self, request):
         serializer = PathStatusSerializer.build_from_user(request.user)
         return Response(serializer.data)
+
+
+class PathListView(ListAPIView):
+    permission_classes = [IsAuthenticated]
+    serializer_class = PathListSerializer
+    pagination_class = None
+    queryset = Path.objects.order_by('id')

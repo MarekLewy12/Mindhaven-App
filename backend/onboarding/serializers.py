@@ -50,3 +50,9 @@ class PathStatusSerializer(serializers.Serializer):
             "path": path_name,
             "variant": variant,
         })
+
+
+class PathListSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Path
+        fields = ("id", "code_name", "display_name", "description")

@@ -57,10 +57,16 @@ class OnboardingAPITestCase(APITestCase):
         # URLe testowe
         self.status_url = reverse('onboarding-status')
         self.select_path_url = reverse('select-path')
+        self.paths_url = reverse('onboarding-paths')
 
     def test_get_status_unauthenticated_returns_401(self):
         """Test: GET /onboarding/status/ bez autentyfikacji zwraca 401"""
         response = self.client.get(self.status_url)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_get_paths_unauthenticated_returns_401(self):
+        """GET /onboarding/paths/ bez autoryzacji zwraca 401"""
+        response = self.client.get(self.paths_url)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
     def test_post_select_path_unauthenticated_returns_401(self):
@@ -82,6 +88,19 @@ class OnboardingAPITestCase(APITestCase):
             "variant": None
         }
         self.assertEqual(response.data, expected_data)
+
+    def test_get_paths_authenticated_returns_list_with_expected_fields(self):
+        """Zalogowany użytkownik otrzymuje listę ścieżek z oczekiwanymi polami"""
+        self.client.force_authenticate(user=self.user)
+        response = self.client.get(self.paths_url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIsInstance(response.data, list)
+        # co najmniej 2 ścieżki z setUp
+        self.assertGreaterEqual(len(response.data), 2)
+        item = response.data[0]
+        # spodziewane pola serializera
+        for field in ["id", "code_name", "display_name", "description"]:
+            self.assertIn(field, item)
 
     def test_post_select_path_valid_path_id(self):
         """Test: Wybór prawidłowej ścieżki przez zalogowanego użytkownika"""
