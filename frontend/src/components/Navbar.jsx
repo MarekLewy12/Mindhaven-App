@@ -7,17 +7,11 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      if (window.scrollY > 30) setScrolled(true);
+      else setScrolled(false);
     };
-
     window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const toggleMenu = () => {
@@ -64,11 +58,6 @@ const Navbar = () => {
                 Strona główna
               </Link>
             </li>
-            {/*<li>*/}
-            {/*  <Link className="nav-link" to="/#generator" onClick={closeMenu}>*/}
-            {/*    Generator artykułów*/}
-            {/*  </Link>*/}
-            {/*</li>*/}
             <li>
               <Link className="nav-link" to="/#about" onClick={closeMenu}>
                 O badaniu
@@ -76,20 +65,15 @@ const Navbar = () => {
             </li>
             <li>
               <div className="login-button-container">
-                <Link to="/auth" className="nav-link create-account">
+                <Link
+                  to="/login"
+                  className="nav-link create-account"
+                  onClick={closeMenu}
+                >
                   Logowanie
                 </Link>
               </div>
             </li>
-            {/*<li>*/}
-            {/*  <Link*/}
-            {/*    className="nav-link ai-support"*/}
-            {/*    to="/ai-chat"*/}
-            {/*    onClick={closeMenu}*/}
-            {/*  >*/}
-            {/*    Wsparcie AI*/}
-            {/*  </Link>*/}
-            {/*</li>*/}
           </ul>
         </nav>
       </div>

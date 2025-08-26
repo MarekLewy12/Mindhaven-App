@@ -1,0 +1,105 @@
+import React, { useState } from "react";
+import { Form, Button, Spinner, Alert, InputGroup } from "react-bootstrap";
+import { useAuth } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import { Eye, EyeOff, KeyRound, Mail } from "lucide-react";
+
+const Login = () => {
+  const [formData, setFormData] = useState({ email: "", password: "" });
+  const [showPassword, setShowPassword] = useState(false);
+  const { loginUser, error, loading } = useAuth();
+  const navigate = useNavigate();
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const ok = await loginUser(formData.email, formData.password);
+    if (ok) navigate("/");
+  };
+
+  return (
+    <div className="auth-form-wrapper">
+      <div className="text-center mb-5">
+        <img
+          src="/positive_new_logo.png"
+          alt="Positive Logo"
+          className="auth-logo"
+        />
+        <h2 className="mt-4 mb-2">Witaj z powrotem!</h2>
+        <p className="text-muted">Zaloguj się, aby kontynuować swoją podróż.</p>
+      </div>
+
+      {error && <Alert variant="danger">{error}</Alert>}
+
+      <Form onSubmit={handleSubmit} noValidate>
+        <Form.Group className="mb-3" controlId="loginEmail">
+          <Form.Label>Email</Form.Label>
+          <InputGroup>
+            <InputGroup.Text>
+              <Mail size={18} />
+            </InputGroup.Text>
+            <Form.Control
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleInputChange}
+              placeholder="twoj@email.com"
+              required
+            />
+          </InputGroup>
+        </Form.Group>
+
+        <Form.Group controlId="loginPassword">
+          <Form.Label>Hasło</Form.Label>
+          <InputGroup>
+            <InputGroup.Text>
+              <KeyRound size={18} />
+            </InputGroup.Text>
+            <Form.Control
+              name="password"
+              type={showPassword ? "text" : "password"}
+              value={formData.password}
+              onChange={handleInputChange}
+              placeholder="••••••••"
+              required
+            />
+            <Button
+              type="button"
+              variant="outline-secondary"
+              onClick={() => setShowPassword((v) => !v)}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </Button>
+          </InputGroup>
+        </Form.Group>
+
+        <div className="text-end mt-2 mb-4">
+          <a href="#!" className="small text-muted link-primary">
+            Nie pamiętasz hasła?
+          </a>
+        </div>
+
+        <Button type="submit" className="w-100 auth-button" disabled={loading}>
+          {loading ? <Spinner size="sm" /> : "Zaloguj się"}
+        </Button>
+
+        <div className="text-center mt-4 text-muted">
+          Nie masz jeszcze konta?{" "}
+          <Button
+            variant="link"
+            className="p-0"
+            onClick={() => navigate("/register")}
+          >
+            Zarejestruj się
+          </Button>
+        </div>
+      </Form>
+    </div>
+  );
+};
+
+export default Login;

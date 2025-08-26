@@ -1,0 +1,238 @@
+import React, { useState } from "react";
+import { Form, Button, Spinner, Alert, InputGroup } from "react-bootstrap";
+import { useAuth } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import { Eye, EyeOff, KeyRound, Mail, User } from "lucide-react";
+
+const PasswordStrengthMeter = ({ password }) => {
+  const getStrength = () => {
+    let score = 0;
+    if (!password || password.length < 8) return 0;
+    if (/[a-z]/.test(password)) score++;
+    if (/[A-Z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+    return score;
+  };
+  const strength = getStrength();
+  const labels = ["Słabe", "Średnie", "Dobre", "Silne"];
+  const colors = ["#dc3545", "#fd7e14", "#ffc107", "#28a745"];
+  return (
+    <>
+      <div className="password-strength-meter mt-2">
+        <div
+          className="strength-bar"
+          style={{
+            width: `${(strength / 4) * 100}%`,
+            backgroundColor: colors[strength - 1] || "#e9ecef",
+          }}
+        />
+      </div>
+      {password && (
+        <small
+          className="d-block text-end"
+          style={{ color: colors[strength - 1] }}
+        >
+          {labels[strength - 1]}
+        </small>
+      )}
+    </>
+  );
+};
+
+const Register = () => {
+  const [formData, setFormData] = useState({
+    email: "",
+    username: "",
+    password: "",
+    confirmPassword: "",
+    consent: false,
+  });
+  const [errors, setErrors] = useState({});
+  const [showPassword, setShowPassword] = useState(false);
+  const { registerUser, error: apiError, loading } = useAuth();
+  const navigate = useNavigate();
+
+  const handleInputChange = (e) => {
+    const { name, type, value, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: null }));
+  };
+
+  const validate = () => {
+    const newErrors = {};
+    if (!formData.username.trim())
+      newErrors.username = "Podaj nazwę użytkownika.";
+    if (!formData.email.trim()) newErrors.email = "Podaj adres email.";
+    if (formData.password.length < 8)
+      newErrors.password = "Hasło musi mieć co najmniej 8 znaków.";
+    if (formData.password !== formData.confirmPassword)
+      newErrors.confirmPassword = "Hasła nie są takie same.";
+    if (!formData.consent) newErrors.consent = "Zgoda jest wymagana.";
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    const ok = await registerUser(
+      formData.email,
+      formData.username,
+      formData.password,
+      formData.consent
+    );
+    if (ok) navigate("/");
+  };
+
+  return (
+    <div className="auth-form-wrapper">
+      <div className="text-center mb-4">
+        <img
+          src="/positive_new_logo.png"
+          alt="Positive Logo"
+          className="auth-logo"
+        />
+        <h2 className="mt-4 mb-2">Utwórz nowe konto</h2>
+        <p className="text-muted">
+          Dołącz do nas i zacznij budować swoją odporność psychiczną.
+        </p>
+      </div>
+
+      {apiError && <Alert variant="danger">{apiError}</Alert>}
+
+      <Form onSubmit={handleSubmit} noValidate>
+        <Form.Group className="mb-3" controlId="regUsername">
+          <Form.Label>Nazwa użytkownika</Form.Label>
+          <InputGroup>
+            <InputGroup.Text>
+              <User size={18} />
+            </InputGroup.Text>
+            <Form.Control
+              name="username"
+              value={formData.username}
+              onChange={handleInputChange}
+              placeholder="Twoja nazwa"
+              required
+              isInvalid={!!errors.username}
+            />
+            <Form.Control.Feedback type="invalid">
+              {errors.username}
+            </Form.Control.Feedback>
+          </InputGroup>
+        </Form.Group>
+
+        <Form.Group className="mb-3" controlId="regEmail">
+          <Form.Label>Email</Form.Label>
+          <InputGroup>
+            <InputGroup.Text>
+              <Mail size={18} />
+            </InputGroup.Text>
+            <Form.Control
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleInputChange}
+              placeholder="twoj@email.com"
+              required
+              isInvalid={!!errors.email}
+            />
+            <Form.Control.Feedback type="invalid">
+              {errors.email}
+            </Form.Control.Feedback>
+          </InputGroup>
+        </Form.Group>
+
+        <Form.Group className="mb-3" controlId="regPassword">
+          <Form.Label>Hasło</Form.Label>
+          <InputGroup>
+            <InputGroup.Text>
+              <KeyRound size={18} />
+            </InputGroup.Text>
+            <Form.Control
+              name="password"
+              type={showPassword ? "text" : "password"}
+              value={formData.password}
+              onChange={handleInputChange}
+              placeholder="Minimum 8 znaków"
+              required
+              isInvalid={!!errors.password}
+            />
+            <Button
+              type="button"
+              variant="outline-secondary"
+              onClick={() => setShowPassword((v) => !v)}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </Button>
+            <Form.Control.Feedback type="invalid">
+              {errors.password}
+            </Form.Control.Feedback>
+          </InputGroup>
+          <PasswordStrengthMeter password={formData.password} />
+        </Form.Group>
+
+        <Form.Group className="mb-3" controlId="regConfirmPassword">
+          <Form.Label>Potwierdź hasło</Form.Label>
+          <InputGroup>
+            <InputGroup.Text>
+              <KeyRound size={18} />
+            </InputGroup.Text>
+            <Form.Control
+              name="confirmPassword"
+              type={showPassword ? "text" : "password"}
+              value={formData.confirmPassword}
+              onChange={handleInputChange}
+              placeholder="Powtórz hasło"
+              required
+              isInvalid={!!errors.confirmPassword}
+            />
+            <Form.Control.Feedback type="invalid">
+              {errors.confirmPassword}
+            </Form.Control.Feedback>
+          </InputGroup>
+        </Form.Group>
+
+        <Form.Group className="mb-4">
+          <Form.Check
+            type="checkbox"
+            name="consent"
+            checked={formData.consent}
+            onChange={handleInputChange}
+            isInvalid={!!errors.consent}
+            label={
+              <span>
+                Zgadzam się na <strong>anonimowe</strong> przetwarzanie moich
+                danych w ramach badania.
+              </span>
+            }
+            required
+          />
+          {errors.consent && (
+            <div className="invalid-feedback d-block">{errors.consent}</div>
+          )}
+        </Form.Group>
+
+        <Button type="submit" className="w-100 auth-button" disabled={loading}>
+          {loading ? <Spinner size="sm" /> : "Utwórz konto"}
+        </Button>
+
+        <div className="text-center mt-4 text-muted">
+          Masz już konto?{" "}
+          <Button
+            variant="link"
+            className="p-0"
+            onClick={() => navigate("/login")}
+          >
+            Zaloguj się
+          </Button>
+        </div>
+      </Form>
+    </div>
+  );
+};
+
+export default Register;

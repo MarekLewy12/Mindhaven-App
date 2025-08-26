@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React from "react";
 import {
   BrowserRouter as Router,
   Route,
@@ -14,12 +14,12 @@ import AIchat from "./pages/AIchat";
 import MainPage from "./pages/MainPage";
 import ToolsPage from "./pages/ToolsPage";
 import GratitudeJournalPage from "./pages/GratitudeJournalPage";
-import AuthPage from "./pages/AuthPage";
+import LoginPage from "./pages/Login";
+import RegisterPage from "./pages/Register";
 import "./App.css";
 
 function AppContent() {
   const location = useLocation();
-
   return (
     <div className="App">
       <Navbar />
@@ -32,7 +32,8 @@ function AppContent() {
         >
           <Routes location={location}>
             <Route path="/" element={<MainPage />} />
-            <Route path="/auth" element={<AuthPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
             <Route path="/tools" element={<ToolsPage />} />
             <Route path="/quotes" element={<QuotesPage />} />
             <Route
