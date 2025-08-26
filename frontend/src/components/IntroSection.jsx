@@ -43,7 +43,7 @@ const IntroSection = () => {
                 🚀 Stwórz swoje konto aby rozpocząć swoję przygodę już dziś!
               </p>
 
-              <div className="d-flex flex-column flex-sm-row gap-3 align-items-baseline">
+              <div className="d-flex flex-column flex-sm-row gap-3 align-items-center intro-cta-row">
                 <Link
                   to="/tools"
                   className="btn btn-primary btn-lg rounded-pill shadow-sm hover-lift"

@@ -70,7 +70,7 @@ const HeroSection = () => {
             <motion.div className="features-grid mt-4" variants={itemVariants}>
               <Row>
                 {features.map((feature, index) => (
-                  <Col md={6} lg={4} key={index} className="mb-3">
+                  <Col xs={6} md={6} lg={4} key={index} className="mb-3">
                     <motion.div
                       className="feature-card"
                       whileHover={{
@@ -94,7 +94,7 @@ const HeroSection = () => {
             </motion.div>
 
             <motion.div
-              className="d-flex flex-wrap gap-3 mt-4"
+              className="d-flex flex-wrap gap-3 mt-4 hero-cta-row"
               variants={itemVariants}
             >
               <Button size="lg" className="cta-gradient">
