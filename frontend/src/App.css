@@ -230,20 +230,20 @@ a:hover {
 --------------------------------------------------------------*/
 .section-intro {
   background: linear-gradient(135deg, #fff7f5 0%, #fff0fb 100%);
-  border-top: 1px solid rgba(17, 24, 39, 0.08);
-  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+  border-top: 2px solid rgba(17, 24, 39, 0.14);
+  border-bottom: 2px solid rgba(17, 24, 39, 0.14);
 }
 
 .section-features {
   background: linear-gradient(135deg, #f5f7ff 0%, #f2f9ff 100%);
-  border-top: 1px solid rgba(17, 24, 39, 0.08);
-  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+  border-top: 2px solid rgba(17, 24, 39, 0.14);
+  border-bottom: 2px solid rgba(17, 24, 39, 0.14);
 }
 
 .section-paths {
-  background: linear-gradient(135deg, #fff9f3 0%, #f8f3ff 100%);
-  border-top: 1px solid rgba(17, 24, 39, 0.08);
-  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+  background: linear-gradient(135deg, #fff5ef 0%, #f2edff 100%);
+  border-top: 2px solid rgba(17, 24, 39, 0.14);
+  border-bottom: 2px solid rgba(17, 24, 39, 0.14);
 }
 
 .hero-heading {
@@ -664,6 +664,65 @@ a:hover {
 
 .section-paths .card-header {
   border-bottom: none;
+}
+
+/* Benefits container styling */
+.section-paths .benefits-container {
+  background: linear-gradient(135deg, #f8faff 0%, #fff7fb 100%);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.08);
+}
+
+.section-paths .benefits-container h3 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-paths .benefits-container .benefit-item h6 {
+  color: #111827;
+}
+
+.section-paths .benefits-container .benefit-icon i {
+  filter: drop-shadow(0 2px 6px rgba(16, 24, 40, 0.15));
+}
+
+/*--------------------------------------------------------------
+# Section: Features (AdditionalInfo) cards
+--------------------------------------------------------------*/
+.section-features .info-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, filter 0.25s ease;
+}
+
+.section-features .info-card .card-header {
+  border-bottom: none;
+}
+
+.section-features .info-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(107, 120, 255, 0.55);
+  box-shadow: 0 16px 36px rgba(107, 120, 255, 0.25), 0 4px 10px rgba(16, 24, 40, 0.12);
+}
+
+.section-features .info-card:hover .card-header {
+  filter: brightness(1.05);
+}
+
+.section-features .info-card .progress {
+  height: 8px;
+  background: rgba(17, 24, 39, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.section-features .info-card .progress-bar {
+  border-radius: 999px;
 }
 
 .emoji-container {

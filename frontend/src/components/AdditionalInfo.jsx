@@ -49,7 +49,7 @@ const AdditionalInfo = () => {
         <div className="row g-4 mb-5">
           {features.map((feature, index) => (
             <div key={index} className="col-lg-4 col-md-6">
-              <div className={`card h-100 border-0 shadow-lg hover-lift position-relative overflow-hidden`}>
+              <div className="card info-card h-100 position-relative overflow-hidden">
                 <div className={`card-header bg-${feature.color} text-white text-center py-4 position-relative`}>
                   <div className="feature-icon display-4 mb-2">{feature.icon}</div>
                   <h5 className="fw-bold mb-0">{feature.title}</h5>

@@ -72,7 +72,7 @@ const PathSelection = () => {
     >
       <div className="container">
         <div className="text-center mb-5">
-          <div className="badge bg-info-soft text-info mb-3 px-3 py-2 rounded-pill">
+          <div className="badge bg-primary-soft text-primary mb-3 px-3 py-2 rounded-pill">
             🎯 Personalizacja
           </div>
           <h2 className="display-4 fw-bold mb-4">
@@ -175,8 +175,9 @@ const PathSelection = () => {
         </div>
 
         {/* Benefits section */}
-        <div className="row align-items-center mb-5">
-          <div className="col-lg-6">
+        <div className="benefits-container p-4 p-lg-5 mb-5">
+          <div className="row align-items-center g-4 g-lg-5">
+            <div className="col-lg-6">
             <h3 className="fw-bold mb-4">💚 Dlaczego warto wybrać swój kierunek?</h3>
             <div className="benefits-list">
               <div className="benefit-item d-flex mb-3">
@@ -213,9 +214,9 @@ const PathSelection = () => {
                 </div>
               </div>
             </div>
-          </div>
-          <div className="col-lg-6 text-center">
-            <div className="motivation-visual p-4 rounded-4 animate-float" style={{
+            </div>
+            <div className="col-lg-6 text-center">
+              <div className="motivation-visual p-4 rounded-4 animate-float" style={{
               background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
               boxShadow: "0 20px 40px rgba(102, 126, 234, 0.3)"
             }}>
@@ -240,6 +241,7 @@ const PathSelection = () => {
                     <small>wspólnie</small>
                   </div>
                 </div>
+              </div>
               </div>
             </div>
           </div>
