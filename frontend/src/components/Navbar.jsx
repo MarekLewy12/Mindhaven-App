@@ -1,24 +1,20 @@
-import { React, useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { NavLink, Link } from "react-router-dom";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 30) setScrolled(true);
-      else setScrolled(false);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-    document.body.style.overflow = !isMenuOpen ? "hidden" : "auto";
+  const openMenu = () => {
+    setIsMenuOpen(true);
+    document.body.style.overflow = "hidden";
   };
-
   const closeMenu = () => {
     setIsMenuOpen(false);
     document.body.style.overflow = "auto";
@@ -30,16 +26,27 @@ const Navbar = () => {
       className={scrolled ? "fixed-top header-scrolled" : "fixed-top"}
     >
       <div className="container d-flex align-items-center justify-content-between">
-        <h1 className="logo">
-          <Link to="/">Positive! by Marek Lewandowski</Link>
+        <h1 className="logo m-0">
+          <Link to="/" className="brand-link text-decoration-none">
+            <img
+              src="positive_new_logo.png"
+              alt="Positive! logo"
+              className="brand-logo"
+            />
+            <span>Positive! by Marek Lewandowski</span>
+          </Link>
         </h1>
 
-        <div className="mobile-nav-toggle" onClick={() => setIsMenuOpen(true)}>
+        <button
+          className="mobile-nav-toggle bg-transparent border-0"
+          aria-label="Otwórz menu"
+          onClick={openMenu}
+        >
           <i className="bi bi-list"></i>
-        </div>
+        </button>
 
         {isMenuOpen && (
-          <div className="mobile-nav-overlay" onClick={closeMenu}></div>
+          <div className="mobile-nav-overlay" onClick={closeMenu} />
         )}
 
         <nav
@@ -47,30 +54,44 @@ const Navbar = () => {
           className={`navbar ${isMenuOpen ? "mobile-nav-active" : ""}`}
         >
           {isMenuOpen && (
-            <button className="close-mobile-menu" onClick={closeMenu}>
+            <button
+              className="close-mobile-menu"
+              onClick={closeMenu}
+              aria-label="Zamknij menu"
+            >
               <i className="bi bi-x"></i>
             </button>
           )}
 
-          <ul className="menu-items">
+          <ul className="menu-items d-flex align-items-center">
             <li>
-              <Link className="nav-link" to="/" onClick={closeMenu}>
+              <NavLink end to="/" className="nav-link" onClick={closeMenu}>
                 Strona główna
+              </NavLink>
+            </li>
+            <li>
+              <Link to="/#about" className="nav-link" onClick={closeMenu}>
+                O badaniu
               </Link>
             </li>
             <li>
-              <Link className="nav-link" to="/#about" onClick={closeMenu}>
-                O badaniu
-              </Link>
+              <NavLink to="/paths" className="nav-link" onClick={closeMenu}>
+                Ścieżki do wyboru
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/ai-chat" className="nav-link" onClick={closeMenu}>
+                AI Chat
+              </NavLink>
             </li>
             <li>
               <div className="login-button-container">
                 <Link
                   to="/login"
-                  className="nav-link create-account"
+                  className="nav-cta btn btn-sm rounded-pill"
                   onClick={closeMenu}
                 >
-                  Logowanie
+                  Zaloguj się
                 </Link>
               </div>
             </li>
