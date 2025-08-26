@@ -225,6 +225,27 @@ a:hover {
   background: linear-gradient(120deg, #6a93f8 0%, #b88ffd 50%, #ffe3fa 100%);
 }
 
+/*--------------------------------------------------------------
+# Sections Styling
+--------------------------------------------------------------*/
+.section-intro {
+  background: linear-gradient(135deg, #fff7f5 0%, #fff0fb 100%);
+  border-top: 1px solid rgba(17, 24, 39, 0.08);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+}
+
+.section-features {
+  background: linear-gradient(135deg, #f5f7ff 0%, #f2f9ff 100%);
+  border-top: 1px solid rgba(17, 24, 39, 0.08);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+}
+
+.section-paths {
+  background: linear-gradient(135deg, #fff9f3 0%, #f8f3ff 100%);
+  border-top: 1px solid rgba(17, 24, 39, 0.08);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+}
+
 .hero-heading {
   font-weight: 800;
   line-height: 1.2;
@@ -616,18 +637,33 @@ a:hover {
 }
 
 .card {
-  background: none;
-  border: 2px solid mediumpurple;
-  border-radius: 0.5rem;
-  transition: 0.3s;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .card:hover {
-  background: lightcyan;
+  background: transparent;
 }
 
 .card-body {
   padding: 2rem;
+}
+
+/* PathSelection cards: stronger borders + new hover */
+.section-paths .path-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.08) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.08);
+}
+
+.section-paths .path-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(102, 126, 234, 0.55) !important; /* indigo glow */
+  box-shadow: 0 16px 36px rgba(102, 126, 234, 0.25), 0 4px 10px rgba(16, 24, 40, 0.12);
+}
+
+.section-paths .card-header {
+  border-bottom: none;
 }
 
 .emoji-container {

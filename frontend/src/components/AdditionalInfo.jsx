@@ -28,7 +28,10 @@ const AdditionalInfo = () => {
   ];
 
   return (
-    <section id="features" className="py-5 position-relative overflow-hidden">
+    <section
+      id="features"
+      className="py-5 position-relative overflow-hidden section-features"
+    >
       <div className="container">
         <div className="text-center mb-5">
           <div className="badge bg-primary-soft text-primary mb-3 px-3 py-2 rounded-pill">

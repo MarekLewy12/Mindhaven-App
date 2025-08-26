@@ -6,7 +6,7 @@ const IntroSection = () => {
   return (
     <section
       id="intro"
-      className="py-5 intro-bg position-relative overflow-hidden"
+      className="py-5 intro-bg position-relative overflow-hidden section-intro"
     >
       <div className="container position-relative">
         <div className="row align-items-center">

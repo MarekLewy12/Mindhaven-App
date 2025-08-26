@@ -5,32 +5,39 @@ const PathSelection = () => {
   const paths = [
     {
       id: "gratitude",
-      icon: "💚",
-      title: "Wdzięczność na co dzień",
-      subtitle: "Zapisuj pozytywne chwile i buduj odporność przez refleksję",
-      description: "Jeśli szukasz więcej radości w małych rzeczach – to miejsce dla Ciebie. Odkrywaj momenty, za które możesz być wdzięczny właśnie teraz.",
+      icon: "🌿",
+      title: "Oaza spokoju",
+      subtitle: "Naucz się radzić sobie ze stresem, odnajdź wewnętrzną równowagę i spokój",
+      description:
+        "Chcesz lepiej rozumieć swój stres i nauczyć się skutecznych metod relaksacji? Ta ścieżka da Ci praktyczne narzędzia do budowania wewnętrznej równowagi każdego dnia.",
       features: [
-        "Prosty dziennik pozytywnych chwil",
-        "System przypomnień i osiągnięć (streaks)", 
-        "Odznaki za regularną praktykę",
-        "Galeria Twoich najcenniejszych wspomnień"
+        "Większą świadomość swoich reakcji na stres",
+        "Skuteczniejsze strategie radzenia sobie z napięciem",
+        "Umiejętność szybkiego uspokajania się w trudnych chwilach",
+        "Głębszy wgląd w to, co przywraca Ci wewnętrzną równowagę."
       ],
+      featuresHeader: "Co osiągniesz:",
+      idealFor: "chcesz poczuć więcej spokoju i kontroli",
+      showStats: false,
       xpPerDay: "+15 XP",
       color: "success",
       bgGradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
     },
     {
       id: "mindfulness", 
-      icon: "🧘‍♀️",
-      title: "Uważność i spokój",
-      subtitle: "Obserwuj swoje samopoczucie i znajdź wewnętrzny balans",
-      description: "Chcesz lepiej zrozumieć swoje samopoczucie i znaleźć spokój? Ta ścieżka oferuje narzędzia do obserwacji emocji i nastrojów.",
+      icon: "🕺",
+      title: "Pewny krok",
+      subtitle: "Wzmacniaj wiarę w siebie, doceniaj swoje sukcesy, rozwijaj poczucie własnej skuteczności",
+      description: "Gotów, by uwierzyć w siebie i swoją siłę? Ta ścieżka pomoże Ci dostrzegać swoje sukcesy, identyfikować mocne strony i budować solidny fundament trwałej pewności siebie.",
       features: [
-        "Szybkie testy samopoczucia",
-        "Interaktywne wykresy Twojego dobrostanu",
-        "System punktów i osiągnięć (XP)",
-        "Personalizowane wskazkówki dla równowagi"
+        "Silniejsze poczucie własnej skuteczności i wiary w siebie!",
+        "Umiejętność doceniania swoich codziennych osiągnięć",
+        "Poznasz swoje talenty i mocne strony",
+        "Będziesz rozmawiać ze sobą jak przyjaciel"
       ],
+      featuresHeader: "Co osiągniesz:",
+      idealFor: "chcesz wzmocnić wiarę w siebie",
+      showStats: false,
       xpPerDay: "+25 XP",
  
       color: "primary",
@@ -38,24 +45,31 @@ const PathSelection = () => {
     },
     {
       id: "mood-quizzes",
-      icon: "📊", 
-      title: "Poznaj siebie głębiej",
-      subtitle: "Odkrywaj swoje emocje poprzez interaktywne quizy",
-      description: "Fascynuje Cię poznawanie siebie? Różnorodne quizy i narzędzia refleksji pomogą Ci lepiej zrozumieć swoje emocje.",
+      icon: "☀️", 
+      title: "Sztuka optymizmu",
+      subtitle: "Naucz się dostrzegać jasne strony, zmień perspektywę, buduj nadzieję",
+      description:
+        "Chcesz nauczyć swój umysł dostrzegania jasnych stron i możliwości? Ta ścieżka to trening zmiany perspektywy, który pomoże Ci budować nadzieję i pozytywne nastawienie.",
       features: [
-        "Biblioteka quizów o emocjach i osobowości",
-        "Wizualizacje Twoich emocjonalnych wzorców",
-        "Spersonalizowane wskazkówki i sugestie",
-        "Narzędzia do głębokiej autorefleksji"
+        "Zwiększoną zdolność do dostrzegania pozytywów",
+        "Umiejętność zmiany perspektywy na optymistyczną",
+        "Większe poczucie nadziei i bardziej optymistyczne spojrzenie na przyszłość",
+        "Większą odporność na negatywne myśli i bodźce"
       ],
+      featuresHeader: "Co osiągniesz:",
+      idealFor: "chcesz myśleć bardziej pozytywnie",
       xpPerDay: "+20 XP", 
       color: "warning",
+      showStats: false,
       bgGradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
     }
   ];
 
   return (
-    <section id="path-selection" className="py-5 position-relative overflow-hidden" style={{background: "linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)"}}>
+    <section
+      id="path-selection"
+      className="py-5 position-relative overflow-hidden section-paths"
+    >
       <div className="container">
         <div className="text-center mb-5">
           <div className="badge bg-info-soft text-info mb-3 px-3 py-2 rounded-pill">
@@ -76,56 +90,73 @@ const PathSelection = () => {
         <div className="row g-4 mb-5">
           {paths.map((path, index) => (
             <div key={path.id} className="col-lg-4 col-md-6">
-              <div className={`card h-100 border-0 shadow-lg hover-lift position-relative overflow-hidden animate-card-${index + 1}`} style={{animationDelay: `${index * 0.2}s`}}>
+              <div className={`card path-card h-100 border-0 position-relative overflow-hidden`}>
                 {/* Header with gradient */}
                 <div 
                   className="card-header text-white text-center py-4 position-relative"
                   style={{background: path.bgGradient}}
                 >
                   <div className="path-icon display-3 mb-2">{path.icon}</div>
-                  <h4 className="fw-bold mb-1">{path.title}</h4>
+                  <h4 className={`fw-bold ${index === 0 ? 'fw-bolder' : ''} mb-1`}>
+                    {path.title}
+                  </h4>
                   <p className="mb-0 opacity-90">{path.subtitle}</p>
                   
                 </div>
 
                 {/* Body */}
-                <div className="card-body p-4">
-                  <p className="text-muted mb-4">{path.description}</p>
-                  
-                  {/* Features list */}
-                  <div className="features-list mb-4">
-                    <h6 className="fw-bold mb-3 text-dark">Co będziesz robić:</h6>
-                    {path.features.map((feature, fIndex) => (
-                      <div key={fIndex} className="d-flex align-items-start mb-2">
-                        <i className={`bi bi-check-circle-fill text-${path.color} me-2 mt-1`}></i>
-                        <small className="text-muted">{feature}</small>
+                <div className="card-body p-4 d-flex flex-column">
+                  <div className="flex-grow-1">
+                    <p className="text-muted mb-4">{path.description}</p>
+                    
+                    {/* Features list */}
+                    <div className="features-list mb-4">
+                      <h6 className="fw-bold mb-3 text-dark">{path.featuresHeader ?? "Co będziesz robić:"}</h6>
+                      {path.features.map((feature, fIndex) => (
+                        <div key={fIndex} className="d-flex align-items-start mb-2">
+                          <i className={`bi bi-check-circle-fill text-${path.color} me-2 mt-1`}></i>
+                          <small className="text-muted">{feature}</small>
+                        </div>
+                      ))}
+                    </div>
+
+                    {path.showStats && (
+                      <div className="row text-center mb-4">
+                        <div className="col-4">
+                          <div className="stat-item">
+                            <div className={`fw-bold text-${path.color} fs-6`}>{path.xpPerDay}</div>
+                            <small className="text-muted">dziennie</small>
+                          </div>
+                        </div>
+                        <div className="col-4">
+                          <div className="stat-item">
+                            <div className={`fw-bold text-${path.color} fs-6`}>{path.duration}</div>
+                            <small className="text-muted">praktyki</small>
+                          </div>
+                        </div>
+                        <div className="col-4">
+                          <div className="stat-item">
+                            <div className={`fw-bold text-${path.color} fs-6`}>
+                              <i className="bi bi-graph-up"></i>
+                            </div>
+                            <small className="text-muted">analiza</small>
+                          </div>
+                        </div>
                       </div>
-                    ))}
+                    )}
                   </div>
 
-                  {/* Stats */}
-                  <div className="row text-center mb-4">
-                    <div className="col-4">
-                      <div className="stat-item">
-                        <div className={`fw-bold text-${path.color} fs-6`}>{path.xpPerDay}</div>
-                        <small className="text-muted">dziennie</small>
-                      </div>
+                  {path.idealFor && (
+                    <div className="ideal-for text-center mt-2">
+                      <strong className="d-block mb-1">Idealna dla Ciebie, jeśli:</strong>
+                      <span
+                        className="d-inline-block text-decoration-underline"
+                        style={{ color: "#2563eb", fontWeight: 600 }}
+                      >
+                        {path.idealFor}
+                      </span>
                     </div>
-                    <div className="col-4">
-                      <div className="stat-item">
-                        <div className={`fw-bold text-${path.color} fs-6`}>{path.duration}</div>
-                        <small className="text-muted">praktyki</small>
-                      </div>
-                    </div>
-                    <div className="col-4">
-                      <div className="stat-item">
-                        <div className={`fw-bold text-${path.color} fs-6`}>
-                          <i className="bi bi-graph-up"></i>
-                        </div>
-                        <small className="text-muted">analiza</small>
-                      </div>
-                    </div>
-                  </div>
+                  )}
                 </div>
 
                 {/* Footer */}
@@ -213,117 +244,8 @@ const PathSelection = () => {
             </div>
           </div>
         </div>
-
-        {/* CTA */}
-        <div className="text-center">
-          <div className="cta-section p-5 rounded-4 mx-auto" style={{
-            maxWidth: "600px",
-            background: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
-          }}>
-            <div className="text-white">
-              <h3 className="fw-bold mb-3">🚀 Gotowy na zmianę?</h3>
-              <p className="mb-4 opacity-90">
-                Stwórz konto, wybierz ścieżkę która Ci odpowiada 
-                i zacznij budować swoją odporność psychiczną!
-              </p>
-              <Link
-                to="/auth"
-                className="btn btn-light btn-lg rounded-pill shadow px-5 fw-bold"
-              >
-                <i className="bi bi-person-plus me-2"></i>
-                Utwórz konto
-              </Link>
-            </div>
-          </div>
-        </div>
       </div>
       
-      {/* Animated Background Elements */}
-      <div className="position-absolute top-0 start-0 w-100 h-100 overflow-hidden" style={{pointerEvents: "none", zIndex: 0}}>
-        <div className="floating-elements">
-          <div className="float-element float-1" style={{
-            position: "absolute",
-            top: "10%",
-            left: "10%",
-            width: "60px",
-            height: "60px",
-            background: "linear-gradient(45deg, #667eea, #764ba2)",
-            borderRadius: "50%",
-            opacity: 0.1,
-            animation: "float 6s ease-in-out infinite"
-          }}></div>
-          <div className="float-element float-2" style={{
-            position: "absolute",
-            top: "60%",
-            right: "15%",
-            width: "40px", 
-            height: "40px",
-            background: "linear-gradient(45deg, #4facfe, #00f2fe)",
-            borderRadius: "50%",
-            opacity: 0.1,
-            animation: "float 8s ease-in-out infinite reverse"
-          }}></div>
-          <div className="float-element float-3" style={{
-            position: "absolute",
-            bottom: "20%",
-            left: "20%",
-            width: "50px",
-            height: "50px", 
-            background: "linear-gradient(45deg, #fa709a, #fee140)",
-            borderRadius: "50%",
-            opacity: 0.1,
-            animation: "float 7s ease-in-out infinite"
-          }}></div>
-        </div>
-      </div>
-
-      {/* CSS Animations */}
-      <style jsx>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-20px) rotate(180deg); }
-        }
-        
-        @keyframes animate-float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-10px); }
-        }
-        
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        
-        .animate-card-1 {
-          animation: fadeInUp 0.8s ease-out forwards;
-          opacity: 0;
-        }
-        
-        .animate-card-2 {
-          animation: fadeInUp 0.8s ease-out forwards;
-          opacity: 0;
-        }
-        
-        .animate-card-3 {
-          animation: fadeInUp 0.8s ease-out forwards;
-          opacity: 0;
-        }
-        
-        .animate-float {
-          animation: animate-float 3s ease-in-out infinite;
-        }
-        
-        .hover-lift:hover {
-          transform: translateY(-8px) !important;
-          box-shadow: 0 25px 50px rgba(0,0,0,0.15) !important;
-        }
-      `}</style>
     </section>
   );
 };
