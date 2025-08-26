@@ -1712,7 +1712,7 @@ body {
 }
 
 .auth-form-column {
-  /* padding: 3rem 3.25rem; */
+  padding: 3rem 3.25rem;
   background: transparent;
   display: flex;
   align-items: center;
@@ -1743,7 +1743,8 @@ body {
 .auth-logo {
   width: 250px;
   height: auto;
-  margin-bottom: -3rem;
+  /* margin-bottom: -2rem; */
+  /* margin-top: 1rem; */
 }
 
 @media (max-width: 991.98px) {
