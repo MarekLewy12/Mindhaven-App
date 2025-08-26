@@ -12,4 +12,4 @@ python-dotenv
 openai
 anthropic
 freezegun
-cron-descriptor<2
+cron-descriptor==1.4.5

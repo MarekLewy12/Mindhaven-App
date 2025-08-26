@@ -11,7 +11,6 @@ import axios from "axios";
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-  //tokeny
   const [authTokens, setAuthTokens] = useState(() =>
     localStorage.getItem("authTokens")
       ? JSON.parse(localStorage.getItem("authTokens"))
@@ -24,56 +23,47 @@ export const AuthProvider = ({ children }) => {
 
   const API_URL = process.env.REACT_APP_API_URL;
 
-  const axiosInstance = axios.create({
-    baseURL: API_URL,
-  });
+  const axiosInstance = useMemo(() => {
+    const instance = axios.create({
+      baseURL: API_URL,
+    });
 
-  // interceptor, "szkolenie" dla axios aby zawsze dodawał najświeższe tokeny
-  useEffect(() => {
-    const requestInterceptor = axiosInstance.interceptors.request.use(
-      (config) => {
-        // pobranie tokenów
-        const tokens = localStorage.getItem("authTokens")
-          ? JSON.parse(localStorage.getItem("authTokens"))
-          : null;
-        if (tokens) {
-          config.headers.Authorization = `Bearer ${tokens.access}`; // dodanie tokena do nagłówka
-        }
-        return config;
-      },
-      (error) => {
-        return Promise.reject(error);
+    instance.interceptors.request.use((config) => {
+      const tokens = localStorage.getItem("authTokens")
+        ? JSON.parse(localStorage.getItem("authTokens"))
+        : null;
+      if (tokens) {
+        config.headers.Authorization = `Bearer ${tokens.access}`;
       }
-    );
+      return config;
+    });
 
-    return () => {
-      axiosInstance.interceptors.request.eject(requestInterceptor);
-    };
+    return instance;
+  }, [API_URL]);
+
+  const logoutUser = useCallback(() => {
+    setAuthTokens(null);
+    setProfile(null);
+    localStorage.removeItem("authTokens");
   }, []);
 
-  // Funkcja do pobierania profilu -> zoptymalizowana poprzez useCallback aby uniknąć niepotrzebnych renderów
-  const fetchProfile = useCallback(async () => {
-    if (authTokens) {
+  useEffect(() => {
+    const fetchProfile = async () => {
       try {
-        const response = await axiosInstance.get("/profile/");
-        if (response.status === 200) {
-          setProfile(response.data);
-        }
-      } catch (error) {
-        setError("Błąd pobierania profilu: " + error.message);
-        // TODO: Możliwa potrzeba odświeżenia tokenów
+        const { data } = await axiosInstance.get("/profile/");
+        setProfile(data);
+      } catch (e) {
+        console.error("Nie udało się pobrać profilu, wylogowywanie.", e);
         logoutUser();
       }
-    }
-  }, [authTokens]);
+    };
 
-  // Pobranie profilu przy pierwszym renderze
-  useEffect(() => {
-    fetchProfile();
-  }, [fetchProfile]);
+    if (authTokens) {
+      fetchProfile();
+    }
+  }, [authTokens, axiosInstance, logoutUser]);
 
   const loginUser = async (email, password) => {
-    // Logowanie użytkownika, zapisanie tokenów
     setLoading(true);
     setError(null);
     try {
@@ -82,16 +72,13 @@ export const AuthProvider = ({ children }) => {
         password,
       });
       if (response.status === 200) {
-        // Jeżeli serwer zwrócił informację, że wszystko jest okej - zapisanie do localstorage tokenów i tymczaswo usera
-        setAuthTokens(response.data);
-        localStorage.setItem("authTokens", JSON.stringify(response.data));
-
-        await fetchProfile();
-
+        const tokens = response.data;
+        setAuthTokens(tokens);
+        localStorage.setItem("authTokens", JSON.stringify(tokens));
         return true;
       }
     } catch (error) {
-      setError("Błąd logowania: " + error.message);
+      setError("Błąd logowania: Sprawdź email i hasło.");
       return false;
     } finally {
       setLoading(false);
@@ -99,7 +86,6 @@ export const AuthProvider = ({ children }) => {
   };
 
   const registerUser = async (email, username, password, studyConsent) => {
-    // Rejestracja użytkownika, zapisanie tokenów
     setLoading(true);
     setError(null);
     try {
@@ -107,33 +93,24 @@ export const AuthProvider = ({ children }) => {
         email,
         username,
         password,
-        studyConsent: studyConsent,
+        study_consent: studyConsent,
       });
       if (response.status === 201) {
-        // localstorage
-        await loginUser(email, password);
-        // Jeżeli rejestracja się powiodła, to automatyczne logowanie użytkownika
-        return true;
+        return await loginUser(email, password);
       }
     } catch (error) {
-      setError("Błąd rejestracji: " + error.message);
+      setError(
+        "Błąd rejestracji: Użytkownik o tym emailu lub nazwie już istnieje."
+      );
       return false;
     } finally {
       setLoading(false);
     }
   };
 
-  const logoutUser = () => {
-    // Wylogowanie użytkownika, usunięcie tokenów
-    setAuthTokens(null);
-    setProfile(null);
-    localStorage.removeItem("authTokens");
-  };
-
   const contextData = useMemo(
     () => ({
       profile,
-      setProfile, // aby móc aktualizować profil
       authTokens,
       loginUser,
       registerUser,
@@ -141,7 +118,7 @@ export const AuthProvider = ({ children }) => {
       loading,
       error,
     }),
-    [profile, authTokens, loading, error]
+    [profile, authTokens, loading, error, logoutUser]
   );
 
   return (
@@ -150,10 +127,5 @@ export const AuthProvider = ({ children }) => {
 };
 
 export const useAuth = () => {
-  // Hook do używania kontekstu autoryzacji
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error("useAuth powinno być używane wewnątrz AuthProvider");
-  }
-  return context;
+  return useContext(AuthContext);
 };

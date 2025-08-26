@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { profile, logoutUser } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -18,6 +21,12 @@ const Navbar = () => {
   const closeMenu = () => {
     setIsMenuOpen(false);
     document.body.style.overflow = "auto";
+  };
+
+  const handleLogout = () => {
+    logoutUser();
+    closeMenu();
+    navigate("/");
   };
 
   return (
@@ -75,24 +84,40 @@ const Navbar = () => {
               </Link>
             </li>
             <li>
-              <NavLink to="/paths" className="nav-link" onClick={closeMenu}>
+              <Link
+                to="/#path-selection"
+                className="nav-link"
+                onClick={closeMenu}
+              >
                 Ścieżki do wyboru
-              </NavLink>
+              </Link>
             </li>
             <li>
               <NavLink to="/ai-chat" className="nav-link" onClick={closeMenu}>
                 AI Chat
               </NavLink>
             </li>
+
             <li>
               <div className="login-button-container">
-                <Link
-                  to="/login"
-                  className="nav-cta btn btn-sm rounded-pill"
-                  onClick={closeMenu}
-                >
-                  Zaloguj się
-                </Link>
+                {profile ? (
+                  // przycisk "Wyloguj się"
+                  <button
+                    onClick={handleLogout}
+                    className="nav-cta btn btn-sm rounded-pill"
+                  >
+                    Wyloguj się
+                  </button>
+                ) : (
+                  // przycisk "Zaloguj się"
+                  <Link
+                    to="/login"
+                    className="nav-cta btn btn-sm rounded-pill"
+                    onClick={closeMenu}
+                  >
+                    Zaloguj się
+                  </Link>
+                )}
               </div>
             </li>
           </ul>
