@@ -15,7 +15,7 @@ const AuthBenefits = () => {
         <h1 className="display-5 fw-bold gradient-heading mb-4">
           Twoja podróż do lepszego samopoczucia.
         </h1>
-        <p className="fs-5 mb-5 text-white-75">
+        <p className="fs-5 mb-5" style={{ color: "#6b7280" }}>
           Dołącz i korzystaj z narzędzi, które pomogą Ci budować odporność
           psychiczną każdego dnia.
         </p>
@@ -26,8 +26,11 @@ const AuthBenefits = () => {
             </div>
             <div>
               <h5 className="mb-1">Spersonalizowane narzędzia</h5>
-              <p className="mb-0 text-white-75">
-                Wybierz swoją ścieżkę i ćwicz to, czego naprawdę potrzebujesz.
+              <p className="mb-0" style={{ color: "#6b7280" }}>
+                Wybierz jedną z trzech ścieżek rozwoju:{" "}
+                <strong>Oaza Spokoju</strong>, <strong>Pewny Krok</strong> lub{" "}
+                <strong>Sztuka Optymizmu</strong>. Każda oferuje unikalne
+                narzędzia dopasowane do Twoich celów.
               </p>
             </div>
           </li>
@@ -37,9 +40,10 @@ const AuthBenefits = () => {
             </div>
             <div>
               <h5 className="mb-1">Śledzenie postępów</h5>
-              <p className="mb-0 text-white-75">
+              <p className="mb-0" style={{ color: "#6b7280" }}>
                 Obserwuj, jak rośnie Twoja odporność dzięki czytelnym
-                statystykom.
+                statystykom i wizualizacjom. Zobacz, jak małe kroki prowadzą do
+                wielkich zmian.
               </p>
             </div>
           </li>
@@ -48,9 +52,11 @@ const AuthBenefits = () => {
               <Trophy size={22} />
             </div>
             <div>
-              <h5 className="mb-1">Grywalizacja</h5>
-              <p className="mb-0 text-white-75">
-                Odznaki i wyzwania, które dodają motywacji na co dzień.
+              <h5 className="mb-1">Motywująca grywalizacja</h5>
+              <p className="mb-0" style={{ color: "#6b7280" }}>
+                Zdobywaj punkty, kolekcjonuj unikalne odznaki lub podążaj
+                wciągającą, narracyjną podróżą. Twoje zaangażowanie jest zawsze
+                nagradzane!
               </p>
             </div>
           </li>
@@ -59,9 +65,11 @@ const AuthBenefits = () => {
               <ClipboardCheck size={22} />
             </div>
             <div>
-              <h5 className="mb-1">Udział w badaniu</h5>
-              <p className="mb-0 text-white-75">
-                Twój anonimowy udział wspiera naukę o dobrostanie psychicznym.
+              <h5 className="mb-1">Udział w ważnym badaniu</h5>
+              <p className="mb-0" style={{ color: "#6b7280" }}>
+                Twoje <strong>anonimowe</strong> doświadczenia pomogą nam
+                zrozumieć, co naprawdę działa w budowaniu siły psychicznej.
+                Twoja prywatność jest naszym priorytetem.
               </p>
             </div>
           </li>
