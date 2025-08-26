@@ -287,21 +287,16 @@ a:hover {
 }
 
 .section-final-cta {
-  background: radial-gradient(1200px 600px at 20% -10%, rgba(255, 255, 255, 0.06), transparent 60%),
-    linear-gradient(135deg, #4b1e3a 0%, #6a285e 100%);
+  background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(0, 0, 0, 0.14), transparent 60%),
+    linear-gradient(135deg, #a73c4a 0%, #d96055 100%);
   border-top: 3px solid transparent;
   border-bottom: 3px solid transparent;
   border-image-slice: 1;
   border-image-source: linear-gradient(90deg, #667eea, #764ba2);
 }
 
-.section-final-cta .cta-card {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 20px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-  backdrop-filter: saturate(140%) blur(6px);
-}
+/* (usunięto wewnętrzną kartę – sekcja renderuje treść bez pudełka) */
 
 .section-final-cta .btn-light {
   color: #111827;
@@ -2145,6 +2140,14 @@ body {
 .btn-outline-secondary:focus,
 .input-group .btn:focus {
   box-shadow: 0 0 0 0.25rem var(--ring);
+}
+
+/* Auth: fix eye icon hover color (show/hide password) */
+.input-group .btn-outline-secondary:hover,
+.input-group .btn-outline-secondary:active {
+  color: #5b3dbf !important; /* dark violet for icon/text */
+  background-color: var(--bg-addon) !important; /* keep readable background */
+  border-color: transparent !important;
 }
 
 .form-check-input {
