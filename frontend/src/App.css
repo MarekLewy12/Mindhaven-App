@@ -151,7 +151,7 @@ a:hover {
 .nav-cta:hover {
   background: var(--peach-400) !important;
   border-color: var(--peach-700) !important;
-  color: var(--peach-text-hover) !important; /* ciemniejszy tekst na hover */
+  color: var(--peach-text-hover) !important;
   transform: translateY(-1px);
 }
 .nav-cta:active {
@@ -296,7 +296,6 @@ a:hover {
   border-image-source: linear-gradient(90deg, #667eea, #764ba2);
 }
 
-/* (usunięto wewnętrzną kartę – sekcja renderuje treść bez pudełka) */
 
 .section-final-cta .btn-light {
   color: #111827;
