@@ -119,31 +119,6 @@ const PathSelection = () => {
                         </div>
                       ))}
                     </div>
-
-                    {path.showStats && (
-                      <div className="row text-center mb-4">
-                        <div className="col-4">
-                          <div className="stat-item">
-                            <div className={`fw-bold text-${path.color} fs-6`}>{path.xpPerDay}</div>
-                            <small className="text-muted">dziennie</small>
-                          </div>
-                        </div>
-                        <div className="col-4">
-                          <div className="stat-item">
-                            <div className={`fw-bold text-${path.color} fs-6`}>{path.duration}</div>
-                            <small className="text-muted">praktyki</small>
-                          </div>
-                        </div>
-                        <div className="col-4">
-                          <div className="stat-item">
-                            <div className={`fw-bold text-${path.color} fs-6`}>
-                              <i className="bi bi-graph-up"></i>
-                            </div>
-                            <small className="text-muted">analiza</small>
-                          </div>
-                        </div>
-                      </div>
-                    )}
                   </div>
 
                   {path.idealFor && (
