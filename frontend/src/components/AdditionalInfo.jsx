@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import GamificationModal from "./GamificationModal";
 
 const AdditionalInfo = () => {
   const features = [
@@ -99,9 +100,13 @@ const AdditionalInfo = () => {
               <i className="bi bi-person-plus me-2"></i>
               Utwórz konto
             </Link>
-            <button className="btn btn-outline-primary btn-lg rounded-pill shadow-sm hover-lift px-5">
-              <i className="bi bi-info-circle me-2"></i>
-              Dowiedz się więcej
+            <button
+              className="btn btn-outline-success btn-lg rounded-pill shadow-sm hover-lift px-5"
+              data-bs-toggle="modal"
+              data-bs-target="#gamificationModal"
+            >
+              <i className="bi bi-trophy me-2"></i>
+              Czym jest grywalizacja?
             </button>
           </div>
         </div>
@@ -114,6 +119,7 @@ const AdditionalInfo = () => {
           <div className="shape shape-3"></div>
         </div>
       </div>
+      <GamificationModal />
     </section>
   );
 };

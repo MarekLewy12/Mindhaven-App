@@ -37,6 +37,7 @@ body {
 
 html {
   scroll-padding-top: 100px;
+  scroll-behavior: smooth;
 }
 
 a {
@@ -1055,8 +1056,9 @@ a:hover {
 /* MODAL */
 
 .modal-content {
-  background: linear-gradient(to right, #c6c5ef, #fbc7d4);
-  border: none;
+  background: linear-gradient(135deg, #fff7fb 0%, #f5f7ff 100%);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  color: #111827;
 }
 
 .modal-content h6 {

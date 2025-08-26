@@ -101,7 +101,13 @@ const HeroSection = () => {
                 <i className="bi bi-rocket me-2"></i>
                 Zacznij teraz
               </Button>
-              <Button size="lg" variant="outline-light" className="cta-outline">
+              <Button
+                as="a"
+                href="#intro"
+                size="lg"
+                variant="outline-light"
+                className="cta-outline"
+              >
                 <i className="bi bi-info-circle me-2"></i>
                 Dowiedz się więcej
               </Button>

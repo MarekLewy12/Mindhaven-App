@@ -19,3 +19,5 @@ db-backup/
 .idea/
 .DS_Store
 *.log
+
+app-docs
