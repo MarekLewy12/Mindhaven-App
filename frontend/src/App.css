@@ -383,14 +383,18 @@ a:hover {
 }
 
 .site_logo {
-  min-width: 650px;
-  min-height: 650px;
-  filter: drop-shadow(0 4px 16px #b88ffd66) drop-shadow(0 0 48px #fff3);
-  transition: filter 0.4s;
+  display: block;
+  max-width: 100%;
+  width: clamp(300px, 52vw, 900px);
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  margin: 0;
+  line-height: 0;
+  padding: 8px 10px;
+  box-sizing: content-box;
 }
-.site_logo:hover {
-  filter: drop-shadow(0 6px 24px #b88ffd88) drop-shadow(0 0 64px #fff6);
-}
+
 /* Scroll arrow */
 .scroll-arrow {
   position: absolute;
