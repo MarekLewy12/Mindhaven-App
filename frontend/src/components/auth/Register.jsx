@@ -98,7 +98,8 @@ const Register = () => {
         />
         <h2 className="mt-4 mb-2">Utwórz nowe konto</h2>
         <p className="text-muted">
-          Dołącz do nas i zacznij budować swoją odporność psychiczną.
+          Dołącz już dziś i zacznij budować swoją odporność psychiczną.{" "}
+          <strong>To nic nie kosztuje!</strong>
         </p>
       </div>
 
@@ -206,7 +207,7 @@ const Register = () => {
             label={
               <span>
                 Zgadzam się na <strong>anonimowe</strong> przetwarzanie moich
-                danych w ramach badania.
+                danych w ramach badania do pracy inżynierskiej twórcy. 🩷
               </span>
             }
             required

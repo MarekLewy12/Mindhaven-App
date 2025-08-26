@@ -67,9 +67,11 @@ const AuthBenefits = () => {
             <div>
               <h5 className="mb-1">Udział w ważnym badaniu</h5>
               <p className="mb-0" style={{ color: "#6b7280" }}>
-                Twoje <strong>anonimowe</strong> doświadczenia pomogą nam
+                Twoje <strong>anonimowe</strong> doświadczenia pomogą mi
                 zrozumieć, co naprawdę działa w budowaniu siły psychicznej.
-                Twoja prywatność jest naszym priorytetem.
+              </p>
+              <p className="mt-2" style={{ color: "#3336ffff" }}>
+                Twoja prywatność jest moim priorytetem. 🌞
               </p>
             </div>
           </li>

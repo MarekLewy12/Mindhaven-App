@@ -1687,9 +1687,9 @@ body {
 :root {
   --header-offset: 80px;
   --bg-page: linear-gradient(135deg, #fff3e8 0%, #ffe9f3 52%, #f1ecff 100%);
-  --bg-input: #f7f9fc;
-  --bg-addon: #f0f3fa;
-  --ring: rgba(163, 127, 240, 0.25);
+  --bg-input: #fff7f5;
+  --bg-addon: #fff2f0;
+  --ring: rgba(247, 120, 171, 0.25);
 }
 
 .page-layout.auth-page {
@@ -1717,6 +1717,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.auth-form-wrapper .text-muted {
+  font-size: 1.2rem;
+  color: #6b7280;
 }
 
 .auth-benefits-column {
