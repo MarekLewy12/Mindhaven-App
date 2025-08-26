@@ -223,6 +223,9 @@ a:hover {
   align-items: center;
   padding: 9rem 0 4rem 0;
   background: linear-gradient(120deg, #6a93f8 0%, #b88ffd 50%, #ffe3fa 100%);
+  border-bottom: 3px solid transparent;
+  border-image-slice: 1;
+  border-image-source: linear-gradient(90deg, #667eea, #764ba2);
 }
 
 /*--------------------------------------------------------------
@@ -230,20 +233,26 @@ a:hover {
 --------------------------------------------------------------*/
 .section-intro {
   background: linear-gradient(135deg, #fff7f5 0%, #fff0fb 100%);
-  border-top: 2px solid rgba(17, 24, 39, 0.14);
-  border-bottom: 2px solid rgba(17, 24, 39, 0.14);
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-image-slice: 1;
+  border-image-source: linear-gradient(90deg, #667eea, #764ba2);
 }
 
 .section-features {
   background: linear-gradient(135deg, #f5f7ff 0%, #f2f9ff 100%);
-  border-top: 2px solid rgba(17, 24, 39, 0.14);
-  border-bottom: 2px solid rgba(17, 24, 39, 0.14);
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-image-slice: 1;
+  border-image-source: linear-gradient(90deg, #667eea, #764ba2);
 }
 
 .section-paths {
-  background: linear-gradient(135deg, #fff5ef 0%, #f2edff 100%);
-  border-top: 2px solid rgba(17, 24, 39, 0.14);
-  border-bottom: 2px solid rgba(17, 24, 39, 0.14);
+  background: linear-gradient(135deg, #e6fff5 0%, #eef4ff 100%);
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-image-slice: 1;
+  border-image-source: linear-gradient(90deg, #667eea, #764ba2);
 }
 
 .hero-heading {
