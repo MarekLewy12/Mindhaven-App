@@ -19,7 +19,7 @@ const RegisterPage = () => {
             <Col lg={6} className="auth-form-column">
               <Register />
             </Col>
-            <AuthBenefits />
+            <AuthBenefits variant="register" />
           </Row>
         </motion.div>
       </Container>
