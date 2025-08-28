@@ -7,6 +7,7 @@ import React, {
   useCallback,
 } from "react";
 import axios from "axios";
+import axiosInstance from "../api/axiosInstance";
 
 const AuthContext = createContext(null);
 
@@ -21,25 +22,6 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const API_URL = process.env.REACT_APP_API_URL;
-
-  const axiosInstance = useMemo(() => {
-    const instance = axios.create({
-      baseURL: API_URL,
-    });
-
-    instance.interceptors.request.use((config) => {
-      const tokens = localStorage.getItem("authTokens")
-        ? JSON.parse(localStorage.getItem("authTokens"))
-        : null;
-      if (tokens) {
-        config.headers.Authorization = `Bearer ${tokens.access}`;
-      }
-      return config;
-    });
-
-    return instance;
-  }, [API_URL]);
 
   const logoutUser = useCallback(() => {
     setAuthTokens(null);
@@ -61,13 +43,13 @@ export const AuthProvider = ({ children }) => {
     if (authTokens) {
       fetchProfile();
     }
-  }, [authTokens, axiosInstance, logoutUser]);
+  }, [authTokens, logoutUser]);
 
   const loginUser = async (email, password) => {
     setLoading(true);
     setError(null);
     try {
-      const response = await axios.post(`${API_URL}/login/`, {
+      const response = await axiosInstance.post("/token/", {
         email,
         password,
       });
@@ -89,7 +71,7 @@ export const AuthProvider = ({ children }) => {
     setLoading(true);
     setError(null);
     try {
-      const response = await axios.post(`${API_URL}/register/`, {
+      const response = await axiosInstance.post("/register/", {
         email,
         username,
         password,
