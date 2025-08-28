@@ -1990,7 +1990,8 @@ body {
   border-radius: 1rem;
   color: #374151 !important;
   display: flex;
-  align-items: center;
+  /* Top-align content to keep heading start consistent */
+  align-items: flex-start;
   justify-content: center;
 }
 

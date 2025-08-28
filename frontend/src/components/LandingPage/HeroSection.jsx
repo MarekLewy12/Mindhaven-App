@@ -1,5 +1,6 @@
 import React from "react";
 import { Container, Row, Col, Button, Badge } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import UpdatesButton from "../UpdatesButton";
 
@@ -97,9 +98,9 @@ const HeroSection = () => {
               className="d-flex flex-wrap gap-3 mt-4 hero-cta-row"
               variants={itemVariants}
             >
-              <Button size="lg" className="cta-gradient">
+              <Button as={Link} to="/register" size="lg" className="cta-gradient">
                 <i className="bi bi-rocket me-2"></i>
-                Zacznij teraz
+                Utwórz darmowe konto
               </Button>
               <Button
                 as="a"

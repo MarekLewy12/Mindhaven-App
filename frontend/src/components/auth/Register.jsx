@@ -71,7 +71,6 @@ const Register = () => {
       newErrors.password = "Hasło musi mieć co najmniej 8 znaków.";
     if (formData.password !== formData.confirmPassword)
       newErrors.confirmPassword = "Hasła nie są takie same.";
-    if (!formData.consent) newErrors.consent = "Zgoda jest wymagana.";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -210,7 +209,7 @@ const Register = () => {
                 danych w ramach badania do pracy inżynierskiej twórcy. 🩷
               </span>
             }
-            required
+            // zgoda jest opcjonalna; brak required
           />
           {errors.consent && (
             <div className="invalid-feedback d-block">{errors.consent}</div>
