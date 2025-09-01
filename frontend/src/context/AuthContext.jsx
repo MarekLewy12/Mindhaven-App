@@ -6,7 +6,6 @@ import React, {
   useMemo,
   useCallback,
 } from "react";
-import axios from "axios";
 import axiosInstance from "../api/axiosInstance";
 
 const AuthContext = createContext(null);

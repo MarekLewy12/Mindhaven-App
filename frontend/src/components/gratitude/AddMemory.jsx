@@ -1,5 +1,5 @@
 import React from "react";
-import { Form, Button, Alert, Row, Col } from "react-bootstrap";
+import { Form, Button, Row, Col } from "react-bootstrap";
 import FileUploader from "../FileUploader";
 
 const AddMemory = ({ onSubmit, newPost, setNewPost }) => {
