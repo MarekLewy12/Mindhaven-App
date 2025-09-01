@@ -16,6 +16,9 @@ import ToolsPage from "./pages/ToolsPage";
 import GratitudeJournalPage from "./pages/GratitudeJournalPage";
 import LoginPage from "./pages/Login";
 import RegisterPage from "./pages/Register";
+import OnboardingPage from "./pages/Onboarding";
+import DashboardPage from "./pages/Dashboard";
+import RequireOnboarding from "./components/auth/RequireOnboarding";
 import "./App.css";
 
 function AppContent() {
@@ -34,7 +37,23 @@ function AppContent() {
             <Route path="/" element={<MainPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
-            <Route path="/tools" element={<ToolsPage />} />
+            <Route
+              path="/dashboard"
+              element={
+                <RequireOnboarding>
+                  <DashboardPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route path="/onboarding" element={<OnboardingPage />} />
+            <Route
+              path="/tools"
+              element={
+                <RequireOnboarding>
+                  <ToolsPage />
+                </RequireOnboarding>
+              }
+            />
             <Route path="/quotes" element={<QuotesPage />} />
             <Route
               path="/positive-articles"
@@ -44,7 +63,11 @@ function AppContent() {
             <Route path="/ai-chat" element={<AIchat />} />
             <Route
               path="/gratitude-journal"
-              element={<GratitudeJournalPage />}
+              element={
+                <RequireOnboarding>
+                  <GratitudeJournalPage />
+                </RequireOnboarding>
+              }
             />
           </Routes>
         </CSSTransition>
