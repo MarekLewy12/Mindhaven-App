@@ -20,6 +20,30 @@ class Path(models.Model):
     def __str__(self) -> str:  # pragma: no cover
         return self.display_name
 
+class PathPresentation(models.Model):
+    """
+    Przechowuje dane prezentacyjne dla modelu ścieżki.
+    """
+    path = models.OneToOneField(
+        Path, 
+        on_delete=models.CASCADE, 
+        related_name="presentation",
+        primary_key=True
+    )
+    subtitle = models.CharField(max_length=255, blank=True, help_text="Krótki podtytuł widoczny pod nazwą.")
+    icon = models.CharField(max_length=10, blank=True, help_text="Emoji lub ikona reprezentująca ścieżkę.")
+    color_theme = models.CharField(max_length=20, default="primary", help_text="Główny kolor tematyczny")
+    bg_gradient = models.CharField(max_length=255, blank=True, help_text="CSS-owy gradient tła dla karty.")
+    features = models.JSONField(default=list, blank=True, help_text="Lista cech lub korzyści w formacie JSON.")
+    ideal_for = models.CharField(max_length=255, blank=True, help_text="Opis dla kogo jest ta ścieżka.")
+    display_order = models.PositiveIntegerField(default=0, help_text="Kolejność wyświetlania na liście.")
+
+    class Meta:
+        ordering = ['display_order']
+
+    def __str__(self) -> str:
+        return f"Wygląd dla: {self.path.display_name}"
+
 
 class GamificationVariant(models.Model):
     variant_type = models.CharField(

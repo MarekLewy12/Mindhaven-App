@@ -53,6 +53,17 @@ class PathStatusSerializer(serializers.Serializer):
 
 
 class PathListSerializer(serializers.ModelSerializer):
+    subtitle = serializers.CharField(source='presentation.subtitle', read_only=True)
+    icon = serializers.CharField(source='presentation.icon', read_only=True)
+    color_theme = serializers.CharField(source='presentation.color_theme', read_only=True)
+    bg_gradient = serializers.CharField(source='presentation.bg_gradient', read_only=True)
+    features = serializers.JSONField(source='presentation.features', read_only=True)
+    ideal_for = serializers.CharField(source='presentation.ideal_for', read_only=True)
+
     class Meta:
         model = Path
-        fields = ("id", "code_name", "display_name", "description")
+        fields = [
+            'id', 'code_name', 'display_name', 'description', 
+            # nowe pola, dotyczące wyglądu
+            'subtitle', 'icon', 'color_theme', 'bg_gradient', 'features', 'ideal_for'
+        ]
