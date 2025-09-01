@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('onboarding', '0002_populate_initial_paths_and_variants'),
+        ('onboarding', '0001_initial'),
     ]
 
     operations = [

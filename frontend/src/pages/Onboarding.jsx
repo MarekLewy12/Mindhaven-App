@@ -3,6 +3,7 @@ import { Button, Modal, Alert, Spinner } from "react-bootstrap";
 import { getPaths, selectPath } from "../api/onboarding";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import PathCard from "../components/PathCard";
 
 const PRESENTATION = {
   // Opcjonalne mapowanie na ikony/kolory dla znanych kodów
@@ -101,22 +102,15 @@ const Onboarding = () => {
               const c = cardFor(p);
               return (
                 <div key={p.id} className="col-lg-4 col-md-6">
-                  <div className="card path-card h-100 border-0 position-relative overflow-hidden">
-                    <div className="card-header text-white text-center py-4 position-relative" style={{ background: c.bg }}>
-                      <div className="path-icon display-3 mb-2">{c.icon}</div>
-                      <h4 className="fw-bold mb-1">{c.title}</h4>
-                    </div>
-                    <div className="card-body p-4 d-flex flex-column">
-                      <div className="flex-grow-1">
-                        <p className="text-muted mb-0">{c.description}</p>
-                      </div>
-                    </div>
-                    <div className="card-footer bg-transparent border-0 p-4 pt-0">
-                      <Button className={`w-100 rounded-pill fw-bold btn-${c.color}`} variant={c.color} onClick={() => openConfirm(p)}>
-                        Wybierz tę ścieżkę
-                      </Button>
-                    </div>
-                  </div>
+                  <PathCard
+                    icon={c.icon}
+                    title={c.title}
+                    description={c.description}
+                    color={c.color}
+                    bgGradient={c.bg}
+                    buttonText="Wybierz tę ścieżkę"
+                    onButtonClick={() => openConfirm(p)}
+                  />
                 </div>
               );
             })}

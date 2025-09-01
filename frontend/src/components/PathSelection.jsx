@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import PathCard from "./PathCard";
 
 const PathSelection = () => {
   const paths = [
@@ -88,63 +89,21 @@ const PathSelection = () => {
         </div>
 
         <div className="row g-4 mb-5">
-          {paths.map((path, index) => (
+          {paths.map((path) => (
             <div key={path.id} className="col-lg-4 col-md-6">
-              <div className={`card path-card h-100 border-0 position-relative overflow-hidden`}>
-                {/* Header with gradient */}
-                <div 
-                  className="card-header text-white text-center py-4 position-relative"
-                  style={{background: path.bgGradient}}
-                >
-                  <div className="path-icon display-3 mb-2">{path.icon}</div>
-                  <h4 className={`fw-bold ${index === 0 ? 'fw-bolder' : ''} mb-1`}>
-                    {path.title}
-                  </h4>
-                  <p className="mb-0 opacity-90">{path.subtitle}</p>
-                  
-                </div>
-
-                {/* Body */}
-                <div className="card-body p-4 d-flex flex-column">
-                  <div className="flex-grow-1">
-                    <p className="text-muted mb-4">{path.description}</p>
-                    
-                    {/* Features list */}
-                    <div className="features-list mb-4">
-                      <h6 className="fw-bold mb-3 text-dark">{path.featuresHeader ?? "Co będziesz robić:"}</h6>
-                      {path.features.map((feature, fIndex) => (
-                        <div key={fIndex} className="d-flex align-items-start mb-2">
-                          <i className={`bi bi-check-circle-fill text-${path.color} me-2 mt-1`}></i>
-                          <small className="text-muted">{feature}</small>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {path.idealFor && (
-                    <div className="ideal-for text-center mt-2">
-                      <strong className="d-block mb-1">Idealna dla Ciebie, jeśli:</strong>
-                      <span
-                        className="d-inline-block text-decoration-underline"
-                        style={{ color: "#2563eb", fontWeight: 600 }}
-                      >
-                        {path.idealFor}
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Footer */}
-                <div className="card-footer bg-transparent border-0 p-4 pt-0">
-                  <button 
-                    className={`btn btn-${path.color} w-100 rounded-pill fw-bold`}
-                    disabled
-                  >
-                    <i className="bi bi-lock me-2"></i>
-                    Dostępne po rejestracji
-                  </button>
-                </div>
-              </div>
+              <PathCard
+                icon={path.icon}
+                title={path.title}
+                subtitle={path.subtitle}
+                description={path.description}
+                features={path.features}
+                featuresHeader={path.featuresHeader ?? "Co będziesz robić:"}
+                idealFor={path.idealFor}
+                color={path.color}
+                bgGradient={path.bgGradient}
+                buttonText="Dostępne po rejestracji"
+                buttonDisabled
+              />
             </div>
           ))}
         </div>
