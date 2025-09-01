@@ -37,9 +37,11 @@ class PathPresentation(models.Model):
     features = models.JSONField(default=list, blank=True, help_text="Lista cech lub korzyści w formacie JSON.")
     ideal_for = models.CharField(max_length=255, blank=True, help_text="Opis dla kogo jest ta ścieżka.")
     display_order = models.PositiveIntegerField(default=0, help_text="Kolejność wyświetlania na liście.")
+    
+    # MODAL
     philosophy = models.TextField(blank=True, help_text='Głębsze wyjaśnienie filozofii i podejścia ścieżki.')
     tools_in_path = models.JSONField(default=list, blank=True, help_text='Lista narzędzi (np. [{"name": "Dziennik", "desc": "..."}]).')
-    gamification_example = models.CharField(max_length=255, blank=True, help_text='Krótki przykład, jak grywalizacja działa w tej ścieżce.')
+    gamification_example = models.TextField(blank=True, help_text='Krótki przykład, jak grywalizacja działa w tej ścieżce.')
 
     class Meta:
         ordering = ['display_order']
