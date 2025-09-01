@@ -50,7 +50,7 @@ const Register = () => {
   });
   const [errors, setErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
-  const { registerUser, error: apiError, loading } = useAuth();
+  const { registerUser, error: apiError, loading, refreshOnboardingStatus } = useAuth();
   const navigate = useNavigate();
 
   const handleInputChange = (e) => {
@@ -84,7 +84,14 @@ const Register = () => {
       formData.password,
       formData.consent
     );
-    if (ok) navigate("/");
+    if (ok) {
+      const completed = await refreshOnboardingStatus();
+      if (completed === false) {
+        navigate("/onboarding");
+      } else {
+        navigate("/dashboard");
+      }
+    }
   };
 
   return (

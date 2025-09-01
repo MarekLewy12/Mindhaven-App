@@ -7,7 +7,7 @@ import { Eye, EyeOff, KeyRound, Mail } from "lucide-react";
 const Login = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
-  const { loginUser, error, loading } = useAuth();
+  const { loginUser, error, loading, refreshOnboardingStatus } = useAuth();
   const navigate = useNavigate();
 
   const handleInputChange = (e) => {
@@ -18,7 +18,14 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const ok = await loginUser(formData.email, formData.password);
-    if (ok) navigate("/");
+    if (ok) {
+      const completed = await refreshOnboardingStatus();
+      if (completed === false) {
+        navigate("/onboarding");
+      } else {
+        navigate("/dashboard");
+      }
+    }
   };
 
   return (

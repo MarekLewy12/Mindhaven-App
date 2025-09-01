@@ -7,6 +7,7 @@ import React, {
   useCallback,
 } from "react";
 import axiosInstance from "../api/axiosInstance";
+import { getOnboardingStatus } from "../api/onboarding";
 
 const AuthContext = createContext(null);
 
@@ -20,11 +21,13 @@ export const AuthProvider = ({ children }) => {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [onboardingCompleted, setOnboardingCompleted] = useState(null);
 
 
   const logoutUser = useCallback(() => {
     setAuthTokens(null);
     setProfile(null);
+    setOnboardingCompleted(null);
     localStorage.removeItem("authTokens");
   }, []);
 
@@ -39,8 +42,24 @@ export const AuthProvider = ({ children }) => {
       }
     };
 
+    const fetchOnboarding = async () => {
+      try {
+        const { data } = await getOnboardingStatus();
+        const completed =
+          typeof data?.onboarding_completed === "boolean"
+            ? data.onboarding_completed
+            : !!data?.onboardingCompleted;
+        setOnboardingCompleted(completed);
+      } catch (e) {
+        // tu działa interceptor
+        console.warn("Nie udało się pobrać statusu onboardingu.", e);
+        setOnboardingCompleted(null);
+      }
+    };
+
     if (authTokens) {
       fetchProfile();
+      fetchOnboarding();
     }
   }, [authTokens, logoutUser]);
 
@@ -98,8 +117,24 @@ export const AuthProvider = ({ children }) => {
       logoutUser,
       loading,
       error,
+      onboardingCompleted,
+      refreshOnboardingStatus: async () => {
+        try {
+          const { data } = await getOnboardingStatus();
+          const completed =
+            typeof data?.onboarding_completed === "boolean"
+              ? data.onboarding_completed
+              : !!data?.onboardingCompleted;
+          setOnboardingCompleted(completed);
+          return completed;
+        } catch (e) {
+          console.warn("Refresh onboardingu nieudany", e);
+          setOnboardingCompleted(null);
+          return null;
+        }
+      },
     }),
-    [profile, authTokens, loading, error, logoutUser]
+    [profile, authTokens, loading, error, logoutUser, onboardingCompleted]
   );
 
   return (
