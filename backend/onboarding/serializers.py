@@ -59,11 +59,16 @@ class PathListSerializer(serializers.ModelSerializer):
     bg_gradient = serializers.CharField(source='presentation.bg_gradient', read_only=True)
     features = serializers.JSONField(source='presentation.features', read_only=True)
     ideal_for = serializers.CharField(source='presentation.ideal_for', read_only=True)
+    philosophy = serializers.CharField(source='presentation.philosophy', read_only=True)
+    tools_in_path = serializers.JSONField(source='presentation.tools_in_path', read_only=True)
+    gamification_example = serializers.CharField(source='presentation.gamification_example', read_only=True)
 
     class Meta:
         model = Path
         fields = [
             'id', 'code_name', 'display_name', 'description', 
             # nowe pola, dotyczące wyglądu
-            'subtitle', 'icon', 'color_theme', 'bg_gradient', 'features', 'ideal_for'
+            'subtitle', 'icon', 'color_theme', 'bg_gradient', 'features', 'ideal_for',
+            # rozszerzony opis dla modala
+            'philosophy', 'tools_in_path', 'gamification_example'
         ]

@@ -199,21 +199,46 @@ const PathSelection = () => {
               </Modal.Title>
             </Modal.Header>
             <Modal.Body>
-              <h5>{modalPath.subtitle}</h5>
-              <p className="text-muted">{modalPath.description}</p>
+              {/* Podejście i filozofia */}
+              <h5 className="mb-2">Podejście i filozofia</h5>
+              {modalPath.philosophy ? (
+                <p className="text-muted">{modalPath.philosophy}</p>
+              ) : (
+                <p className="text-muted">Szczegóły filozofii będą wkrótce dostępne.</p>
+              )}
+
               <hr />
-              <h6>Co osiągniesz:</h6>
-              <ul>
-                {modalPath.features.map((feature, idx) => (
-                  <li key={idx}>{feature}</li>
-                ))}
-              </ul>
-              <div
-                className="mt-4 p-3 rounded"
-                style={{ background: "var(--bg-input)" }}
-              >
-                <strong>Idealna dla Ciebie, jeśli:</strong>{" "}
-                {modalPath.ideal_for}
+
+              {/* Narzędzia na ścieżce */}
+              <h6 className="mb-2">Twoje narzędzia na tej ścieżce</h6>
+              {Array.isArray(modalPath.tools_in_path) && modalPath.tools_in_path.length > 0 ? (
+                <ul className="mb-3">
+                  {modalPath.tools_in_path.map((tool, idx) => (
+                    <li key={idx}>
+                      <strong>{tool?.name}</strong>
+                      {tool?.desc ? (
+                        <span className="text-muted"> — {tool.desc}</span>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-muted">Brak zdefiniowanych narzędzi dla tej ścieżki.</p>
+              )}
+
+              <hr />
+
+              {/* Jak będzie wyglądać motywacja? */}
+              <h6 className="mb-2">Jak będzie wyglądać motywacja?</h6>
+              {modalPath.gamification_example ? (
+                <p className="text-muted mb-0">{modalPath.gamification_example}</p>
+              ) : (
+                <p className="text-muted mb-0">Opis mechaniki motywacyjnej będzie wkrótce dostępny.</p>
+              )}
+
+              {/* Podsumowanie */}
+              <div className="mt-4 p-3 rounded" style={{ background: "var(--bg-input)" }}>
+                <strong>Idealna dla Ciebie, jeśli:</strong> {modalPath.ideal_for}
               </div>
             </Modal.Body>
             <Modal.Footer>
