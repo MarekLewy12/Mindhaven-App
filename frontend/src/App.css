@@ -161,6 +161,28 @@ a:hover {
   transform: translateY(0);
 }
 
+.nav-cta-onboarding {
+  background: #6b78ff !important; /* nav-accent, pełny odcień */
+  border: 1px solid #6b78ff !important;
+  color: #ffffff !important;
+  padding: 0.375rem 0.875rem !important;
+  font-weight: 800;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.1s ease;
+}
+.nav-cta-onboarding:hover {
+  background: #5a68e6 !important;
+  border-color: #5a68e6 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+.nav-cta-onboarding:active {
+  transform: translateY(0);
+}
+
 @media (max-width: 991px) {
   .navbar a,
   .navbar a:focus {

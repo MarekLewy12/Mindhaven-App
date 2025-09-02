@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { ArrowRightCircle } from "lucide-react";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -123,11 +122,10 @@ const Navbar = () => {
                   // Jeżeli użytkownik nie przeszedł onboardingu - przycisk wyboru ścieżki
                   <Link
                     to="/onboarding"
-                    className="nav-cta btn btn-sm rounded-pill btn-warning text-dark ms-3"
+                    className="nav-cta-onboarding btn btn-sm rounded-pill ms-3"
                     onClick={closeMenu}
                   >
                     Wybierz swoją ścieżkę
-                    <ArrowRightCircle className="icon ms-1" />
                   </Link>
                 )}
               </div>
