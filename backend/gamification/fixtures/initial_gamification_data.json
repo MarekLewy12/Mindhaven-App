@@ -5,8 +5,11 @@
     "fields": {
       "level_number": 1,
       "required_xp": 0,
-      "name": "Nowicjusz Odkryć",
-      "description": "Zaczynasz swoją podróż. Każdy krok ma znaczenie."
+      "name": "Nowicjusz",
+      "description": "Początek Twojej podróży",
+      "icon_url": null,
+      "rewards": null,
+      "created_at": "2024-01-01T00:00:00Z"
     }
   },
   {
@@ -14,9 +17,12 @@
     "pk": 2,
     "fields": {
       "level_number": 2,
-      "required_xp": 50,
-      "name": "Uczeń Spokoju",
-      "description": "Uczysz się narzędzi, które pomogą Ci znaleźć równowagę."
+      "required_xp": 100,
+      "name": "Odkrywca",
+      "description": "Zdobyłeś pierwsze doświadczenie",
+      "icon_url": null,
+      "rewards": null,
+      "created_at": "2024-01-01T00:00:00Z"
     }
   },
   {
@@ -24,39 +30,25 @@
     "pk": 3,
     "fields": {
       "level_number": 3,
-      "required_xp": 150,
-      "name": "Czeladnik Odporności",
-      "description": "Zaczynasz dostrzegać efekty swojej regularnej praktyki."
+      "required_xp": 250,
+      "name": "Praktyk",
+      "description": "Twoja systematyczność przynosi efekty",
+      "icon_url": null,
+      "rewards": null,
+      "created_at": "2024-01-01T00:00:00Z"
     }
   },
   {
-    "model": "gamification.achievementbadge",
-    "pk": 1,
+    "model": "gamification.experiencelevel",
+    "pk": 4,
     "fields": {
-      "code_name": "FIRST_STRESS_ENTRY",
-      "display_name": "Pierwszy Krok Ku Spokojowi",
-      "description": "Utworzyłeś/aś swój pierwszy wpis w Dzienniku Stresu. To ważny krok!",
-      "rarity": "COMMON",
-      "criteria": {
-        "tool": "StressJournal",
-        "type": "count",
-        "threshold": 1
-      }
-    }
-  },
-  {
-    "model": "gamification.achievementbadge",
-    "pk": 2,
-    "fields": {
-      "code_name": "CONFIDENCE_BUILDER_BEGINNER",
-      "display_name": "Początkujący Budowniczy",
-      "description": "Ukończyłeś/aś 3 ćwiczenia w Konstruktorze Pewności Siebie. Świetna robota!",
-      "rarity": "UNCOMMON",
-      "criteria": {
-        "tool": "ConfidenceBuilder",
-        "type": "count",
-        "threshold": 3
-      }
+      "level_number": 4,
+      "required_xp": 500,
+      "name": "Mistrz podstaw",
+      "description": "Solidny fundament umiejętności",
+      "icon_url": null,
+      "rewards": null,
+      "created_at": "2024-01-01T00:00:00Z"
     }
   },
   {
@@ -64,8 +56,8 @@
     "pk": 1,
     "fields": {
       "chapter_number": 1,
-      "title": "Początek Podróży",
-      "description": "Twoja przygoda właśnie się rozpoczyna. Przed Tobą nieznane ścieżki i odkrycia.",
+      "title": "Początek podróży",
+      "description": "Wkraczasz na ścieżkę budowania odporności psychicznej.",
       "unlock_criteria": {}
     }
   },
@@ -74,12 +66,9 @@
     "pk": 2,
     "fields": {
       "chapter_number": 2,
-      "title": "Szepty Wewnętrznego Krytyka",
-      "description": "Uczysz się rozpoznawać i rozumieć głos, który czasem podcina Ci skrzydła.",
-      "unlock_criteria": {
-        "tool": "InnerCriticReframer",
-        "count": 2
-      }
+      "title": "Pierwsze kroki",
+      "description": "Zapisz pierwszy wpis w dzienniku stresu, aby iść dalej.",
+      "unlock_criteria": {"tool": "StressJournal", "count": 1}
     }
   }
 ]

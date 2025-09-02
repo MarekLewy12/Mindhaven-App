@@ -52,6 +52,9 @@ ACTION_REWARDS = {
     'FIRST_LOGIN': {
         'base_xp': 15,
     },
+    'COMPLETE_RELAXATION': {
+        'base_xp': 10,
+    },
 }
 
 def compute_dashboard_streak_and_reward(user):
