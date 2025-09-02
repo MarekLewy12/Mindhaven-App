@@ -727,6 +727,26 @@ a:hover {
   line-height: 0;
   padding: 8px 10px;
   box-sizing: content-box;
+  position: relative;
+  z-index: 1; /* nad poświatą wrappera */
+}
+
+/* Wrapper logo: mikro-parallax (bez poświaty) */
+.hero-logo-anim {
+  position: relative;
+  display: inline-block;
+  animation: logoFloat 10s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo-anim { animation: none; }
 }
 
 /* Scroll arrow */

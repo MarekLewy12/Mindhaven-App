@@ -5,9 +5,22 @@ import { motion } from "framer-motion";
 import UpdatesButton from "../UpdatesButton";
 
 const HeroSection = () => {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+    },
+  };
+
   const itemVariants = {
     hidden: { y: 30, opacity: 0 },
-    visible: { y: 0, opacity: 1, transition: { duration: 0.8 } },
+    visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: "easeOut" } },
+  };
+
+  const featuresContainerVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.06 } },
   };
 
   const features = [
@@ -46,15 +59,18 @@ const HeroSection = () => {
   return (
     <section id="hero" className="hero-section">
       <Container>
+        <motion.div variants={containerVariants} initial="hidden" animate="visible">
         <Row className="align-items-center gx-5">
           <Col lg={7}>
-            <Badge
-              bg="light"
-              text="dark"
-              className="mb-3 px-3 py-2 rounded-pill animated-badge"
-            >
-              <i className="bi bi-stars me-1"></i> Nowa wersja
-            </Badge>
+            <motion.div variants={itemVariants}>
+              <Badge
+                bg="light"
+                text="dark"
+                className="mb-3 px-3 py-2 rounded-pill animated-badge"
+              >
+                <i className="bi bi-stars me-1"></i> Nowa wersja
+              </Badge>
+            </motion.div>
 
             <motion.h1 className="hero-heading" variants={itemVariants}>
               Buduj i dbaj o <br />
@@ -68,12 +84,13 @@ const HeroSection = () => {
               budowaniu pozytywnych nawyków.
             </motion.p>
 
-            <motion.div className="features-grid mt-4" variants={itemVariants}>
+            <motion.div className="features-grid mt-4" variants={featuresContainerVariants}>
               <Row>
                 {features.map((feature, index) => (
                   <Col xs={6} md={6} lg={4} key={index} className="mb-3">
                     <motion.div
                       className="feature-card"
+                      variants={itemVariants}
                       whileHover={{
                         y: -8,
                         scale: 1.02,
@@ -94,10 +111,7 @@ const HeroSection = () => {
               </Row>
             </motion.div>
 
-            <motion.div
-              className="d-flex flex-wrap gap-3 mt-4 hero-cta-row"
-              variants={itemVariants}
-            >
+            <motion.div className="d-flex flex-wrap gap-3 mt-4 hero-cta-row" variants={itemVariants}>
               <Button as={Link} to="/register" size="lg" className="cta-gradient">
                 <i className="bi bi-rocket"></i>
                 Utwórz darmowe konto
@@ -116,7 +130,7 @@ const HeroSection = () => {
           </Col>
 
           <Col lg={5} className="text-center mt-5 mt-lg-0">
-            <motion.div className="position-relative" variants={itemVariants}>
+            <motion.div className="position-relative hero-logo-anim" variants={itemVariants}>
               <motion.img
                 src="/positive_new_logo.png"
                 alt="Logo Positive"
@@ -129,6 +143,7 @@ const HeroSection = () => {
             </motion.div>
           </Col>
         </Row>
+        </motion.div>
       </Container>
       <UpdatesButton />
     </section>
