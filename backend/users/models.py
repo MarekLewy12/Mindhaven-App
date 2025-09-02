@@ -69,12 +69,6 @@ class UserProfile(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='profile')
     display_name = models.CharField(max_length=100)
     birth_year = models.PositiveIntegerField(null=True, blank=True)
-    selected_path = models.CharField(
-        max_length=32,
-        choices=PathChoices.choices,
-        null=True,
-        blank=True,
-    )
     study_consent = models.BooleanField(default=False)
     avatar_url = models.URLField(max_length=200, null=True, blank=True)
 

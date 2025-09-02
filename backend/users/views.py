@@ -24,12 +24,3 @@ class UserProfileView(APIView):
         profile = UserProfile.objects.get(user=request.user)
         serializer = UserProfileSerializer(profile)
         return Response(serializer.data)
-    
-    # Możliwa tylko zmiana selected_path
-    def patch(self, request):
-        profile = UserProfile.objects.get(user=request.user)
-        serializer = UserProfileSerializer(profile, data=request.data, partial=True)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data)
-        return Response(serializer.errors, status=400)
