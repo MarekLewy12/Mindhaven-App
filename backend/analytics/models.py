@@ -14,6 +14,7 @@ class ActivityType(models.TextChoices):
     # Aktywności systemowe
     USER_REGISTERED = 'USER_REGISTERED', 'Zarejestrowano użytkownika'
     FIRST_LOGIN_REWARDED = 'FIRST_LOGIN_REWARDED', 'Nagroda za pierwsze logowanie'
+    DASHBOARD_VISIT = 'DASHBOARD_VISIT', 'Wizyta na dashboardzie'
     
     # Aktywności związane z AI
     AI_RESPONSE_GENERATED = 'AI_RESPONSE_GENERATED', 'Wygenerowano odpowiedź AI'
