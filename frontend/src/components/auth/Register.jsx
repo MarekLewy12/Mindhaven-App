@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Form, Button, Spinner, Alert, InputGroup } from "react-bootstrap";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, KeyRound, Mail, User } from "lucide-react";
+import axiosInstance from "../../api/axiosInstance";
 
 const PasswordStrengthMeter = ({ password }) => {
   const getStrength = () => {
@@ -50,8 +51,38 @@ const Register = () => {
   });
   const [errors, setErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
-  const { registerUser, error: apiError, loading, refreshOnboardingStatus } = useAuth();
+  const {
+    registerUser,
+    error: apiError,
+    loading,
+    refreshOnboardingStatus,
+  } = useAuth();
   const navigate = useNavigate();
+  const [avatars, setAvatars] = useState([]);
+  const [avatarsLoading, setAvatarsLoading] = useState(false);
+  const [avatarsError, setAvatarsError] = useState(null);
+  const [selectedAvatarId, setSelectedAvatarId] = useState(null);
+  const selectedAvatarLabel = selectedAvatarId
+    ? avatars.find((a) => a.id === selectedAvatarId)?.label ||
+      `Awatar ${selectedAvatarId}`
+    : null;
+
+  useEffect(() => {
+    const fetchAvatars = async () => {
+      setAvatarsLoading(true);
+      setAvatarsError(null);
+      try {
+        const { data } = await axiosInstance.get("/avatars/");
+        setAvatars(Array.isArray(data) ? data : []);
+      } catch (e) {
+        setAvatarsError("Nie udało się pobrać listy awatarów.");
+        setAvatars([]);
+      } finally {
+        setAvatarsLoading(false);
+      }
+    };
+    fetchAvatars();
+  }, []);
 
   const handleInputChange = (e) => {
     const { name, type, value, checked } = e.target;
@@ -82,7 +113,8 @@ const Register = () => {
       formData.email,
       formData.username,
       formData.password,
-      formData.consent
+      formData.consent,
+      selectedAvatarId
     );
     if (ok) {
       const completed = await refreshOnboardingStatus();
@@ -110,6 +142,8 @@ const Register = () => {
       </div>
 
       {apiError && <Alert variant="danger">{apiError}</Alert>}
+
+      {avatarsError && <Alert variant="warning">{avatarsError}</Alert>}
 
       <Form onSubmit={handleSubmit} noValidate>
         <Form.Group className="mb-3" controlId="regUsername">
@@ -151,6 +185,50 @@ const Register = () => {
               {errors.email}
             </Form.Control.Feedback>
           </InputGroup>
+        </Form.Group>
+
+        <Form.Group className="mb-3" controlId="regAvatar">
+          <Form.Label>Wybierz awatar (opcjonalnie)</Form.Label>
+          <div className="d-flex flex-wrap gap-3">
+            {avatarsLoading && <Spinner size="sm" />}
+            {!avatarsLoading &&
+              avatars.length > 0 &&
+              avatars.map((a) => {
+                const isSelected = selectedAvatarId === a.id;
+                return (
+                  <button
+                    key={a.id}
+                    type="button"
+                    onClick={() => setSelectedAvatarId(a.id)}
+                    className={`p-1 bg-transparent border-0`}
+                    aria-label={`Wybierz awatar: ${a.label || a.id}`}
+                    title={a.label || `Awatar ${a.id}`}
+                  >
+                    <img
+                      src={a.url}
+                      alt={a.label || `Awatar ${a.id}`}
+                      className="rounded-circle"
+                      style={{
+                        width: 64,
+                        height: 64,
+                        objectFit: "cover",
+                        border: isSelected
+                          ? "3px solid #0d6efd"
+                          : "2px solid #f7e844ff",
+                        boxShadow: isSelected
+                          ? "0 0 0 2px rgba(13,110,253,.25)"
+                          : "none",
+                      }}
+                    />
+                  </button>
+                );
+              })}
+          </div>
+          {selectedAvatarLabel && (
+            <small className="text-muted d-block mt-2">
+              Wybrano awatar: {selectedAvatarLabel}
+            </small>
+          )}
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="regPassword">

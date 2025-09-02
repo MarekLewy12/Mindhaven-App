@@ -1,6 +1,15 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Puzzle, BarChart2, Trophy, ClipboardCheck } from "lucide-react";
+import {
+  Puzzle,
+  BarChart2,
+  Trophy,
+  ClipboardCheck,
+  ShieldCheck,
+  Star,
+  Sparkles,
+  CheckCircle2,
+} from "lucide-react";
 import { Col } from "react-bootstrap";
 
 const AuthBenefits = ({ variant = "register" }) => {
@@ -8,7 +17,7 @@ const AuthBenefits = ({ variant = "register" }) => {
 
   const heading = isLogin
     ? "Witaj ponownie — kontynuuj swoją ścieżkę."
-    : "Twoja podróż do lepszego samopoczucia.";
+    : "Twoja podróż do lepszego samopoczucia";
 
   const subheading = isLogin
     ? "Szybko wróć do swoich narzędzi i zachowaj rytm małych, codziennych kroków."
@@ -22,7 +31,10 @@ const AuthBenefits = ({ variant = "register" }) => {
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.25, duration: 0.5 }}
       >
-        <h1 className="display-5 fw-bold gradient-heading mb-4">{heading}</h1>
+        {!isLogin && (
+          <div className="benefits-eyebrow">Dla nowych użytkowników</div>
+        )}
+        <h1 className="display-5 fw-bold gradient-heading mb-2">{heading}</h1>
         <p className="fs-5 mb-5" style={{ color: "#6b7280" }}>
           {subheading}
         </p>
@@ -134,6 +146,64 @@ const AuthBenefits = ({ variant = "register" }) => {
                   </p>
                 </div>
               </li>
+
+              {/* Mini siatka szybkich korzyści */}
+              <div className="d-flex flex-wrap gap-2 mt-4">
+                {[{
+                  icon: <Sparkles size={16} />, label: "Start w 1 minutę"
+                }, {
+                  icon: <CheckCircle2 size={16} />, label: "Proste ćwiczenia"
+                }, {
+                  icon: <Star size={16} />, label: "Bez reklam"
+                } , {
+                  icon: <Trophy size={16} />, label: "+XP i odznaki"
+                }].map((item, idx) => (
+                  <span
+                    key={idx}
+                    className="badge rounded-pill"
+                    style={{
+                      background: "#f8fafc",
+                      color: "#111827",
+                      border: "1px solid #e5e7eb",
+                      padding: "0.6rem 0.8rem",
+                      fontWeight: 600,
+                    }}
+                  >
+                    <span className="me-1" style={{ verticalAlign: "middle" }}>{item.icon}</span>
+                    {item.label}
+                  </span>
+                ))}
+              </div>
+
+              {/* Box z zasadami prywatności i bezpieczeństwem */}
+              <div
+                className="mt-4 p-3"
+                style={{
+                  background: "#ffffffb3",
+                  border: "1px solid #e5e7eb",
+                  borderRadius: 12,
+                }}
+              >
+                <div className="d-flex align-items-start gap-2 mb-1">
+                  <span className="benefit-icon" style={{ background: "#eef2ff", color: "#1d4ed8" }}>
+                    <ShieldCheck size={20} />
+                  </span>
+                  <div>
+                    <strong>Twoje dane są bezpieczne</strong>
+                    <ul className="mb-0 mt-2" style={{ color: "#6b7280" }}>
+                      <li>Brak reklam i sprzedaży danych.</li>
+                      <li>Masz kontrolę nad zgodą badawczą.</li>
+                      <li>Możesz pominąć wybór awatara lub zmienić go później.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Krótkie świadectwo/quote */}
+              <p className="mt-3 mb-0" style={{ color: "#6b7280", fontStyle: "italic" }}>
+                „Najtrudniejszy jest pierwszy krok. Dalej pomagamy iść równo —
+                małymi, codziennymi krokami.”
+              </p>
             </>
           )}
         </ul>

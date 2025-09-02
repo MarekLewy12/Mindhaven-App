@@ -85,7 +85,13 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const registerUser = async (email, username, password, studyConsent) => {
+  const registerUser = async (
+    email,
+    username,
+    password,
+    studyConsent,
+    avatarId = null
+  ) => {
     setLoading(true);
     setError(null);
     try {
@@ -94,6 +100,7 @@ export const AuthProvider = ({ children }) => {
         username,
         password,
         study_consent: studyConsent,
+        avatar_id: avatarId,
       });
       if (response.status === 201) {
         return await loginUser(email, password);
