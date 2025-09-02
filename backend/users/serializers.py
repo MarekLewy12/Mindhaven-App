@@ -9,13 +9,16 @@ from analytics.models import ActivityType
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
     study_consent = serializers.BooleanField(write_only=True)
+    avatar_id = serializers.IntegerField(write_only=True, required=False, allow_null=True)
+
 
     class Meta:
         model = CustomUser
-        fields = ('email', 'username', 'password', 'study_consent')
+        fields = ('email', 'username', 'password', 'study_consent', 'avatar_id')
 
     def create(self, validated_data):
         study_consent_data = validated_data.pop('study_consent', False)
+        avatar_id = validated_data.pop('avatar_id', None)
 
         user = CustomUser.objects.create_user(
             email=validated_data['email'],
@@ -23,7 +26,14 @@ class RegisterSerializer(serializers.ModelSerializer):
             password=validated_data['password']
         )
 
-        UserProfile.objects.create(user=user, display_name=user.username, study_consent=study_consent_data) # Tworzenie profilu dla nowego użytkownika
+        profile = UserProfile.objects.create(
+            user=user, 
+            display_name=user.username, 
+            study_consent=study_consent_data) # Tworzenie profilu dla nowego użytkownika
+
+        if avatar_id:
+            profile.avatar_url = f'/static/avatars/avatar_{avatar_id}.png'
+            profile.save()
 
         # Nagroda za rejestrację
         xp_awarded = process_activity(

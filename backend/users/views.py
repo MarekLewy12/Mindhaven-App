@@ -6,6 +6,8 @@ from django.utils import timezone
 from .serializers import RegisterSerializer, CustomTokenObtainPairSerializer, UserProfileSerializer
 from gamification.services import process_activity
 from .models import CustomUser, UserProfile
+from rest_framework.permissions import AllowAny
+
 
 class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
@@ -24,3 +26,34 @@ class UserProfileView(APIView):
         profile = UserProfile.objects.get(user=request.user)
         serializer = UserProfileSerializer(profile)
         return Response(serializer.data)
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework.permissions import AllowAny
+
+
+class AvatarListView(APIView):
+    """
+    Publiczny endpoint zwracający listę predefiniowanych awatarów.
+    """
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        avatars_config = [
+            {"id": 1, "filename": "avatar_1.png", "label": "Chmurka"},
+            {"id": 2, "filename": "avatar_2.png", "label": "Miś"},
+            {"id": 3, "filename": "avatar_3.png", "label": "Kotek"},
+            {"id": 4, "filename": "avatar_4.png", "label": "Piesek"},
+            {"id": 5, "filename": "avatar_5.png", "label": "Królik"},
+        ]
+
+        response_data = []
+        for avatar in avatars_config:
+            static_path = f"static/avatars/{avatar['filename']}"
+            response_data.append({
+                "id": avatar["id"],
+                "url": request.build_absolute_uri(f'/{static_path}'),
+                "label": avatar["label"]
+            })
+
+        return Response(response_data)
