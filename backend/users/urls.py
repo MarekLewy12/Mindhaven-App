@@ -1,8 +1,7 @@
 from django.urls import path
-from .views import RegisterView, CustomTokenObtainPairView, UserProfileView
+from .views import RegisterView, UserProfileView
 
 urlpatterns = [
     path('register/', RegisterView.as_view(), name='register'),
-    path('login/', CustomTokenObtainPairView.as_view(), name='custom_login'),
     path('profile/', UserProfileView.as_view(), name='user_profile'),
 ]   
