@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { ArrowRightCircle } from "lucide-react";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { profile, logoutUser } = useAuth();
+  const { authTokens, profile, onboardingCompleted, logoutUser } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -100,16 +101,27 @@ const Navbar = () => {
 
             <li>
               <div className="login-button-container">
+                {authTokens && onboardingCompleted === false && (
+                  // Jeżeli użytkownik nie przeszedł onboardingu - przycisk wyboru ścieżki
+                  <Link
+                    to="/onboarding"
+                    className="nav-cta btn btn-sm rounded-pill btn-warning text-dark"
+                    onClick={closeMenu}
+                  >
+                    Wybierz swoją ścieżkę
+                    <ArrowRightCircle className="icon" />
+                  </Link>
+                )}
                 {profile ? (
-                  // przycisk "Wyloguj się"
+                  // Jeżeli użytkownik ma profil - przycisk wylogowania
                   <button
-                    onClick={handleLogout}
                     className="nav-cta btn btn-sm rounded-pill"
+                    onClick={handleLogout}
                   >
                     Wyloguj się
                   </button>
                 ) : (
-                  // przycisk "Zaloguj się"
+                  // Jeżeli użytkownik nie ma profilu - przycisk logowania
                   <Link
                     to="/login"
                     className="nav-cta btn btn-sm rounded-pill"

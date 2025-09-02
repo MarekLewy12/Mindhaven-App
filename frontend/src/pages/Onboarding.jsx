@@ -5,13 +5,6 @@ import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import PathCard from "../components/PathCard";
 
-const PRESENTATION = {
-  // Opcjonalne mapowanie na ikony/kolory dla znanych kodów
-  gratitude: { icon: "🌿", color: "success", bg: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" },
-  mindfulness: { icon: "🕺", color: "primary", bg: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)" },
-  "mood-quizzes": { icon: "☀️", color: "warning", bg: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)" },
-};
-
 const Onboarding = () => {
   const [paths, setPaths] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -58,7 +51,11 @@ const Onboarding = () => {
       await refreshOnboardingStatus();
       navigate("/dashboard");
     } catch (e) {
-      const msg = e?.response?.data?.detail || e?.response?.data?.non_field_errors?.[0] || e?.response?.data || "Nie udało się zapisać wyboru.";
+      const msg =
+        e?.response?.data?.detail ||
+        e?.response?.data?.non_field_errors?.[0] ||
+        e?.response?.data ||
+        "Nie udało się zapisać wyboru.";
       setError(typeof msg === "string" ? msg : "Nie udało się zapisać wyboru.");
     } finally {
       setSubmitting(false);
@@ -66,25 +63,25 @@ const Onboarding = () => {
     }
   };
 
-  const cardFor = (p) => {
-    const preset = PRESENTATION[p.code_name] || {};
-    return {
-      icon: preset.icon || "🎯",
-      color: preset.color || "info",
-      bg: preset.bg || "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
-      title: p.display_name,
-      description: p.description,
-    };
-  };
-
   return (
-    <section id="onboarding" className="py-5 position-relative overflow-hidden section-paths">
+    <section
+      id="onboarding"
+      className="py-5 position-relative overflow-hidden section-paths"
+    >
       <div className="container">
         <div className="text-center mb-5">
-          <div className="badge bg-primary-soft text-primary mb-3 px-3 py-2 rounded-pill">🎯 Onboarding</div>
-          <h2 className="display-5 fw-bold mb-3">Wybierz swoją ścieżkę rozwoju</h2>
-          <p className="lead text-muted fs-6 mx-auto" style={{ maxWidth: "700px" }}>
-            To pomoże mi dopasować narzędzia i motywację do Twoich potrzeb. Potwierdź wybór, aby zakończyć onboarding.
+          <div className="badge bg-primary-soft text-primary mb-3 px-3 py-2 rounded-pill">
+            🎯 Onboarding
+          </div>
+          <h2 className="display-5 fw-bold mb-3">
+            Wybierz swoją ścieżkę rozwoju
+          </h2>
+          <p
+            className="lead text-muted fs-6 mx-auto"
+            style={{ maxWidth: "700px" }}
+          >
+            To pomoże mi dopasować narzędzia i motywację do Twoich potrzeb.
+            Potwierdź wybór, aby zakończyć onboarding.
           </p>
         </div>
 
@@ -95,7 +92,9 @@ const Onboarding = () => {
         )}
 
         {loading ? (
-          <div className="text-center py-5"><Spinner animation="border" /></div>
+          <div className="text-center py-5">
+            <Spinner animation="border" />
+          </div>
         ) : (
           <div className="row g-4 mb-5">
             {paths.map((p) => {
@@ -103,13 +102,16 @@ const Onboarding = () => {
               return (
                 <div key={p.id} className="col-lg-4 col-md-6">
                   <PathCard
-                    icon={c.icon}
-                    title={c.title}
-                    description={c.description}
-                    color={c.color}
-                    bgGradient={c.bg}
+                    icon={path.icon}
+                    title={path.display_name}
+                    subtitle={path.subtitle}
+                    description={path.description}
+                    features={path.features}
+                    idealFor={path.ideal_for}
+                    color={path.color_theme}
+                    bgGradient={path.bg_gradient}
                     buttonText="Wybierz tę ścieżkę"
-                    onButtonClick={() => openConfirm(p)}
+                    onButtonClick={() => openConfirm(path)}
                   />
                 </div>
               );
@@ -123,13 +125,22 @@ const Onboarding = () => {
           <Modal.Title>Potwierdź wybór ścieżki</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          Czy na pewno chcesz wybrać: <strong>{selected?.display_name}</strong>? Tego wyboru nie można później zmienić.
+          Czy na pewno chcesz wybrać: <strong>{selected?.display_name}</strong>?
+          Tego wyboru nie można później zmienić.
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={() => setConfirmOpen(false)} disabled={submitting}>
+          <Button
+            variant="secondary"
+            onClick={() => setConfirmOpen(false)}
+            disabled={submitting}
+          >
             Anuluj
           </Button>
-          <Button variant="primary" onClick={handleConfirm} disabled={submitting}>
+          <Button
+            variant="primary"
+            onClick={handleConfirm}
+            disabled={submitting}
+          >
             {submitting ? <Spinner size="sm" /> : "Potwierdź wybór"}
           </Button>
         </Modal.Footer>
