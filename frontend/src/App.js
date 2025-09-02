@@ -19,6 +19,7 @@ import RegisterPage from "./pages/Register";
 import OnboardingPage from "./pages/Onboarding";
 import DashboardPage from "./pages/Dashboard";
 import RequireOnboarding from "./components/auth/RequireOnboarding";
+import Layout from "./components/layout/Layout";
 import "./App.css";
 
 function AppContent() {
@@ -35,40 +36,47 @@ function AppContent() {
         >
           <Routes location={location}>
             <Route path="/" element={<MainPage />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route
-              path="/dashboard"
-              element={
-                <RequireOnboarding>
-                  <DashboardPage />
-                </RequireOnboarding>
-              }
-            />
-            <Route path="/onboarding" element={<OnboardingPage />} />
-            <Route
-              path="/tools"
-              element={
-                <RequireOnboarding>
-                  <ToolsPage />
-                </RequireOnboarding>
-              }
-            />
-            <Route path="/quotes" element={<QuotesPage />} />
-            <Route
-              path="/positive-articles"
-              element={<PositiveArticlesPage />}
-            />
-            <Route path="/positive-gallery" element={<PositiveGalleryPage />} />
-            <Route path="/ai-chat" element={<AIchat />} />
-            <Route
-              path="/gratitude-journal"
-              element={
-                <RequireOnboarding>
-                  <GratitudeJournalPage />
-                </RequireOnboarding>
-              }
-            />
+
+            {/* Layoutem (odstęp od navbara) */}
+            <Route element={<Layout />}>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+              <Route
+                path="/dashboard"
+                element={
+                  <RequireOnboarding>
+                    <DashboardPage />
+                  </RequireOnboarding>
+                }
+              />
+              <Route path="/onboarding" element={<OnboardingPage />} />
+              <Route
+                path="/tools"
+                element={
+                  <RequireOnboarding>
+                    <ToolsPage />
+                  </RequireOnboarding>
+                }
+              />
+              <Route path="/quotes" element={<QuotesPage />} />
+              <Route
+                path="/positive-articles"
+                element={<PositiveArticlesPage />}
+              />
+              <Route
+                path="/positive-gallery"
+                element={<PositiveGalleryPage />}
+              />
+              <Route path="/ai-chat" element={<AIchat />} />
+              <Route
+                path="/gratitude-journal"
+                element={
+                  <RequireOnboarding>
+                    <GratitudeJournalPage />
+                  </RequireOnboarding>
+                }
+              />
+            </Route>
           </Routes>
         </CSSTransition>
       </SwitchTransition>

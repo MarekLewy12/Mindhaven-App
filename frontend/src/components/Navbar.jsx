@@ -101,17 +101,6 @@ const Navbar = () => {
 
             <li>
               <div className="login-button-container">
-                {authTokens && onboardingCompleted === false && (
-                  // Jeżeli użytkownik nie przeszedł onboardingu - przycisk wyboru ścieżki
-                  <Link
-                    to="/onboarding"
-                    className="nav-cta btn btn-sm rounded-pill btn-warning text-dark"
-                    onClick={closeMenu}
-                  >
-                    Wybierz swoją ścieżkę
-                    <ArrowRightCircle className="icon" />
-                  </Link>
-                )}
                 {profile ? (
                   // Jeżeli użytkownik ma profil - przycisk wylogowania
                   <button
@@ -128,6 +117,17 @@ const Navbar = () => {
                     onClick={closeMenu}
                   >
                     Zaloguj się
+                  </Link>
+                )}
+                {authTokens && onboardingCompleted === false && (
+                  // Jeżeli użytkownik nie przeszedł onboardingu - przycisk wyboru ścieżki
+                  <Link
+                    to="/onboarding"
+                    className="nav-cta btn btn-sm rounded-pill btn-warning text-dark ms-3"
+                    onClick={closeMenu}
+                  >
+                    Wybierz swoją ścieżkę
+                    <ArrowRightCircle className="icon ms-1" />
                   </Link>
                 )}
               </div>

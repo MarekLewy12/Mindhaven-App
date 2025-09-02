@@ -68,85 +68,85 @@ const Onboarding = () => {
       id="onboarding"
       className="py-5 position-relative overflow-hidden section-paths"
     >
-      <div className="container">
-        <div className="text-center mb-5">
-          <div className="badge bg-primary-soft text-primary mb-3 px-3 py-2 rounded-pill">
-            🎯 Onboarding
+        <div className="container">
+          <div className="text-center mb-5">
+            <div className="badge bg-primary-soft text-primary mb-3 px-3 py-2 rounded-pill">
+              🎯 Onboarding
+            </div>
+            <h2 className="display-5 fw-bold mb-3">
+              Wybierz swoją ścieżkę rozwoju
+            </h2>
+            <p
+              className="lead text-muted fs-6 mx-auto"
+              style={{ maxWidth: "700px" }}
+            >
+              To pomoże mi dopasować narzędzia i motywację do Twoich potrzeb.
+              Potwierdź wybór, aby zakończyć onboarding.
+            </p>
           </div>
-          <h2 className="display-5 fw-bold mb-3">
-            Wybierz swoją ścieżkę rozwoju
-          </h2>
-          <p
-            className="lead text-muted fs-6 mx-auto"
-            style={{ maxWidth: "700px" }}
-          >
-            To pomoże mi dopasować narzędzia i motywację do Twoich potrzeb.
-            Potwierdź wybór, aby zakończyć onboarding.
-          </p>
+
+          {error && (
+            <div className="mb-3">
+              <Alert variant="danger">{error}</Alert>
+            </div>
+          )}
+
+          {loading ? (
+            <div className="text-center py-5">
+              <Spinner animation="border" />
+            </div>
+          ) : (
+            <div className="row g-4 mb-5">
+              {paths.map((path) => {
+                return (
+                  <div key={path.id} className="col-lg-4 col-md-6">
+                    <PathCard
+                      icon={path.icon}
+                      title={path.display_name}
+                      subtitle={path.subtitle}
+                      description={path.description}
+                      features={path.features}
+                      idealFor={path.ideal_for}
+                      color={path.color_theme}
+                      bgGradient={path.bg_gradient}
+                      buttonText="Wybierz tę ścieżkę"
+                      onButtonClick={() => openConfirm(path)}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
 
-        {error && (
-          <div className="mb-3">
-            <Alert variant="danger">{error}</Alert>
-          </div>
-        )}
-
-        {loading ? (
-          <div className="text-center py-5">
-            <Spinner animation="border" />
-          </div>
-        ) : (
-          <div className="row g-4 mb-5">
-            {paths.map((p) => {
-              const c = cardFor(p);
-              return (
-                <div key={p.id} className="col-lg-4 col-md-6">
-                  <PathCard
-                    icon={path.icon}
-                    title={path.display_name}
-                    subtitle={path.subtitle}
-                    description={path.description}
-                    features={path.features}
-                    idealFor={path.ideal_for}
-                    color={path.color_theme}
-                    bgGradient={path.bg_gradient}
-                    buttonText="Wybierz tę ścieżkę"
-                    onButtonClick={() => openConfirm(path)}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      <Modal show={confirmOpen} onHide={() => setConfirmOpen(false)} centered>
-        <Modal.Header closeButton>
-          <Modal.Title>Potwierdź wybór ścieżki</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          Czy na pewno chcesz wybrać: <strong>{selected?.display_name}</strong>?
-          Tego wyboru nie można później zmienić.
-        </Modal.Body>
-        <Modal.Footer>
-          <Button
-            variant="secondary"
-            onClick={() => setConfirmOpen(false)}
-            disabled={submitting}
-          >
-            Anuluj
-          </Button>
-          <Button
-            variant="primary"
-            onClick={handleConfirm}
-            disabled={submitting}
-          >
-            {submitting ? <Spinner size="sm" /> : "Potwierdź wybór"}
-          </Button>
-        </Modal.Footer>
-      </Modal>
-    </section>
-  );
+        <Modal show={confirmOpen} onHide={() => setConfirmOpen(false)} centered>
+          <Modal.Header closeButton>
+            <Modal.Title>Potwierdź wybór ścieżki</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            Czy na pewno chcesz wybrać:{" "}
+            <strong>{selected?.display_name}</strong>? Tego wyboru nie można
+            później zmienić.
+          </Modal.Body>
+          <Modal.Footer>
+            <Button
+              variant="secondary"
+              onClick={() => setConfirmOpen(false)}
+              disabled={submitting}
+            >
+              Anuluj
+            </Button>
+            <Button
+              variant="primary"
+              onClick={handleConfirm}
+              disabled={submitting}
+            >
+              {submitting ? <Spinner size="sm" /> : "Potwierdź wybór"}
+            </Button>
+          </Modal.Footer>
+        </Modal>
+      </section>
+    );
 };
 
 export default Onboarding;
