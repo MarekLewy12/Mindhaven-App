@@ -99,9 +99,10 @@ const AuthBenefits = ({ variant = "register" }) => {
                 <div>
                   <h5 className="mb-1">Spersonalizowane narzędzia</h5>
                   <p className="mb-0" style={{ color: "#6b7280" }}>
-                    Wybierz jedną z trzech ścieżek rozwoju: <strong>Oaza Spokoju</strong>,
-                    <strong> Pewny Krok</strong> lub <strong>Sztuka Optymizmu</strong>. Każda
-                    oferuje unikalne narzędzia dopasowane do Twoich celów.
+                    Wybierz jedną z trzech ścieżek rozwoju:{" "}
+                    <strong>Oaza Spokoju</strong>,<strong> Pewny Krok</strong>{" "}
+                    lub <strong>Sztuka Optymizmu</strong>. Każda oferuje
+                    unikalne narzędzia dopasowane do Twoich celów.
                   </p>
                 </div>
               </li>
@@ -113,8 +114,8 @@ const AuthBenefits = ({ variant = "register" }) => {
                   <h5 className="mb-1">Śledzenie postępów</h5>
                   <p className="mb-0" style={{ color: "#6b7280" }}>
                     Obserwuj, jak rośnie Twoja odporność dzięki czytelnym
-                    statystykom i wizualizacjom. Zobacz, jak małe kroki
-                    prowadzą do wielkich zmian.
+                    statystykom i wizualizacjom. Zobacz, jak małe kroki prowadzą
+                    do wielkich zmian.
                   </p>
                 </div>
               </li>
@@ -149,15 +150,24 @@ const AuthBenefits = ({ variant = "register" }) => {
 
               {/* Mini siatka szybkich korzyści */}
               <div className="d-flex flex-wrap gap-2 mt-4">
-                {[{
-                  icon: <Sparkles size={16} />, label: "Start w 1 minutę"
-                }, {
-                  icon: <CheckCircle2 size={16} />, label: "Proste ćwiczenia"
-                }, {
-                  icon: <Star size={16} />, label: "Bez reklam"
-                } , {
-                  icon: <Trophy size={16} />, label: "+XP i odznaki"
-                }].map((item, idx) => (
+                {[
+                  {
+                    icon: <Sparkles size={16} />,
+                    label: "Start w 1 minutę",
+                  },
+                  {
+                    icon: <CheckCircle2 size={16} />,
+                    label: "Proste ćwiczenia",
+                  },
+                  {
+                    icon: <Star size={16} />,
+                    label: "Bez reklam",
+                  },
+                  {
+                    icon: <Trophy size={16} />,
+                    label: "+XP i odznaki",
+                  },
+                ].map((item, idx) => (
                   <span
                     key={idx}
                     className="badge rounded-pill"
@@ -169,7 +179,16 @@ const AuthBenefits = ({ variant = "register" }) => {
                       fontWeight: 600,
                     }}
                   >
-                    <span className="me-1" style={{ verticalAlign: "middle" }}>{item.icon}</span>
+                    <span
+                      className="me-1"
+                      style={{
+                        display: "inline-block",
+                        lineHeight: 1,
+                        verticalAlign: "0.125em",
+                      }}
+                    >
+                      {item.icon}
+                    </span>
                     {item.label}
                   </span>
                 ))}
@@ -185,7 +204,10 @@ const AuthBenefits = ({ variant = "register" }) => {
                 }}
               >
                 <div className="d-flex align-items-start gap-2 mb-1">
-                  <span className="benefit-icon" style={{ background: "#eef2ff", color: "#1d4ed8" }}>
+                  <span
+                    className="benefit-icon"
+                    style={{ background: "#eef2ff", color: "#1d4ed8" }}
+                  >
                     <ShieldCheck size={20} />
                   </span>
                   <div>
@@ -193,16 +215,18 @@ const AuthBenefits = ({ variant = "register" }) => {
                     <ul className="mb-0 mt-2" style={{ color: "#6b7280" }}>
                       <li>Brak reklam i sprzedaży danych.</li>
                       <li>Masz kontrolę nad zgodą badawczą.</li>
-                      <li>Możesz pominąć wybór awatara lub zmienić go później.</li>
+                      <li>
+                        Możesz pominąć wybór awatara lub zmienić go później.
+                      </li>
                     </ul>
                   </div>
                 </div>
               </div>
 
               {/* Krótkie świadectwo/quote */}
-              <p className="mt-3 mb-0" style={{ color: "#6b7280", fontStyle: "italic" }}>
-                „Najtrudniejszy jest pierwszy krok. Dalej pomagamy iść równo —
-                małymi, codziennymi krokami.”
+              <p className="mt-3 mb-0" style={{ color: "#f8382bff" }}>
+                Positive! to w 100% aplikacja nastawiona na pomoc - nie na zysk.
+                🤗
               </p>
             </>
           )}

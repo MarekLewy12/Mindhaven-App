@@ -99,7 +99,7 @@ const HeroSection = () => {
               variants={itemVariants}
             >
               <Button as={Link} to="/register" size="lg" className="cta-gradient">
-                <i className="bi bi-rocket me-2"></i>
+                <i className="bi bi-rocket"></i>
                 Utwórz darmowe konto
               </Button>
               <Button

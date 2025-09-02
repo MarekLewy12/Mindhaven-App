@@ -325,7 +325,6 @@ a:hover {
     ),
     linear-gradient(135deg, #a73c4a 0%, #d96055 100%);
   border-top: 3px solid transparent;
-  border-bottom: 3px solid transparent;
   border-image-slice: 1;
   border-image-source: linear-gradient(90deg, #667eea, #764ba2);
 }
@@ -652,23 +651,48 @@ a:hover {
 
 .cta-gradient {
   background: linear-gradient(45deg, #b0aef8, #f9a5a5);
-  border: none;
+  border: 3px solid #6b78ff;
   padding: 0.75rem 1.75rem;
   font-weight: 600;
   letter-spacing: 0.5px;
-  box-shadow: 0 4px 15px rgba(139, 137, 248, 0.4);
+  box-shadow:
+    0 0 0 3px var(--ring),
+    0 4px 15px rgba(139, 137, 248, 0.4);
   transition: all 0.3s ease;
   transform: translateY(0);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  line-height: 1.2;
+}
+
+.cta-gradient.btn,
+.cta-gradient.btn-primary {
+  border-width: 3px;
+  border-style: solid;
+  border-color: #6b78ff;
+}
+
+.cta-gradient i {
+  display: inline-block;
+  line-height: 1;
 }
 
 .cta-gradient:hover {
   filter: brightness(1.1);
   transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(139, 137, 248, 0.5);
+  border-color: #8a96ff;
+  box-shadow:
+    0 0 0 4px var(--ring),
+    0 6px 20px rgba(139, 137, 248, 0.5);
 }
 
 .cta-gradient:active {
   transform: translateY(-1px);
+  box-shadow:
+    0 0 0 3px var(--ring),
+    0 4px 15px rgba(139, 137, 248, 0.4);
 }
 
 .cta-outline {
