@@ -155,3 +155,8 @@ CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_RESULT_SERIALIZER = 'json'
 CELERY_TIMEZONE = 'Europe/Warsaw'
+
+# SimpleJWT configuration
+SIMPLE_JWT = {
+    'UPDATE_LAST_LOGIN': True,
+}
