@@ -1,10 +1,11 @@
 from django.utils import timezone
+from datetime import timedelta
 
 from tools.models import ConfidenceBuilder, StressJournal, InnerCriticReframer, PositivePerspective, RelaxationExerciseHistory
 from .models import UserExperience, ExperienceLevel, AchievementBadge, UserBadge, UserStoryProgress, StoryChapter
 from onboarding.models import GamificationUserAssignment, VariantType
 from analytics.services import log_user_activity
-from analytics.models import ActivityType
+from analytics.models import ActivityType, UserActivity
 
 from abc import ABC, abstractmethod
 from openai import OpenAI
@@ -52,6 +53,65 @@ ACTION_REWARDS = {
         'base_xp': 15,
     },
 }
+
+def compute_dashboard_streak_and_reward(user):
+    """
+    Oblicza streak dzienny dla wizyt na dashboardzie i przyznaje XP (jeśli dotyczy).
+    Zasady:
+    - Jedna nagroda dziennie.
+    - Jeśli poprzednia wizyta była wczoraj -> streak + 1, inaczej streak = 1.
+    - XP = min(5 * streak, 50)
+    - XP przyznawane tylko dla wariantu POINTS_AND_LEVELS.
+
+    Zwraca tuple (streak, xp_awarded).
+    """
+    today = timezone.localdate()
+
+    # Sprawdź, czy dzisiaj już logowano wizytę – nie przyznawaj ponownie XP
+    today_visit = (
+        UserActivity.objects
+        .filter(user=user, activity_type=ActivityType.DASHBOARD_VISIT, created_at__date=today)
+        .order_by('created_at')
+        .first()
+    )
+
+    if today_visit:
+        data = today_visit.activity_data or {}
+        streak = int(data.get('streak') or 1)
+        return streak, 0
+
+    # Odczytaj ostatnią wcześniejszą wizytę
+    last_visit = (
+        UserActivity.objects
+        .filter(user=user, activity_type=ActivityType.DASHBOARD_VISIT)
+        .order_by('-created_at')
+        .first()
+    )
+
+    yesterday = today - timedelta(days=1)
+    if last_visit and last_visit.created_at.date() == yesterday:
+        try:
+            last_streak = int((last_visit.activity_data or {}).get('streak') or 1)
+        except Exception:
+            last_streak = 1
+        streak = last_streak + 1
+    else:
+        streak = 1
+
+    xp_awarded = min(5 * streak, 50)
+
+    # Przyznaj XP tylko dla wariantu punktowego
+    try:
+        assignment = user.gamification_assignment
+        if assignment.variant.variant_type != VariantType.POINTS_AND_LEVELS:
+            xp_awarded = 0
+        else:
+            if xp_awarded > 0:
+                add_experience(user, xp_awarded)
+    except GamificationUserAssignment.DoesNotExist:
+        xp_awarded = 0
+
+    return streak, xp_awarded
 
 def process_activity(user, action_type, **kwargs):
     """

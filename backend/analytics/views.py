@@ -3,7 +3,8 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import status
 
-from .services import log_user_activity, compute_dashboard_streak_and_reward
+from .services import log_user_activity
+from gamification.services import compute_dashboard_streak_and_reward
 from .models import ActivityType
 
 
