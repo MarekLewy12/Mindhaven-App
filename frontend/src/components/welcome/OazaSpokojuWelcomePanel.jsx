@@ -98,35 +98,20 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
                 <span>Budowanie równowagi</span>
               </div>
             </motion.div>
+
+            {/* Scroll Down Arrow (centered under hero content) */}
+            <motion.div
+              className="scroll-down-arrow"
+              onClick={scrollToContent}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.0, duration: 0.6 }}
+              whileHover={{ scale: 1.08 }}
+            >
+              <ArrowDown size={48} />
+            </motion.div>
           </motion.div>
         </Container>
-
-        {/* Scroll Down Arrow */}
-        <motion.div
-          className="scroll-down-arrow"
-          onClick={scrollToContent}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
-          whileHover={{ scale: 1.1 }}
-        >
-          <ArrowDown size={32} />
-        </motion.div>
-
-        {/* Wave Divider */}
-        <div className="wave-divider">
-          <svg
-            data-name="Layer 1"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 1200 120"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
-              className="shape-fill"
-            ></path>
-          </svg>
-        </div>
       </section>
 
       {/* --- MAIN CONTENT SECTION --- */}
@@ -144,13 +129,13 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
                 które pomogą Ci odnaleźć spokój.
               </p>
             </motion.div>
-            <Row className="g-4 mt-4 justify-content-center">
+            <Row className="g-4 mt-4">
               {[
                 "Rozpoznawać swoje unikalne reakcje na stres i napięcie",
                 "Odkrywać i testować skuteczne strategie radzenia sobie",
                 "Świadomie budować swoją osobistą oazę wewnętrznego spokoju",
               ].map((item, index) => (
-                <Col md={10} lg={8} key={index}>
+                <Col xs={12} md={4} key={index}>
                   <motion.div variants={fadeInUp}>
                     <Card className="feature-card">
                       <Card.Body className="d-flex align-items-center">
@@ -218,7 +203,7 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
                 Proces opiera się na trzech prostych, powtarzalnych krokach.
               </p>
             </motion.div>
-            <Row className="g-4 mt-4">
+            <Row className="g-4 mt-4 align-items-stretch">
               {[
                 {
                   step: "1",
@@ -237,7 +222,7 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
                 },
               ].map((item, index) => (
                 <Col md={4} key={index}>
-                  <motion.div variants={fadeInUp}>
+                  <motion.div variants={fadeInUp} className="h-100">
                     <Card className="step-card h-100">
                       <Card.Body className="text-center">
                         <div className="step-number">{item.step}</div>
@@ -269,24 +254,28 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
             </motion.div>
           </AnimatedSection>
 
-          {/* Final CTA */}
-          <AnimatedSection className="pt-5 pb-4">
-            <motion.div variants={fadeInUp}>
-              <Card className="cta-card text-center">
-                <Card.Body>
-                  <h2 className="mb-3">Gotowy na swoją podróż ku spokojowi?</h2>
-                  <p className="lead text-secondary mb-4">
-                    Zrób pierwszy, świadomy krok. Rozpocznij budowanie swojej
-                    osobistej oazy już teraz.
-                  </p>
-                  <Button size="lg" className="cta-button" onClick={onProceed}>
-                    Rozpocznij budowanie swojej oazy
-                  </Button>
-                </Card.Body>
-              </Card>
-            </motion.div>
-          </AnimatedSection>
         </Container>
+        {/* Final CTA – pełna szerokość jak na MainPage */}
+        <section className="section-final-cta py-5 position-relative overflow-hidden">
+          <Container>
+            <motion.div
+              initial="initial"
+              whileInView="animate"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={staggerContainer}
+            >
+              <motion.div variants={fadeInUp} className="text-center text-white">
+                <h2 className="display-5 fw-bold mb-3">Gotowy na swoją podróż ku spokojowi?</h2>
+                <p className="lead text-white-50 mb-4">
+                  Zrób pierwszy, świadomy krok. Rozpocznij budowanie swojej osobistej oazy już teraz.
+                </p>
+                <Button size="lg" variant="light" className="rounded-pill px-5 fw-bold" onClick={onProceed}>
+                  Rozpocznij budowanie swojej oazy
+                </Button>
+              </motion.div>
+            </motion.div>
+          </Container>
+        </section>
       </main>
     </div>
   );
