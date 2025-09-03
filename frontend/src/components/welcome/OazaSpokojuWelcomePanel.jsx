@@ -253,7 +253,6 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
               </div>
             </motion.div>
           </AnimatedSection>
-
         </Container>
         {/* Final CTA – pełna szerokość jak na MainPage */}
         <section className="section-final-cta py-5 position-relative overflow-hidden">
@@ -264,12 +263,23 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
               viewport={{ once: true, amount: 0.2 }}
               variants={staggerContainer}
             >
-              <motion.div variants={fadeInUp} className="text-center text-white">
-                <h2 className="display-5 fw-bold mb-3">Gotowy na swoją podróż ku spokojowi?</h2>
+              <motion.div
+                variants={fadeInUp}
+                className="text-center text-white"
+              >
+                <h2 className="display-5 fw-bold mb-3">
+                  Gotowy na swoją podróż ku spokojowi?
+                </h2>
                 <p className="lead text-white-50 mb-4">
-                  Zrób pierwszy, świadomy krok. Rozpocznij budowanie swojej osobistej oazy już teraz.
+                  Zrób pierwszy, świadomy krok. Rozpocznij budowanie swojej
+                  osobistej oazy już teraz.
                 </p>
-                <Button size="lg" variant="light" className="rounded-pill px-5 fw-bold" onClick={onProceed}>
+                <Button
+                  size="lg"
+                  variant="light"
+                  className="rounded-pill px-5 fw-bold"
+                  onClick={onProceed}
+                >
                   Rozpocznij budowanie swojej oazy
                 </Button>
               </motion.div>
