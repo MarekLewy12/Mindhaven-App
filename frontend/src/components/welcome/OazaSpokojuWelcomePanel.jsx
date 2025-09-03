@@ -1,5 +1,6 @@
 import React from "react";
 import { Container, Row, Col, Card, Button, Form, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   Wind,
@@ -13,6 +14,7 @@ import {
   Eye,
   Sparkles,
   Award,
+  Rocket,
 } from "lucide-react";
 import "./styles/WelcomePanel.css";
 import { useAuth } from "../../context/AuthContext";
@@ -56,6 +58,18 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
 
   return (
     <div className="oaza-page">
+      {/* Floating Action Button – Szybki Start do dashboardu */}
+      <div className="fab-quick-start-wrap">
+        <Link
+          to="/dashboard"
+          className="fab-quick-start"
+          aria-label="Przejdź do dashboardu"
+          title="Przejdź do dashboardu"
+        >
+          <Rocket size={22} />
+        </Link>
+        <span className="fab-quick-start-label">Szybki start</span>
+      </div>
       {/* --- HERO SECTION --- */}
       <section className="oaza-hero">
         <div className="hero-background">
