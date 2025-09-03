@@ -253,7 +253,35 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
               </div>
             </motion.div>
           </AnimatedSection>
+
         </Container>
+        {/* Task preview – pełna szerokość, nad CTA */}
+        <section className="task-preview-section">
+          <Container>
+            <motion.div
+              initial="initial"
+              whileInView="animate"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={staggerContainer}
+            >
+              <motion.div variants={fadeInUp}>
+                <Card className="task-preview-card border-0 bg-transparent">
+                  <Card.Body className="text-center">
+                    <div className="d-flex align-items-center justify-content-center mb-2">
+                      <BookOpen size={22} className="me-2 task-icon" />
+                      <h5 className="mb-0">Twoje pierwsze zadanie w Oazie Spokoju</h5>
+                    </div>
+                    <p className="mb-0 text-secondary">
+                      Zacznij od małego kroku. Otwórz swój Dziennik Stresu i zapisz jedną, nawet drobną sytuację z dzisiaj,
+                      która wywołała w Tobie napięcie. Nie musi być idealnie — liczy się sam gest.
+                    </p>
+                  </Card.Body>
+                </Card>
+              </motion.div>
+            </motion.div>
+          </Container>
+        </section>
+
         {/* Final CTA – pełna szerokość jak na MainPage */}
         <section className="section-final-cta py-5 position-relative overflow-hidden">
           <Container>
