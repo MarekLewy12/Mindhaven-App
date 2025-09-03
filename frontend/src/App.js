@@ -18,6 +18,7 @@ import LoginPage from "./pages/Login";
 import RegisterPage from "./pages/Register";
 import OnboardingPage from "./pages/Onboarding";
 import DashboardPage from "./pages/Dashboard";
+import WelcomePanelPage from "./pages/WelcomePanelPage";
 import RequireOnboarding from "./components/auth/RequireOnboarding";
 import Layout from "./components/layout/Layout";
 import "./App.css";
@@ -76,6 +77,7 @@ function AppContent() {
                   </RequireOnboarding>
                 }
               />
+              <Route path="/welcome-panel" element={<WelcomePanelPage />} />
             </Route>
           </Routes>
         </CSSTransition>
