@@ -427,6 +427,53 @@
   color: #0f3e5d !important;
 }
 
+/* AI support switch styling */
+.ai-support-card .form-switch .form-check-input {
+  width: 3.1rem;
+  height: 1.65rem;
+  background-color: rgba(0, 119, 182, 0.25);
+  border-color: rgba(0, 119, 182, 0.4);
+  transition: all 0.25s ease;
+}
+.ai-support-card .form-switch .form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 119, 182, 0.15);
+}
+.ai-support-card .form-switch .form-check-input:checked {
+  background-color: #10b981; /* emerald */
+  border-color: #059669;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+}
+.ai-support-card .form-switch .form-check-input:active {
+  filter: brightness(0.95);
+}
+.ai-support-card .form-switch .form-check-input + .form-check-label {
+  margin-left: 0.5rem;
+  font-weight: 700;
+  color: #6b7280; /* neutral when off */
+}
+.ai-support-card .form-switch .form-check-input:checked + .form-check-label {
+  color: #065f46; /* deep emerald when on */
+}
+
+/* Align input and label perfectly */
+.ai-support-card .form-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ai-support-card .form-switch .form-check-label {
+  display: inline-flex;
+  align-items: center;
+  height: 1.65rem;
+  line-height: 1.65rem;
+  margin: 0;
+}
+.ai-support-card .form-switch .form-check-input {
+  margin-top: 0; /* override bootstrap */
+  vertical-align: middle;
+  align-self: center;
+}
+
 /* Gamification intro card */
 .gamification-intro-card {
   background: linear-gradient(135deg, #eef2ff 0%, #f3e8ff 100%);

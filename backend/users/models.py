@@ -72,6 +72,11 @@ class UserProfile(models.Model):
     study_consent = models.BooleanField(default=False)
     avatar_url = models.URLField(max_length=200, null=True, blank=True)
 
+    ai_support_default_enabled = models.BooleanField(
+        default=True,
+        help_text="Czy domyślnie włączone jest wsparcie AI dla użytkownika"
+    )
+
     ai_model_preference = models.CharField(
         max_length=20,
         choices=AIModelChoices.choices,

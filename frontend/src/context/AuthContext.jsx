@@ -20,6 +20,7 @@ export const AuthProvider = ({ children }) => {
 
   const [profile, setProfile] = useState(null);
   const [variantType, setVariantType] = useState(null);
+  const [aiSupportEnabled, setAiSupportEnabled] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [onboardingCompleted, setOnboardingCompleted] = useState(null);
@@ -40,6 +41,11 @@ export const AuthProvider = ({ children }) => {
         const { data } = await axiosInstance.get("/profile/");
         setProfile(data);
         setVariantType(data?.variant_type || null);
+        setAiSupportEnabled(
+          typeof data?.ai_support_default_enabled === "boolean"
+            ? data.ai_support_default_enabled
+            : true
+        );
         setWelcomePanelSeen(data.has_seen_welcome_panel); // czy odwiedził panel?
       } catch (e) {
         console.error("Nie udało się pobrać profilu, wylogowywanie.", e);
@@ -128,6 +134,7 @@ export const AuthProvider = ({ children }) => {
     () => ({
       profile,
       variantType,
+      aiSupportEnabled,
       authTokens,
       loginUser,
       registerUser,
@@ -137,6 +144,19 @@ export const AuthProvider = ({ children }) => {
       onboardingCompleted,
       welcomePanelSeen,
       markWelcomeAsSeen,
+      updateAiSupportEnabled: async (enabled) => {
+        try {
+          await axiosInstance.patch("/profile/", {
+            ai_support_default_enabled: enabled,
+          });
+          setAiSupportEnabled(enabled);
+          setProfile((prev) => (prev ? { ...prev, ai_support_default_enabled: enabled } : prev));
+          return true;
+        } catch (e) {
+          console.error("Nie udało się zapisać preferencji AI", e);
+          return false;
+        }
+      },
       refreshOnboardingStatus: async () => {
         try {
           const { data } = await getOnboardingStatus();
@@ -156,6 +176,7 @@ export const AuthProvider = ({ children }) => {
     [
       profile,
       variantType,
+      aiSupportEnabled,
       authTokens,
       loading,
       error,

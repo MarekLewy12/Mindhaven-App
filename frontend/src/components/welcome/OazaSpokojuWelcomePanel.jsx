@@ -1,5 +1,5 @@
 import React from "react";
-import { Container, Row, Col, Card, Button } from "react-bootstrap";
+import { Container, Row, Col, Card, Button, Form, Spinner } from "react-bootstrap";
 import { motion } from "framer-motion";
 import {
   Wind,
@@ -33,7 +33,8 @@ const staggerContainer = {
 };
 
 const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
-  const { variantType } = useAuth();
+  const { variantType, aiSupportEnabled, updateAiSupportEnabled } = useAuth();
+  const [aiSaving, setAiSaving] = React.useState(false);
   const scrollToContent = () => {
     document
       .getElementById("learn-section")
@@ -245,6 +246,47 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
               <div style={{ width: "100%", maxWidth: 980 }}>
                 <GamificationIntro variantType={variantType} />
               </div>
+            </motion.div>
+          </AnimatedSection>
+
+          {/* Preferencje AI – przełącznik */}
+          <AnimatedSection className="py-3">
+            <motion.div variants={fadeInUp}>
+              <Card className="tool-card ai-support-card">
+                <Card.Body>
+                  <div className="d-flex flex-column align-items-center text-center">
+                    <div className="d-flex align-items-center mb-2">
+                      <Sparkles className="title-icon me-2" />
+                      <h5 className="mb-0">Wsparcie AI</h5>
+                    </div>
+                    <p className="text-secondary mb-3" style={{ maxWidth: 760 }}>
+                      Możesz włączyć wsparcie AI, aby otrzymywać podpowiedzi, inspiracje i delikatne wskazówki podczas pracy. Jeśli wolisz pracować samodzielnie — po prostu wyłącz.
+                    </p>
+                    <Form.Check
+                      className="ai-toggle"
+                      type="switch"
+                      id="ai-support-switch"
+                      label={aiSupportEnabled ? "Włączone" : "Wyłączone"}
+                      checked={!!aiSupportEnabled}
+                      disabled={aiSaving}
+                      onChange={async (e) => {
+                        const next = e.target.checked;
+                        setAiSaving(true);
+                        try {
+                          await updateAiSupportEnabled(next);
+                        } finally {
+                          setAiSaving(false);
+                        }
+                      }}
+                    />
+                    {aiSaving && (
+                      <div className="mt-2 small text-secondary d-flex align-items-center">
+                        <Spinner animation="border" size="sm" className="me-2" /> Zapisywanie…
+                      </div>
+                    )}
+                  </div>
+                </Card.Body>
+              </Card>
             </motion.div>
           </AnimatedSection>
 
