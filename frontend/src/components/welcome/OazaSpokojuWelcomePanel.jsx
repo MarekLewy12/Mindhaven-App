@@ -15,6 +15,8 @@ import {
   Award,
 } from "lucide-react";
 import "./styles/WelcomePanel.css";
+import { useAuth } from "../../context/AuthContext";
+import GamificationIntro from "./GamificationIntro";
 
 // --- Framer Motion Variants for Animations ---
 const fadeInUp = {
@@ -31,6 +33,7 @@ const staggerContainer = {
 };
 
 const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
+  const { variantType } = useAuth();
   const scrollToContent = () => {
     document
       .getElementById("learn-section")
@@ -236,23 +239,15 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
             </Row>
           </AnimatedSection>
 
-          {/* Reminder Callout */}
-          <AnimatedSection className="py-5">
-            <motion.div variants={fadeInUp}>
-              <div className="reminder-callout">
-                <div className="reminder-icon">💡</div>
-                <div className="reminder-content">
-                  <h4>Pamiętaj!</h4>
-                  <p>
-                    Spokój buduje się małymi krokami. Nie oceniaj siebie surowo
-                    — nawet drobna zmiana to sukces na Twojej drodze. Każdy
-                    krok, nawet najmniejszy, przybliża Cię do wewnętrznego
-                    spokoju.
-                  </p>
-                </div>
+          {/* Gamifikacja – subtelne wprowadzenie postępu pod krokami */}
+          <AnimatedSection className="pt-2 pb-4">
+            <motion.div variants={fadeInUp} className="d-flex justify-content-center">
+              <div style={{ width: "100%", maxWidth: 980 }}>
+                <GamificationIntro variantType={variantType} />
               </div>
             </motion.div>
           </AnimatedSection>
+
 
         </Container>
         {/* Task preview – pełna szerokość, nad CTA */}

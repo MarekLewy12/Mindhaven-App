@@ -19,6 +19,7 @@ export const AuthProvider = ({ children }) => {
   );
 
   const [profile, setProfile] = useState(null);
+  const [variantType, setVariantType] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [onboardingCompleted, setOnboardingCompleted] = useState(null);
@@ -38,6 +39,7 @@ export const AuthProvider = ({ children }) => {
       try {
         const { data } = await axiosInstance.get("/profile/");
         setProfile(data);
+        setVariantType(data?.variant_type || null);
         setWelcomePanelSeen(data.has_seen_welcome_panel); // czy odwiedził panel?
       } catch (e) {
         console.error("Nie udało się pobrać profilu, wylogowywanie.", e);
@@ -125,6 +127,7 @@ export const AuthProvider = ({ children }) => {
   const contextData = useMemo(
     () => ({
       profile,
+      variantType,
       authTokens,
       loginUser,
       registerUser,
@@ -152,6 +155,7 @@ export const AuthProvider = ({ children }) => {
     }),
     [
       profile,
+      variantType,
       authTokens,
       loading,
       error,

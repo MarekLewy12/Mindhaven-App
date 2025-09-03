@@ -426,3 +426,37 @@
 .oaza-content .cta-card .text-secondary {
   color: #0f3e5d !important;
 }
+
+/* Gamification intro card */
+.gamification-intro-card {
+  background: linear-gradient(135deg, #eef2ff 0%, #f3e8ff 100%);
+  border: 2px solid #a5b4fc;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(88, 80, 236, 0.12);
+}
+.gamification-intro-card .card-body {
+  padding: 1.5rem 1.75rem;
+  text-align: center;
+}
+.gamification-intro-card .card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 0.5rem;
+  color: #4f46e5;
+  background: rgba(79, 70, 229, 0.08);
+  border-radius: 50%;
+  border: 2px solid rgba(79, 70, 229, 0.2);
+}
+.gamification-intro-card .card-icon svg { display: block; }
+.gamification-intro-card .card-title {
+  color: #1d2a6b;
+  font-weight: 700;
+}
+.gamification-intro-card .card-description {
+  color: #102a43;
+  max-width: 860px;
+  margin: 0 auto;
+}

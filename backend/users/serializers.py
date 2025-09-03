@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from .models import CustomUser, UserProfile
+from onboarding.models import GamificationUserAssignment
 from gamification.services import process_activity, ACTION_REWARDS
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
@@ -67,7 +68,22 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         return data
 
 class UserProfileSerializer(serializers.ModelSerializer):
+    variant_type = serializers.SerializerMethodField()
+
     class Meta:
         model = UserProfile
-        fields = ('display_name', 'birth_year', 'study_consent', 'ai_model_preference', 'has_seen_welcome_panel')
+        fields = (
+            'display_name',
+            'birth_year',
+            'study_consent',
+            'ai_model_preference',
+            'has_seen_welcome_panel',
+            'variant_type',
+        )
         read_only_fields = ['display_name', 'birth_year', 'study_consent', 'ai_model_preference']
+
+    def get_variant_type(self, obj):
+        try:
+            return obj.user.gamification_assignment.variant.variant_type
+        except GamificationUserAssignment.DoesNotExist:
+            return None
