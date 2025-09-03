@@ -26,7 +26,7 @@ const WelcomePanelPage = () => {
   const userName = profile ? profile.username : "Podróżniku";
 
   return (
-    <div className="welcome-panel-page">
+    <div className="oaza-page">
       <OazaSpokojuWelcomePanel userName={userName} onProceed={handleProceed} />
     </div>
   );
