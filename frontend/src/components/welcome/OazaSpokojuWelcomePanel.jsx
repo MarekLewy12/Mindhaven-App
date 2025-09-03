@@ -1,4 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { Container, Row, Col, Card, Button } from "react-bootstrap";
+import { motion } from "framer-motion";
 import {
   Wind,
   ShieldCheck,
@@ -20,96 +22,68 @@ import {
 } from "lucide-react";
 import "./styles/WelcomePanel.css";
 
-const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
-  const [isVisible, setIsVisible] = useState(false);
+// --- Framer Motion Variants for Animations ---
+const fadeInUp = {
+  initial: { opacity: 0, y: 40 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: 40 },
+};
 
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
+const staggerContainer = {
+  animate: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
+  // Helper component for animated sections
+  const AnimatedSection = ({ children, ...props }) => (
+    <motion.div
+      initial="initial"
+      whileInView="animate"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={staggerContainer}
+      {...props}
+    >
+      {children}
+    </motion.div>
+  );
 
   return (
     <div className="oaza-page">
-      {/* FLOATING PARTICLES */}
-      <div className="floating-particles">
-        <div className="particle particle-1">
-          <Leaf size={20} />
-        </div>
-        <div className="particle particle-2">
-          <Star size={16} />
-        </div>
-        <div className="particle particle-3">
-          <Flower size={18} />
-        </div>
-        <div className="particle particle-4">
-          <Waves size={22} />
-        </div>
-        <div className="particle particle-5">
-          <Sparkles size={14} />
-        </div>
+      {/* --- BACKGROUND ELEMENTS --- */}
+      <div className="hero-background">
+        <div className="gradient-orb orb-1"></div>
+        <div className="gradient-orb orb-2"></div>
       </div>
 
-      {/* HERO SECTION */}
+      {/* --- HERO SECTION --- */}
       <section className="oaza-hero">
-        <div className="hero-background">
-          <div className="gradient-orb orb-1"></div>
-          <div className="gradient-orb orb-2"></div>
-          <div className="gradient-orb orb-3"></div>
-        </div>
-
-        <div className="welcome-wrap">
-          <div className={`hero-content ${isVisible ? "animate-in" : ""}`}>
-            {/* AVATAR I IKONA */}
-            <div className="hero-avatar">
-              <div className="avatar-background">
-                <div className="avatar-icon">
-                  <TreePalm size={64} strokeWidth={1.5} />
-                </div>
+        <Container className="text-center">
+          <motion.div
+            initial="initial"
+            animate="animate"
+            variants={staggerContainer}
+            className="hero-content"
+          >
+            <motion.div variants={fadeInUp} className="hero-avatar">
+              <div className="avatar-icon">
+                <TreePalm size={64} strokeWidth={1.5} />
               </div>
-              <div className="welcome-badge">
-                <Heart size={16} />
-                <span>Witaj w Oazie</span>
-              </div>
-            </div>
-
-            {/* TYTUŁ */}
-            <h1 className="hero-title">
-              Cześć <span className="username">{userName}</span>!
+            </motion.div>
+            <motion.h1 variants={fadeInUp} className="hero-title">
+              Cześć, <span className="username">{userName}</span>!
               <br />
-              <span className="gradient-text">Twoja Oaza Spokoju</span>
-            </h1>
-
-            <p className="hero-subtitle">
-              Odkryj przestrzeń wewnętrznego spokoju, gdzie każdy oddech
-              prowadzi Cię do równowagi, a każde ćwiczenie buduje Twoją
-              odporność na stres.
-            </p>
-
-            {/* HERO STATS */}
-            <div className="hero-stats">
-              <div className="stat-item">
-                <div className="stat-icon">
-                  <Wind size={24} />
-                </div>
-                <div className="stat-content">
-                  <span className="stat-number">2</span>
-                  <span className="stat-label">Narzędzia spokoju</span>
-                </div>
-              </div>
-              <div className="stat-divider"></div>
-              <div className="stat-item">
-                <div className="stat-icon">
-                  <Sparkles size={24} />
-                </div>
-                <div className="stat-content">
-                  <span className="stat-number">∞</span>
-                  <span className="stat-label">Możliwości rozwoju</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* WAVY DIVIDER */}
+              Witaj w <span className="gradient-text">Oazie Spokoju</span>
+            </motion.h1>
+            <motion.p variants={fadeInUp} className="hero-subtitle">
+              Odkryj przestrzeń, gdzie każdy oddech prowadzi Cię do równowagi, a
+              każde ćwiczenie buduje Twoją odporność na stres.
+            </motion.p>
+          </motion.div>
+        </Container>
         <div className="wave-divider">
           <svg viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg">
             <path
@@ -120,223 +94,126 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
         </div>
       </section>
 
-      {/* MAIN CONTENT */}
-      <section className="oaza-content">
-        <div className="welcome-wrap">
-          {/* INTRODUCTION CARD */}
-          <div className="intro-card glass-card animate-on-scroll">
-            <div className="card-icon">
-              <ShieldCheck size={32} />
-            </div>
-            <h2>Miejsce tylko dla Ciebie</h2>
-            <p>
-              Ta przestrzeń została stworzona z myślą o Twoim spokoju i
-              prywatności. Tutaj możesz bezpiecznie eksplorować swoje emocje,
-              budować odporność na stres i odkrywać techniki, które przynoszą Ci
-              prawdziwą ulgę.
-            </p>
-            <div className="card-accent"></div>
-          </div>
+      {/* --- MAIN CONTENT SECTION --- */}
+      <main className="oaza-content">
+        <Container>
+          {/* Introduction Card */}
+          <AnimatedSection className="mb-5">
+            <motion.div variants={fadeInUp}>
+              <Card className="glass-card text-center p-4 p-md-5">
+                <Card.Body>
+                  <div className="card-icon-wrapper">
+                    <ShieldCheck size={32} />
+                  </div>
+                  <h2 className="mb-3">Miejsce tylko dla Ciebie</h2>
+                  <p className="lead text-secondary">
+                    Ta przestrzeń została stworzona z myślą o Twoim spokoju i
+                    prywatności. Tutaj możesz bezpiecznie eksplorować swoje
+                    emocje i budować odporność na stres.
+                  </p>
+                </Card.Body>
+              </Card>
+            </motion.div>
+          </AnimatedSection>
 
-          {/* BENEFITS SECTION */}
-          <div className="benefits-section animate-on-scroll">
-            <h2 className="section-title">
+          {/* Benefits Section */}
+          <AnimatedSection className="my-5 py-5">
+            <motion.h2 variants={fadeInUp} className="section-title">
               <Feather className="title-icon" />
               Co zyskasz na tej podróży?
-            </h2>
+            </motion.h2>
+            <Row className="g-4 mt-4">
+              {[
+                {
+                  icon: <CheckCircle2 size={24} />,
+                  title: "Samoświadomość",
+                  text: "Zrozumiesz swoje unikalne wzorce reakcji na stres.",
+                },
+                {
+                  icon: <CheckCircle2 size={24} />,
+                  title: "Skuteczne techniki",
+                  text: "Zbudujesz osobisty zestaw sprawdzonych metod relaksacji.",
+                },
+                {
+                  icon: <CheckCircle2 size={24} />,
+                  title: "Trwały spokój",
+                  text: "Nauczysz się świadomie budować równowagę w codziennym życiu.",
+                },
+              ].map((item, index) => (
+                <Col md={4} key={index}>
+                  <motion.div variants={fadeInUp}>
+                    <Card className="h-100 benefit-card">
+                      <Card.Body className="d-flex align-items-start">
+                        <div className="benefit-icon">{item.icon}</div>
+                        <div>
+                          <h5 className="mb-2">{item.title}</h5>
+                          <p className="mb-0 text-secondary">{item.text}</p>
+                        </div>
+                      </Card.Body>
+                    </Card>
+                  </motion.div>
+                </Col>
+              ))}
+            </Row>
+          </AnimatedSection>
 
-            <div className="benefits-grid">
-              <div className="benefit-item">
-                <div className="benefit-icon">
-                  <CheckCircle2 size={24} />
-                </div>
-                <h3>Samoświadomość</h3>
-                <p>Zrozumiesz swoje unikalne wzorce reakcji na stres</p>
-              </div>
-
-              <div className="benefit-item">
-                <div className="benefit-icon">
-                  <CheckCircle2 size={24} />
-                </div>
-                <h3>Skuteczne techniki</h3>
-                <p>Zbudujesz osobisty zestaw sprawdzonych metod relaksacji</p>
-              </div>
-
-              <div className="benefit-item">
-                <div className="benefit-icon">
-                  <CheckCircle2 size={24} />
-                </div>
-                <h3>Trwały spokój</h3>
-                <p>
-                  Nauczysz się świadomie budować równowagę w codziennym życiu
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* TOOLS SECTION */}
-          <div className="tools-section animate-on-scroll">
-            <h2 className="section-title">
+          {/* Tools Section */}
+          <AnimatedSection className="my-5 py-5">
+            <motion.h2 variants={fadeInUp} className="section-title">
               <Sun className="title-icon" />
               Twoje narzędzia spokoju
-            </h2>
+            </motion.h2>
+            <Row className="g-4 mt-4 justify-content-center">
+              {[
+                {
+                  icon: <BarChart3 size={40} />,
+                  title: "Dziennik Stresu i Strategii",
+                  text: "Twoje osobiste laboratorium do obserwacji i analizy. Zapisuj doświadczenia, odkrywaj wzorce i znajdź to, co naprawdę Ci pomaga.",
+                },
+                {
+                  icon: <Heart size={40} />,
+                  title: "Kieszonkowy Trener Relaksu",
+                  text: "Twoja apteczka pierwszej pomocy na trudne chwile. Krótkie, skuteczne ćwiczenia, które przynoszą ulgę tu i teraz.",
+                },
+              ].map((tool, index) => (
+                <Col lg={5} key={index}>
+                  <motion.div variants={fadeInUp}>
+                    <Card className="glass-card h-100 p-4">
+                      <Card.Body>
+                        <div className="tool-icon">{tool.icon}</div>
+                        <h4 className="my-3">{tool.title}</h4>
+                        <p className="text-secondary">{tool.text}</p>
+                      </Card.Body>
+                    </Card>
+                  </motion.div>
+                </Col>
+              ))}
+            </Row>
+          </AnimatedSection>
 
-            <div className="tools-grid">
-              <div className="tool-card glass-card">
-                <div className="tool-header">
-                  <div className="tool-icon">
-                    <BarChart3 size={48} />
+          {/* Final CTA */}
+          <AnimatedSection className="my-5 py-5">
+            <motion.div variants={fadeInUp}>
+              <Card className="glass-card text-center p-4 p-md-5 cta-card">
+                <Card.Body>
+                  <div className="cta-icon">
+                    <TreePalm size={48} />
                   </div>
-                  <div className="tool-badge">Narzędzie #1</div>
-                </div>
-                <h3>Dziennik Stresu i Strategii</h3>
-                <p>
-                  Twoje osobiste laboratorium do obserwacji i analizy. Zapisuj
-                  doświadczenia, odkrywaj wzorce i znajdź to, co naprawdę Ci
-                  pomaga.
-                </p>
-                <div className="tool-features">
-                  <span>• Analiza wzorców stresu</span>
-                  <span>• Strategie radzenia sobie</span>
-                  <span>• Wsparcie AI (opcjonalne)</span>
-                </div>
-              </div>
-
-              <div className="tool-card glass-card">
-                <div className="tool-header">
-                  <div className="tool-icon">
-                    <Heart size={48} />
-                  </div>
-                  <div className="tool-badge">Narzędzie #2</div>
-                </div>
-                <h3>Kieszonkowy Trener Relaksu</h3>
-                <p>
-                  Twoja apteczka pierwszej pomocy na trudne chwile. Krótkie,
-                  skuteczne ćwiczenia, które przynoszą ulgę tu i teraz.
-                </p>
-                <div className="tool-features">
-                  <span>• Ćwiczenia oddechowe</span>
-                  <span>• Techniki uważności</span>
-                  <span>• Personalizowane wsparcie</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* JOURNEY STEPS */}
-          <div className="journey-section animate-on-scroll">
-            <h2 className="section-title">
-              <Lightbulb className="title-icon" />
-              Jak zbudować swoją oazę?
-            </h2>
-
-            <div className="steps-timeline">
-              <div className="step-item">
-                <div className="step-number">1</div>
-                <div className="step-content">
-                  <div className="step-icon">
-                    <MousePointerClick size={24} />
-                  </div>
-                  <h3>Obserwuj świadomie</h3>
-                  <p>
-                    Zauważaj i zapisuj swoje doświadczenia bez osądzania. Każda
-                    obserwacja to cenny wgląd w siebie.
+                  <h2 className="mb-3">Twoja oaza spokoju czeka</h2>
+                  <p className="lead text-secondary mb-4">
+                    Zrób pierwszy, świadomy krok w kierunku spokojniejszego
+                    jutra. Rozpocznij podróż do wewnętrznej harmonii już dziś.
                   </p>
-                </div>
-              </div>
-
-              <div className="step-connector"></div>
-
-              <div className="step-item">
-                <div className="step-number">2</div>
-                <div className="step-content">
-                  <div className="step-icon">
-                    <BookOpenCheck size={24} />
-                  </div>
-                  <h3>Eksperymentuj z radością</h3>
-                  <p>
-                    Testuj różne narzędzia i techniki. Odkryj to, co rezonuje z
-                    Tobą i przynosi prawdziwą ulgę.
-                  </p>
-                </div>
-              </div>
-
-              <div className="step-connector"></div>
-
-              <div className="step-item">
-                <div className="step-number">3</div>
-                <div className="step-content">
-                  <div className="step-icon">
-                    <Flower size={24} />
-                  </div>
-                  <h3>Pielęgnuj swój rozwój</h3>
-                  <p>
-                    Buduj trwałe nawyki spokoju, tworząc własną, unikalną
-                    bibliotekę technik relaksacyjnych.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* MOTIVATIONAL QUOTE */}
-          <div className="quote-section animate-on-scroll">
-            <div className="quote-card glass-card">
-              <div className="quote-icon">
-                <Star size={32} />
-              </div>
-              <blockquote>
-                "Spokój nie oznacza być w miejscu, gdzie nie ma hałasu, kłopotów
-                czy ciężkiej pracy. Spokój oznacza być pośród tego wszystkiego i
-                zachować w sercu ciszę."
-              </blockquote>
-              <div className="quote-decoration"></div>
-            </div>
-          </div>
-
-          {/* REMINDER BOX */}
-          <div className="reminder-section animate-on-scroll">
-            <div className="reminder-card glass-card">
-              <div className="reminder-icon">
-                <Heart size={24} />
-              </div>
-              <div className="reminder-content">
-                <h3>Pamiętaj o sobie</h3>
-                <p>
-                  Ta podróż to maraton, nie sprint. Bądź dla siebie wyrozumiały
-                  i cierpliwy. Każdy, nawet najmniejszy krok w kierunku spokoju,
-                  jest ogromnym sukcesem.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* CTA SECTION */}
-          <div className="cta-section animate-on-scroll">
-            <div className="cta-card glass-card">
-              <div className="cta-icon">
-                <TreePalm size={48} />
-              </div>
-              <h2>Twoja oaza spokoju czeka</h2>
-              <p>
-                Zrób pierwszy, świadomy krok w kierunku spokojniejszego jutra.
-                Rozpocznij podróż do wewnętrznej harmonii już dziś.
-              </p>
-
-              <button className="cta-button" onClick={onProceed}>
-                <span>Rozpoczynam swoją podróż</span>
-                <ArrowRight size={20} />
-                <div className="button-glow"></div>
-              </button>
-
-              <div className="cta-note">
-                <Sparkles size={16} />
-                <span>Twoja prywatność jest w pełni chroniona</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+                  <Button size="lg" className="cta-button" onClick={onProceed}>
+                    <span>Rozpoczynam swoją podróż</span>
+                    <ArrowRight size={20} className="ms-2" />
+                  </Button>
+                </Card.Body>
+              </Card>
+            </motion.div>
+          </AnimatedSection>
+        </Container>
+      </main>
     </div>
   );
 };
