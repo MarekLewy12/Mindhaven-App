@@ -121,7 +121,7 @@
     transform 0.3s ease,
     opacity 0.3s ease,
     background 0.3s ease;
-  margin: 1.5rem auto 0;
+  margin: 2.25rem auto 0;
 }
 .scroll-down-arrow:hover {
   opacity: 1;
@@ -384,12 +384,25 @@
 .oaza-content .step-card,
 .oaza-content .cta-card {
   background: #f0f9ff;
-  border: 1px solid #b6e0fe;
-  box-shadow: 0 4px 20px rgba(0, 119, 182, 0.08);
+  border: 2px solid #5fb7e6;
+  box-shadow: 0 6px 22px rgba(0, 119, 182, 0.1);
 }
 .oaza-content .feature-card:hover,
 .oaza-content .tool-card:hover,
 .oaza-content .step-card:hover,
 .oaza-content .cta-card:hover {
-  box-shadow: 0 10px 30px rgba(0, 119, 182, 0.16);
+  box-shadow: 0 12px 34px rgba(0, 119, 182, 0.2);
+}
+
+.oaza-content .feature-card .card-body,
+.oaza-content .tool-card .card-body,
+.oaza-content .step-card .card-body,
+.oaza-content .cta-card .card-body {
+  color: #0f3e5d;
+}
+
+.oaza-content .tool-card .text-secondary,
+.oaza-content .step-card .text-secondary,
+.oaza-content .cta-card .text-secondary {
+  color: #0f3e5d !important;
 }
