@@ -1,18 +1,27 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import axiosInstance from "../api/axiosInstance";
 import OazaSpokojuWelcomePanel from "../components/welcome/OazaSpokojuWelcomePanel";
 
 const WelcomePanelPage = () => {
   const navigate = useNavigate();
-  const { profile } = useAuth();
+  const { profile, markWelcomeAsSeen } = useAuth();
 
-  const handleProceed = () => {
-    localStorage.setItem("welcomePanelSeen", "true");
-    navigate("/dashboard", { replace: true });
+  const handleProceed = async () => {
+    try {
+      // wysłanie na endpoint informacji o tym, że użytkownik zobaczył panel powitalny
+      await axiosInstance.post("/profile/mark-welcome-seen/");
+      markWelcomeAsSeen(); // aktualizacja stanu
+      navigate("/dashboard", { replace: true }); // przerzucenie użytkownika na dashboard
+    } catch (error) {
+      console.error("Błąd podczas oznaczania panelu jako zobaczony:", error);
+      // Pozostań na panelu powitalnym i pokaż komunikat, by uniknąć pętli przekierowań
+      alert(
+        "Nie udało się zapisać informacji o panelu powitalnym. Spróbuj ponownie."
+      );
+    }
   };
-
-  // TODO: dodać logikę if/else do wyboru panelu
 
   const userName = profile ? profile.username : "Podróżniku";
 

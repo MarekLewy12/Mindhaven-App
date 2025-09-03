@@ -22,13 +22,15 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [onboardingCompleted, setOnboardingCompleted] = useState(null);
-
+  const [welcomePanelSeen, setWelcomePanelSeen] = useState(null);
 
   const logoutUser = useCallback(() => {
     setAuthTokens(null);
     setProfile(null);
     setOnboardingCompleted(null);
+    setWelcomePanelSeen(null);
     localStorage.removeItem("authTokens");
+    localStorage.removeItem("welcomePanelSeen");
   }, []);
 
   useEffect(() => {
@@ -36,6 +38,7 @@ export const AuthProvider = ({ children }) => {
       try {
         const { data } = await axiosInstance.get("/profile/");
         setProfile(data);
+        setWelcomePanelSeen(data.has_seen_welcome_panel); // czy odwiedził panel?
       } catch (e) {
         console.error("Nie udało się pobrać profilu, wylogowywanie.", e);
         logoutUser();
@@ -62,6 +65,10 @@ export const AuthProvider = ({ children }) => {
       fetchOnboarding();
     }
   }, [authTokens, logoutUser]);
+
+  const markWelcomeAsSeen = useCallback(() => {
+    setWelcomePanelSeen(true);
+  }, []);
 
   const loginUser = async (email, password) => {
     setLoading(true);
@@ -125,6 +132,8 @@ export const AuthProvider = ({ children }) => {
       loading,
       error,
       onboardingCompleted,
+      welcomePanelSeen,
+      markWelcomeAsSeen,
       refreshOnboardingStatus: async () => {
         try {
           const { data } = await getOnboardingStatus();
@@ -141,7 +150,16 @@ export const AuthProvider = ({ children }) => {
         }
       },
     }),
-    [profile, authTokens, loading, error, logoutUser, onboardingCompleted]
+    [
+      profile,
+      authTokens,
+      loading,
+      error,
+      logoutUser,
+      onboardingCompleted,
+      welcomePanelSeen,
+      markWelcomeAsSeen,
+    ]
   );
 
   return (
