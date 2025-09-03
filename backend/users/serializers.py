@@ -69,5 +69,5 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
 class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = UserProfile
-        fields = ('display_name', 'birth_year', 'study_consent')
-        read_only_fields = ['display_name', 'birth_year', 'study_consent']
+        fields = ('display_name', 'birth_year', 'study_consent', 'ai_model_preference', 'has_seen_welcome_panel')
+        read_only_fields = ['display_name', 'birth_year', 'study_consent', 'ai_model_preference']

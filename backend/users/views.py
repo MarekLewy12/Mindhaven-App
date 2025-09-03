@@ -57,3 +57,26 @@ class AvatarListView(APIView):
             })
 
         return Response(response_data)
+
+class MarkWelcomeAsSeenView(APIView):
+    """
+    Oznacza panel powitalny jako zobaczony przez zalogowanego użytkownika.
+    """
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request, *args, **kwargs):
+        profile = request.user.profile 
+
+        if not profile.has_seen_welcome_panel:
+            profile.has_seen_welcome_panel = True
+            profile.save(update_fields=['has_seen_welcome_panel'])
+            
+            return Response({
+                "status": "success", 
+                "message": "Panel powitalny został oznaczony jako zobaczony."
+            }, status=status.HTTP_200_OK)
+
+        return Response({
+            "status": "success", 
+            "message": "Panel powitalny był już wcześniej oznaczony jako zobaczony."
+        }, status=status.HTTP_200_OK)

@@ -78,6 +78,9 @@ class UserProfile(models.Model):
         default=AIModelChoices.GPT_4o,
         help_text="Preferowany model AI do interakcji w aplikacji"
     )
+    
+    has_seen_welcome_panel = models.BooleanField(default=False, help_text="Czy użytkownik widział już panel powitalny po onboardingu.")
+
 
     def __str__(self):
         return f'Profil {self.user.email} - {self.display_name}'
