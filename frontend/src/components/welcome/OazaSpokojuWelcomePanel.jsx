@@ -11,6 +11,7 @@ import {
   MousePointerClick,
   BookOpenCheck,
   Flower,
+  TreePalm,
 } from "lucide-react";
 import "./styles/WelcomePanel.css";
 
@@ -22,10 +23,11 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
         <div className="oaza-hero-background-deco" />
         <div className="welcome-wrap">
           <div className="oaza-hero-icon">
-            <Wind size={64} strokeWidth={1.5} />
+            <TreePalm size={104} strokeWidth={1.5} />
           </div>
           <h1>
-            Witaj, <span className="username">{userName}</span> w Oazie Spokoju
+            Witaj, <span className="username">{userName}</span>{" "}
+            <span className="oaza-gradient-text">w Oazie Spokoju</span>
           </h1>
           <p className="oaza-hero-sub">
             Twojej osobistej przystani, gdzie nauczysz się żeglować przez fale
@@ -41,12 +43,12 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
           <div className="card animated-card">
             <div className="card-header">
               <ShieldCheck className="card-icon-primary" />
-              <h2>Zanim zaczniemy, pamiętaj...</h2>
+              <h2>Zanim zaczniesz, pamiętaj...</h2>
             </div>
             <p className="card-intro">
-              To zupełnie naturalne, że czujesz się przytłoczony/a. Życie bywa
-              wymagające. Ta przestrzeń jest dla Ciebie — bezpieczna, wolna od
-              oceny i gotowa, by wspierać Cię na każdym kroku.
+              Sam fakt, że tu jesteś jest dla mnie bardzo ważny. Ta przestrzeń
+              powstała właśnie dla Ciebie, w pełni prywatna, w pełni Twoja.
+              Buduj swoją oazę spokoju...🩷🍃
             </p>
           </div>
 
@@ -95,20 +97,6 @@ const OazaSpokojuWelcomePanel = ({ userName, onProceed }) => {
                 ćwiczenia, które przynoszą ulgę tu i teraz.
               </p>
             </div>
-          </div>
-
-          {/* Filozofia */}
-          <div className="card philosophy-card animated-card">
-            <div className="card-header">
-              <BrainCircuit className="card-icon-primary" />
-              <h2>Nasza Filozofia: Małe Kroki, Wielka Zmiana</h2>
-            </div>
-            <p>
-              Nie wierzymy w rewolucje z dnia na dzień. Nasze podejście opiera
-              się na sprawdzonych metodach uważności (mindfulness) i budowania
-              samowspółczucia. Pokażemy Ci, jak poprzez regularne, drobne
-              praktyki, możesz trwale zmienić swoją relację ze stresem.
-            </p>
           </div>
 
           {/* Kroki */}

@@ -97,6 +97,13 @@
   text-underline-offset: 8px;
 }
 
+.oaza-hero .oaza-gradient-text {
+  background: linear-gradient(90deg, #ff9a9e, #fad0c4, #fad0c4, #ff9a9e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 .oaza-hero-sub {
   font-size: clamp(1.05rem, 2.5vw, 1.25rem);
   opacity: 0.95;
@@ -218,17 +225,6 @@
 }
 .step-card {
   text-align: center;
-}
-
-/* Karta Filozofii */
-.philosophy-card {
-  background: linear-gradient(
-    135deg,
-    var(--oaza-bg-light),
-    var(--oaza-bg-white)
-  );
-  border-left: 4px solid var(--oaza-primary);
-  margin-top: 3rem;
 }
 
 /* ===== BLOK "PAMIĘTAJ!" ===== */
