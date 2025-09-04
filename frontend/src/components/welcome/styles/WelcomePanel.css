@@ -450,7 +450,10 @@
   text-decoration: none;
   border: 2px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
 }
 .fab-quick-start:hover {
   transform: translateY(-2px) scale(1.03);
@@ -480,7 +483,9 @@
   font-size: 0.9rem;
   opacity: 0;
   transform: translateX(-8px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 .fab-quick-start-wrap:hover .fab-quick-start-label,
 .fab-quick-start:focus + .fab-quick-start-label {
@@ -568,7 +573,9 @@
   border-radius: 50%;
   border: 2px solid rgba(79, 70, 229, 0.2);
 }
-.gamification-intro-card .card-icon svg { display: block; }
+.gamification-intro-card .card-icon svg {
+  display: block;
+}
 .gamification-intro-card .card-title {
   color: #1d2a6b;
   font-weight: 700;
@@ -577,4 +584,136 @@
   color: #102a43;
   max-width: 860px;
   margin: 0 auto;
+}
+
+/* ===== MOTYW: SZTUKA OPTYMIZMU ===== */
+.sztuka-optymizmu-page {
+  background-color: #fff7f0;
+  color: #5a2a27;
+}
+
+.sztuka-optymizmu-page .oaza-hero {
+  background: linear-gradient(135deg, #fff0d6 0%, #ffd6e7 55%, #ffe27a 100%);
+  color: #5a2a27;
+  border-bottom: 4px solid #ff7a59;
+}
+.sztuka-optymizmu-page .hero-avatar {
+  color: #ff7a59;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+.sztuka-optymizmu-page .hero-title {
+  color: #6a2f2a;
+}
+.sztuka-optymizmu-page .hero-title .gradient-text {
+  background: linear-gradient(45deg, #ff7a59, #ffb703, #ff70a6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.sztuka-optymizmu-page .hero-subtitle {
+  color: #7a3c36;
+}
+.sztuka-optymizmu-page .hero-features-list {
+  color: #6a2f2a;
+}
+.sztuka-optymizmu-page .hero-feature-item {
+  background-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.sztuka-optymizmu-page .scroll-down-arrow {
+  background: rgba(255, 122, 89, 0.28);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+.sztuka-optymizmu-page .scroll-down-arrow:hover {
+  background: rgba(255, 122, 89, 0.4);
+}
+
+/* Zawartość i akcenty */
+.sztuka-optymizmu-page .oaza-content {
+  background: linear-gradient(180deg, #fff4e6 0%, #ffeaf2 100%);
+}
+.sztuka-optymizmu-page .title-icon {
+  color: #ff7a59;
+}
+.sztuka-optymizmu-page .section-title {
+  color: #6a2f2a;
+}
+.sztuka-optymizmu-page .section-subtitle {
+  color: #7a3c36;
+}
+
+.sztuka-optymizmu-page .step-number {
+  background: linear-gradient(45deg, #ff7a59, #ffb703);
+}
+
+/* Final CTA w ciepłych barwach */
+.sztuka-optymizmu-page .section-final-cta {
+  background: linear-gradient(135deg, #ff9966 0%, #ff5e62 50%, #ffc371 100%);
+}
+
+/* ===== MOTYW: PEWNY KROK ===== */
+.pewny-krok-page {
+  background-color: #f0fff7;
+  color: #064e3b;
+}
+
+.pewny-krok-page .oaza-hero {
+  background: linear-gradient(135deg, #d7fff1 0%, #b2f7ef 50%, #a7f3d0 100%);
+  color: #064e3b;
+  border-bottom: 4px solid #059669;
+}
+.pewny-krok-page .hero-avatar {
+  color: #059669;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+.pewny-krok-page .hero-title {
+  color: #065f46;
+}
+.pewny-krok-page .hero-title .gradient-text {
+  background: linear-gradient(45deg, #10b981, #06b6d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.pewny-krok-page .hero-subtitle {
+  color: #0f766e;
+}
+.pewny-krok-page .hero-features-list {
+  color: #065f46;
+}
+.pewny-krok-page .hero-feature-item {
+  background-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.pewny-krok-page .scroll-down-arrow {
+  background: rgba(16, 185, 129, 0.28);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+.pewny-krok-page .scroll-down-arrow:hover {
+  background: rgba(16, 185, 129, 0.4);
+}
+
+/* Zawartość i akcenty */
+.pewny-krok-page .oaza-content {
+  background: linear-gradient(180deg, #e6fffb 0%, #ecfdf5 100%);
+}
+.pewny-krok-page .title-icon {
+  color: #0ea5a4;
+}
+.pewny-krok-page .section-title {
+  color: #064e3b;
+}
+.pewny-krok-page .section-subtitle {
+  color: #0f766e;
+}
+
+.pewny-krok-page .step-number {
+  background: linear-gradient(45deg, #10b981, #06b6d4);
+}
+
+/* Final CTA w zieleni/turkusie */
+.pewny-krok-page .section-final-cta {
+  background: linear-gradient(135deg, #34d399 0%, #06b6d4 50%, #2dd4bf 100%);
 }
