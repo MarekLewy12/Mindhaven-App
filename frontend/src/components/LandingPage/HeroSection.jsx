@@ -15,7 +15,11 @@ const HeroSection = () => {
 
   const itemVariants = {
     hidden: { y: 30, opacity: 0 },
-    visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: { duration: 0.6, ease: "easeOut" },
+    },
   };
 
   const featuresContainerVariants = {
@@ -59,90 +63,108 @@ const HeroSection = () => {
   return (
     <section id="hero" className="hero-section">
       <Container>
-        <motion.div variants={containerVariants} initial="hidden" animate="visible">
-        <Row className="align-items-center gx-5">
-          <Col lg={7}>
-            <motion.div variants={itemVariants}>
-              <Badge
-                bg="light"
-                text="dark"
-                className="mb-3 px-3 py-2 rounded-pill animated-badge"
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          <Row className="align-items-center gx-5">
+            <Col lg={7}>
+              <motion.div variants={itemVariants}>
+                <Badge
+                  bg="light"
+                  text="dark"
+                  className="mb-3 px-3 py-2 rounded-pill animated-badge"
+                >
+                  <i className="bi bi-stars me-1"></i> Nowa wersja
+                </Badge>
+              </motion.div>
+
+              <motion.h1 className="hero-heading" variants={itemVariants}>
+                Buduj i dbaj o <br />
+                odporność psychiczną z <br />
+                <span className="brand">MindHaven</span>
+              </motion.h1>
+
+              <motion.p className="hero-subtext" variants={itemVariants}>
+                Odkryj aplikację, która wykorzystuje grywalizację, aby motywować
+                Cię do codziennych, małych kroków ku lepszemu samopoczuciu i
+                budowaniu pozytywnych nawyków.
+              </motion.p>
+
+              <motion.div
+                className="features-grid mt-4"
+                variants={featuresContainerVariants}
               >
-                <i className="bi bi-stars me-1"></i> Nowa wersja
-              </Badge>
-            </motion.div>
+                <Row>
+                  {features.map((feature, index) => (
+                    <Col xs={6} md={6} lg={4} key={index} className="mb-3">
+                      <motion.div
+                        className="feature-card"
+                        variants={itemVariants}
+                        whileHover={{
+                          y: -8,
+                          scale: 1.02,
+                          boxShadow: "0 15px 30px rgba(255,255,255,0.2)",
+                        }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ duration: 0.3, ease: "easeOut" }}
+                      >
+                        <div className="feature-emoji">{feature.emoji}</div>
+                        <h5 className="feature-title">{feature.title}</h5>
+                        <p className="feature-description">
+                          {feature.description}
+                        </p>
+                        <div className="feature-gradient-border"></div>
+                      </motion.div>
+                    </Col>
+                  ))}
+                </Row>
+              </motion.div>
 
-            <motion.h1 className="hero-heading" variants={itemVariants}>
-              Buduj i dbaj o <br />
-              odporność psychiczną z <br />
-              <span className="brand">Positive!</span>
-            </motion.h1>
-
-            <motion.p className="hero-subtext" variants={itemVariants}>
-              Odkryj aplikację, która wykorzystuje grywalizację, aby motywować
-              Cię do codziennych, małych kroków ku lepszemu samopoczuciu i
-              budowaniu pozytywnych nawyków.
-            </motion.p>
-
-            <motion.div className="features-grid mt-4" variants={featuresContainerVariants}>
-              <Row>
-                {features.map((feature, index) => (
-                  <Col xs={6} md={6} lg={4} key={index} className="mb-3">
-                    <motion.div
-                      className="feature-card"
-                      variants={itemVariants}
-                      whileHover={{
-                        y: -8,
-                        scale: 1.02,
-                        boxShadow: "0 15px 30px rgba(255,255,255,0.2)",
-                      }}
-                      whileTap={{ scale: 0.98 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                    >
-                      <div className="feature-emoji">{feature.emoji}</div>
-                      <h5 className="feature-title">{feature.title}</h5>
-                      <p className="feature-description">
-                        {feature.description}
-                      </p>
-                      <div className="feature-gradient-border"></div>
-                    </motion.div>
-                  </Col>
-                ))}
-              </Row>
-            </motion.div>
-
-            <motion.div className="d-flex flex-wrap gap-3 mt-4 hero-cta-row" variants={itemVariants}>
-              <Button as={Link} to="/register" size="lg" className="cta-gradient">
-                <i className="bi bi-rocket"></i>
-                Utwórz darmowe konto
-              </Button>
-              <Button
-                as="a"
-                href="#intro"
-                size="lg"
-                variant="outline-light"
-                className="cta-outline"
+              <motion.div
+                className="d-flex flex-wrap gap-3 mt-4 hero-cta-row"
+                variants={itemVariants}
               >
-                <i className="bi bi-info-circle me-2"></i>
-                Dowiedz się więcej
-              </Button>
-            </motion.div>
-          </Col>
+                <Button
+                  as={Link}
+                  to="/register"
+                  size="lg"
+                  className="cta-gradient"
+                >
+                  <i className="bi bi-rocket"></i>
+                  Utwórz darmowe konto
+                </Button>
+                <Button
+                  as="a"
+                  href="#intro"
+                  size="lg"
+                  variant="outline-light"
+                  className="cta-outline"
+                >
+                  <i className="bi bi-info-circle me-2"></i>
+                  Dowiedz się więcej
+                </Button>
+              </motion.div>
+            </Col>
 
-          <Col lg={5} className="text-center mt-5 mt-lg-0">
-            <motion.div className="position-relative hero-logo-anim" variants={itemVariants}>
-              <motion.img
-                src="/positive_new_logo.png"
-                alt="Logo Positive"
-                className="animate__animated animate__rotateIn site_logo"
-                whileHover={{
-                  rotate: [0, -2, 2, -2, 0],
-                  transition: { duration: 0.5 },
-                }}
-              />
-            </motion.div>
-          </Col>
-        </Row>
+            <Col lg={5} className="text-center mt-5 mt-lg-0">
+              <motion.div
+                className="position-relative hero-logo-anim"
+                variants={itemVariants}
+              >
+                <motion.img
+                  src="/mindhaven_no_text.png"
+                  alt="Logo Positive"
+                  className="site_logo"
+                  whileHover={{
+                    rotate: [0, -2, 2, -2, 0],
+                    transition: { duration: 0.5 },
+                  }}
+                />
+              </motion.div>
+            </Col>
+          </Row>
         </motion.div>
       </Container>
       <UpdatesButton />

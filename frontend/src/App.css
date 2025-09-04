@@ -542,7 +542,7 @@ a:hover {
 }
 
 .hero-heading .brand {
-  color: #ffdefa;
+  color: #97eafd;
   position: relative;
   display: inline-block;
 }
@@ -554,7 +554,7 @@ a:hover {
   left: 0;
   width: 100%;
   height: 4px;
-  background: linear-gradient(90deg, #8b89f8, #f87999);
+  background: linear-gradient(90deg, #8b89f8, #79f2f8);
   border-radius: 2px;
 }
 
@@ -739,14 +739,21 @@ a:hover {
 }
 
 @keyframes logoFloat {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0); }
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
 }
 
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-logo-anim { animation: none; }
+  .hero-logo-anim {
+    animation: none;
+  }
 }
 
 /* Scroll arrow */
