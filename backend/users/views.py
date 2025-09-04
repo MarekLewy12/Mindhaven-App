@@ -28,12 +28,13 @@ class UserProfileView(APIView):
         serializer = UserProfileSerializer(profile)
         return Response(serializer.data)
 
-    def patch(self, request):
-        profile = UserProfile.objects.get(user=request.user)
+     def patch(self, request):
+        profile = request.user.profile
         serializer = UserProfileSerializer(profile, data=request.data, partial=True)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -65,26 +66,3 @@ class AvatarListView(APIView):
             })
 
         return Response(response_data)
-
-class MarkWelcomeAsSeenView(APIView):
-    """
-    Oznacza panel powitalny jako zobaczony przez zalogowanego użytkownika.
-    """
-    permission_classes = [permissions.IsAuthenticated]
-
-    def post(self, request, *args, **kwargs):
-        profile = request.user.profile 
-
-        if not profile.has_seen_welcome_panel:
-            profile.has_seen_welcome_panel = True
-            profile.save(update_fields=['has_seen_welcome_panel'])
-            
-            return Response({
-                "status": "success", 
-                "message": "Panel powitalny został oznaczony jako zobaczony."
-            }, status=status.HTTP_200_OK)
-
-        return Response({
-            "status": "success", 
-            "message": "Panel powitalny był już wcześniej oznaczony jako zobaczony."
-        }, status=status.HTTP_200_OK)

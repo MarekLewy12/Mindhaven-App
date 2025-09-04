@@ -11,7 +11,7 @@ const WelcomePanelPage = () => {
   const handleProceed = async () => {
     try {
       // wysłanie na endpoint informacji o tym, że użytkownik zobaczył panel powitalny
-      await axiosInstance.post("/profile/mark-welcome-seen/");
+      await axiosInstance.patch("/profile/", { has_seen_welcome_panel: true });
       markWelcomeAsSeen(); // aktualizacja stanu
       navigate("/dashboard", { replace: true }); // przerzucenie użytkownika na dashboard
     } catch (error) {
