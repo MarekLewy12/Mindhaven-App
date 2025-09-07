@@ -24,47 +24,35 @@ class CheckAndAwardBadgesTestCase(TestCase):
         
         # Utworzenie odznak testowych z różnymi kryteriami
         self.stress_badge_5 = AchievementBadge.objects.create(
-            name="Początkujący Dziennikarz Stresu",
+            code_name="STRESS_JOURNAL_5",
+            display_name="Początkujący Dziennikarz Stresu",
             description="Stwórz 5 wpisów w dzienniku stresu",
             rarity=BadgeRarity.COMMON,
-            criteria={
-                "tool": "StressJournal",
-                "type": "count",
-                "threshold": 5
-            }
+            criteria={"tool": "StressJournal", "type": "count", "threshold": 5}
         )
         
         self.stress_badge_10 = AchievementBadge.objects.create(
-            name="Doświadczony Dziennikarz Stresu",
+            code_name="STRESS_JOURNAL_10",
+            display_name="Doświadczony Dziennikarz Stresu",
             description="Stwórz 10 wpisów w dzienniku stresu",
             rarity=BadgeRarity.UNCOMMON,
-            criteria={
-                "tool": "StressJournal",
-                "type": "count",
-                "threshold": 10
-            }
+            criteria={"tool": "StressJournal", "type": "count", "threshold": 10}
         )
         
         self.confidence_badge_3 = AchievementBadge.objects.create(
-            name="Budowniczy Pewności Siebie",
+            code_name="CONFIDENCE_BUILDER_3",
+            display_name="Budowniczy Pewności Siebie",
             description="Ukończ 3 ćwiczenia budowania pewności siebie",
             rarity=BadgeRarity.COMMON,
-            criteria={
-                "tool": "ConfidenceBuilder",
-                "type": "count",
-                "threshold": 3
-            }
+            criteria={"tool": "ConfidenceBuilder", "type": "count", "threshold": 3}
         )
         
         self.critic_badge_7 = AchievementBadge.objects.create(
-            name="Reformator Wewnętrznego Krytyka",
+            code_name="CRITIC_REFRAMER_7",
+            display_name="Reformator Wewnętrznego Krytyka",
             description="Przeprogramuj wewnętrznego krytyka 7 razy",
             rarity=BadgeRarity.RARE,
-            criteria={
-                "tool": "InnerCriticReframer",
-                "type": "count",
-                "threshold": 7
-            }
+            criteria={"tool": "InnerCriticReframer", "type": "count", "threshold": 7}
         )
 
     def test_no_badges_before_meeting_criteria(self):

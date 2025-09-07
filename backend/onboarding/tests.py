@@ -64,10 +64,15 @@ class OnboardingAPITestCase(APITestCase):
         response = self.client.get(self.status_url)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-    def test_get_paths_unauthenticated_returns_401(self):
-        """GET /onboarding/paths/ bez autoryzacji zwraca 401"""
+    def test_get_paths_unauthenticated_returns_200_ok(self):
+        """
+        Sprawdza, czy GET /onboarding/paths/ bez autoryzacji zwraca 200 OK,
+        ponieważ lista ścieżek jest publiczna.
+        """
         response = self.client.get(self.paths_url)
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        # odpowiedź powinna być listą
+        self.assertIsInstance(response.data, list)
 
     def test_post_select_path_unauthenticated_returns_401(self):
         """Test: POST /onboarding/select-path/ bez autentyfikacji zwraca 401"""
