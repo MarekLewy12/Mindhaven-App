@@ -1,0 +1,108 @@
+import React from "react";
+import { Card, ListGroup, Badge } from "react-bootstrap";
+import { PenSquare, Award, BarChart3, Star, Wind } from "lucide-react";
+
+const activityDetails = {
+  STRESS_JOURNAL_ENTRY: {
+    icon: <PenSquare size={18} className="text-primary" />,
+    text: "Dodano wpis w Dzienniku Stresu",
+  },
+  LEVEL_UP: {
+    icon: <Star size={18} className="text-warning" />,
+    text: "Osiągnięto nowy poziom!",
+  },
+  BADGE_EARNED: {
+    icon: <Award size={18} className="text-warning" />,
+    text: "Zdobyto nową odznakę!",
+  },
+  RELAXATION_COMPLETED: {
+    icon: <Wind size={18} className="text-info" />,
+    text: "Ukończono ćwiczenie relaksacyjne",
+  },
+  default: {
+    icon: <BarChart3 size={18} className="text-muted" />,
+    text: "Zanotowano nową aktywność",
+  },
+};
+
+const formatTimeAgo = (dateString) => {
+  // Walidacja wejścia
+  if (!dateString) return "chwilę temu";
+
+  const date = new Date(dateString);
+  if (isNaN(date.getTime())) return "chwilę temu";
+
+  // Oblicz różnicę w sekundach
+  const now = new Date();
+  const diffInSeconds = Math.floor((now - date) / 1000);
+
+  // Definicje jednostek czasu w sekundach
+  const timeUnits = [
+    { unit: "lat", seconds: 31536000, format: (n) => `${n} lat temu` },
+    { unit: "miesięcy", seconds: 2592000, format: (n) => `${n} mies. temu` },
+    { unit: "dni", seconds: 86400, format: (n) => `${n} dni temu` },
+    { unit: "godzin", seconds: 3600, format: (n) => `${n} godz. temu` },
+    { unit: "minut", seconds: 60, format: (n) => `${n} min. temu` },
+  ];
+
+  // Znajdź odpowiednią jednostkę czasu
+  for (const { seconds, format } of timeUnits) {
+    const value = Math.floor(diffInSeconds / seconds);
+    if (value >= 1) {
+      return format(value);
+    }
+  }
+
+  // Jeśli mniej niż minuta
+  return "przed chwilą";
+};
+
+const RecentActivityWidget = ({ activities }) => {
+  return (
+    <Card className="shadow-sm">
+      <Card.Body className="p-4">
+        <Card.Title className="mb-3">Ostatnia Aktywność</Card.Title>
+
+        {!activities || activities.length === 0 ? (
+          <Card.Text className="text-muted">
+            Twoje ostatnie działania pojawią się tutaj, gdy zaczniesz korzystać
+            z narzędzi.
+          </Card.Text>
+        ) : (
+          <ListGroup variant="flush">
+            {(activities || []).slice(0, 5).map((activity, index) => {
+              const details =
+                activityDetails[activity.activity_type] ||
+                activityDetails.default;
+              return (
+                <ListGroup.Item
+                  key={activity.id || index}
+                  className="d-flex justify-content-between align-items-center px-0"
+                >
+                  <div className="d-flex align-items-center">
+                    <div aria-hidden="true" className="me-3">
+                      {details.icon}
+                    </div>
+                    <div>
+                      <p className="mb-0">{details.text}</p>
+                      <small className="text-muted">
+                        {formatTimeAgo(activity.created_at)}
+                      </small>
+                    </div>
+                  </div>
+                  {Number(activity.xp_earned) > 0 && (
+                    <Badge bg="success" pill>
+                      + {activity.xp_earned} XP
+                    </Badge>
+                  )}
+                </ListGroup.Item>
+              );
+            })}
+          </ListGroup>
+        )}
+      </Card.Body>
+    </Card>
+  );
+};
+
+export default RecentActivityWidget;

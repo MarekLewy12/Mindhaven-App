@@ -5,6 +5,11 @@ import axiosInstance from "../api/axiosInstance";
 import { useNavigate } from "react-router-dom";
 import { logActivity } from "../api/analytics";
 import UserProfileWidget from "../components/dashboard/UserProfileWidget";
+import StatsCardsWidget from "../components/dashboard/StatsCardsWidget";
+import QuoteOfTheDayWidget from "../components/dashboard/QuoteOfTheDayWidget";
+import GamificationWidget from "../components/dashboard/GamificationWidget";
+import ToolsShortcutWidget from "../components/dashboard/ToolsShortcutWidget";
+import RecentActivityWidget from "../components/dashboard/RecentActivityWidget";
 
 const DashboardPage = () => {
   const navigate = useNavigate();
@@ -87,24 +92,26 @@ const DashboardPage = () => {
               gamification={dashboardData?.gamification}
             />
           </div>
-          <div className="p-3 border rounded bg-light mb-3">
-            [Miejsce na Kluczowe Statystyki]
+          <div className="mb-3">
+            <StatsCardsWidget stats={dashboardData?.stats} />
           </div>
-          <div className="p-3 border rounded bg-light">
-            [Miejsce na Myśl Dnia]
+          <div>
+            <QuoteOfTheDayWidget />
           </div>
         </Col>
 
         {/* === PRAWA KOLUMNA (GŁÓWNA TREŚĆ) === */}
         <Col md={8} lg={9}>
-          <div className="p-3 border rounded bg-white mb-4">
-            [Miejsce na Powitanie i Widget Grywalizacji]
+          <div className="mb-4">
+            <GamificationWidget gamification={dashboardData?.gamification} />
           </div>
-          <div className="p-3 border rounded bg-white mb-4">
-            [Miejsce na Twoje Narzędzia]
+          <div className="mb-4">
+            <ToolsShortcutWidget tools={dashboardData?.tools} />
           </div>
-          <div className="p-3 border rounded bg-white">
-            [Miejsce na Ostatnią Aktywność]
+          <div className="mb-4">
+            <RecentActivityWidget
+              activities={dashboardData?.recent_activities}
+            />
           </div>
         </Col>
       </Row>
