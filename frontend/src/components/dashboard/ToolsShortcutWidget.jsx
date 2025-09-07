@@ -1,37 +1,47 @@
 import React from "react";
-import { Card, Button, Row, Col } from "react-bootstrap";
+import { Card } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { PenSquare, Wind } from "lucide-react";
+import "./styles/Dashboard.css";
 
-const toolIcons = {
-  "Dziennik Stresu": <PenSquare className="me-2" />,
-  "Trener Relaksu": <Wind className="me-2" />,
-  default: <PenSquare className="me-2" />,
+const toolIconMap = {
+  "Dziennik Stresu": PenSquare,
+  "Trener Relaksu": Wind,
+  default: PenSquare,
 };
 
 const ToolsShortcutWidget = ({ tools }) => {
+  const safeTools = Array.isArray(tools) ? tools.slice(0, 6) : [];
+
   return (
     <Card className="shadow-sm">
       <Card.Body className="p-4">
-        <Card.Title className="mb-3">Twoje Narzędzia</Card.Title>
-        {!tools || tools.length === 0 ? (
-          <p className="text-muted">Dostępne narzędzia pojawią się tutaj.</p>
+        <Card.Title className="mb-3">Twoje narzędzia</Card.Title>
+        {safeTools.length === 0 ? (
+          <p className="text-muted mb-0">
+            Dostępne narzędzia pojawią się tutaj, gdy zostaną przypisane do
+            Twojej ścieżki.
+          </p>
         ) : (
-          <Row className="g-3">
-            {tools.slice(0, 6).map((tool, index) => (
-              <Col key={index} sm={6}>
-                <Button
-                  as={Link}
-                  to={tool.url || "/tools"}
-                  variant="outline-primary"
-                  className="w-100 p-3 d-flex align-items-center justify-content-center"
-                >
-                  {toolIcons[tool.name] || toolIcons.default}
-                  <span className="fw-bold">{tool.name}</span>
-                </Button>
-              </Col>
+          <div className="dh-tools-grid">
+            {safeTools.map((tool, index) => (
+              <Link
+                key={index}
+                to={tool.url || "/tools"}
+                className="dh-tool-card"
+                aria-label={tool.name}
+              >
+                <span className="dh-tool-icon" aria-hidden>
+                  {(() => {
+                    const Icon = toolIconMap[tool.name] || toolIconMap.default;
+                    return <Icon size={18} />;
+                  })()}
+                </span>
+                <span className="dh-tool-title">{tool.name}</span>
+                <span className="dh-tool-sub">Wejdź i rozpocznij</span>
+              </Link>
             ))}
-          </Row>
+          </div>
         )}
       </Card.Body>
     </Card>

@@ -848,7 +848,10 @@
 }
 /* ======== Motyw: Oaza Spokoju – baza ======== */
 .theme-oaza_spokoju {
-  --theme-bg: linear-gradient(145deg, #e6fcf5 0%, #e0f7fa 50%, #f0f4ff 100%);
+  /* Profesjonalny, spokojny gradient: delikatny akcent morski + chłodny błękit */
+  --theme-bg: 
+    radial-gradient(1100px circle at 18% 0%, #e9fbff 0%, #eaf6ff 36%, transparent 62%),
+    linear-gradient(160deg, #e7fbf5 0%, #e9f6ff 52%, #f2f1ff 100%);
   --theme-primary-text: #013a63;
   --theme-secondary-text: #2c7da0;
   --theme-card-bg: rgba(255, 255, 255, 0.75);

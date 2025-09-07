@@ -1,0 +1,292 @@
+/* ===== Dashboard – styl całości (nowa wersja) ===== */
+
+/* Motyw Oaza Spokoju – zmienne i tło tylko na dashboardzie */
+.theme-oaza_spokoju {
+  /* Profesjonalny, spokojny gradient: delikatny morski + chłodny błękit */
+  --theme-bg:
+    radial-gradient(1100px circle at 18% 0%, #e9fbff 0%, #eaf6ff 36%, transparent 62%),
+    linear-gradient(160deg, #e7fbf5 0%, #e9f6ff 52%, #f2f1ff 100%);
+  --theme-primary-text: #013a63;
+  --theme-secondary-text: #2c7da0;
+  --theme-card-bg: rgba(255, 255, 255, 0.75);
+  --theme-card-border: rgba(144, 224, 239, 0.9);
+  --theme-card-shadow: rgba(30, 80, 130, 0.12);
+  --theme-accent-color: #00b4d8;
+  --theme-progress-bar-bg: linear-gradient(90deg, #48cae4 0%, #00b4d8 100%);
+}
+
+.theme-oaza_spokoju .dashboard-page-wrapper {
+  background: var(--theme-bg);
+  min-height: calc(100vh - var(--header-offset, 64px));
+  width: 100%;
+}
+
+/* Karty i typografia w motywie Oaza – tylko w dashboard */
+.theme-oaza_spokoju .dashboard-page-wrapper .card {
+  background-color: var(--theme-card-bg) !important;
+  border: 2px solid var(--theme-card-border) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px 0 var(--theme-card-shadow) !important;
+  border-radius: 20px !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.theme-oaza_spokoju .dashboard-page-wrapper .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px 0 var(--theme-card-shadow) !important;
+}
+.theme-oaza_spokoju .dashboard-page-wrapper h1,
+.theme-oaza_spokoju .dashboard-page-wrapper h2,
+.theme-oaza_spokoju .dashboard-page-wrapper h5,
+.theme-oaza_spokoju .dashboard-page-wrapper .card-title,
+.theme-oaza_spokoju .dashboard-page-wrapper .fw-bold {
+  color: var(--theme-primary-text) !important;
+}
+.theme-oaza_spokoju .dashboard-page-wrapper .text-muted {
+  color: var(--theme-secondary-text) !important;
+  opacity: 0.95;
+}
+.theme-oaza_spokoju .dashboard-page-wrapper .rounded-circle {
+  border: 4px solid var(--theme-card-border) !important;
+  padding: 4px;
+  background-color: white;
+}
+.theme-oaza_spokoju .dashboard-page-wrapper .progress {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+  border-radius: 1rem;
+  padding: 3px;
+  border: 1px solid var(--theme-card-border);
+}
+.theme-oaza_spokoju .dashboard-page-wrapper .progress-bar {
+  background: var(--theme-progress-bar-bg) !important;
+  border-radius: 1rem;
+}
+
+/* Tło i layout strony dashboard */
+.dashboard-page-wrapper {
+  position: relative;
+}
+
+/* Karty – bardziej luksusowe, spójne */
+.dashboard-page-wrapper .card {
+  border-radius: 18px !important;
+  border-width: 2px !important;
+}
+.dashboard-page-wrapper .card-title {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+/* Sticky lewa kolumna – scroll, wysokość i separacja kolumn */
+@media (min-width: 768px) {
+  .sticky-column {
+    position: sticky;
+    top: calc(var(--header-offset, 64px) + 1.5rem);
+    align-self: flex-start;
+    height: calc(100vh - var(--header-offset, 64px) - 3rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+  }
+  .sticky-column::-webkit-scrollbar {
+    width: 8px;
+  }
+  .sticky-column::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.12);
+    border-radius: 10px;
+  }
+}
+
+/* Kolumny bez obramowań i cieni (czysto, profesjonalnie) */
+@media (min-width: 768px) {
+  .dashboard-left,
+  .dashboard-right {
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .dashboard-left { padding-right: revert; }
+  .dashboard-right { padding-left: revert; }
+}
+
+/* ===== Dashboard – Twoje narzędzia (kafelki) ===== */
+
+.dh-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.dh-tool-card {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1.5px solid #e6edf7;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(16, 38, 80, 0.06);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+/* Tryb Oaza Spokoju – wykorzystaj zmienne motywu */
+.theme-oaza_spokoju .dh-tool-card {
+  background: var(--theme-card-bg);
+  border: 2px solid var(--theme-card-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 28px var(--theme-card-shadow);
+}
+
+.dh-tool-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(16, 38, 80, 0.1);
+  border-color: transparent;
+}
+.theme-oaza_spokoju .dh-tool-card:hover {
+  box-shadow: 0 15px 38px var(--theme-card-shadow);
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, #48cae4, #00b4d8) border-box; /* akcent Oaza */
+}
+
+.dh-tool-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, #6a93f8, #b88ffd);
+  box-shadow: 0 4px 12px rgba(20, 45, 95, 0.18);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.theme-oaza_spokoju .dh-tool-icon {
+  background: var(--theme-progress-bar-bg);
+}
+.dh-tool-card:hover .dh-tool-icon {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(20, 45, 95, 0.22);
+}
+
+.dh-tool-title {
+  display: block;
+  margin-top: 6px;
+  font-weight: 800;
+  color: #0f1b3a;
+}
+.theme-oaza_spokoju .dh-tool-title {
+  color: var(--theme-primary-text);
+}
+.dh-tool-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.92rem;
+  color: #667085;
+}
+.theme-oaza_spokoju .dh-tool-sub {
+  color: var(--theme-secondary-text);
+}
+
+/* Focus ring dostępności */
+.dh-tool-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(106, 147, 248, 0.35), 0 6px 18px rgba(16, 38, 80, 0.06);
+}
+.theme-oaza_spokoju .dh-tool-card:focus-visible {
+  box-shadow: 0 0 0 3px var(--theme-card-border), 0 10px 28px var(--theme-card-shadow);
+}
+
+/* ===== Dashboard – sekcja Narzędzia dla wszystkich (CommonToolsStrip) ===== */
+/* Stylujemy tylko, kiedy jest na dashboardzie, nie w welcome-panel. */
+.dashboard-page-wrapper .mh-common-tools {
+  padding: 18px 20px 22px;
+  border-radius: 20px;
+  border: 2px solid var(--theme-card-border, #e6edf7);
+  background: var(--theme-card-bg, rgba(255, 255, 255, 0.82));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 36px var(--theme-card-shadow, rgba(16, 38, 80, 0.08));
+}
+.dashboard-page-wrapper .mh-common-tools__badge {
+  transform: translateY(0);
+}
+.dashboard-page-wrapper .mh-common-tools h5 {
+  font-weight: 900;
+}
+.dashboard-page-wrapper .mh-common-tools p {
+  margin-top: 4px;
+}
+
+/* 5 równych kolumn na desktopie, responsywnie w dół */
+.dashboard-page-wrapper .mh-tools-grid {
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 1400px) {
+  .dashboard-page-wrapper .mh-tools-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+@media (min-width: 992px) and (max-width: 1399px) {
+  .dashboard-page-wrapper .mh-tools-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .dashboard-page-wrapper .mh-tools-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .dashboard-page-wrapper .mh-tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Karty we wspólnej sekcji – spójne z kafelkami dashboardu */
+.dashboard-page-wrapper .mh-tool-card {
+  padding: 16px 16px 14px;
+  border-radius: 16px;
+  border: 2px solid var(--theme-card-border, #e6edf7);
+  background: var(--theme-card-bg, #ffffff);
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(16, 38, 80, 0.06);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.dashboard-page-wrapper .mh-tool-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px var(--theme-card-shadow, rgba(16, 38, 80, 0.12));
+  border-color: transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, #48cae4, #00b4d8) border-box;
+}
+.dashboard-page-wrapper .mh-tool-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--theme-progress-bar-bg, linear-gradient(135deg, #6a93f8, #b88ffd));
+  box-shadow: 0 4px 12px rgba(20, 45, 95, 0.18);
+}
+.dashboard-page-wrapper .mh-tool-title {
+  display: block;
+  margin-top: 6px;
+  font-weight: 800;
+  color: var(--theme-primary-text, #0f1b3a);
+}
+.dashboard-page-wrapper .mh-tool-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.92rem;
+  color: var(--theme-secondary-text, #667085);
+}

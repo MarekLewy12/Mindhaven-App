@@ -10,7 +10,8 @@ import QuoteOfTheDayWidget from "../components/dashboard/QuoteOfTheDayWidget";
 import GamificationWidget from "../components/dashboard/GamificationWidget";
 import ToolsShortcutWidget from "../components/dashboard/ToolsShortcutWidget";
 import RecentActivityWidget from "../components/dashboard/RecentActivityWidget";
-import "../components/welcome/styles/WelcomePanel.css";
+import CommonToolsStrip from "../components/welcome/CommonToolsStrip";
+import "../components/dashboard/styles/Dashboard.css";
 
 const DashboardPage = () => {
   const navigate = useNavigate();
@@ -65,6 +66,20 @@ const DashboardPage = () => {
     ? `theme-${dashboardData.user.path_code_name.toLowerCase()}`
     : "theme-default";
 
+  const themedPageClass = (() => {
+    const code = dashboardData?.user?.path_code_name || "";
+    switch (code) {
+      case "OAZA_SPOKOJU":
+        return "oaza-page";
+      case "PEWNY_KROK":
+        return "pewny-page";
+      case "SZTUKA_OPTYMIZMU":
+        return "optymizm-page";
+      default:
+        return "";
+    }
+  })();
+
   if (loading || welcomePanelSeen === null) {
     return (
       <Container
@@ -91,9 +106,9 @@ const DashboardPage = () => {
         <h1 className="visually-hidden">
           Twój Dashboard - Aplikacja MindHaven
         </h1>
-        <Row className="g-4">
+        <Row className="g-4 dashboard-grid">
           {/* === LEWA KOLUMNA (PANEL BOCZNY) === */}
-          <Col md={4} lg={3} className="sticky-column">
+          <Col md={4} lg={3} className="sticky-column dashboard-left">
             <div className="mb-3">
               <UserProfileWidget
                 user={dashboardData?.user}
@@ -109,12 +124,15 @@ const DashboardPage = () => {
           </Col>
 
           {/* === PRAWA KOLUMNA (GŁÓWNA TREŚĆ) === */}
-          <Col md={8} lg={9}>
+          <Col md={8} lg={9} className="dashboard-right">
             <div className="mb-4">
               <GamificationWidget gamification={dashboardData?.gamification} />
             </div>
             <div className="mb-4">
               <ToolsShortcutWidget tools={dashboardData?.tools} />
+            </div>
+            <div className={`mb-4 ${themedPageClass}`}>
+              <CommonToolsStrip />
             </div>
             <div className="mb-4">
               <RecentActivityWidget
