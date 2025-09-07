@@ -86,14 +86,14 @@ const DashboardPage = () => {
   }
 
   return (
-    <div className={themeClassName}>
-      <Container fluid="lg" className="py-4 py-md-5 dashboard-container">
+    <div className={`${themeClassName} dashboard-page-wrapper`}>
+      <Container className="py-4 py-md-5">
         <h1 className="visually-hidden">
           Twój Dashboard - Aplikacja MindHaven
         </h1>
         <Row className="g-4">
           {/* === LEWA KOLUMNA (PANEL BOCZNY) === */}
-          <Col md={4} lg={3}>
+          <Col md={4} lg={3} className="sticky-column">
             <div className="mb-3">
               <UserProfileWidget
                 user={dashboardData?.user}
