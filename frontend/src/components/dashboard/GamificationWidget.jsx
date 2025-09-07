@@ -6,7 +6,7 @@ import SectionHeader from "./SectionHeader";
 const GamificationWidget = ({ gamification }) => {
   if (!gamification) {
     return (
-      <Card className="shadow-sm">
+      <Card className="shadow-sm card-variant-progress h-100">
         <Card.Body className="p-4">
           <SectionHeader title="Twój postęp" Icon={TrendingUp} />
           <p className="text-muted">
@@ -121,7 +121,7 @@ const GamificationWidget = ({ gamification }) => {
   };
 
   return (
-    <Card className="shadow-sm">
+    <Card className="shadow-sm card-variant-progress h-100">
       <Card.Body className="p-4">
         <SectionHeader title="Twój postęp" Icon={TrendingUp} />
         {renderGamificationContent()}

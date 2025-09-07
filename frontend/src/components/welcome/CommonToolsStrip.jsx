@@ -42,7 +42,7 @@ export default function CommonToolsStrip({ variant = "default" }) {
   };
 
   return (
-    <section className="mh-common-tools">
+    <section className={`mh-common-tools ${variant === "dashboard" ? "card-variant-common" : ""}`}>
       {variant === "dashboard" ? (
         <SectionHeader
           title="Dla każdego — szybkie narzędzia MindHaven"

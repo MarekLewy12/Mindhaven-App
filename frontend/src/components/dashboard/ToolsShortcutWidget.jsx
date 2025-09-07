@@ -15,7 +15,7 @@ const ToolsShortcutWidget = ({ tools }) => {
   const safeTools = Array.isArray(tools) ? tools.slice(0, 6) : [];
 
   return (
-    <Card className="shadow-sm">
+    <Card className="shadow-sm card-variant-tools h-100">
       <Card.Body className="p-4">
         <SectionHeader title="Twoje narzędzia" Icon={Wrench} />
         {safeTools.length === 0 ? (
@@ -25,23 +25,29 @@ const ToolsShortcutWidget = ({ tools }) => {
           </p>
         ) : (
           <div className="dh-tools-grid">
-            {safeTools.map((tool, index) => (
-              <Link
-                key={index}
-                to={tool.url || "/tools"}
-                className="dh-tool-card"
-                aria-label={tool.name}
-              >
-                <span className="dh-tool-icon" aria-hidden>
-                  {(() => {
-                    const Icon = toolIconMap[tool.name] || toolIconMap.default;
-                    return <Icon size={18} />;
-                  })()}
-                </span>
-                <span className="dh-tool-title">{tool.name}</span>
-                <span className="dh-tool-sub">Wejdź i rozpocznij</span>
-              </Link>
-            ))}
+            {safeTools.map((tool, index) => {
+              const Icon = toolIconMap[tool.name] || toolIconMap.default;
+              const badgeText =
+                (typeof tool.xp_reward === "number" && tool.xp_reward > 0
+                  ? `+${tool.xp_reward} XP`
+                  : null) || (tool.is_new ? "Nowe" : null) || tool.badge || null;
+
+              return (
+                <Link
+                  key={index}
+                  to={tool.url || "/tools"}
+                  className="dh-tool-card"
+                  aria-label={tool.name}
+                >
+                  {badgeText && <span className="dh-chip">{badgeText}</span>}
+                  <span className="dh-tool-icon" aria-hidden>
+                    <Icon size={18} />
+                  </span>
+                  <span className="dh-tool-title">{tool.name}</span>
+                  <span className="dh-tool-sub">Wejdź i rozpocznij</span>
+                </Link>
+              );
+            })}
           </div>
         )}
       </Card.Body>

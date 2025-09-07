@@ -111,23 +111,23 @@ const DashboardPage = () => {
           gamificationData={dashboardData?.gamification}
         />
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mb-4"
-        >
-          <GamificationWidget gamification={dashboardData?.gamification} />
-        </motion.div>
+        <div className="dashboard-grid-2 mb-4">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >
+            <GamificationWidget gamification={dashboardData?.gamification} />
+          </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="mb-4"
-        >
-          <ToolsShortcutWidget tools={dashboardData?.tools} />
-        </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+          >
+            <ToolsShortcutWidget tools={dashboardData?.tools} />
+          </motion.div>
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}

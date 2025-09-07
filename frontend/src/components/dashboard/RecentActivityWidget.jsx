@@ -83,7 +83,7 @@ const formatTimeAgo = (dateString) => {
 
 const RecentActivityWidget = ({ activities }) => {
   return (
-    <Card className="shadow-sm">
+    <Card className="shadow-sm card-variant-activity">
       <Card.Body className="p-4">
         <SectionHeader title="Ostatnia aktywność" Icon={Activity} />
 

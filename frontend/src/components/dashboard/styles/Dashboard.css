@@ -82,6 +82,21 @@
   justify-content: flex-start;
   gap: 10px;
   margin-bottom: 12px;
+  position: relative;
+  padding-left: 14px;
+}
+.dh-section-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 6px;
+  border-radius: 6px;
+  background: var(
+    --theme-progress-bar-bg,
+    linear-gradient(135deg, #6a93f8, #b88ffd)
+  );
 }
 .dh-section-icon {
   width: 34px;
@@ -96,16 +111,160 @@
     linear-gradient(135deg, #6a93f8, #b88ffd)
   );
   box-shadow: 0 4px 12px rgba(20, 45, 95, 0.18);
+  transition: filter 0.18s ease, transform 0.18s ease;
 }
 .dh-section-title {
   font-weight: 900;
   font-size: 1.5rem;
   letter-spacing: 0.2px;
+  line-height: 1.25;
 }
 @media (max-width: 576px) {
   .dh-section-title {
     font-size: 1.35rem;
   }
+}
+
+/* Delikatny separator pod nagłówkiem w kartach */
+.card-body > .dh-section-header {
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--theme-card-border, #e6edf7);
+}
+
+/* Zapewnij równą wysokość kart w pierwszym rzędzie */
+.dashboard-grid-2 > * {
+  display: flex;
+  min-width: 0;
+}
+.dashboard-grid-2 > * > .card {
+  height: 100%;
+  width: 100%;
+}
+
+/* Siatka dla sekcji dashboardu (2 kolumny na desktopie) */
+.dashboard-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: stretch;
+  justify-items: stretch;
+  width: 100%;
+}
+@media (min-width: 992px) {
+  .dashboard-grid-2 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 20px;
+    row-gap: 16px;
+  }
+}
+
+/* Chip statusu na kafelkach narzędzi */
+.dh-chip {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(72, 202, 228, 0.12);
+  color: #0b7285;
+  border: 1px solid rgba(72, 202, 228, 0.6);
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2px;
+}
+.theme-oaza_spokoju .dh-chip {
+  background: rgba(0, 180, 216, 0.12);
+  color: #0b7285;
+  border-color: rgba(0, 180, 216, 0.6);
+}
+
+/* Bloom/hover dla ikon sekcji i kafelków */
+.dh-tool-card:hover .dh-tool-icon,
+.dh-section-header:hover .dh-section-icon {
+  filter: brightness(1.05) saturate(1.05);
+  transform: translateY(-1px);
+}
+
+/* Delikatna dekoracja tła za sekcją powitania */
+.dashboard-welcome-section {
+  position: relative;
+}
+.dashboard-welcome-section::after {
+  content: "";
+  position: absolute;
+  inset: -10px 0 auto 0;
+  height: 140px;
+  z-index: -1;
+  background: radial-gradient(600px circle at 20% 20%, rgba(0, 180, 216, 0.10), transparent 60%),
+    radial-gradient(500px circle at 80% 0%, rgba(72, 202, 228, 0.10), transparent 60%);
+  filter: blur(6px);
+}
+
+/* Mobile: przewijalny pasek kart dla wspólnych narzędzi */
+@media (max-width: 575px) {
+  .dashboard-page-wrapper .mh-tools-grid {
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dashboard-page-wrapper .mh-tool-card {
+    scroll-snap-align: start;
+  }
+}
+
+/* Nagłówek i separator także we wspólnej sekcji narzędzi na dashboardzie */
+.dashboard-page-wrapper .mh-common-tools > .dh-section-header {
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--theme-card-border, #e6edf7);
+}
+.dashboard-page-wrapper .mh-common-tools .dh-section-title {
+  font-size: 1.35rem; /* ciut mniejszy tytuł dla długiego nagłówka */
+}
+
+/* Warianty kart – różnicowanie wyglądu */
+.card-variant-progress .dh-section-header::before,
+.card-variant-progress .dh-section-icon {
+  background: linear-gradient(135deg, #2ec67d, #4bd3b2); /* zielono-miętowy */
+}
+.card-variant-tools .dh-section-header::before,
+.card-variant-tools .dh-section-icon {
+  background: linear-gradient(135deg, #6a93f8, #b88ffd); /* fiolet/niebieski */
+}
+.card-variant-activity .dh-section-header::before,
+.card-variant-activity .dh-section-icon {
+  background: linear-gradient(135deg, #ffb55e, #ff8a47); /* ciepły pomarańcz */
+}
+.card-variant-common .dh-section-header::before,
+.card-variant-common .dh-section-icon {
+  background: linear-gradient(135deg, #48cae4, #00b4d8); /* turkus/niebieski */
+}
+
+/* Dodatkowe różnicowanie tła kart */
+.card-variant-progress .card-body::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 54px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(180deg, rgba(46, 198, 125, 0.14), rgba(46, 198, 125, 0));
+  pointer-events: none;
+}
+.card-variant-progress .card-body { position: relative; }
+
+.card-variant-activity .card-body {
+  background-image: radial-gradient(24px 16px at 10% -10%, rgba(255, 165, 0, 0.06), transparent 60%);
+  background-repeat: no-repeat;
+}
+
+.dashboard-page-wrapper .mh-common-tools.card-variant-common {
+  background: linear-gradient(180deg, rgba(72, 202, 228, 0.10), rgba(72, 202, 228, 0.02)), var(--theme-card-bg, #fff);
+  border-color: var(--theme-card-border, #e6edf7);
 }
 
 /* ===== Dashboard – styl całości (nowa wersja) ===== */
