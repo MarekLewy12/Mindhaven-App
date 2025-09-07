@@ -33,25 +33,19 @@ class DashboardAPITestCase(APITestCase):
         # Tworzymy ścieżkę i warianty grywalizacji
         self.path = Path.objects.create(code_name="TEST_PATH", display_name="Ścieżka Testowa", description="Opis ścieżki testowej")
         
-        self.variant_points = GamificationVariant.objects.create(
-            variant_type=VariantType.POINTS_AND_LEVELS, 
-            display_name="Punkty",
-            description="Testowy opis dla punktów",
-            config={}
+        self.variant_points, _ = GamificationVariant.objects.get_or_create(
+            variant_type=VariantType.POINTS_AND_LEVELS,
+            defaults={"display_name": "Punkty", "description": "Test", "config": {}, "is_active": True},
         )
-        self.variant_badges = GamificationVariant.objects.create(
-            variant_type=VariantType.BADGES_AND_ACHIEVEMENTS, 
-            display_name="Odznaki",
-            description="Testowy opis dla odznak",
-            config={}
+        self.variant_badges, _ = GamificationVariant.objects.get_or_create(
+            variant_type=VariantType.BADGES_AND_ACHIEVEMENTS,
+            defaults={"display_name": "Odznaki", "description": "Test", "config": {}, "is_active": True},
         )
-        self.variant_narrative = GamificationVariant.objects.create(
-            variant_type=VariantType.NARRATIVE_JOURNEY, 
-            display_name="Narracja",
-            description="Testowy opis dla narracji",
-            config={}
+        self.variant_narrative, _ = GamificationVariant.objects.get_or_create(
+            variant_type=VariantType.NARRATIVE_JOURNEY,
+            defaults={"display_name": "Narracja", "description": "Test", "config": {}, "is_active": True},
         )
-        
+                
         # Potrzebne obiekty dla wariantów
         self.level1 = ExperienceLevel.objects.create(level_number=1, required_xp=0, name="Nowicjusz")
         self.level2 = ExperienceLevel.objects.create(level_number=2, required_xp=100, name="Odkrywca")
