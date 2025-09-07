@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Sun, Moon, Leaf, Sparkles, Award, TrendingUp } from "lucide-react";
 
 const DashboardHeader = ({ userName, gamificationData }) => {
   // Logika dla dynamicznego powitania zależnego od pory dnia
@@ -13,6 +14,11 @@ const DashboardHeader = ({ userName, gamificationData }) => {
       return "Dobry wieczór";
     }
   };
+
+  const isNight = (() => {
+    const hour = new Date().getHours();
+    return hour >= 18 || hour < 6;
+  })();
 
   // Logika dla dynamicznego podtytułu na podstawie danych gamification
   const getDynamicSubtitle = () => {
@@ -92,38 +98,63 @@ const DashboardHeader = ({ userName, gamificationData }) => {
 
   const dynamicSubtitle = getDynamicSubtitle();
 
-  return (
-    <div className="dashboard-welcome-section text-center">
-      <motion.h1
-        className="display-5 fw-bold mb-3"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        {words.map((word, index) => (
-          <motion.span
-            key={index}
-            variants={wordVariants}
-            style={{ display: "inline-block", marginRight: "0.3em" }}
-          >
-            {word === displayName ? (
-              <span className="user-name-highlight">{word}</span>
-            ) : (
-              word
-            )}
-          </motion.span>
-        ))}
-      </motion.h1>
+  // Wyliczenia gamifikacji – do lekkich informacji w hero
+  const gamData = gamificationData || {};
+  const { current_level, xp_current, xp_for_current_level, xp_for_next_level } = gamData;
+  const levelStart = xp_for_current_level || 0;
+  const levelEnd = xp_for_next_level || Math.max(levelStart + 1, xp_current || 0);
+  const inLevel = Math.max(0, (xp_current || 0) - levelStart);
+  const totalLevel = Math.max(1, levelEnd - levelStart);
+  const progressPercent = Math.min(100, Math.round((inLevel / totalLevel) * 100));
+  const xpToNext = Math.max(0, levelEnd - (xp_current || 0));
 
-      <motion.p
-        className="lead text-muted mb-4"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.8 }}
-      >
-        {dynamicSubtitle}
-      </motion.p>
-    </div>
+  return (
+    <section className="dashboard-welcome-section">
+      <div className="dashboard-hero-full">
+        <div className="hero-full-bg" aria-hidden>
+          <span className="bg-oasis-icon bg-oasis-icon--left"><Leaf size={56} /></span>
+          <span className="bg-oasis-icon bg-oasis-icon--right"><Sparkles size={40} /></span>
+        </div>
+        <div className="hero-full-inner">
+          <div className="hero-full-title">
+            <span className="day-icon" aria-hidden>
+              {isNight ? <Moon size={18} /> : <Sun size={18} />}
+            </span>
+            <motion.h1
+              className="fw-bold mb-1"
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+            >
+              {words.map((word, index) => (
+                <motion.span
+                  key={index}
+                  variants={wordVariants}
+                  style={{ display: "inline-block", marginRight: "0.3em" }}
+                >
+                  {word === displayName ? (
+                    <span className="user-name-highlight">{word}</span>
+                  ) : (
+                    word
+                  )}
+                </motion.span>
+              ))}
+            </motion.h1>
+          </div>
+          <p className="hero-full-tagline mb-2">
+            Oto Twoja oaza spokoju. {dynamicSubtitle}
+          </p>
+          <div className="hero-full-meta">
+            {typeof current_level === "number" && (
+              <span className="meta-chip"><Award size={14} /> Poziom {current_level}</span>
+            )}
+            {xpToNext > 0 && (
+              <span className="meta-chip"><TrendingUp size={14} /> {xpToNext} XP do następnego poziomu</span>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 };
 

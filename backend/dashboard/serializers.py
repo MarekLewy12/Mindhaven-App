@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from users.models import UserProfile
 from onboarding.models import UserPathSelection, VariantType
-from gamification.models import UserExperience, UserBadge, UserStoryProgress
+from gamification.models import UserExperience, UserBadge, UserStoryProgress, ExperienceLevel
 from analytics.models import UserActivity
 
 class SimpleActivitySerializer(serializers.ModelSerializer):
