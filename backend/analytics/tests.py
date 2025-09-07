@@ -450,9 +450,6 @@ class CalculateWeeklyMetricsTest(TestCase):
         self.variant = GamificationVariant.objects.get(
             variant_type=VariantType.POINTS_AND_LEVELS
         )
-            config={},
-            is_active=True
-        )
         UserPathSelection.objects.create(user=self.user, path=self.path)
         GamificationUserAssignment.objects.create(user=self.user, variant=self.variant)
 

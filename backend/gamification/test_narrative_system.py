@@ -32,12 +32,14 @@ class NarrativeSystemTestCase(TestCase):
         """Test: Sprawdza pełen cykl systemu narracji - od przypisania do wariantu po postęp w fabule."""
         print("\n=== TEST SYSTEMU NARRACJI ===")
         
-        # Krok 1: Stworzenie wariantu narracyjnego
-        narrative_variant = GamificationVariant.objects.create(
+        # Krok 1: Pobranie lub utworzenie wariantu narracyjnego
+        narrative_variant, _ = GamificationVariant.objects.get_or_create(
             variant_type=VariantType.NARRATIVE_JOURNEY,
-            display_name="Narracyjna Podróż",
-            description="Wariant z fabułą i rozdziałami",
-            config={"theme": "personal_growth"}
+            defaults={
+                "display_name": "Narracyjna Podróż",
+                "description": "Wariant z fabułą i rozdziałami",
+                "config": {"theme": "personal_growth"},
+            },
         )
         
         # Krok 2: Stworzenie rozdziałów fabularnych
@@ -240,12 +242,14 @@ class NarrativeSystemTestCase(TestCase):
         self.assertEqual(story_progress_count, 0)
         print("✓ Użytkownik z wariantem POINTS_AND_LEVELS nie ma postępu narracji")
         
-        # Test 2: Stworzenie wariantu narracyjnego dla testów
-        narrative_variant = GamificationVariant.objects.create(
+        # Test 2: Pobranie lub utworzenie wariantu narracyjnego dla testów
+        narrative_variant, _ = GamificationVariant.objects.get_or_create(
             variant_type=VariantType.NARRATIVE_JOURNEY,
-            display_name="Test Narracyjny",
-            description="Wariant testowy dla narracji",
-            config={}
+            defaults={
+                "display_name": "Test Narracyjny",
+                "description": "Wariant testowy dla narracji",
+                "config": {},
+            },
         )
         
         # Test 3: Sprawdzenie zachowania gdy brak rozdziałów dla użytkownika narracyjnego

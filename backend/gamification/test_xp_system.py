@@ -202,8 +202,8 @@ class XPSystemTestCase(TestCase):
         except UserExperience.DoesNotExist:
             current_xp = 0
         
-        # Jeśli nie ma systemu XP dla tego narzędzia, powinno być 0
-        self.assertEqual(current_xp, 0)
+        # Za ukończenie ćwiczenia relaksacyjnego przyznawane jest 10 XP
+        self.assertEqual(current_xp, 10)
 
         print(f"\nTest API dla Relaxation Exercise zakończony sukcesem! XP: {current_xp}")
 

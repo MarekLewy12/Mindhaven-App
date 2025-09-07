@@ -35,7 +35,8 @@ class BadgeSystemTestCase(TestCase):
         
         # Utworzenie odznak testowych
         self.stress_badge = AchievementBadge.objects.create(
-            name="Początkujący Dziennikarz Stresu",
+            code_name="STRESS_JOURNAL_3",
+            display_name="Początkujący Dziennikarz Stresu",
             description="Stwórz 3 wpisy w dzienniku stresu",
             rarity=BadgeRarity.COMMON,
             criteria={
@@ -46,7 +47,8 @@ class BadgeSystemTestCase(TestCase):
         )
         
         self.confidence_badge = AchievementBadge.objects.create(
-            name="Budowniczy Pewności",
+            code_name="CONFIDENCE_BUILDER_2",
+            display_name="Budowniczy Pewności",
             description="Stwórz 2 ćwiczenia budowania pewności siebie",
             rarity=BadgeRarity.COMMON,
             criteria={
@@ -143,6 +145,6 @@ class BadgeSystemTestCase(TestCase):
         user_badges = UserBadge.objects.filter(user=self.user)
         self.assertEqual(user_badges.count(), 2)
         
-        badge_names = [ub.badge.name for ub in user_badges]
+        badge_names = [ub.badge.display_name for ub in user_badges]
         self.assertIn("Początkujący Dziennikarz Stresu", badge_names)
         self.assertIn("Budowniczy Pewności", badge_names)
