@@ -17,7 +17,7 @@ import GratitudeJournalPage from "./pages/GratitudeJournalPage";
 import LoginPage from "./pages/Login";
 import RegisterPage from "./pages/Register";
 import OnboardingPage from "./pages/Onboarding";
-import DashboardPage from "./pages/Dashboard";
+import DashboardPage from "./pages/DashboardPage";
 import WelcomePanelPage from "./pages/WelcomePanelPage";
 import RequireOnboarding from "./components/auth/RequireOnboarding";
 import Layout from "./components/layout/Layout";

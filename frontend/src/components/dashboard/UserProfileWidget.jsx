@@ -20,20 +20,27 @@ const UserProfileWidget = ({ user, gamification }) => {
             : 100;
         const progressPercent = Math.max(0, Math.min(rawPercent, 100));
 
+        const xp = Math.max(0, Number(gamification.xp_current || 0));
+        const need = Math.max(1, Number(gamification.xp_needed || 1));
+        const pct = Math.min(100, Math.round((xp / need) * 100));
+
         return (
           <div className="mt-3">
             <div className="d-flex justify-content-between align-items-center mb-1 text-muted small">
-              <strong>{gamification.level_name || "Poziom 1"}</strong>
+              <strong>
+                {(gamification.level_name || "Poziom") +
+                  " " +
+                  (gamification.current_level ?? 1)}
+              </strong>
               <span>
-                {gamification.xp_current || 0} / {gamification.xp_needed || 100}{" "}
-                XP
+                {xp.toLocaleString("pl-PL")} / {need.toLocaleString("pl-PL")} XP
               </span>
             </div>
             <ProgressBar
-              now={progressPercent}
+              now={pct}
               variant="info"
               style={{ height: "8px" }}
-              aria-label={`Postęp poziomu: ${Math.round(progressPercent)}%`}
+              aria-label={`Postęp poziomu: ${pct}%`}
             />
           </div>
         );

@@ -1,8 +1,30 @@
 import React from "react";
 import { Card, ListGroup, Badge } from "react-bootstrap";
-import { PenSquare, Award, BarChart3, Star, Wind } from "lucide-react";
+import {
+  PenSquare,
+  Award,
+  BarChart3,
+  Star,
+  Wind,
+  UserPlus,
+  LogIn,
+  LayoutDashboard,
+} from "lucide-react";
 
 const activityDetails = {
+  USER_REGISTERED: {
+    icon: <UserPlus size={18} className="text-success" />,
+    text: "Witaj w Positive! Konto zostało utworzone.",
+  },
+  FIRST_LOGIN_REWARDED: {
+    icon: <LogIn size={18} className="text-info" />,
+    text: "Nagroda za pierwsze logowanie!",
+  },
+  DASHBOARD_VISIT: {
+    icon: <LayoutDashboard size={18} className="text-secondary" />,
+    text: "Odwiedzono panel główny",
+  },
+
   STRESS_JOURNAL_ENTRY: {
     icon: <PenSquare size={18} className="text-primary" />,
     text: "Dodano wpis w Dzienniku Stresu",
