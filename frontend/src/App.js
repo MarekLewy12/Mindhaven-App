@@ -18,16 +18,36 @@ import LoginPage from "./pages/Login";
 import RegisterPage from "./pages/Register";
 import OnboardingPage from "./pages/Onboarding";
 import DashboardPage from "./pages/DashboardPage";
+import ProgressPage from "./pages/ProgressPage";
+import AchievementsPage from "./pages/AchievementsPage";
+import SettingsPage from "./pages/SettingsPage";
+import HelpPage from "./pages/HelpPage";
 import WelcomePanelPage from "./pages/WelcomePanelPage";
 import RequireOnboarding from "./components/auth/RequireOnboarding";
 import Layout from "./components/layout/Layout";
+import AppLayout from "./components/layout/AppLayout";
 import "./App.css";
 
 function AppContent() {
   const location = useLocation();
+
+  // Lista tras które używają AppLayout i nie powinny pokazywać Navbar
+  const appLayoutPaths = [
+    "/dashboard",
+    "/tools",
+    "/progress",
+    "/achievements",
+    "/settings",
+    "/help",
+    "/gratitude-journal",
+  ];
+  const shouldShowNavbar = !appLayoutPaths.some((path) =>
+    location.pathname.startsWith(path)
+  );
+
   return (
     <div className="App">
-      <Navbar />
+      {shouldShowNavbar && <Navbar />}
       <SwitchTransition mode="out-in">
         <CSSTransition
           key={location.pathname}
@@ -38,27 +58,11 @@ function AppContent() {
           <Routes location={location}>
             <Route path="/" element={<MainPage />} />
 
-            {/* Layoutem (odstęp od navbara) */}
             <Route element={<Layout />}>
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
-              <Route
-                path="/dashboard"
-                element={
-                  <RequireOnboarding>
-                    <DashboardPage />
-                  </RequireOnboarding>
-                }
-              />
               <Route path="/onboarding" element={<OnboardingPage />} />
-              <Route
-                path="/tools"
-                element={
-                  <RequireOnboarding>
-                    <ToolsPage />
-                  </RequireOnboarding>
-                }
-              />
+              <Route path="/welcome-panel" element={<WelcomePanelPage />} />
               <Route path="/quotes" element={<QuotesPage />} />
               <Route
                 path="/positive-articles"
@@ -69,6 +73,57 @@ function AppContent() {
                 element={<PositiveGalleryPage />}
               />
               <Route path="/ai-chat" element={<AIchat />} />
+            </Route>
+
+            <Route element={<AppLayout />}>
+              <Route
+                path="/dashboard"
+                element={
+                  <RequireOnboarding>
+                    <DashboardPage />
+                  </RequireOnboarding>
+                }
+              />
+              <Route
+                path="/tools"
+                element={
+                  <RequireOnboarding>
+                    <ToolsPage />
+                  </RequireOnboarding>
+                }
+              />
+              <Route
+                path="/progress"
+                element={
+                  <RequireOnboarding>
+                    <ProgressPage />
+                  </RequireOnboarding>
+                }
+              />
+              <Route
+                path="/achievements"
+                element={
+                  <RequireOnboarding>
+                    <AchievementsPage />
+                  </RequireOnboarding>
+                }
+              />
+              <Route
+                path="/settings"
+                element={
+                  <RequireOnboarding>
+                    <SettingsPage />
+                  </RequireOnboarding>
+                }
+              />
+              <Route
+                path="/help"
+                element={
+                  <RequireOnboarding>
+                    <HelpPage />
+                  </RequireOnboarding>
+                }
+              />
               <Route
                 path="/gratitude-journal"
                 element={
@@ -77,7 +132,6 @@ function AppContent() {
                   </RequireOnboarding>
                 }
               />
-              <Route path="/welcome-panel" element={<WelcomePanelPage />} />
             </Route>
           </Routes>
         </CSSTransition>

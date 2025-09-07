@@ -1,10 +1,60 @@
+/* ===== Nowy Dashboard Layout Style ===== */
+.dashboard-page-new {
+  max-width: 100%;
+  padding: 0;
+}
+
+.dashboard-welcome-section {
+  margin-bottom: 3rem;
+  padding: 2rem 0;
+}
+
+.dashboard-greeting {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #013a63;
+  margin-bottom: 1rem;
+}
+
+.dashboard-subtitle {
+  font-size: 1.25rem;
+  color: #2c7da0;
+  margin-bottom: 0;
+  font-weight: 500;
+}
+
+.theme-oaza_spokoju .dashboard-greeting {
+  background: linear-gradient(135deg, #00acc1, #26c6da);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.theme-pewny_krok .dashboard-greeting {
+  background: linear-gradient(135deg, #ff9800, #ffb74d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.theme-sztuka_optymizmu .dashboard-greeting {
+  background: linear-gradient(135deg, #ffc107, #ffd54f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 /* ===== Dashboard – styl całości (nowa wersja) ===== */
 
 /* Motyw Oaza Spokoju – zmienne i tło tylko na dashboardzie */
 .theme-oaza_spokoju {
   /* Profesjonalny, spokojny gradient: delikatny morski + chłodny błękit */
-  --theme-bg:
-    radial-gradient(1100px circle at 18% 0%, #e9fbff 0%, #eaf6ff 36%, transparent 62%),
+  --theme-bg: radial-gradient(
+      1100px circle at 18% 0%,
+      #e9fbff 0%,
+      #eaf6ff 36%,
+      transparent 62%
+    ),
     linear-gradient(160deg, #e7fbf5 0%, #e9f6ff 52%, #f2f1ff 100%);
   --theme-primary-text: #013a63;
   --theme-secondary-text: #2c7da0;
@@ -29,7 +79,9 @@
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 10px 28px 0 var(--theme-card-shadow) !important;
   border-radius: 20px !important;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 .theme-oaza_spokoju .dashboard-page-wrapper .card:hover {
   transform: translateY(-2px);
@@ -104,8 +156,12 @@
     border: 0 !important;
     box-shadow: none !important;
   }
-  .dashboard-left { padding-right: revert; }
-  .dashboard-right { padding-left: revert; }
+  .dashboard-left {
+    padding-right: revert;
+  }
+  .dashboard-right {
+    padding-left: revert;
+  }
 }
 
 /* ===== Dashboard – Twoje narzędzia (kafelki) ===== */
@@ -164,7 +220,10 @@
   color: #fff;
   background: linear-gradient(135deg, #6a93f8, #b88ffd);
   box-shadow: 0 4px 12px rgba(20, 45, 95, 0.18);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
 }
 .theme-oaza_spokoju .dh-tool-icon {
   background: var(--theme-progress-bar-bg);
@@ -196,10 +255,14 @@
 /* Focus ring dostępności */
 .dh-tool-card:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(106, 147, 248, 0.35), 0 6px 18px rgba(16, 38, 80, 0.06);
+  box-shadow:
+    0 0 0 3px rgba(106, 147, 248, 0.35),
+    0 6px 18px rgba(16, 38, 80, 0.06);
 }
 .theme-oaza_spokoju .dh-tool-card:focus-visible {
-  box-shadow: 0 0 0 3px var(--theme-card-border), 0 10px 28px var(--theme-card-shadow);
+  box-shadow:
+    0 0 0 3px var(--theme-card-border),
+    0 10px 28px var(--theme-card-shadow);
 }
 
 /* ===== Dashboard – sekcja Narzędzia dla wszystkich (CommonToolsStrip) ===== */
@@ -257,7 +320,10 @@
   background: var(--theme-card-bg, #ffffff);
   text-align: left;
   box-shadow: 0 6px 18px rgba(16, 38, 80, 0.06);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
 }
 .dashboard-page-wrapper .mh-tool-card:hover {
   transform: translateY(-3px);
@@ -275,7 +341,10 @@
   align-items: center;
   justify-content: center;
   color: #fff;
-  background: var(--theme-progress-bar-bg, linear-gradient(135deg, #6a93f8, #b88ffd));
+  background: var(
+    --theme-progress-bar-bg,
+    linear-gradient(135deg, #6a93f8, #b88ffd)
+  );
   box-shadow: 0 4px 12px rgba(20, 45, 95, 0.18);
 }
 .dashboard-page-wrapper .mh-tool-title {
