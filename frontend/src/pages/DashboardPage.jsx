@@ -10,6 +10,7 @@ import QuoteOfTheDayWidget from "../components/dashboard/QuoteOfTheDayWidget";
 import GamificationWidget from "../components/dashboard/GamificationWidget";
 import ToolsShortcutWidget from "../components/dashboard/ToolsShortcutWidget";
 import RecentActivityWidget from "../components/dashboard/RecentActivityWidget";
+import "../components/welcome/styles/WelcomePanel.css";
 
 const DashboardPage = () => {
   const navigate = useNavigate();
