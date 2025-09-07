@@ -4,9 +4,13 @@
   padding: 0;
 }
 
+.dashboard-page-new .dashboard-page-wrapper {
+  background: none !important;
+}
+
 .dashboard-welcome-section {
-  margin-bottom: 3rem;
-  padding: 2rem 0;
+  margin-bottom: 2rem;
+  padding: 1.5rem 0;
 }
 
 .dashboard-greeting {
@@ -111,7 +115,9 @@
     linear-gradient(135deg, #6a93f8, #b88ffd)
   );
   box-shadow: 0 4px 12px rgba(20, 45, 95, 0.18);
-  transition: filter 0.18s ease, transform 0.18s ease;
+  transition:
+    filter 0.18s ease,
+    transform 0.18s ease;
 }
 .dh-section-title {
   font-weight: 900;
@@ -196,8 +202,16 @@
   inset: -10px 0 auto 0;
   height: 140px;
   z-index: -1;
-  background: radial-gradient(600px circle at 20% 20%, rgba(0, 180, 216, 0.10), transparent 60%),
-    radial-gradient(500px circle at 80% 0%, rgba(72, 202, 228, 0.10), transparent 60%);
+  background: radial-gradient(
+      600px circle at 20% 20%,
+      rgba(0, 180, 216, 0.1),
+      transparent 60%
+    ),
+    radial-gradient(
+      500px circle at 80% 0%,
+      rgba(72, 202, 228, 0.1),
+      transparent 60%
+    );
   filter: blur(6px);
 }
 
@@ -252,18 +266,33 @@
   top: 0;
   height: 54px;
   border-radius: 18px 18px 0 0;
-  background: linear-gradient(180deg, rgba(46, 198, 125, 0.14), rgba(46, 198, 125, 0));
+  background: linear-gradient(
+    180deg,
+    rgba(46, 198, 125, 0.14),
+    rgba(46, 198, 125, 0)
+  );
   pointer-events: none;
 }
-.card-variant-progress .card-body { position: relative; }
+.card-variant-progress .card-body {
+  position: relative;
+}
 
 .card-variant-activity .card-body {
-  background-image: radial-gradient(24px 16px at 10% -10%, rgba(255, 165, 0, 0.06), transparent 60%);
+  background-image: radial-gradient(
+    24px 16px at 10% -10%,
+    rgba(255, 165, 0, 0.06),
+    transparent 60%
+  );
   background-repeat: no-repeat;
 }
 
 .dashboard-page-wrapper .mh-common-tools.card-variant-common {
-  background: linear-gradient(180deg, rgba(72, 202, 228, 0.10), rgba(72, 202, 228, 0.02)), var(--theme-card-bg, #fff);
+  background: linear-gradient(
+      180deg,
+      rgba(72, 202, 228, 0.1),
+      rgba(72, 202, 228, 0.02)
+    ),
+    var(--theme-card-bg, #fff);
   border-color: var(--theme-card-border, #e6edf7);
 }
 
@@ -289,7 +318,7 @@
 }
 
 .theme-oaza_spokoju .dashboard-page-wrapper {
-  background: var(--theme-bg);
+  background: none;
   min-height: calc(100vh - var(--header-offset, 64px));
   width: 100%;
 }
