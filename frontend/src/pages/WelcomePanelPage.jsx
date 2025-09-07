@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import axiosInstance from "../api/axiosInstance";
+import { logActivity } from "../api/analytics";
 import OazaSpokojuWelcomePanel from "../components/welcome/OazaSpokojuWelcomePanel";
 
 const WelcomePanelPage = () => {
@@ -9,7 +10,9 @@ const WelcomePanelPage = () => {
   const { profile, markWelcomeAsSeen } = useAuth();
 
   // Logowanie wyświetlenia panelu powitalnego
-  useEffect(() => { logActivity("WELCOME_PANEL_VIEW"); }, []);
+  useEffect(() => {
+    logActivity("WELCOME_PANEL_VIEW");
+  }, []);
 
   const handleProceed = async () => {
     try {

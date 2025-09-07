@@ -22,4 +22,5 @@ urlpatterns = [
     path('api/v1/gamification/', include('gamification.urls')),
     path('api/v1/onboarding/', include('onboarding.urls')),
     path('api/v1/analytics/', include('analytics.urls')),
+    path('api/v1/dashboard/', include('dashboard.urls')),
 ]
