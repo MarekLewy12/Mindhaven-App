@@ -167,7 +167,8 @@ class OnboardingAPITestCase(APITestCase):
 
 class OnboardingEdgeCasesTestCase(APITestCase):
     """Testy edge case'ów i scenariuszy granicznych"""
-    
+    fixtures = ['initial_paths_variants.json']
+
     def setUp(self):
         self.user = User.objects.create_user(
             email="test@example.com",
@@ -190,56 +191,26 @@ class OnboardingEdgeCasesTestCase(APITestCase):
     def test_post_select_path_when_no_active_variants_exist(self):
         """Test: Próba wyboru ścieżki gdy nie ma aktywnych wariantów"""
         self.client.force_authenticate(user=self.user)
-        
-        # Utworzenie ścieżki
-        path = Path.objects.create(
-            code_name="TEST_PATH",
-            display_name="Test Path",
-            description="Test"
-        )
-        
-        # Utworzenie nieaktywnego wariantu
-        GamificationVariant.objects.create(
-            variant_type=VariantType.POINTS_AND_LEVELS,
-            display_name="Nieaktywny wariant",
-            description="Test",
-            config={},
-            is_active=False
-        )
-        
+        # Użyj istniejącej ścieżki z fixtures i wyłącz wszystkie warianty
+        path = Path.objects.get(code_name="OAZA_SPOKOJU")
+        GamificationVariant.objects.all().update(is_active=False)
         data = {"path_id": path.id}
-        
         with self.assertRaises((RuntimeError, Exception)):
-            response = self.client.post(self.select_path_url, data)
+            self.client.post(self.select_path_url, data)
 
     def test_variant_assignment_only_considers_active_variants(self):
         """Test: Losowanie wariantu uwzględnia tylko aktywne warianty"""
         self.client.force_authenticate(user=self.user)
-        
-        path = Path.objects.create(
-            code_name="TEST_PATH",
-            display_name="Test Path", 
-            description="Test"
-        )
-        
-        # Aktywny wariant
-        active_variant = GamificationVariant.objects.create(
-            variant_type=VariantType.POINTS_AND_LEVELS,
-            display_name="Aktywny wariant",
-            description="Test",
-            config={},
-            is_active=True
-        )
-        
-        # Nieaktywny wariant
-        GamificationVariant.objects.create(
-            variant_type=VariantType.BADGES_AND_ACHIEVEMENTS,
-            display_name="Nieaktywny wariant",
-            description="Test", 
-            config={},
-            is_active=False
-        )
-        
+        # Użyj istniejącej ścieżki i ustaw aktywność wariantów zamiast tworzyć nowe
+        path = Path.objects.get(code_name="OAZA_SPOKOJU")
+        active_variant = GamificationVariant.objects.get(variant_type=VariantType.POINTS_AND_LEVELS)
+        inactive_variant = GamificationVariant.objects.get(variant_type=VariantType.BADGES_AND_ACHIEVEMENTS)
+        GamificationVariant.objects.exclude(id__in=[active_variant.id, inactive_variant.id]).update(is_active=False)
+        active_variant.is_active = True
+        inactive_variant.is_active = False
+        active_variant.save(update_fields=["is_active"])
+        inactive_variant.save(update_fields=["is_active"])
+
         data = {"path_id": path.id}
         response = self.client.post(self.select_path_url, data)
         
@@ -252,7 +223,8 @@ class OnboardingEdgeCasesTestCase(APITestCase):
 
 class OnboardingDatabaseConsistencyTestCase(TestCase):
     """Testy spójności bazy danych i relacji"""
-    
+    fixtures = ['initial_paths_variants.json']
+
     def setUp(self):
         self.user = User.objects.create_user(
             email="test@example.com",
@@ -353,7 +325,8 @@ class OnboardingDatabaseConsistencyTestCase(TestCase):
 
 class OnboardingServicesTestCase(TestCase):
     """Testy funkcji assign_variant"""
-    
+    fixtures = ['initial_paths_variants.json']
+
     def setUp(self):
         self.user = User.objects.create_user(
             email="test@example.com",
@@ -363,13 +336,9 @@ class OnboardingServicesTestCase(TestCase):
 
     def test_assign_variant_to_user_without_assignment(self):
         """Test: Przypisanie wariantu użytkownikowi bez wcześniejszego przypisania"""
-        variant = GamificationVariant.objects.create(
-            variant_type=VariantType.POINTS_AND_LEVELS,
-            display_name="Test Variant",
-            description="Test",
-            config={},
-            is_active=True
-        )
+        variant = GamificationVariant.objects.get(variant_type=VariantType.POINTS_AND_LEVELS)
+        variant.is_active = True
+        variant.save(update_fields=["is_active"])
         
         assignment = assign_variant(self.user)
         
@@ -379,13 +348,9 @@ class OnboardingServicesTestCase(TestCase):
 
     def test_assign_variant_to_user_with_existing_assignment(self):
         """Test: Wywołanie assign_variant dla usera z już przypisanym wariantem"""
-        variant = GamificationVariant.objects.create(
-            variant_type=VariantType.POINTS_AND_LEVELS,
-            display_name="Test Variant",
-            description="Test",
-            config={},
-            is_active=True
-        )
+        variant = GamificationVariant.objects.get(variant_type=VariantType.POINTS_AND_LEVELS)
+        variant.is_active = True
+        variant.save(update_fields=["is_active"])
         
         # Pierwsze przypisanie
         first_assignment = assign_variant(self.user)
@@ -398,14 +363,8 @@ class OnboardingServicesTestCase(TestCase):
 
     def test_assign_variant_with_no_active_variants_raises_error(self):
         """Test: assign_variant bez aktywnych wariantów rzuca RuntimeError"""
-        # Utworzenie nieaktywnego wariantu
-        GamificationVariant.objects.create(
-            variant_type=VariantType.POINTS_AND_LEVELS,
-            display_name="Inactive Variant",
-            description="Test",
-            config={},
-            is_active=False
-        )
+        # Wyłączenie wszystkich wariantów
+        GamificationVariant.objects.all().update(is_active=False)
         
         with self.assertRaises(RuntimeError) as context:
             assign_variant(self.user)
@@ -414,21 +373,14 @@ class OnboardingServicesTestCase(TestCase):
 
     def test_assign_variant_randomness_with_multiple_variants(self):
         """Test: assign_variant losowo wybiera z dostępnych aktywnych wariantów"""
-        variant1 = GamificationVariant.objects.create(
-            variant_type=VariantType.POINTS_AND_LEVELS,
-            display_name="Variant 1",
-            description="Test",
-            config={},
-            is_active=True
-        )
-        
-        variant2 = GamificationVariant.objects.create(
-            variant_type=VariantType.BADGES_AND_ACHIEVEMENTS,
-            display_name="Variant 2", 
-            description="Test",
-            config={},
-            is_active=True
-        )
+        variant1 = GamificationVariant.objects.get(variant_type=VariantType.POINTS_AND_LEVELS)
+        variant2 = GamificationVariant.objects.get(variant_type=VariantType.BADGES_AND_ACHIEVEMENTS)
+        # Aktywne będą tylko te dwa
+        GamificationVariant.objects.exclude(id__in=[variant1.id, variant2.id]).update(is_active=False)
+        variant1.is_active = True
+        variant2.is_active = True
+        variant1.save(update_fields=["is_active"])
+        variant2.save(update_fields=["is_active"])
         
         # Test z wieloma użytkownikami aby sprawdzić losowość
         assigned_variants = set()
@@ -443,14 +395,15 @@ class OnboardingServicesTestCase(TestCase):
         
         self.assertGreaterEqual(len(assigned_variants), 1)  # Minimum jeden wariant
         
-        # Wszystkie przypisania powinny być do aktywnych wariantów
+        # Wszystkie przypisania powinny być do aktywnych (dwóch) wariantów
         for variant_id in assigned_variants:
             self.assertIn(variant_id, [variant1.id, variant2.id])
 
 
 class OnboardingConcurrencyTestCase(TransactionTestCase):
     """Testy współbieżności i wyścigów (race conditions)"""
-    
+    fixtures = ['initial_paths_variants.json']
+
     def setUp(self):
         self.user = User.objects.create_user(
             email="test@example.com",
@@ -464,13 +417,9 @@ class OnboardingConcurrencyTestCase(TransactionTestCase):
             description="Test"
         )
         
-        self.variant = GamificationVariant.objects.create(
-            variant_type=VariantType.POINTS_AND_LEVELS,
-            display_name="Test Variant",
-            description="Test",
-            config={},
-            is_active=True
-        )
+        self.variant = GamificationVariant.objects.get(variant_type=VariantType.POINTS_AND_LEVELS)
+        self.variant.is_active = True
+        self.variant.save(update_fields=["is_active"])
 
     def test_concurrent_path_selection_prevents_duplicates(self):
         """Test: Równoczesne wywołania wyboru ścieżki nie tworzą duplikatów"""

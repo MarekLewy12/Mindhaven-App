@@ -38,7 +38,8 @@ class AnalyticsIntegrationTests(APITestCase):
         self.user_data = {
             'email': 'testuser@example.com',
             'username': 'testuser',
-            'password': 'TestPassword123!'
+            'password': 'TestPassword123!',
+            'study_consent': True,
         }
         
         # Ścieżka i wariant do testów (z fixtures)
@@ -63,8 +64,11 @@ class AnalyticsIntegrationTests(APITestCase):
         )
 
         # Pierwsze Logowanie
-        response = self.client.post(self.login_url, self.user_data, format='json')
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        login_resp = self.client.post(self.login_url, {
+            'email': self.user_data['email'],
+            'password': self.user_data['password'],
+        }, format='json')
+        self.assertEqual(login_resp.status_code, status.HTTP_200_OK)
         
         # Sprawdzenie, czy nagroda za pierwsze logowanie została zalogowana
         self.assertTrue(
@@ -72,7 +76,7 @@ class AnalyticsIntegrationTests(APITestCase):
         )
 
         # Onboarding (Wybór Ścieżki)
-        token = response.data['access']
+        token = login_resp.data['access']
         self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
         
         response = self.client.post(self.select_path_url, {'path_id': self.path.id}, format='json')
@@ -104,8 +108,12 @@ class AnalyticsIntegrationTests(APITestCase):
         """Test sprawdzający, czy wpis w Konstruktorze Pewności Siebie jest logowany."""
         # Rejestracja i logowanie
         self.client.post(self.register_url, self.user_data, format='json')
-        response = self.client.post(self.login_url, self.user_data, format='json')
-        token = response.data['access']
+        login_resp = self.client.post(self.login_url, {
+            'email': self.user_data['email'],
+            'password': self.user_data['password'],
+        }, format='json')
+        self.assertEqual(login_resp.status_code, status.HTTP_200_OK)
+        token = login_resp.data['access']
         self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
         
         # Wybór ścieżki
@@ -134,8 +142,12 @@ class AnalyticsIntegrationTests(APITestCase):
         """Test sprawdzający, czy wpis w Rozbrajaczu Wewnętrznego Krytyka jest logowany."""
         # Rejestracja i logowanie
         self.client.post(self.register_url, self.user_data, format='json')
-        response = self.client.post(self.login_url, self.user_data, format='json')
-        token = response.data['access']
+        login_resp = self.client.post(self.login_url, {
+            'email': self.user_data['email'],
+            'password': self.user_data['password'],
+        }, format='json')
+        self.assertEqual(login_resp.status_code, status.HTTP_200_OK)
+        token = login_resp.data['access']
         self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
         
         # Wybór ścieżki
@@ -162,8 +174,12 @@ class AnalyticsIntegrationTests(APITestCase):
         """Test sprawdzający, czy wpis w Pozytywnej Perspektywie jest logowany."""
         # Rejestracja i logowanie
         self.client.post(self.register_url, self.user_data, format='json')
-        response = self.client.post(self.login_url, self.user_data, format='json')
-        token = response.data['access']
+        login_resp = self.client.post(self.login_url, {
+            'email': self.user_data['email'],
+            'password': self.user_data['password'],
+        }, format='json')
+        self.assertEqual(login_resp.status_code, status.HTTP_200_OK)
+        token = login_resp.data['access']
         self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
         
         # Wybór ścieżki
@@ -191,8 +207,12 @@ class AnalyticsIntegrationTests(APITestCase):
         """Test sprawdzający, czy wpis w Dzienniku Dobrych Chwil jest logowany."""
         # Rejestracja i logowanie
         self.client.post(self.register_url, self.user_data, format='json')
-        response = self.client.post(self.login_url, self.user_data, format='json')
-        token = response.data['access']
+        login_resp = self.client.post(self.login_url, {
+            'email': self.user_data['email'],
+            'password': self.user_data['password'],
+        }, format='json')
+        self.assertEqual(login_resp.status_code, status.HTTP_200_OK)
+        token = login_resp.data['access']
         self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
         
         # Wybór ścieżki
@@ -230,8 +250,12 @@ class AnalyticsIntegrationTests(APITestCase):
         
         # Rejestracja i logowanie
         self.client.post(self.register_url, self.user_data, format='json')
-        response = self.client.post(self.login_url, self.user_data, format='json')
-        token = response.data['access']
+        login_resp = self.client.post(self.login_url, {
+            'email': self.user_data['email'],
+            'password': self.user_data['password'],
+        }, format='json')
+        self.assertEqual(login_resp.status_code, status.HTTP_200_OK)
+        token = login_resp.data['access']
         self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
         
         # Wybór ścieżki
@@ -270,19 +294,19 @@ class AnalyticsIntegrationTests(APITestCase):
             criteria={'tool': 'StressJournal', 'type': 'count', 'threshold': 3}
         )
         
-        # Utworzenie wariantu odznak
-        badge_variant = GamificationVariant.objects.create(
-            variant_type=VariantType.BADGES_AND_ACHIEVEMENTS,
-            display_name="Wariant Odznak",
-            description="Opis wariantu odznak",
-            config={},
-            is_active=True
+        # Użyj istniejącego wariantu odznak
+        badge_variant = GamificationVariant.objects.get(
+            variant_type=VariantType.BADGES_AND_ACHIEVEMENTS
         )
         
         # Rejestracja i logowanie
         self.client.post(self.register_url, self.user_data, format='json')
-        response = self.client.post(self.login_url, self.user_data, format='json')
-        token = response.data['access']
+        login_resp = self.client.post(self.login_url, {
+            'email': self.user_data['email'],
+            'password': self.user_data['password'],
+        }, format='json')
+        self.assertEqual(login_resp.status_code, status.HTTP_200_OK)
+        token = login_resp.data['access']
         self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
         
         # Wybór ścieżki
@@ -335,8 +359,12 @@ class AnalyticsIntegrationTests(APITestCase):
         
         # Rejestracja i logowanie
         self.client.post(self.register_url, self.user_data, format='json')
-        response = self.client.post(self.login_url, self.user_data, format='json')
-        token = response.data['access']
+        login_resp = self.client.post(self.login_url, {
+            'email': self.user_data['email'],
+            'password': self.user_data['password'],
+        }, format='json')
+        self.assertEqual(login_resp.status_code, status.HTTP_200_OK)
+        token = login_resp.data['access']
         self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
         
         # Wybór ścieżki
@@ -384,18 +412,18 @@ class AnalyticsIntegrationTests(APITestCase):
         )
         
         # Utworzenie wariantu narracyjnego
-        narrative_variant = GamificationVariant.objects.create(
-            variant_type=VariantType.NARRATIVE_JOURNEY,
-            display_name="Wariant Narracyjny",
-            description="Opis wariantu narracyjnego",
-            config={},
-            is_active=True
+        narrative_variant = GamificationVariant.objects.get(
+            variant_type=VariantType.NARRATIVE_JOURNEY
         )
         
         # Rejestracja i logowanie
         self.client.post(self.register_url, self.user_data, format='json')
-        response = self.client.post(self.login_url, self.user_data, format='json')
-        token = response.data['access']
+        login_resp = self.client.post(self.login_url, {
+            'email': self.user_data['email'],
+            'password': self.user_data['password'],
+        }, format='json')
+        self.assertEqual(login_resp.status_code, status.HTTP_200_OK)
+        token = login_resp.data['access']
         self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
         
         # Wybór ścieżki z wariantem narracyjnym

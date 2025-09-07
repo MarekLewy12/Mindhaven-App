@@ -47,20 +47,13 @@ class FirstLoginXPTestCase(TestCase):
             description='Drugi poziom'
         )
         
-        # wariant grywalizacji POINTS_AND_LEVELS
-        self.variant = GamificationVariant.objects.create(
-            variant_type=VariantType.POINTS_AND_LEVELS,
-            display_name='System Punktów',
-            description='Test wariant',
-            config={}
+        # wariant grywalizacji POINTS_AND_LEVELS – pobierz istniejący z fixtures
+        self.variant = GamificationVariant.objects.get(
+            variant_type=VariantType.POINTS_AND_LEVELS
         )
         
-        # ścieżka grywalizacji
-        self.path = Path.objects.create(
-            code_name='CALM_OASIS',
-            display_name='Oaza Spokoju',
-            description='Test ścieżka'
-        )
+        # ścieżka grywalizacji – użyj istniejącej z fixtures
+        self.path = Path.objects.get(code_name='OAZA_SPOKOJU')
     
     def test_first_login_gives_xp(self):
         """Test sprawdzający czy pierwsze logowanie przyznaje XP"""

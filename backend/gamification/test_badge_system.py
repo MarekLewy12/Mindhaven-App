@@ -10,6 +10,7 @@ User = get_user_model()
 
 
 class BadgeSystemTestCase(TestCase):
+    fixtures = ['initial_paths_variants.json']
     def setUp(self):
         """Przygotowanie danych testowych przed każdym testem"""
         self.client = APIClient()
