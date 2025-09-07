@@ -1,5 +1,3 @@
-// src/pages/DashboardPage.jsx
-
 import React, { useEffect, useState, useCallback } from "react";
 import { Container, Row, Col, Spinner, Alert, Button } from "react-bootstrap";
 import { useAuth } from "../../context/AuthContext";
@@ -22,14 +20,7 @@ const DashboardPage = () => {
         const response = await axiosInstance.get("/dashboard/", { signal });
         setDashboardData(response.data);
 
-        try {
-          await logActivity("DASHBOARD_VISIT");
-        } catch (logError) {
-          console.warn(
-            "Nie udało się zalogować wizyty na dashboardzie:",
-            logError
-          );
-        }
+        logActivity("DASHBOARD_VISIT").catch(() => {});
       } catch (err) {
         if (err.name === "CanceledError" || err.code === "ERR_CANCELED") {
           console.log("Żądanie pobrania danych dashboardu zostało anulowane.");
