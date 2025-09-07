@@ -370,6 +370,14 @@ class AnalyticsIntegrationTests(APITestCase):
         # Wybór ścieżki
         user = User.objects.get(email=self.user_data['email'])
         self.client.post(self.select_path_url, {'path_id': self.path.id}, format='json')
+        # Stabilizacja: przypnij wariant punktowy, aby uruchomić mechanikę XP/LEVEL_UP
+        points_variant = GamificationVariant.objects.get(
+            variant_type=VariantType.POINTS_AND_LEVELS
+        )
+        from onboarding.models import GamificationUserAssignment
+        assignment = GamificationUserAssignment.objects.get(user=user)
+        assignment.variant = points_variant
+        assignment.save()
         
         # Utworzenie 5 wpisów w Dzienniku Stresu (każdy daje 10 XP, razem 50 XP - wystarczy do awansu)
         stress_entry_data = {

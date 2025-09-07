@@ -339,7 +339,9 @@ class OnboardingServicesTestCase(TestCase):
         variant = GamificationVariant.objects.get(variant_type=VariantType.POINTS_AND_LEVELS)
         variant.is_active = True
         variant.save(update_fields=["is_active"])
-        
+        # Stabilizacja: pozostaw aktywny tylko ten wariant
+        GamificationVariant.objects.exclude(id=variant.id).update(is_active=False)
+
         assignment = assign_variant(self.user)
         
         self.assertIsNotNone(assignment)
@@ -585,8 +587,8 @@ class OnboardingIntegrationTestCase(APITestCase):
         user1_assignment = GamificationUserAssignment.objects.get(user=self.user1)
         user2_assignment = GamificationUserAssignment.objects.get(user=self.user2)
         
-        self.assertIn(user1_assignment.variant, [self.variant1, self.variant2])
-        self.assertIn(user2_assignment.variant, [self.variant1, self.variant2])
+        self.assertIn(user1_assignment.variant, self.active_variants)
+        self.assertIn(user2_assignment.variant, self.active_variants)
 
     def test_onboarding_flow_with_deactivated_variant(self):
         """Test: Przepływ onboardingu z dezaktywowaniem wariantu w trakcie"""
