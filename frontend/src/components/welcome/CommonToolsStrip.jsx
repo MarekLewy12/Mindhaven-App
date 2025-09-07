@@ -12,10 +12,7 @@ const tools = [
 
 export default function CommonToolsStrip() {
   const navigate = useNavigate();
-  const go = async (t) => {
-    try { await logActivity("WELCOME_TOOL_CLICK", { tool: t.code }); } catch {}
-    navigate(t.route);
-  };
+  const go = (t) => { logActivity("WELCOME_TOOL_CLICK", { tool: t.code }).catch(()=>{}); navigate(t.route); };
   return (
     <section style={{marginTop:16}}>
       <h5>🧰 Dla każdego — szybkie narzędzia MindHaven</h5>

@@ -8,6 +8,9 @@ const WelcomePanelPage = () => {
   const navigate = useNavigate();
   const { profile, markWelcomeAsSeen } = useAuth();
 
+  // Logowanie wyświetlenia panelu powitalnego
+  useEffect(() => { logActivity("WELCOME_PANEL_VIEW"); }, []);
+
   const handleProceed = async () => {
     try {
       // wysłanie na endpoint informacji o tym, że użytkownik zobaczył panel powitalny
