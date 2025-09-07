@@ -40,11 +40,8 @@ class XPSystemTestCase(TestCase):
         )
 
         # Utworzenie wariantu gamifikacji
-        self.gamification_variant = GamificationVariant.objects.create(
-            variant_type="POINTS_AND_LEVELS",
-            display_name="Podstawowy",
-            description="Podstawowa wersja gamifikacji",
-            config={}
+        self.gamification_variant = GamificationVariant.objects.get(
+            variant_type="POINTS_AND_LEVELS"
         )
 
         # Przypisanie wariantu do użytkownika

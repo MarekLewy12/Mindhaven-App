@@ -14,7 +14,9 @@ User = get_user_model()
 
 class OnboardingAPITestCase(APITestCase):
     """Testy API endpointów onboardingu grywalizacji"""
-    
+
+    fixtures = ['initial_paths_variants.json']
+
     def setUp(self):
         """Przygotowanie danych testowych"""
         # Utworzenie użytkownika testowego
@@ -23,37 +25,14 @@ class OnboardingAPITestCase(APITestCase):
             username="testuser",
             password="testpass123"
         )
-        
-        # Utworzenie ścieżek testowych
-        self.path1 = Path.objects.create(
-            code_name="OAZA_SPOKOJU",
-            display_name="Oaza Spokoju",
-            description="Ścieżka redukcji stresu"
-        )
-        
-        self.path2 = Path.objects.create(
-            code_name="PEWNY_KROK", 
-            display_name="Pewny Krok",
-            description="Budowanie pewności siebie"
-        )
-        
-        # Utworzenie wariantów grywalizacji
-        self.variant1 = GamificationVariant.objects.create(
-            variant_type=VariantType.POINTS_AND_LEVELS,
-            display_name="Punkty & poziomy",
-            description="Zbieraj XP i awansuj",
-            config={"levels": [100, 300, 600]},
-            is_active=True
-        )
-        
-        self.variant2 = GamificationVariant.objects.create(
-            variant_type=VariantType.BADGES_AND_ACHIEVEMENTS,
-            display_name="Odznaki & osiągnięcia", 
-            description="Odblokowuj odznaki",
-            config={"badges": ["starter", "streak5"]},
-            is_active=True
-        )
-        
+
+        # Pobranie ścieżek z fixtures
+        self.path1 = Path.objects.get(code_name="OAZA_SPOKOJU")
+        self.path2 = Path.objects.get(code_name="PEWNY_KROK")
+
+        # Zbiór aktywnych wariantów z fixtures (używane w asercjach)
+        self.active_variants = list(GamificationVariant.objects.filter(is_active=True))
+
         # URLe testowe
         self.status_url = reverse('onboarding-status')
         self.select_path_url = reverse('select-path')
@@ -124,7 +103,7 @@ class OnboardingAPITestCase(APITestCase):
         
         # Sprawdzenie czy przypisano wariant
         assignment = GamificationUserAssignment.objects.get(user=self.user)
-        self.assertIn(assignment.variant, [self.variant1, self.variant2])
+        self.assertIn(assignment.variant, self.active_variants)
 
     def test_post_select_path_invalid_path_id_returns_400(self):
         """Test: Wybór nieistniejącej ścieżki zwraca błąd 400"""
@@ -173,7 +152,8 @@ class OnboardingAPITestCase(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertTrue(response.data["onboarding_completed"])
         self.assertEqual(response.data["path"], "Oaza Spokoju")
-        self.assertIn(response.data["variant"], ["Punkty & poziomy", "Odznaki & osiągnięcia"])
+        active_names = set(GamificationVariant.objects.filter(is_active=True).values_list("display_name", flat=True))
+        self.assertIn(response.data["variant"], active_names)
 
     def test_post_select_path_without_path_id_returns_400(self):
         """Test: POST bez parametru path_id zwraca błąd 400"""
@@ -199,6 +179,8 @@ class OnboardingEdgeCasesTestCase(APITestCase):
     def test_post_select_path_when_no_paths_exist(self):
         """Test: Próba wyboru ścieżki gdy nie ma żadnych ścieżek w bazie"""
         self.client.force_authenticate(user=self.user)
+        # Usunięcie ścieżek utworzonych przez migracje/fixtures, aby przetestować brak ścieżek
+        Path.objects.all().delete()
         
         data = {"path_id": 1}
         response = self.client.post(self.select_path_url, data)
@@ -560,49 +542,34 @@ class OnboardingConcurrencyTestCase(TransactionTestCase):
 
 class OnboardingIntegrationTestCase(APITestCase):
     """Testy integracyjne pełnego przepływu onboardingu"""
-    
+
+    fixtures = ['initial_paths_variants.json']
+
     def setUp(self):
-        # Załadowanie danych fixtures
         self.user1 = User.objects.create_user(
             email="user1@example.com",
             username="user1",
             password="testpass123"
         )
-        
+
         self.user2 = User.objects.create_user(
-            email="user2@example.com", 
+            email="user2@example.com",
             username="user2",
             password="testpass123"
         )
-        
-        # Utworzenie danych jak w fixtures
-        self.path1 = Path.objects.create(
-            code_name="OAZA_SPOKOJU",
-            display_name="Oaza Spokoju",
-            description="Ścieżka redukcji stresu, mindfulness i wewnętrznego balansu."
-        )
-        
-        self.path2 = Path.objects.create(
-            code_name="PEWNY_KROK",
-            display_name="Pewny Krok", 
-            description="Budowanie pewności siebie poprzez sukcesy i pozytywny dialog wewnętrzny."
-        )
-        
-        self.variant1 = GamificationVariant.objects.create(
-            variant_type=VariantType.POINTS_AND_LEVELS,
-            display_name="Punkty & poziomy",
-            description="Zbieraj XP i awansuj.",
-            config={"levels": [100, 300, 600]},
-            is_active=True
-        )
-        
-        self.variant2 = GamificationVariant.objects.create(
-            variant_type=VariantType.BADGES_AND_ACHIEVEMENTS,
-            display_name="Odznaki & osiągnięcia",
-            description="Odblokowuj odznaki za kamienie milowe.",
-            config={"badges": ["starter", "streak5", "guru"]},
-            is_active=True
-        )
+
+        # Pobranie danych z fixtures
+        self.path1 = Path.objects.get(code_name="OAZA_SPOKOJU")
+        self.path2 = Path.objects.get(code_name="PEWNY_KROK")
+
+        self.variant1 = GamificationVariant.objects.filter(
+            variant_type=VariantType.POINTS_AND_LEVELS
+        ).first()
+        self.variant2 = GamificationVariant.objects.filter(
+            variant_type=VariantType.BADGES_AND_ACHIEVEMENTS
+        ).first()
+
+        self.active_variants = list(GamificationVariant.objects.filter(is_active=True))
 
     def test_complete_onboarding_flow_for_multiple_users(self):
         """Test: Pełny przepływ onboardingu dla wielu użytkowników"""
@@ -629,7 +596,8 @@ class OnboardingIntegrationTestCase(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertTrue(response.data["onboarding_completed"])
         self.assertEqual(response.data["path"], "Oaza Spokoju")
-        self.assertIn(response.data["variant"], ["Punkty & poziomy", "Odznaki & osiągnięcia"])
+        active_names = set(GamificationVariant.objects.filter(is_active=True).values_list("display_name", flat=True))
+        self.assertIn(response.data["variant"], active_names)
         
         user1_variant = response.data["variant"]
         
@@ -652,7 +620,8 @@ class OnboardingIntegrationTestCase(APITestCase):
         response = self.client.get(status_url)
         self.assertTrue(response.data["onboarding_completed"])
         self.assertEqual(response.data["path"], "Pewny Krok")
-        self.assertIn(response.data["variant"], ["Punkty & poziomy", "Odznaki & osiągnięcia"])
+        active_names = set(GamificationVariant.objects.filter(is_active=True).values_list("display_name", flat=True))
+        self.assertIn(response.data["variant"], active_names)
         
         # Sprawdzenie niezależności użytkowników
         # Każdy ma swoją ścieżkę i wariant może być inny
@@ -678,9 +647,11 @@ class OnboardingIntegrationTestCase(APITestCase):
         """Test: Przepływ onboardingu z dezaktywowaniem wariantu w trakcie"""
         self.client.force_authenticate(user=self.user1)
         
-        # Dezaktywacja jednego wariantu
-        self.variant2.is_active = False
-        self.variant2.save()
+        # Dezaktywacja wszystkich wariantów poza self.variant1,
+        # aby w teście pozostał dokładnie jeden aktywny wariant
+        for v in GamificationVariant.objects.exclude(id=self.variant1.id):
+            v.is_active = False
+            v.save()
         
         # Wybór ścieżki powinien przypisać jedyny aktywny wariant
         response = self.client.post(reverse('select-path'), {"path_id": self.path1.id})

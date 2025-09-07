@@ -13,7 +13,8 @@ class UserAuthTests(APITestCase):
         self.new_user_data = {
             'email': 'test@example.com',
             'username': 'testuser',
-            'password': 'testpassword123'
+            'password': 'testpassword123',
+            'study_consent': True
         }
         
         # Użytkownik już istniejący w "bazie danych" na potrzeby testów

@@ -40,17 +40,11 @@ class AnalyticsIntegrationTests(APITestCase):
         }
         
         # Ścieżka i wariant do testów
-        self.path = Path.objects.create(
+        self.path = Path.objects.get(
             code_name="TEST_PATH",
-            display_name="Ścieżka Testowa",
-            description="Opis ścieżki"
         )
-        self.variant = GamificationVariant.objects.create(
-            variant_type=VariantType.POINTS_AND_LEVELS,
-            display_name="Wariant Testowy",
-            description="Opis wariantu",
-            config={},
-            is_active=True
+        self.variant = GamificationVariant.objects.get(
+            variant_type=VariantType.POINTS_AND_LEVELS
         )
 
     def test_user_journey_logs_activities_correctly(self):
@@ -450,15 +444,12 @@ class CalculateWeeklyMetricsTest(TestCase):
             username='testuser',
             password='testpassword'
         )
-        self.path = Path.objects.create(
-            code_name="TEST_PATH",
-            display_name="Ścieżka Testowa",
-            description="Opis ścieżki"
+        self.path = Path.objects.get(
+            code_name="TEST_PATH"
         )
-        self.variant = GamificationVariant.objects.create(
-            variant_type=VariantType.POINTS_AND_LEVELS,
-            display_name="Wariant Testowy",
-            description="Opis wariantu",
+        self.variant = GamificationVariant.objects.get(
+            variant_type=VariantType.POINTS_AND_LEVELS
+        )
             config={},
             is_active=True
         )

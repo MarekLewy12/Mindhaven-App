@@ -202,7 +202,8 @@ class CheckAndAwardBadgesTestCase(TestCase):
         """Test: Można dodać nową odznakę i logika dalej działa bez zmian w kodzie"""
         # Dodanie nowej odznaki do istniejącego systemu
         new_relaxation_badge = AchievementBadge.objects.create(
-            name="Mistrz Relaksacji",
+            code_name="RELAXATION_MASTER",
+            display_name="Mistrz Relaksacji",
             description="Ukończ 4 ćwiczenia relaksacyjne",
             rarity=BadgeRarity.EPIC,
             criteria={
@@ -259,7 +260,8 @@ class CheckAndAwardBadgesTestCase(TestCase):
         """Test: Odznaka z nieprawidłowymi kryteriami nie powoduje błędów"""
         # Utworzenie odznaki z nieprawidłowymi kryteriami
         invalid_badge = AchievementBadge.objects.create(
-            name="Nieprawidłowa Odznaka",
+            code_name="INVALID_BADGE",
+            display_name="Nieprawidłowa Odznaka",
             description="Odznaka z błędnymi kryteriami",
             rarity=BadgeRarity.COMMON,
             criteria={

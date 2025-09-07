@@ -1207,6 +1207,8 @@ class GoodMomentsJournalAPITests(APITestCase):
     @patch('tools.views.process_activity')
     def test_entry_creation_calls_gamification_activity(self, mock_process_activity):
         """Sprawdza, czy tworzenie wpisu wywołuje system grywalizacji."""
+        # process_activity powinno zwracać liczbę XP (int), ustawiamy mock na wartość liczbową
+        mock_process_activity.return_value = 10
         self.client.force_authenticate(user=self.user_a)
         
         data = {

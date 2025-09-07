@@ -24,11 +24,8 @@ class NarrativeSystemTestCase(TestCase):
         self.client.force_authenticate(user=self.user)
 
         # Utworzenie wariantu gamifikacji punktowej dla testów porównawczych
-        self.points_variant = GamificationVariant.objects.create(
-            variant_type="POINTS_AND_LEVELS",
-            display_name="Podstawowy",
-            description="Podstawowa wersja gamifikacji",
-            config={}
+        self.points_variant = GamificationVariant.objects.get(
+            variant_type="POINTS_AND_LEVELS"
         )
 
     def test_narrative_journey_progression(self):
