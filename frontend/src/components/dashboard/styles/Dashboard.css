@@ -23,6 +23,37 @@
   font-weight: 500;
 }
 
+/* Wyróżnienie imienia użytkownika w nagłówku */
+.user-name-highlight {
+  background: linear-gradient(135deg, #013a63, #2c7da0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+}
+
+/* Dostosowanie stylów nagłówka dla motywów */
+.theme-oaza_spokoju .user-name-highlight {
+  background: linear-gradient(135deg, #00acc1, #26c6da);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.theme-pewny_krok .user-name-highlight {
+  background: linear-gradient(135deg, #ff9800, #ffb74d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.theme-sztuka_optymizmu .user-name-highlight {
+  background: linear-gradient(135deg, #ffc107, #ffd54f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .theme-oaza_spokoju .dashboard-greeting {
   background: linear-gradient(135deg, #00acc1, #26c6da);
   -webkit-background-clip: text;
@@ -42,6 +73,39 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* ===== Dashboard – nagłówki sekcji (wyśrodkowane z ikoną) ===== */
+.dh-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.dh-section-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(
+    --theme-progress-bar-bg,
+    linear-gradient(135deg, #6a93f8, #b88ffd)
+  );
+  box-shadow: 0 4px 12px rgba(20, 45, 95, 0.18);
+}
+.dh-section-title {
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: 0.2px;
+}
+@media (max-width: 576px) {
+  .dh-section-title {
+    font-size: 1.35rem;
+  }
 }
 
 /* ===== Dashboard – styl całości (nowa wersja) ===== */

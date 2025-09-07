@@ -1,8 +1,9 @@
 import React from "react";
 import { Card } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { PenSquare, Wind } from "lucide-react";
+import { PenSquare, Wind, Wrench } from "lucide-react";
 import "./styles/Dashboard.css";
+import SectionHeader from "./SectionHeader";
 
 const toolIconMap = {
   "Dziennik Stresu": PenSquare,
@@ -16,7 +17,7 @@ const ToolsShortcutWidget = ({ tools }) => {
   return (
     <Card className="shadow-sm">
       <Card.Body className="p-4">
-        <Card.Title className="mb-3">Twoje narzędzia</Card.Title>
+        <SectionHeader title="Twoje narzędzia" Icon={Wrench} />
         {safeTools.length === 0 ? (
           <p className="text-muted mb-0">
             Dostępne narzędzia pojawią się tutaj, gdy zostaną przypisane do

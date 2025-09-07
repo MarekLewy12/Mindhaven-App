@@ -8,6 +8,7 @@ import {
   Bot,
   Sparkles,
 } from "lucide-react";
+import SectionHeader from "../dashboard/SectionHeader";
 
 const tools = [
   { code: "quotes", title: "Cytaty", route: "/quotes", Icon: MessageCircle },
@@ -32,7 +33,7 @@ const tools = [
   },
 ];
 
-export default function CommonToolsStrip() {
+export default function CommonToolsStrip({ variant = "default" }) {
   const navigate = useNavigate();
 
   const go = (t) => {
@@ -42,18 +43,25 @@ export default function CommonToolsStrip() {
 
   return (
     <section className="mh-common-tools">
-      <div className="mh-common-tools__header">
-        <span className="mh-common-tools__badge" aria-hidden>
-          🎒
-        </span>
-        <div>
-          <h5>Dla każdego — szybkie narzędzia MindHaven</h5>
-          <p>
-            Te narzędzia poprawią nastrój i przekażą pozytywną energię —
-            korzystaj do woli.
-          </p>
+      {variant === "dashboard" ? (
+        <SectionHeader
+          title="Dla każdego — szybkie narzędzia MindHaven"
+          Icon={Sparkles}
+        />
+      ) : (
+        <div className="mh-common-tools__header">
+          <span className="mh-common-tools__badge" aria-hidden>
+            🎒
+          </span>
+          <div>
+            <h5>Dla każdego — szybkie narzędzia MindHaven</h5>
+            <p>
+              Te narzędzia poprawią nastrój i przekażą pozytywną energię —
+              korzystaj do woli.
+            </p>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="mh-tools-grid">
         {tools.map(({ code, title, route, Icon }) => (

@@ -1,13 +1,14 @@
 import React from "react";
 import { Card, ProgressBar } from "react-bootstrap";
-import { Award, BookOpen } from "lucide-react";
+import { Award, BookOpen, TrendingUp } from "lucide-react";
+import SectionHeader from "./SectionHeader";
 
 const GamificationWidget = ({ gamification }) => {
   if (!gamification) {
     return (
       <Card className="shadow-sm">
         <Card.Body className="p-4">
-          <Card.Title className="mb-3">Twój Postęp</Card.Title>
+          <SectionHeader title="Twój postęp" Icon={TrendingUp} />
           <p className="text-muted">
             Twoje postępy wkrótce pojawią się tutaj. Zacznij korzystać z
             narzędzi, aby rozpocząć swoją podróż!
@@ -122,7 +123,7 @@ const GamificationWidget = ({ gamification }) => {
   return (
     <Card className="shadow-sm">
       <Card.Body className="p-4">
-        <Card.Title className="mb-3">Twój Postęp</Card.Title>
+        <SectionHeader title="Twój postęp" Icon={TrendingUp} />
         {renderGamificationContent()}
       </Card.Body>
     </Card>

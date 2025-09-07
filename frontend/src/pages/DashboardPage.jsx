@@ -5,6 +5,7 @@ import axiosInstance from "../api/axiosInstance";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { logActivity } from "../api/analytics";
 import { motion } from "framer-motion";
+import DashboardHeader from "../components/dashboard/DashboardHeader";
 import GamificationWidget from "../components/dashboard/GamificationWidget";
 import ToolsShortcutWidget from "../components/dashboard/ToolsShortcutWidget";
 import RecentActivityWidget from "../components/dashboard/RecentActivityWidget";
@@ -104,60 +105,48 @@ const DashboardPage = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <div className="dashboard-welcome-section text-center">
-        <motion.h1
-          className="dashboard-greeting mb-3"
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          Witaj ponownie, {dashboardData?.user?.display_name || "przyjacielu"}!
-        </motion.h1>
-        <motion.p
-          className="dashboard-subtitle mb-4"
-          initial={{ opacity: 0, y: -20 }}
+      <div className="dashboard-page-wrapper">
+        <DashboardHeader
+          userName={dashboardData?.user?.display_name}
+          gamificationData={dashboardData?.gamification}
+        />
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
+          className="mb-4"
         >
-          Czas na kolejny krok w Twoim rozwoju 🌟
-        </motion.p>
+          <GamificationWidget gamification={dashboardData?.gamification} />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="mb-4"
+        >
+          <ToolsShortcutWidget tools={dashboardData?.tools} />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          className={`mb-4 ${themedPageClass}`}
+        >
+          <CommonToolsStrip variant="dashboard" />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.6 }}
+          className="mb-4"
+        >
+          <RecentActivityWidget activities={dashboardData?.recent_activities} />
+        </motion.div>
       </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        className="mb-4"
-      >
-        <GamificationWidget gamification={dashboardData?.gamification} />
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.4 }}
-        className="mb-4"
-      >
-        <ToolsShortcutWidget tools={dashboardData?.tools} />
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-        className={`mb-4 ${themedPageClass}`}
-      >
-        <CommonToolsStrip />
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.6 }}
-        className="mb-4"
-      >
-        <RecentActivityWidget activities={dashboardData?.recent_activities} />
-      </motion.div>
     </motion.div>
   );
 };

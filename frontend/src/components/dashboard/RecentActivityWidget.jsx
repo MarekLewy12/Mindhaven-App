@@ -9,7 +9,9 @@ import {
   UserPlus,
   LogIn,
   LayoutDashboard,
+  Activity,
 } from "lucide-react";
+import SectionHeader from "./SectionHeader";
 
 const activityDetails = {
   USER_REGISTERED: {
@@ -83,7 +85,7 @@ const RecentActivityWidget = ({ activities }) => {
   return (
     <Card className="shadow-sm">
       <Card.Body className="p-4">
-        <Card.Title className="mb-3">Ostatnia Aktywność</Card.Title>
+        <SectionHeader title="Ostatnia aktywność" Icon={Activity} />
 
         {!activities || activities.length === 0 ? (
           <Card.Text className="text-muted">
