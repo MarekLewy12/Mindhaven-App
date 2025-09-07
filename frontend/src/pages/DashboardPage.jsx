@@ -87,7 +87,7 @@ const DashboardPage = () => {
 
   return (
     <div className={themeClassName}>
-      <Container fluid="lg" className="py-4 py-md-5">
+      <Container fluid="lg" className="py-4 py-md-5 dashboard-container">
         <h1 className="visually-hidden">
           Twój Dashboard - Aplikacja MindHaven
         </h1>
