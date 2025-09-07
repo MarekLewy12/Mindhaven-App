@@ -2,7 +2,7 @@ import React from "react";
 
 const SectionHeader = ({ title, Icon, className = "" }) => {
   return (
-    <div className={`dh-section-header text-center ${className}`}>
+    <div className={`dh-section-header ${className}`}>
       {Icon ? (
         <span className="dh-section-icon" aria-hidden>
           <Icon size={20} />
@@ -14,4 +14,3 @@ const SectionHeader = ({ title, Icon, className = "" }) => {
 };
 
 export default SectionHeader;
-
