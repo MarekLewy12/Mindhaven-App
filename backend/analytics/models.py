@@ -25,6 +25,10 @@ class ActivityType(models.TextChoices):
     BADGE_EARNED = 'BADGE_EARNED', 'Zdobyto Odznakę'
     STORY_PROGRESS = 'STORY_PROGRESS', 'Postęp w Fabule'
 
+    WELCOME_PANEL_VIEW = 'WELCOME_PANEL_VIEW', 'Wyświetlono panel powitalny'
+    WELCOME_TOOL_CLICK = 'WELCOME_TOOL_CLICK', 'Kliknięto narzędzie w panelu'
+
+
 
 class UserActivity(models.Model):
     """

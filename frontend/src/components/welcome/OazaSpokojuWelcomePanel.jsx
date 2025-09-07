@@ -71,6 +71,7 @@ const OazaSpokojuWelcomePanel = ({ onProceed }) => {
       hero={hero}
       learnItems={learnItems}
       tools={tools}
+      commonTools={true}
       steps={steps}
       variantIntro={true}
       aiSection={true}

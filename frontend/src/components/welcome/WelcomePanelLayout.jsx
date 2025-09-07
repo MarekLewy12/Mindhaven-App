@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import GamificationIntro from "./GamificationIntro";
+import CommonToolsStrip from "./CommonToolsStrip";
 import { useAuth } from "../../context/AuthContext";
 import "./styles/WelcomePanel.css";
 
@@ -37,6 +38,7 @@ const WelcomePanelLayout = ({
   hero,
   learnItems = [],
   tools = [],
+  commonTools = true,
   steps = [],
   variantIntro = true,
   aiSection = true,
@@ -167,7 +169,7 @@ const WelcomePanelLayout = ({
               </Row>
             </AnimatedSection>
           )}
-
+          {commonTools && <CommonToolsStrip />}
           {/* Steps */}
           {steps?.length > 0 && (
             <AnimatedSection className="py-5">
