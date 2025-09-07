@@ -266,12 +266,8 @@ class OnboardingDatabaseConsistencyTestCase(TestCase):
             description="Test description"
         )
         
-        self.variant = GamificationVariant.objects.create(
-            variant_type=VariantType.POINTS_AND_LEVELS,
-            display_name="Test Variant",
-            description="Test description",
-            config={},
-            is_active=True
+        self.variant = GamificationVariant.objects.get(
+            variant_type=VariantType.POINTS_AND_LEVELS
         )
 
     def test_user_path_selection_one_to_one_relationship(self):

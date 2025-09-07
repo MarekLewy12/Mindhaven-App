@@ -20,6 +20,8 @@ class AnalyticsIntegrationTests(APITestCase):
     Testy integracyjne logowania aktywności użytkownika w systemie.
     """
 
+    fixtures = ['initial_paths_variants.json']
+
     def setUp(self):
         # Adresy URL
         self.register_url = reverse('register')
@@ -39,10 +41,8 @@ class AnalyticsIntegrationTests(APITestCase):
             'password': 'TestPassword123!'
         }
         
-        # Ścieżka i wariant do testów
-        self.path = Path.objects.get(
-            code_name="TEST_PATH",
-        )
+        # Ścieżka i wariant do testów (z fixtures)
+        self.path = Path.objects.get(code_name="OAZA_SPOKOJU")
         self.variant = GamificationVariant.objects.get(
             variant_type=VariantType.POINTS_AND_LEVELS
         )
@@ -437,6 +437,8 @@ class CalculateWeeklyMetricsTest(TestCase):
     dla użytkownika.
     """
 
+    fixtures = ['initial_paths_variants.json']
+
     def setUp(self):
         # Użytkownik, ścieżka, wariant
         self.user = User.objects.create_user(
@@ -444,9 +446,7 @@ class CalculateWeeklyMetricsTest(TestCase):
             username='testuser',
             password='testpassword'
         )
-        self.path = Path.objects.get(
-            code_name="TEST_PATH"
-        )
+        self.path = Path.objects.get(code_name="OAZA_SPOKOJU")
         self.variant = GamificationVariant.objects.get(
             variant_type=VariantType.POINTS_AND_LEVELS
         )

@@ -22,9 +22,9 @@ class BadgeSystemTestCase(TestCase):
         # Logowanie użytkownika
         self.client.force_authenticate(user=self.user)
         
-        # Utworzenie wariantu gamifikacji
+        # Użyj wariantu odznak, aby testy przyznawania odznak działały deterministycznie
         self.gamification_variant = GamificationVariant.objects.get(
-            variant_type="POINTS_AND_LEVELS"
+            variant_type="BADGES_AND_ACHIEVEMENTS"
         )
 
         # Przypisanie wariantu do użytkownika
