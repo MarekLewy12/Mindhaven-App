@@ -22,14 +22,20 @@ class DashboardSerializer(serializers.Serializer):
     recent_activities = serializers.SerializerMethodField()
 
     def get_user(self, obj):
-        # Pobiera podstawowe dane o użytkowniku
         profile = obj.get('profile')
-        if profile:
-            return {
-                "display_name": profile.display_name,
-                "avatar_url": profile.avatar_url
-            }
-        return None
+        if not profile:
+            return None
+
+        avatar_url = profile.avatar_url
+        request = self.context.get("request")
+        
+        if request and avatar_url and avatar_url.startswith('/'):
+            avatar_url = request.build_absolute_uri(avatar_url)
+
+        return {
+            "display_name": profile.display_name,
+            "avatar_url": avatar_url
+        }
 
     def get_gamification(self, obj):
         # Pobiera dane grywalizacyjne w zależności od wariantu

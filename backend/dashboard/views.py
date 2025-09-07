@@ -22,7 +22,7 @@ class DashboardView(APIView):
             'story_progress': UserStoryProgress.objects.filter(user=user).first(),
         }
         # Serializacja danych
-        serializer = DashboardSerializer(instance=data_context)
+        serializer = DashboardSerializer(instance=data_context, context={'request': request})
 
         # dane JSON dla Reacta
         return Response(serializer.data)
