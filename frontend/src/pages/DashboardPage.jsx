@@ -4,6 +4,7 @@ import { useAuth } from "../../context/AuthContext";
 import axiosInstance from "../api/axiosInstance";
 import { useNavigate } from "react-router-dom";
 import { logActivity } from "../api/analytics";
+import UserProfileWidget from "../components/dashboard/UserProfileWidget";
 
 const DashboardPage = () => {
   const navigate = useNavigate();
@@ -80,8 +81,11 @@ const DashboardPage = () => {
       <Row className="g-4">
         {/* === LEWA KOLUMNA (PANEL BOCZNY) === */}
         <Col md={4} lg={3}>
-          <div className="p-3 border rounded bg-light mb-3">
-            [Miejsce na Profil i Poziom]
+          <div className="mb-3">
+            <UserProfileWidget
+              user={dashboardData?.user}
+              gamification={dashboardData?.gamification}
+            />
           </div>
           <div className="p-3 border rounded bg-light mb-3">
             [Miejsce na Kluczowe Statystyki]
