@@ -227,8 +227,8 @@
 /* ===== Dashboard – Hero pełnej szerokości z gradientem i dolnym borderem ===== */
 .dashboard-hero-full {
   position: relative;
-  margin: calc(-1.25rem) calc(-1rem) 1.25rem;
-  padding: 22px 1rem;
+  margin: calc(-1.25rem) -1rem 1.25rem -1rem;
+  padding: 22px 1.25rem;
   background: radial-gradient(
       900px circle at -10% -20%,
       rgba(0, 180, 216, 0.12),
@@ -246,6 +246,15 @@
   max-width: 1200px;
   margin: 0 auto;
   text-align: center;
+}
+
+/* szerokość sekcji pod Hero (nie dotyczy samego Hero) */
+.dashboard-page-wrapper > :not(.dashboard-welcome-section) {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.dashboard-page-wrapper .oaza-page {
+  background-color: transparent !important;
 }
 .hero-full-title {
   display: flex;
@@ -273,6 +282,7 @@
 }
 .hero-full-meta {
   display: flex;
+  justify-content: center;
   gap: 8px;
   flex-wrap: wrap;
 }
@@ -345,13 +355,62 @@
   position: relative;
 }
 
-.card-variant-activity .card-body {
-  background-image: radial-gradient(
-    24px 16px at 10% -10%,
-    rgba(255, 165, 0, 0.06),
-    transparent 60%
+.card-variant-tools .card-body::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 54px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(106, 147, 248, 0.14),
+    rgba(106, 147, 248, 0)
   );
-  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.card-variant-tools .card-body {
+  position: relative;
+}
+
+.card-variant-activity .card-body::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 54px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 181, 94, 0.14),
+    rgba(255, 181, 94, 0)
+  );
+  pointer-events: none;
+}
+.card-variant-activity .card-body {
+  position: relative;
+  background-image: none;
+}
+
+.card-variant-common .card-body::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 54px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(72, 202, 228, 0.14),
+    rgba(72, 202, 228, 0)
+  );
+  pointer-events: none;
+}
+.card-variant-common .card-body {
+  position: relative;
 }
 
 .dashboard-page-wrapper .mh-common-tools.card-variant-common {
@@ -362,6 +421,23 @@
     ),
     var(--theme-card-bg, #fff);
   border-color: var(--theme-card-border, #e6edf7);
+  position: relative;
+}
+
+.dashboard-page-wrapper .mh-common-tools.card-variant-common::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 54px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(72, 202, 228, 0.14),
+    rgba(72, 202, 228, 0)
+  );
+  pointer-events: none;
 }
 
 /* ===== Dashboard – styl całości (nowa wersja) ===== */

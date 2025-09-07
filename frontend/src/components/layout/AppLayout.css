@@ -266,6 +266,10 @@
   margin: 0 auto;
 }
 
+.content-wrapper:has(.dashboard-hero-full) {
+  max-width: none;
+}
+
 .app-layout-loading {
   display: flex;
   justify-content: center;
