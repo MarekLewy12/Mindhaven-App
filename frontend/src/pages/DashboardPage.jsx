@@ -60,6 +60,10 @@ const DashboardPage = () => {
     }
   }, [welcomePanelSeen, navigate, fetchDashboardData]);
 
+  const themeClassName = dashboardData?.user?.path_code_name
+    ? `theme-${dashboardData.user.path_code_name.toLowerCase()}`
+    : "theme-default";
+
   if (loading || welcomePanelSeen === null) {
     return (
       <Container
@@ -81,41 +85,45 @@ const DashboardPage = () => {
   }
 
   return (
-    <Container fluid="lg" className="py-4 py-md-5">
-      <h1 className="visually-hidden">Twój Dashboard - Aplikacja MindHaven</h1>
-      <Row className="g-4">
-        {/* === LEWA KOLUMNA (PANEL BOCZNY) === */}
-        <Col md={4} lg={3}>
-          <div className="mb-3">
-            <UserProfileWidget
-              user={dashboardData?.user}
-              gamification={dashboardData?.gamification}
-            />
-          </div>
-          <div className="mb-3">
-            <StatsCardsWidget stats={dashboardData?.stats} />
-          </div>
-          <div>
-            <QuoteOfTheDayWidget />
-          </div>
-        </Col>
+    <div className={themeClassName}>
+      <Container fluid="lg" className="py-4 py-md-5">
+        <h1 className="visually-hidden">
+          Twój Dashboard - Aplikacja MindHaven
+        </h1>
+        <Row className="g-4">
+          {/* === LEWA KOLUMNA (PANEL BOCZNY) === */}
+          <Col md={4} lg={3}>
+            <div className="mb-3">
+              <UserProfileWidget
+                user={dashboardData?.user}
+                gamification={dashboardData?.gamification}
+              />
+            </div>
+            <div className="mb-3">
+              <StatsCardsWidget stats={dashboardData?.stats} />
+            </div>
+            <div>
+              <QuoteOfTheDayWidget />
+            </div>
+          </Col>
 
-        {/* === PRAWA KOLUMNA (GŁÓWNA TREŚĆ) === */}
-        <Col md={8} lg={9}>
-          <div className="mb-4">
-            <GamificationWidget gamification={dashboardData?.gamification} />
-          </div>
-          <div className="mb-4">
-            <ToolsShortcutWidget tools={dashboardData?.tools} />
-          </div>
-          <div className="mb-4">
-            <RecentActivityWidget
-              activities={dashboardData?.recent_activities}
-            />
-          </div>
-        </Col>
-      </Row>
-    </Container>
+          {/* === PRAWA KOLUMNA (GŁÓWNA TREŚĆ) === */}
+          <Col md={8} lg={9}>
+            <div className="mb-4">
+              <GamificationWidget gamification={dashboardData?.gamification} />
+            </div>
+            <div className="mb-4">
+              <ToolsShortcutWidget tools={dashboardData?.tools} />
+            </div>
+            <div className="mb-4">
+              <RecentActivityWidget
+                activities={dashboardData?.recent_activities}
+              />
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    </div>
   );
 };
 

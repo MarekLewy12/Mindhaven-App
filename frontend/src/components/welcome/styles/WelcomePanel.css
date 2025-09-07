@@ -846,3 +846,59 @@
   --accent2: #ffc174;
   --ring: rgba(255, 138, 71, 0.35);
 }
+
+/* --- Motyw: Oaza Spokoju --- */
+.theme-oaza_spokoju {
+  --theme-bg: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+  --theme-primary-text: #013a63;
+  --theme-secondary-text: #2c7da0;
+  --theme-accent: #0077b6;
+  --theme-card-bg: rgba(255, 255, 255, 0.6);
+  --theme-card-border: rgba(182, 235, 242, 0.8);
+  --theme-progress-bar: #00b4d8;
+  --theme-button-bg: #0077b6;
+  --theme-button-border: #0096c7;
+}
+
+.theme-oaza_spokoju .dashboard-container {
+  background: var(--theme-bg);
+  border-radius: 24px;
+  padding: 2rem !important;
+  border: 1px solid var(--theme-card-border);
+  box-shadow: 0 10px 40px rgba(0, 119, 182, 0.1);
+}
+
+.theme-oaza_spokoju .card {
+  background-color: var(--theme-card-bg) !important;
+  border: 1px solid var(--theme-card-border) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); /* Dla Safari */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+}
+
+.theme-oaza_spokoju h1,
+.theme-oaza_spokoju h2,
+.theme-oza_spokoju h5,
+.theme-oaza_spokoju .fw-bold {
+  color: var(--theme-primary-text) !important;
+}
+
+.theme-oaza_spokoju .text-muted {
+  color: var(--theme-secondary-text) !important;
+  opacity: 0.9;
+}
+
+.theme-oaza_spokoju .progress-bar {
+  background-color: var(--theme-progress-bar) !important;
+}
+
+.theme-oaza_spokoju .btn-outline-primary {
+  border-color: var(--theme-button-border);
+  color: var(--theme-button-bg);
+  font-weight: 600;
+}
+
+.theme-oaza_spokoju .btn-outline-primary:hover {
+  background-color: var(--theme-button-bg);
+  color: white;
+}

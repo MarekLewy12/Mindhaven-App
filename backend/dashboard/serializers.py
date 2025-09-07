@@ -23,6 +23,7 @@ class DashboardSerializer(serializers.Serializer):
 
     def get_user(self, obj):
         profile = obj.get('profile')
+        path_selection = obj.get('path_selection')
         if not profile:
             return None
 
@@ -34,11 +35,11 @@ class DashboardSerializer(serializers.Serializer):
 
         return {
             "display_name": profile.display_name,
-            "avatar_url": avatar_url
+            "avatar_url": avatar_url,
+            "path_code_name": path_selection.path.code_name if path_selection else None
         }
 
     def get_gamification(self, obj):
-        # Pobiera dane grywalizacyjne w zależności od wariantu
         assignment = obj.get('assignment')
         if not assignment:
             return None
@@ -49,12 +50,21 @@ class DashboardSerializer(serializers.Serializer):
         if variant_type == VariantType.POINTS_AND_LEVELS:
             exp = obj.get('experience')
             if exp:
+                # poszukiwanie następnego poziomu w bazie danych
+                next_level = ExperienceLevel.objects.filter(
+                    level_number=exp.current_level.level_number + 1
+                ).order_by('level_number').first()
+
                 data.update({
                     "level_name": exp.current_level.name,
                     "current_level": exp.current_level.level_number,
                     "xp_current": exp.total_xp,
-                    "xp_needed": exp.current_level.required_xp + exp.xp_to_next_level if exp.xp_to_next_level > 0 else exp.total_xp,
+                    # Próg XP dla obecnego poziomu (jego start)
+                    "xp_for_current_level": exp.current_level.required_xp,
+                    # Próg XP dla następnego poziomu (jego koniec/cel)
+                    "xp_for_next_level": next_level.required_xp if next_level else exp.total_xp,
                 })
+                
         elif variant_type == VariantType.BADGES_AND_ACHIEVEMENTS:
             badges = UserBadge.objects.filter(user=obj['user']).order_by('-earned_at')[:5]
             data['recent_badges'] = [{'name': b.badge.display_name, 'icon_url': b.badge.icon_url} for b in badges]

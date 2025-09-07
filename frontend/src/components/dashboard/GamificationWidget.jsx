@@ -20,32 +20,43 @@ const GamificationWidget = ({ gamification }) => {
   const renderGamificationContent = () => {
     switch (gamification.variant_type) {
       case "POINTS_AND_LEVELS":
-        const xp = Math.max(0, Number(gamification.xp_current || 0));
-        const need = Math.max(1, Number(gamification.xp_needed || 1));
-        const pct = Math.min(100, Math.round((xp / need) * 100));
-        const toNext = Math.max(0, need - xp);
+        const currentXp = gamification.xp_current || 0;
+        const levelStartXp = gamification.xp_for_current_level || 0;
+        const levelEndXp = gamification.xp_for_next_level || currentXp;
+
+        const totalXpForLevel = Math.max(1, levelEndXp - levelStartXp);
+        const xpInCurrentLevel = Math.max(0, currentXp - levelStartXp);
+        const progressPercent = Math.min(
+          100,
+          Math.round((xpInCurrentLevel / totalXpForLevel) * 100)
+        );
+
+        const xpToNextLevel = Math.max(0, levelEndXp - currentXp);
 
         return (
           <>
             <div className="d-flex justify-content-between align-items-end">
               <div>
                 <h5 className="mb-0">
-                  {(gamification.level_name || "Poziom") +
-                    " " +
-                    (gamification.current_level ?? 1)}
+                  {gamification.level_name || "Poziom"}{" "}
+                  {gamification.current_level ?? 1}
                 </h5>
                 <p className="text-muted mb-0">Aktualny poziom</p>
               </div>
+              <p className="text-muted mb-0 small">
+                {xpInCurrentLevel.toLocaleString("pl-PL")} /{" "}
+                {totalXpForLevel.toLocaleString("pl-PL")} XP
+              </p>
             </div>
             <ProgressBar
-              now={pct}
+              now={progressPercent}
               variant="info"
               className="my-3"
-              aria-label={`Postęp poziomu: ${pct}%`}
+              aria-label={`Postęp poziomu: ${progressPercent}%`}
             />
             <p className="text-center text-muted small mb-0">
-              {toNext > 0
-                ? `${toNext.toLocaleString("pl-PL")} XP do następnego poziomu!`
+              {xpToNextLevel > 0
+                ? `${xpToNextLevel.toLocaleString("pl-PL")} XP do następnego poziomu!`
                 : "Osiągnięto maksymalny poziom!"}
             </p>
           </>
