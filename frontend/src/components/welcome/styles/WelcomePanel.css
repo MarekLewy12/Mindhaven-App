@@ -604,6 +604,9 @@
 .sztuka-optymizmu-page .hero-title {
   color: #6a2f2a;
 }
+.sztuka-optymizmu-page .hero-title .username {
+  color: #ff7a59; /* ciepły akcent zamiast niebieskiego */
+}
 .sztuka-optymizmu-page .hero-title .gradient-text {
   background: linear-gradient(45deg, #ff7a59, #ffb703, #ff70a6);
   -webkit-background-clip: text;
@@ -647,6 +650,55 @@
   background: linear-gradient(45deg, #ff7a59, #ffb703);
 }
 
+/* Akcenty elementów i kart dla Sztuki Optymizmu */
+.sztuka-optymizmu-page .tool-card .tool-icon,
+.sztuka-optymizmu-page .task-preview-card .task-icon,
+.sztuka-optymizmu-page .title-icon {
+  color: #ff7a59;
+}
+.sztuka-optymizmu-page .feature-card,
+.sztuka-optymizmu-page .tool-card,
+.sztuka-optymizmu-page .step-card,
+.sztuka-optymizmu-page .cta-card {
+  background: #fff8f1;
+  border: 2px solid #ffb17a;
+  box-shadow: 0 6px 22px rgba(255, 122, 89, 0.12);
+}
+.sztuka-optymizmu-page .feature-card:hover,
+.sztuka-optymizmu-page .tool-card:hover,
+.sztuka-optymizmu-page .step-card:hover,
+.sztuka-optymizmu-page .cta-card:hover {
+  box-shadow: 0 12px 34px rgba(255, 122, 89, 0.22);
+}
+.sztuka-optymizmu-page .tool-card .text-secondary,
+.sztuka-optymizmu-page .step-card .text-secondary,
+.sztuka-optymizmu-page .cta-card .text-secondary {
+  color: #6a2f2a !important;
+}
+
+/* FAB (szybki start) – pomarańczowe akcenty */
+.sztuka-optymizmu-page .fab-quick-start {
+  background: linear-gradient(135deg, #ff7a59, #ffb703);
+}
+.sztuka-optymizmu-page .fab-quick-start-label {
+  background: rgba(255, 122, 89, 0.95);
+}
+
+/* CTA button – ciepły gradient */
+.sztuka-optymizmu-page .cta-button {
+  background: linear-gradient(45deg, #ff7a59, #ffb703);
+}
+.sztuka-optymizmu-page .cta-button:hover {
+  box-shadow: 0 10px 20px rgba(255, 122, 89, 0.25);
+  background: linear-gradient(45deg, #ff8a47, #ffc350);
+}
+
+/* Task preview section – tło w ciepłych barwach */
+.sztuka-optymizmu-page .task-preview-section {
+  background: linear-gradient(180deg, #fff1e0 0%, #ffe3e9 100%);
+  border-top: 1px solid #ffb17a;
+}
+
 /* Final CTA w ciepłych barwach */
 .sztuka-optymizmu-page .section-final-cta {
   background: linear-gradient(135deg, #ff9966 0%, #ff5e62 50%, #ffc371 100%);
@@ -669,6 +721,9 @@
 }
 .pewny-krok-page .hero-title {
   color: #065f46;
+}
+.pewny-krok-page .hero-title .username {
+  color: #10b981; /* zielony akcent zamiast niebieskiego */
 }
 .pewny-krok-page .hero-title .gradient-text {
   background: linear-gradient(45deg, #10b981, #06b6d4);
@@ -711,6 +766,55 @@
 
 .pewny-krok-page .step-number {
   background: linear-gradient(45deg, #10b981, #06b6d4);
+}
+
+/* Akcenty elementów i kart dla Pewnego Kroku */
+.pewny-krok-page .tool-card .tool-icon,
+.pewny-krok-page .task-preview-card .task-icon,
+.pewny-krok-page .title-icon {
+  color: #0ea5a4;
+}
+.pewny-krok-page .feature-card,
+.pewny-krok-page .tool-card,
+.pewny-krok-page .step-card,
+.pewny-krok-page .cta-card {
+  background: #f0fff7;
+  border: 2px solid #99e9d2;
+  box-shadow: 0 6px 22px rgba(16, 185, 129, 0.12);
+}
+.pewny-krok-page .feature-card:hover,
+.pewny-krok-page .tool-card:hover,
+.pewny-krok-page .step-card:hover,
+.pewny-krok-page .cta-card:hover {
+  box-shadow: 0 12px 34px rgba(16, 185, 129, 0.22);
+}
+.pewny-krok-page .tool-card .text-secondary,
+.pewny-krok-page .step-card .text-secondary,
+.pewny-krok-page .cta-card .text-secondary {
+  color: #064e3b !important;
+}
+
+/* FAB – zielony/miętowy */
+.pewny-krok-page .fab-quick-start {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+}
+.pewny-krok-page .fab-quick-start-label {
+  background: rgba(6, 182, 212, 0.95);
+}
+
+/* CTA button – zielony/miętowy gradient */
+.pewny-krok-page .cta-button {
+  background: linear-gradient(45deg, #10b981, #06b6d4);
+}
+.pewny-krok-page .cta-button:hover {
+  box-shadow: 0 10px 20px rgba(6, 182, 212, 0.25);
+  background: linear-gradient(45deg, #22c55e, #22d3ee);
+}
+
+/* Task preview section – tło w zieleni/turkusie */
+.pewny-krok-page .task-preview-section {
+  background: linear-gradient(180deg, #e6fffb 0%, #ecfdf5 100%);
+  border-top: 1px solid #99e9d2;
 }
 
 /* Final CTA w zieleni/turkusie */
@@ -835,13 +939,15 @@
   --ring: rgba(106, 147, 248, 0.35);
 }
 /* Pewny Krok – zieleń/mięta (pewność, sprawczość) */
-.pewny-page .mh-common-tools {
+.pewny-page .mh-common-tools,
+.pewny-krok-page .mh-common-tools {
   --accent: #2ec67d;
   --accent2: #4bd3b2;
   --ring: rgba(46, 198, 125, 0.35);
 }
 /* Sztuka Optymizmu – ciepły pomarańcz -> złoto */
-.optymizm-page .mh-common-tools {
+.optymizm-page .mh-common-tools,
+.sztuka-optymizmu-page .mh-common-tools {
   --accent: #ff8a47;
   --accent2: #ffc174;
   --ring: rgba(255, 138, 71, 0.35);
@@ -947,4 +1053,3 @@
 .theme-oaza_spokoju .list-group-item:last-child {
   border-bottom: none !important;
 }
-
