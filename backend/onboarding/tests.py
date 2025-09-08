@@ -93,8 +93,11 @@ class OnboardingAPITestCase(APITestCase):
         data = {"path_id": self.path1.id}
         response = self.client.post(self.select_path_url, data)
         
-        self.assertEqual(response.status_code, status.HTTP_200_OK)  # View zwraca 200
-        self.assertEqual(response.data, {"onboarding_completed": True})
+        # Nowy kontrakt: 201 + next_route i selected_path_code
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertTrue(response.data.get("onboarding_completed"))
+        self.assertEqual(response.data.get("next_route"), "/welcome-panel")
+        self.assertEqual(response.data.get("selected_path_code"), self.path1.code_name)
         
         # Sprawdzenie czy utworzono UserPathSelection
         selection = UserPathSelection.objects.get(user=self.user)
@@ -125,7 +128,7 @@ class OnboardingAPITestCase(APITestCase):
         # Pierwszy wybór ścieżki
         data = {"path_id": self.path1.id}
         response1 = self.client.post(self.select_path_url, data)
-        self.assertEqual(response1.status_code, status.HTTP_200_OK)  # View zwraca 200
+        self.assertEqual(response1.status_code, status.HTTP_201_CREATED)
         
         # Drugi wybór ścieżki
         data = {"path_id": self.path2.id}

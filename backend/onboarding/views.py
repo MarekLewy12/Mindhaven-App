@@ -10,8 +10,26 @@ class PathSelectView(CreateAPIView):
     permission_classes = [IsAuthenticated]
 
     def create(self, request, *args, **kwargs):
-        super().create(request, *args, **kwargs)
-        return Response({"onboarding_completed": True})
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        selection = serializer.save()
+
+        # panel powitalny zawsze widoczny po wybraniu ścieżki
+        profile = request.user.profile
+        if profile.has_seen_welcome_panel:
+            profile.has_seen_welcome_panel = False
+            profile.save(update_fields=["has_seen_welcome_panel"])
+
+        headers = self.get_success_headers(serializer.data)
+        return Response(
+            {
+                "onboarding_completed": True,
+                "next_route": "/welcome-panel",
+                "selected_path_code": selection.path.code_name,
+            },
+            status=201,
+            headers=headers,
+        )
 
 class PathStatusView(APIView):
     permission_classes = [IsAuthenticated]

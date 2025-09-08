@@ -49,7 +49,13 @@ const DashboardPage = () => {
 
   useEffect(() => {
     if (welcomePanelSeen === false) {
-      navigate("/welcome-panel", { replace: true });
+      navigate("/welcome-panel", {
+        replace: true,
+        state: {
+          pathCodeName: dashboardData?.user?.path_code_name || null,
+          userName: dashboardData?.user?.display_name || null,
+        },
+      });
     } else if (welcomePanelSeen === true && dashboardData) {
       const controller = new AbortController();
       fetchDashboardData(controller.signal);

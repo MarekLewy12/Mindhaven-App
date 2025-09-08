@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from .models import CustomUser, UserProfile
-from onboarding.models import GamificationUserAssignment
+from onboarding.models import GamificationUserAssignment, UserPathSelection
 from gamification.services import process_activity, ACTION_REWARDS
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
@@ -69,6 +69,7 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
 
 class UserProfileSerializer(serializers.ModelSerializer):
     variant_type = serializers.SerializerMethodField()
+    path_code_name = serializers.SerializerMethodField()
 
     class Meta:
         model = UserProfile
@@ -79,6 +80,7 @@ class UserProfileSerializer(serializers.ModelSerializer):
             'ai_model_preference',
             'ai_support_default_enabled',
             'has_seen_welcome_panel',
+            'path_code_name',
             'variant_type',
         )
         read_only_fields = ['display_name', 'birth_year', 'study_consent', 'ai_model_preference']
@@ -87,4 +89,10 @@ class UserProfileSerializer(serializers.ModelSerializer):
         try:
             return obj.user.gamification_assignment.variant.variant_type
         except GamificationUserAssignment.DoesNotExist:
+            return None
+
+    def get_path_code_name(self, obj):
+        try:
+            return obj.user.path_selection.path.code_name
+        except UserPathSelection.DoesNotExist:
             return None
