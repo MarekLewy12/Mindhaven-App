@@ -4,6 +4,8 @@ import { useAuth } from "../context/AuthContext";
 import axiosInstance from "../api/axiosInstance";
 import { logActivity } from "../api/analytics";
 import OazaSpokojuWelcomePanel from "../components/welcome/OazaSpokojuWelcomePanel";
+import PewnyKrokWelcomePanel from "../components/welcome/PewnyKrokWelcomePanel";
+import SztukaOptymizmuWelcomePanel from "../components/welcome/SztukaOptymizmuWelcomePanel";
 
 const WelcomePanelPage = () => {
   const navigate = useNavigate();
@@ -29,13 +31,45 @@ const WelcomePanelPage = () => {
     }
   };
 
-  const userName = profile ? profile.username : "Podróżniku";
+  const renderWelcomePanel = () => {
+    const pathCodeName = profile?.path_selection?.path?.code_name;
+    const userName = profile ? profile.username : "Podróżniku";
 
-  return (
-    <div className="oaza-page">
-      <OazaSpokojuWelcomePanel userName={userName} onProceed={handleProceed} />
-    </div>
-  );
+    switch (pathCodeName) {
+      case "PEWNY_KROK":
+        return (
+          <PewnyKrokWelcomePanel
+            userName={userName}
+            onProceed={handleProceed}
+          />
+        );
+      case "SZTUKA_OPTYMIZMU":
+        return (
+          <SztukaOptymizmuWelcomePanel
+            userName={userName}
+            onProceed={handleProceed}
+          />
+        );
+      case "OAZA_SPOKOJU":
+      default:
+        return (
+          <OazaSpokojuWelcomePanel
+            userName={userName}
+            onProceed={handleProceed}
+          />
+        );
+    }
+  };
+
+  if (!profile) {
+    return <div>Ładowanie...</div>;
+  }
+
+  const pageClass =
+    profile?.path_selection?.path?.code_name.toLowerCase() + "-page" ||
+    "oaza-page";
+
+  return <div className={pageClass}>{renderWelcomePanel()}</div>;
 };
 
 export default WelcomePanelPage;

@@ -37,7 +37,7 @@ const AppLayout = () => {
   );
 
   useEffect(() => {
-    if (welcomePanelSeen === true) {
+    if (welcomePanelSeen !== null) {
       const controller = new AbortController();
       fetchDashboardData(controller.signal);
       return () => {
