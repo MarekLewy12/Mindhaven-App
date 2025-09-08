@@ -15,7 +15,7 @@ export const AuthProvider = ({ children }) => {
   const [authTokens, setAuthTokens] = useState(() =>
     localStorage.getItem("authTokens")
       ? JSON.parse(localStorage.getItem("authTokens"))
-      : null
+      : null,
   );
 
   const [profile, setProfile] = useState(null);
@@ -35,44 +35,43 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem("welcomePanelSeen");
   }, []);
 
-  useEffect(() => {
-    const fetchProfile = async () => {
-      try {
-        const { data } = await axiosInstance.get("/profile/");
-        setProfile(data);
-        setVariantType(data?.variant_type || null);
-        setAiSupportEnabled(
-          typeof data?.ai_support_default_enabled === "boolean"
-            ? data.ai_support_default_enabled
-            : true
-        );
-        setWelcomePanelSeen(data.has_seen_welcome_panel); // czy odwiedził panel?
-      } catch (e) {
-        console.error("Nie udało się pobrać profilu, wylogowywanie.", e);
-        logoutUser();
-      }
-    };
+  const fetchProfileAndStatus = useCallback(async () => {
+    if (!authTokens) return;
+    try {
+      // dane profilu
+      const profileResponse = await axiosInstance.get("/profile/");
+      const profileData = profileResponse.data;
+      setProfile(profileData);
+      setVariantType(profileData?.variant_type || null);
+      setAiSupportEnabled(
+        typeof profileData?.ai_support_default_enabled === "boolean"
+          ? profileData.ai_support_default_enabled
+          : true,
+      );
+      setWelcomePanelSeen(profileData.has_seen_welcome_panel);
 
-    const fetchOnboarding = async () => {
-      try {
-        const { data } = await getOnboardingStatus();
-        const completed =
-          typeof data?.onboarding_completed === "boolean"
-            ? data.onboarding_completed
-            : !!data?.onboardingCompleted;
-        setOnboardingCompleted(completed);
-      } catch (e) {
-        // tu działa interceptor
-        console.warn("Nie udało się pobrać statusu onboardingu.", e);
-        setOnboardingCompleted(null);
-      }
-    };
+      // status onboardingu
+      const onboardingResponse = await getOnboardingStatus();
+      const completed =
+        typeof onboardingResponse.data?.onboarding_completed === "boolean"
+          ? onboardingResponse.data.onboarding_completed
+          : !!onboardingResponse.data?.onboardingCompleted;
+      setOnboardingCompleted(completed);
 
-    if (authTokens) {
-      fetchProfile();
-      fetchOnboarding();
+      return { profile: profileData, onboardingCompleted: completed };
+    } catch (e) {
+      console.error(
+        "Nie udało się pobrać danych użytkownika, wylogowywanie.",
+        e,
+      );
+      logoutUser();
+      return null;
     }
   }, [authTokens, logoutUser]);
+
+  useEffect(() => {
+    fetchProfileAndStatus();
+  }, [fetchProfileAndStatus]);
 
   const markWelcomeAsSeen = useCallback(() => {
     setWelcomePanelSeen(true);
@@ -105,7 +104,7 @@ export const AuthProvider = ({ children }) => {
     username,
     password,
     studyConsent,
-    avatarId = null
+    avatarId = null,
   ) => {
     setLoading(true);
     setError(null);
@@ -122,7 +121,7 @@ export const AuthProvider = ({ children }) => {
       }
     } catch (error) {
       setError(
-        "Błąd rejestracji: Użytkownik o tym emailu lub nazwie już istnieje."
+        "Błąd rejestracji: Użytkownik o tym emailu lub nazwie już istnieje.",
       );
       return false;
     } finally {
@@ -150,7 +149,9 @@ export const AuthProvider = ({ children }) => {
             ai_support_default_enabled: enabled,
           });
           setAiSupportEnabled(enabled);
-          setProfile((prev) => (prev ? { ...prev, ai_support_default_enabled: enabled } : prev));
+          setProfile((prev) =>
+            prev ? { ...prev, ai_support_default_enabled: enabled } : prev,
+          );
           return true;
         } catch (e) {
           console.error("Nie udało się zapisać preferencji AI", e);
@@ -158,19 +159,8 @@ export const AuthProvider = ({ children }) => {
         }
       },
       refreshOnboardingStatus: async () => {
-        try {
-          const { data } = await getOnboardingStatus();
-          const completed =
-            typeof data?.onboarding_completed === "boolean"
-              ? data.onboarding_completed
-              : !!data?.onboardingCompleted;
-          setOnboardingCompleted(completed);
-          return completed;
-        } catch (e) {
-          console.warn("Refresh onboardingu nieudany", e);
-          setOnboardingCompleted(null);
-          return null;
-        }
+        const data = await fetchProfileAndStatus();
+        return data ? data.onboardingCompleted : null;
       },
     }),
     [
@@ -184,7 +174,8 @@ export const AuthProvider = ({ children }) => {
       onboardingCompleted,
       welcomePanelSeen,
       markWelcomeAsSeen,
-    ]
+      fetchProfileAndStatus,
+    ],
   );
 
   return (
