@@ -36,7 +36,8 @@ class DashboardSerializer(serializers.Serializer):
         return {
             "display_name": profile.display_name,
             "avatar_url": avatar_url,
-            "path_code_name": path_selection.path.code_name if path_selection else None
+            "path_code_name": path_selection.path.code_name if path_selection else None,
+            "path_name": path_selection.path.display_name if path_selection else None
         }
 
     def get_gamification(self, obj):
