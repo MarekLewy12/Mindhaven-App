@@ -32,7 +32,7 @@ const WelcomePanelPage = () => {
   };
 
   const renderWelcomePanel = () => {
-    const pathCodeName = profile?.path_selection?.path?.code_name;
+    const pathCodeName = profile?.path_code_name;
     const userName = profile ? profile.username : "Podróżniku";
 
     switch (pathCodeName) {
