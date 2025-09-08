@@ -6,6 +6,7 @@ import { logActivity } from "../api/analytics";
 import OazaSpokojuWelcomePanel from "../components/welcome/OazaSpokojuWelcomePanel";
 import PewnyKrokWelcomePanel from "../components/welcome/PewnyKrokWelcomePanel";
 import SztukaOptymizmuWelcomePanel from "../components/welcome/SztukaOptymizmuWelcomePanel";
+import { pathCodeToPageClass } from "../utils/pathTheme";
 
 const WelcomePanelPage = () => {
   const navigate = useNavigate();
@@ -26,15 +27,19 @@ const WelcomePanelPage = () => {
       console.error("Błąd podczas oznaczania panelu jako zobaczony:", error);
       // Pozostań na panelu powitalnym i pokaż komunikat, by uniknąć pętli przekierowań
       alert(
-        "Nie udało się zapisać informacji o panelu powitalnym. Spróbuj ponownie."
+        "Nie udało się zapisać informacji o panelu powitalnym. Spróbuj ponownie.",
       );
     }
   };
 
-  const renderWelcomePanel = () => {
-    const pathCodeName = profile?.path_code_name;
-    const userName = profile ? profile.username : "Podróżniku";
+  if (!profile) {
+    return <div>Ładowanie...</div>;
+  }
 
+  const pathCodeName = profile?.path_code_name || "OAZA_SPOKOJU";
+  const userName = profile?.username || "Użytkowniku";
+
+  const renderWelcomePanel = () => {
     switch (pathCodeName) {
       case "PEWNY_KROK":
         return (
@@ -61,13 +66,7 @@ const WelcomePanelPage = () => {
     }
   };
 
-  if (!profile) {
-    return <div>Ładowanie...</div>;
-  }
-
-  const pageClass =
-    profile?.path_selection?.path?.code_name.toLowerCase() + "-page" ||
-    "oaza-page";
+  const pageClass = pathCodeToPageClass(pathCodeName);
 
   return <div className={pageClass}>{renderWelcomePanel()}</div>;
 };

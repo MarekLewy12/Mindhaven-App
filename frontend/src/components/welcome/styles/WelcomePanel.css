@@ -948,13 +948,3 @@
   border-bottom: none !important;
 }
 
-@media (min-width: 768px) {
-  .sticky-column {
-    position: -webkit-sticky;
-    position: sticky;
-    top: calc(var(--header-offset) + 1.5rem);
-    align-self: flex-start;
-    height: calc(100vh - var(--header-offset) - 3rem);
-    overflow-y: auto;
-  }
-}
