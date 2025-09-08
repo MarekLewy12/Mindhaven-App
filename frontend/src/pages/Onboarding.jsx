@@ -13,7 +13,7 @@ const Onboarding = () => {
   const [selected, setSelected] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const { refreshOnboardingStatus, onboardingCompleted } = useAuth();
+  const { refreshOnboardingStatus, onboardingCompleted, profile } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -31,11 +31,7 @@ const Onboarding = () => {
     fetch();
   }, []);
 
-  useEffect(() => {
-    if (onboardingCompleted === true) {
-      navigate("/dashboard", { replace: true });
-    }
-  }, [onboardingCompleted, navigate]);
+  // bezpośrednio na panel powitalny zgodnie z odpowiedzią backendu.
 
   const openConfirm = (path) => {
     setSelected(path);
@@ -47,9 +43,15 @@ const Onboarding = () => {
     setSubmitting(true);
     setError(null);
     try {
-      await selectPath(selected.id);
+      const { data } = await selectPath(selected.id);
       await refreshOnboardingStatus();
-      navigate("/welcome-panel");
+      navigate(data?.next_route || "/welcome-panel", {
+        replace: true,
+        state: {
+          pathCodeName: data?.selected_path_code || selected?.code_name || null,
+          userName: profile?.display_name || profile?.username || null,
+        },
+      });
     } catch (e) {
       const msg =
         e?.response?.data?.detail ||
