@@ -440,3 +440,89 @@
     padding-top: 1rem;
   }
 }
+
+/* MOTYW: PEWNY KROK - ciepłe, energetyczne kolory */
+.theme-pewny_krok {
+  background: linear-gradient(135deg, #fff3e0 0%, #f3e5f5 100%);
+}
+
+.theme-pewny_krok .sidebar-wrapper,
+.theme-pewny_krok .mobile-sidebar {
+  background: linear-gradient(180deg, #ffe0b2 0%, #fff3e0 50%, #fffef7 100%);
+  box-shadow: 2px 0 15px rgba(255, 152, 0, 0.12);
+  border-right: 2px solid rgba(255, 152, 0, 0.2);
+}
+
+.theme-pewny_krok .sidebar-path-badge {
+  background: rgba(255, 152, 0, 0.1);
+  color: #ff9800;
+}
+
+.theme-pewny_krok .sidebar-nav-item:hover {
+  color: #ff9800;
+  background-color: rgba(255, 152, 0, 0.08) !important;
+}
+
+.theme-pewny_krok .sidebar-nav-item.active {
+  color: #ff9800;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 152, 0, 0.12) 0%,
+    rgba(255, 183, 77, 0.08) 100%
+  ) !important;
+}
+
+.theme-pewny_krok .sidebar-nav-item.active::before {
+  background: linear-gradient(180deg, #ff9800, #ffb74d);
+}
+
+.theme-pewny_krok .progress-fill {
+  background: linear-gradient(90deg, #ff9800, #ffb74d);
+}
+
+.theme-pewny_krok .sidebar-xp-progress {
+  border: 1px solid rgba(255, 152, 0, 0.1);
+}
+
+/* MOTYW: SZTUKA OPTYMIZMU - radosne, słoneczne kolory */
+.theme-sztuka_optymizmu {
+  background: linear-gradient(135deg, #fff8e1 0%, #fce4ec 100%);
+}
+
+.theme-sztuka_optymizmu .sidebar-wrapper,
+.theme-sztuka_optymizmu .mobile-sidebar {
+  background: linear-gradient(180deg, #fff9c4 0%, #fff8e1 50%, #fffef5 100%);
+  box-shadow: 2px 0 15px rgba(255, 193, 7, 0.12);
+  border-right: 2px solid rgba(255, 193, 7, 0.2);
+}
+
+.theme-sztuka_optymizmu .sidebar-path-badge {
+  background: rgba(255, 193, 7, 0.1);
+  color: #ffc107;
+}
+
+.theme-sztuka_optymizmu .sidebar-nav-item:hover {
+  color: #ffc107;
+  background-color: rgba(255, 193, 7, 0.08) !important;
+}
+
+.theme-sztuka_optymizmu .sidebar-nav-item.active {
+  color: #ffc107;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 193, 7, 0.12) 0%,
+    rgba(255, 213, 79, 0.08) 100%
+  ) !important;
+}
+
+.theme-sztuka_optymizmu .sidebar-nav-item.active::before {
+  background: linear-gradient(180deg, #ffc107, #ffd54f);
+}
+
+.theme-sztuka_optymizmu .progress-fill {
+  background: linear-gradient(90deg, #ffc107, #ffd54f);
+}
+
+.theme-sztuka_optymizmu .sidebar-xp-progress {
+  border: 1px solid rgba(255, 193, 7, 0.1);
+}

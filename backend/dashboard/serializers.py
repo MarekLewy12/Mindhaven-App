@@ -87,17 +87,31 @@ class DashboardSerializer(serializers.Serializer):
             "badges_earned": UserBadge.objects.filter(user=obj['user']).count()
         }
 
+
     def get_tools(self, obj):
-        # Zwraca narzędzia przypisane do ścieżki (na razie statycznie)
+        # Zwraca narzędzia przypisane do ścieżki
         path_selection = obj.get('path_selection')
-        if path_selection:
-            path_code = path_selection.path.code_name
-            if path_code == 'OAZA_SPOKOJU':
-                return [
-                    {"name": "Dziennik Stresu", "url": "/tools/stress-journal"},
-                    {"name": "Trener Relaksu", "url": "/tools/relaxation-coach"}
-                ]
-            # TODO: Dodać narzędzia dla innych ścieżek
+        if not path_selection:
+            return []
+
+        path_code = path_selection.path.code_name
+
+        if path_code == 'OAZA_SPOKOJU':
+            return [
+                {"name": "Dziennik Stresu", "url": "/tools/stress-journal"},
+                {"name": "Trener Relaksu", "url": "/tools/relaxation-coach"}
+            ]
+        elif path_code == 'PEWNY_KROK':
+            return [
+                {"name": "Konstruktor Pewności", "url": "/tools/confidence-builder"},
+                {"name": "Rozbrajacz Krytyka", "url": "/tools/inner-critic-reframer"}
+            ]
+        elif path_code == 'SZTUKA_OPTYMIZMU':
+            return [
+                {"name": "Pozytywna Perspektywa", "url": "/tools/positive-perspective"},
+                {"name": "Dziennik Dobrych Chwil", "url": "/tools/good-moments-journal"}
+            ]
+        
         return []
 
     def get_recent_activities(self, obj):
