@@ -134,7 +134,14 @@ export default function DetoxZonePage() {
                     Start (wkrótce)
                   </button>
                 </div>
-                <div className="qs-right" aria-hidden></div>
+                <div className="qs-right" aria-hidden>
+                  <div className="qs-visual-breath">
+                    <div className="qb-orb" />
+                    <div className="qb-ring qb-ring-1" />
+                    <div className="qb-ring qb-ring-2" />
+                    <div className="qb-ring qb-ring-3" />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -160,66 +167,72 @@ export default function DetoxZonePage() {
             ))}
           </div>
 
-          {/* Dlaczego to działa */}
-          <SectionHeader title="Dlaczego to działa" Icon={Heart} />
-          <div className="detox-benefits-grid">
-            <div className="benefit-card">
-              <div className="b-icon" aria-hidden>
-                <Wind size={18} />
-              </div>
-              <div className="b-title">Uspokojenie oddechu</div>
-              <div className="b-text">
-                Powolny rytm oddechu wspiera układ nerwowy i obniża napięcie.
-              </div>
-            </div>
-            <div className="benefit-card">
-              <div className="b-icon" aria-hidden>
-                <CloudRain size={18} />
-              </div>
-              <div className="b-title">Przyjazne tło</div>
-              <div className="b-text">
-                Delikatny ambient deszczu maskuje bodźce i ułatwia skupienie.
-              </div>
-            </div>
-            <div className="benefit-card">
-              <div className="b-icon" aria-hidden>
-                <Eye size={18} />
-              </div>
-              <div className="b-title">Ulga dla oczu</div>
-              <div className="b-text">
-                Krótka przerwa zmniejsza zmęczenie wzroku i poprawia komfort.
-              </div>
-            </div>
-          </div>
-
-          {/* Jak to działa */}
-          <SectionHeader title="Jak to działa" Icon={Sparkles} />
-          <div className="detox-steps">
-            <div className="step">
-              <div className="s-num">1</div>
-              <div>
-                <div className="s-title">Wybierz preset</div>
-                <div className="s-text">
-                  Uspokojenie, oddech lub pauza dla oczu — dopasuj do chwili.
+          <div className="detox-info-grid">
+            <div className="detox-info-col">
+              <SectionHeader title="Dlaczego to działa" Icon={Heart} />
+              <div className="detox-benefits-grid">
+                <div className="benefit-card">
+                  <div className="b-icon" aria-hidden>
+                    <Wind size={18} />
+                  </div>
+                  <div className="b-title">Uspokojenie oddechu</div>
+                  <div className="b-text">
+                    Powolny rytm oddechu wspiera układ nerwowy i obniża
+                    napięcie.
+                  </div>
+                </div>
+                <div className="benefit-card">
+                  <div className="b-icon" aria-hidden>
+                    <CloudRain size={18} />
+                  </div>
+                  <div className="b-title">Przyjazne tło</div>
+                  <div className="b-text">
+                    Delikatny ambient deszczu maskuje bodźce i ułatwia
+                    skupienie.
+                  </div>
+                </div>
+                <div className="benefit-card">
+                  <div className="b-icon" aria-hidden>
+                    <Eye size={18} />
+                  </div>
+                  <div className="b-title">Ulga dla oczu</div>
+                  <div className="b-text">
+                    Krótka przerwa zmniejsza zmęczenie wzroku i poprawia
+                    komfort.
+                  </div>
                 </div>
               </div>
             </div>
-            <div className="step">
-              <div className="s-num">2</div>
-              <div>
-                <div className="s-title">Wejdź w pełny ekran</div>
-                <div className="s-text">
-                  Kliknij start i pozwól, by scena delikatnie Cię wyciszyła.
+            <div className="detox-info-col">
+              <SectionHeader title="Jak to działa" Icon={Sparkles} />
+              <div className="detox-steps">
+                <div className="step">
+                  <div className="s-num">1</div>
+                  <div>
+                    <div className="s-title">Wybierz preset</div>
+                    <div className="s-text">
+                      Uspokojenie, oddech lub pauza dla oczu — dopasuj do
+                      chwili.
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <div className="step">
-              <div className="s-num">3</div>
-              <div>
-                <div className="s-title">Oddychaj i odpoczywaj</div>
-                <div className="s-text">
-                  W trakcie możesz wstrzymać, wyciszyć dźwięk lub wyjść jednym
-                  klawiszem.
+                <div className="step">
+                  <div className="s-num">2</div>
+                  <div>
+                    <div className="s-title">Wejdź w pełny ekran</div>
+                    <div className="s-text">
+                      Kliknij start i pozwól, by scena delikatnie Cię wyciszyła.
+                    </div>
+                  </div>
+                </div>
+                <div className="step">
+                  <div className="s-num">3</div>
+                  <div>
+                    <div className="s-title">Oddychaj i odpoczywaj</div>
+                    <div className="s-text">
+                      Przenieś się na chwilę w miejsce spokoju i ukojenia.
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
