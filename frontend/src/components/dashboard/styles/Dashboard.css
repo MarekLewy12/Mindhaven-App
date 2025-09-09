@@ -1347,16 +1347,7 @@
 @media (max-width: 768px) { .detox-quickstart { grid-template-columns: 1fr; } }
 .detox-quickstart .qs-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .detox-quickstart .qs-sub { color: #527187; margin-bottom: 12px; }
-.detox-quickstart .qs-right { display: flex; justify-content: center; align-items: center; }
-.detox-quickstart .qs-visual { position: relative; width: 160px; height: 160px; }
-.qs-visual .orb { position: absolute; inset: 10px; border-radius: 50%; filter: blur(0.2px); animation: orbBreath 6s ease-in-out infinite; box-shadow: 0 12px 30px rgba(16,38,80,0.12), inset 0 0 40px rgba(255,255,255,0.4); }
-.qs-visual .orb-icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #0b2e49; opacity: 0.9; animation: iconFloat 5s ease-in-out infinite; }
-.qs-visual .orb-shadow { position: absolute; left: 15%; right: 15%; bottom: 8px; height: 12px; border-radius: 50%; background: rgba(16,38,80,0.08); filter: blur(6px); }
-@keyframes orbBreath { 0% { transform: scale(0.98); } 50% { transform: scale(1.02); } 100% { transform: scale(0.98); } }
-@keyframes iconFloat { 0% { transform: translateY(0); } 50% { transform: translateY(-4px); } 100% { transform: translateY(0); } }
-.theme-oaza_spokoju .qs-visual .orb { background: radial-gradient(120px circle at 40% 35%, rgba(147,197,253,0.9), rgba(147,197,253,0.4), rgba(147,197,253,0.15)); }
-.theme-pewny_krok .qs-visual .orb { background: radial-gradient(120px circle at 40% 35%, rgba(153,246,228,0.9), rgba(153,246,228,0.4), rgba(153,246,228,0.15)); }
-.theme-sztuka_optymizmu .qs-visual .orb { background: radial-gradient(120px circle at 40% 35%, rgba(253,186,116,0.9), rgba(253,186,116,0.45), rgba(253,186,116,0.18)); }
+
 
 /* Korzyści */
 .detox-benefits-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 28px; margin-bottom: 40px; }
@@ -1411,9 +1402,24 @@
 /* Dekoracyjne fale tła (subtelne, kojące) */
 .detox-zone-page { position: relative; overflow: hidden; }
 /* Delikatne tło całej strony (różne dla motywów) */
-.theme-oaza_spokoju .detox-zone-page { background: radial-gradient(900px circle at -10% -20%, #eef6ff 0%, transparent 60%), linear-gradient(180deg, #f7fbff 0%, #ffffff 100%); }
-.theme-pewny_krok .detox-zone-page { background: radial-gradient(900px circle at -10% -20%, #ecfef7 0%, transparent 60%), linear-gradient(180deg, #f7fffd 0%, #ffffff 100%); }
-.theme-sztuka_optymizmu .detox-zone-page { background: radial-gradient(900px circle at -10% -20%, #fff3e7 0%, transparent 60%), linear-gradient(180deg, #fffaf6 0%, #ffffff 100%); }
+.theme-oaza_spokoju .detox-zone-page {
+  background:
+    radial-gradient(1100px circle at 12% -18%, rgba(147,197,253,0.22), transparent 60%),
+    radial-gradient(800px circle at 105% -10%, rgba(96,165,250,0.18), transparent 55%),
+    linear-gradient(180deg, #f3f8ff 0%, #ffffff 100%);
+}
+.theme-pewny_krok .detox-zone-page {
+  background:
+    radial-gradient(1100px circle at 12% -18%, rgba(153,246,228,0.22), transparent 60%),
+    radial-gradient(800px circle at 105% -10%, rgba(94,234,212,0.16), transparent 55%),
+    linear-gradient(180deg, #f3fffb 0%, #ffffff 100%);
+}
+.theme-sztuka_optymizmu .detox-zone-page {
+  background:
+    radial-gradient(1100px circle at 12% -18%, rgba(253,186,116,0.22), transparent 60%),
+    radial-gradient(800px circle at 105% -10%, rgba(251,146,60,0.16), transparent 55%),
+    linear-gradient(180deg, #fff8f0 0%, #ffffff 100%);
+}
 
 .detox-waves { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 40vh; min-height: 220px; pointer-events: none; }
 .detox-waves .wave { position: absolute; left: -25%; width: 150%; border-bottom-left-radius: 50% 40%; border-bottom-right-radius: 50% 40%; transform-origin: center; animation: waveFloat 8s ease-in-out infinite alternate; }
