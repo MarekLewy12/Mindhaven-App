@@ -129,11 +129,11 @@ const WelcomePanelLayout = ({
                 )}
               </motion.div>
             )}
-            <Row className="g-4 mt-4">
+            <Row className="g-4 mt-4 align-items-stretch">
               {learnItems.map((item, index) => (
-                <Col xs={12} md={4} key={index}>
-                  <motion.div variants={fadeInUp}>
-                    <Card className="feature-card">
+                <Col xs={12} md={4} key={index} className="d-flex">
+                  <motion.div variants={fadeInUp} className="flex-fill d-flex">
+                    <Card className="feature-card w-100 h-100">
                       <Card.Body className="d-flex align-items-center">
                         {hero?.learnBulletIcon}
                         <span>{item}</span>
@@ -152,12 +152,12 @@ const WelcomePanelLayout = ({
                 <h2 className="section-title">{hero?.toolsTitleIcon}{hero?.toolsTitle}</h2>
                 {hero?.toolsSubtitle && <p className="section-subtitle">{hero.toolsSubtitle}</p>}
               </motion.div>
-              <Row className="g-4 mt-4 justify-content-center">
+              <Row className="g-4 mt-4 align-items-stretch justify-content-center">
                 {tools.map((tool, index) => (
-                  <Col lg={5} md={6} key={index}>
-                    <motion.div variants={fadeInUp}>
-                      <Card className="tool-card h-100">
-                        <Card.Body>
+                  <Col lg={5} md={6} key={index} className="d-flex">
+                    <motion.div variants={fadeInUp} className="flex-fill d-flex">
+                      <Card className="tool-card w-100 h-100">
+                        <Card.Body className="d-flex flex-column">
                           <div className="tool-icon">{tool.icon}</div>
                           <h4 className="my-3">{tool.title}</h4>
                           <p className="text-secondary">{tool.text}</p>
@@ -295,4 +295,3 @@ const WelcomePanelLayout = ({
 };
 
 export default WelcomePanelLayout;
-
