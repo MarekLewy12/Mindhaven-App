@@ -242,6 +242,345 @@
     linear-gradient(160deg, #f5fbff 0%, #f7f9ff 100%);
   border-bottom: 2px solid var(--theme-card-border, #e6edf7);
 }
+
+/* ===== Detox Promo Card ===== */
+.detox-promo-card {
+  position: relative;
+  border-radius: 16px;
+  background: none; /* użyj ogólnego tła kart z motywu */
+  border: 2px solid var(--theme-card-border, #d6e4f3);
+  transition: border-color 300ms ease, box-shadow 300ms ease, transform 180ms ease;
+}
+.detox-promo-card:hover { transform: translateY(-2px); }
+.detox-promo-card .card-body {
+  padding: 18px 40px 32px 18px; /* więcej miejsca po prawej i NA DOLE */
+}
+@media (max-width: 576px) {
+  .detox-promo-card .card-body { padding-right: 28px; }
+}
+.detox-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 992px) {
+  .detox-layout {
+    grid-template-columns: 1.02fr 0.98fr;
+    align-items: stretch;
+  }
+}
+.detox-left {}
+.detox-right { padding-bottom: 18px; }
+@media (min-width: 992px) {
+  .detox-right { margin-left: -14px; }
+}
+.detox-presets-label {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #2c7da0; /* bazowy, motywy nadpisują */
+  margin-bottom: 8px;
+}
+.detox-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 10px;
+  height: 100%;
+  margin-bottom: 16px; /* większy odstęp od dołu karty */
+}
+@media (min-width: 576px) {
+  .detox-visual { grid-template-columns: 1fr 1fr 1fr; }
+}
+.detox-preview {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr; /* ostatni wiersz elastyczny na opis */
+  align-content: start;
+  gap: 2px;
+  padding: 12px;
+  background: #ffffff;
+  border: 2px solid var(--theme-card-border, #e1eaf6);
+  border-radius: 12px;
+  height: 136px; /* stała, umiarkowana wysokość z miejscem na 2 linie opisu */
+  overflow: hidden;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  text-align: left;
+}
+.detox-preview .pi.icon { opacity: 0.9; }
+.detox-preview .pi.title { font-weight: 700; }
+.detox-preview .pi.sub { color: #4c6e7f; font-size: 0.9rem; }
+.detox-preview .pi.hint { color: #527187; font-size: 0.86rem; line-height: 1.25; }
+/* Jednolinijkowe podpisy (tytuł/sub) z wielokropkiem; opis wielowierszowy do 2 linii */
+.detox-preview .pi.title,
+.detox-preview .pi.sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.detox-preview .pi.hint {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 576px) {
+  .detox-preview { height: 144px; }
+}
+.detox-preview:hover,
+.detox-preview:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(72, 202, 228, 0.6);
+  box-shadow: 0 10px 22px rgba(20,45,95,0.12);
+  outline: none;
+}
+.preview-rain { background-image: linear-gradient(180deg, rgba(0,0,0,0.015), rgba(255,255,255,0.02)); }
+.preview-forest { background-image: radial-gradient(300px circle at 10% -10%, rgba(0,0,0,0.02), transparent 50%); }
+.preview-eye { background-image: radial-gradient(120px circle at 50% 60%, rgba(0,0,0,0.03), transparent 60%); }
+.detox-promo-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(900px circle at -10% -20%, rgba(0, 180, 216, 0.12), transparent 60%),
+    radial-gradient(600px circle at 120% -30%, rgba(72, 202, 228, 0.1), transparent 60%),
+    linear-gradient(135deg, rgba(0, 0, 0, 0.02), rgba(255, 255, 255, 0.02));
+  transition: filter 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.detox-promo-card:hover .detox-promo-bg {
+  filter: brightness(1.06) saturate(1.02);
+  opacity: 0.95;
+}
+.detox-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #0b7285;
+  background: rgba(72, 202, 228, 0.12);
+  border: 1px solid rgba(72, 202, 228, 0.6);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.detox-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.detox-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--theme-progress-bar-bg, linear-gradient(135deg, #6a93f8, #23b7e5));
+  box-shadow: 0 6px 16px rgba(20,45,95,0.18);
+}
+.detox-title {
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  margin: 0;
+}
+.detox-sub {
+  color: #4c6e7f;
+}
+.detox-tags .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #0b7285;
+  background: rgba(72, 202, 228, 0.12);
+  border: 1px solid rgba(72, 202, 228, 0.4);
+  border-radius: 999px;
+  padding: 4px 10px;
+  margin-right: 8px;
+}
+.detox-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  border: 0;
+  color: #0b2e49;
+  background: linear-gradient(180deg, #ffffff, #f1f6fb);
+  box-shadow: inset 0 0 0 2px rgba(72, 202, 228, 0.45), 0 8px 18px rgba(1,58,99,0.12);
+  transition: transform 160ms ease, box-shadow 200ms ease, background 160ms ease;
+}
+.detox-enter-btn:hover,
+.detox-enter-btn:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 2px rgba(72, 202, 228, 0.6), 0 12px 22px rgba(1,58,99,0.16);
+  outline: none;
+}
+.detox-affirmation {
+  color: #2c7da0;
+  font-weight: 600;
+  align-self: center;
+}
+
+/* Presety w modalu */
+.detox-presets-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 576px) {
+  .detox-presets-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.detox-preset {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-items: start;
+  gap: 4px;
+  text-align: left;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--theme-card-border, #e6edf7);
+  border-radius: 14px;
+  padding: 12px;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.detox-preset .icon { color: #0b7285; }
+.detox-preset .title { font-weight: 700; }
+.detox-preset .desc { color: #4c6e7f; font-size: 0.9rem; }
+.detox-preset:hover,
+.detox-preset:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(72, 202, 228, 0.6);
+  box-shadow: 0 8px 20px rgba(20,45,95,0.12);
+  outline: none;
+}
+
+/* Preferencje dostępności: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .detox-preset,
+  .detox-enter-btn {
+    transition: none !important;
+  }
+}
+
+/* ===== Tematyczne warianty Detoksu ===== */
+/* Oaza Spokoju – niebieski akcent */
+.theme-oaza_spokoju .detox-icon {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+}
+.theme-oaza_spokoju .detox-promo-card { border-color: var(--theme-card-border); }
+.theme-oaza_spokoju .detox-presets-label { color: #1d4ed8; }
+.theme-oaza_spokoju .detox-promo-card:hover { border-color: var(--theme-card-border); }
+.theme-oaza_spokoju .detox-badge {
+  color: #1e3a8a;
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+.theme-oaza_spokoju .detox-tags .tag {
+  color: #1e3a8a;
+  background: rgba(59, 130, 246, 0.10);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+.theme-oaza_spokoju .detox-affirmation {
+  color: #1d4ed8;
+}
+.theme-oaza_spokoju .detox-enter-btn {
+  box-shadow: inset 0 0 0 2px rgba(59, 130, 246, 0.55), 0 8px 18px rgba(59,130,246,0.12);
+}
+.theme-oaza_spokoju .detox-enter-btn:hover,
+.theme-oaza_spokoju .detox-enter-btn:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(59, 130, 246, 0.7), 0 12px 22px rgba(59,130,246,0.18);
+}
+.theme-oaza_spokoju .detox-preview:hover,
+.theme-oaza_spokoju .detox-preview:focus-visible {
+  border-color: rgba(59, 130, 246, 0.55);
+  box-shadow: 0 10px 22px rgba(59,130,246,0.18);
+}
+.theme-oaza_spokoju .detox-preview { border-color: rgba(59, 130, 246, 0.45); }
+.theme-oaza_spokoju .detox-promo-bg {
+  background: radial-gradient(900px circle at -10% -20%, rgba(59, 130, 246, 0.12), transparent 60%),
+    radial-gradient(600px circle at 120% -30%, rgba(96, 165, 250, 0.10), transparent 60%),
+    linear-gradient(135deg, rgba(0, 0, 0, 0.02), rgba(255, 255, 255, 0.02));
+}
+
+/* Pewny Krok – miętowy akcent */
+.theme-pewny_krok .detox-icon {
+  background: linear-gradient(135deg, #2dd4bf, #99f6e4);
+}
+.theme-pewny_krok .detox-promo-card { border-color: var(--theme-card-border); }
+.theme-pewny_krok .detox-presets-label { color: #0f766e; }
+.theme-pewny_krok .detox-promo-card:hover { border-color: var(--theme-card-border); }
+.theme-pewny_krok .detox-badge {
+  color: #065f46;
+  background: rgba(45, 212, 191, 0.12);
+  border-color: rgba(45, 212, 191, 0.5);
+}
+.theme-pewny_krok .detox-tags .tag {
+  color: #065f46;
+  background: rgba(45, 212, 191, 0.10);
+  border-color: rgba(45, 212, 191, 0.35);
+}
+.theme-pewny_krok .detox-affirmation {
+  color: #0f766e;
+}
+.theme-pewny_krok .detox-enter-btn {
+  box-shadow: inset 0 0 0 2px rgba(45, 212, 191, 0.55), 0 8px 18px rgba(45,212,191,0.12);
+}
+.theme-pewny_krok .detox-enter-btn:hover,
+.theme-pewny_krok .detox-enter-btn:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(45, 212, 191, 0.7), 0 12px 22px rgba(45,212,191,0.18);
+}
+.theme-pewny_krok .detox-preview:hover,
+.theme-pewny_krok .detox-preview:focus-visible {
+  border-color: rgba(45, 212, 191, 0.55);
+  box-shadow: 0 10px 22px rgba(45,212,191,0.18);
+}
+.theme-pewny_krok .detox-preview { border-color: rgba(45, 212, 191, 0.45); }
+.theme-pewny_krok .detox-promo-bg {
+  background: radial-gradient(900px circle at -10% -20%, rgba(45, 212, 191, 0.12), transparent 60%),
+    radial-gradient(600px circle at 120% -30%, rgba(153, 246, 228, 0.10), transparent 60%),
+    linear-gradient(135deg, rgba(0, 0, 0, 0.02), rgba(255, 255, 255, 0.02));
+}
+
+/* Sztuka Optymizmu – pomarańczowy akcent */
+.theme-sztuka_optymizmu .detox-icon {
+  background: linear-gradient(135deg, #fb923c, #f59e0b);
+}
+.theme-sztuka_optymizmu .detox-promo-card { border-color: var(--theme-card-border); }
+.theme-sztuka_optymizmu .detox-presets-label { color: #d97706; }
+.theme-sztuka_optymizmu .detox-promo-card:hover { border-color: var(--theme-card-border); }
+.theme-sztuka_optymizmu .detox-badge {
+  color: #7c2d12;
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.5);
+}
+.theme-sztuka_optymizmu .detox-tags .tag {
+  color: #7c2d12;
+  background: rgba(251, 146, 60, 0.10);
+  border-color: rgba(251, 146, 60, 0.35);
+}
+.theme-sztuka_optymizmu .detox-affirmation {
+  color: #d97706;
+}
+.theme-sztuka_optymizmu .detox-enter-btn {
+  box-shadow: inset 0 0 0 2px rgba(251, 146, 60, 0.55), 0 8px 18px rgba(251,146,60,0.12);
+}
+.theme-sztuka_optymizmu .detox-enter-btn:hover,
+.theme-sztuka_optymizmu .detox-enter-btn:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(251, 146, 60, 0.7), 0 12px 22px rgba(251,146,60,0.18);
+}
+.theme-sztuka_optymizmu .detox-preview:hover,
+.theme-sztuka_optymizmu .detox-preview:focus-visible {
+  border-color: rgba(251, 146, 60, 0.55);
+  box-shadow: 0 10px 22px rgba(251,146,60,0.18);
+}
+.theme-sztuka_optymizmu .detox-preview { border-color: rgba(251, 146, 60, 0.45); }
+.theme-sztuka_optymizmu .detox-promo-bg {
+  background: radial-gradient(900px circle at -10% -20%, rgba(251, 146, 60, 0.12), transparent 60%),
+    radial-gradient(600px circle at 120% -30%, rgba(245, 158, 11, 0.10), transparent 60%),
+    linear-gradient(135deg, rgba(0, 0, 0, 0.02), rgba(255, 255, 255, 0.02));
+}
 .dashboard-hero-full .hero-full-inner {
   max-width: 1200px;
   margin: 0 auto;
@@ -392,6 +731,14 @@
 .card-variant-activity .card-body {
   position: relative;
   background-image: none;
+}
+
+/* Specjalny, wyraźny pomarańczowy border dla Strefy Detoksu */
+.dashboard-page-wrapper .detox-promo-card.card-variant-activity {
+  border-color: rgba(255, 181, 94, 0.9) !important; /* mocno widoczny pomarańcz */
+}
+.dashboard-page-wrapper .detox-promo-card.card-variant-activity:hover {
+  border-color: rgba(255, 209, 160, 0.95) !important; /* jaśniejszy na hover */
 }
 
 .card-variant-common .card-body::before {

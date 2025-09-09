@@ -10,6 +10,7 @@ import GamificationWidget from "../components/dashboard/GamificationWidget";
 import ToolsShortcutWidget from "../components/dashboard/ToolsShortcutWidget";
 import RecentActivityWidget from "../components/dashboard/RecentActivityWidget";
 import CommonToolsStrip from "../components/welcome/CommonToolsStrip";
+import DetoxPromoCard from "../components/detox/DetoxPromoCard";
 import "../components/dashboard/styles/Dashboard.css";
 
 const DashboardPage = () => {
@@ -141,6 +142,9 @@ const DashboardPage = () => {
           transition={{ duration: 0.5, delay: 0.5 }}
           className={`mb-4 ${themedPageClass}`}
         >
+          <div className="mb-3">
+            <DetoxPromoCard />
+          </div>
           <CommonToolsStrip variant="dashboard" />
         </motion.div>
 
