@@ -51,6 +51,7 @@ export default function DetoxZonePage() {
         <div className="wave wave-1" />
         <div className="wave wave-2" />
       </div>
+      <div className="detox-content">
 
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -76,6 +77,7 @@ export default function DetoxZonePage() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
+        className="detox-section"
       >
         {/* Szybki start */}
         <div className="detox-quickstart-card card shadow-sm card-variant-activity mb-4">
@@ -93,10 +95,9 @@ export default function DetoxZonePage() {
               </div>
               <div className="qs-right" aria-hidden>
                 <div className="qs-visual">
-                  <div className="ring ring-outer" />
-                  <div className="ring ring-middle" />
-                  <div className="ring ring-inner" />
-                  <div className="ring-center"><CloudRain size={24} /></div>
+                  <div className="orb" />
+                  <div className="orb-icon"><CloudRain size={26} /></div>
+                  <div className="orb-shadow" />
                 </div>
               </div>
             </div>
@@ -168,13 +169,6 @@ export default function DetoxZonePage() {
           </div>
         </div>
 
-        {/* Delikatna zachęta */}
-        <div className="detox-callout card shadow-sm mb-3">
-          <div className="card-body">
-            <div className="callout-text">Nie wiesz od czego zacząć? Spróbuj „Uspokojenie” — 5 minut, ambient deszczu i delikatne afirmacje. To dobry wybór na każdą porę dnia.</div>
-          </div>
-        </div>
-
         {/* Wskazówki i skróty */}
         <SectionHeader title="Wskazówki i skróty" Icon={Keyboard} />
         <div className="detox-tips-grid">
@@ -195,6 +189,7 @@ export default function DetoxZonePage() {
           </div>
         </div>
       </motion.div>
+      </div>
     </div>
   );
 }

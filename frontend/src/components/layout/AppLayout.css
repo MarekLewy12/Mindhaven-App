@@ -270,6 +270,12 @@
   max-width: none;
 }
 
+/* Pełnoekranowy layout dla Strefy Detoksu – tło ma być poza contentem */
+.content-wrapper:has(.detox-zone-page) {
+  max-width: none;
+  padding: 0;
+}
+
 .app-layout-loading {
   display: flex;
   justify-content: center;
