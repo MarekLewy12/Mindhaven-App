@@ -42,24 +42,24 @@ export default function CommonToolsStrip({ variant = "default" }) {
   };
 
   return (
-    <section className={`mh-common-tools ${variant === "dashboard" ? "card-variant-common" : ""}`}>
+    <section
+      className={`mh-common-tools ${variant === "dashboard" ? "card-variant-common" : ""}`}
+    >
       {variant === "dashboard" ? (
         <SectionHeader
           title="Dla każdego — szybkie narzędzia MindHaven"
           Icon={Sparkles}
         />
       ) : (
-        <div className="mh-common-tools__header">
-          <span className="mh-common-tools__badge" aria-hidden>
-            🎒
-          </span>
-          <div>
-            <h5>Dla każdego — szybkie narzędzia MindHaven</h5>
-            <p>
-              Te narzędzia poprawią nastrój i przekażą pozytywną energię —
-              korzystaj do woli.
-            </p>
-          </div>
+        <div className="mh-common-tools__header text-center">
+          <h2 className="section-title">
+            <Sparkles className="title-icon" /> Dla każdego — szybkie narzędzia
+            MindHaven
+          </h2>
+          <p className="section-subtitle">
+            Te narzędzia poprawią nastrój i przekażą pozytywną energię —
+            korzystaj do woli.
+          </p>
         </div>
       )}
 

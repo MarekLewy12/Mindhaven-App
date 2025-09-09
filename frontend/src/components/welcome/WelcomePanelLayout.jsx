@@ -1,5 +1,13 @@
 import React from "react";
-import { Container, Row, Col, Card, Button, Form, Spinner } from "react-bootstrap";
+import {
+  Container,
+  Row,
+  Col,
+  Card,
+  Button,
+  Form,
+  Spinner,
+} from "react-bootstrap";
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -49,13 +57,16 @@ const WelcomePanelLayout = ({
   fabLabel = "Szybki start",
   fabHref = "/dashboard",
 }) => {
-  const { profile, variantType, aiSupportEnabled, updateAiSupportEnabled } = useAuth();
+  const { profile, variantType, aiSupportEnabled, updateAiSupportEnabled } =
+    useAuth();
   const [aiSaving, setAiSaving] = React.useState(false);
 
   const userName = profile?.display_name || profile?.username || "Użytkowniku";
 
   const scrollToLearn = () => {
-    document.getElementById("learn-section")?.scrollIntoView({ behavior: "smooth" });
+    document
+      .getElementById("learn-section")
+      ?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -77,20 +88,33 @@ const WelcomePanelLayout = ({
       {/* --- HERO --- */}
       <section className="oaza-hero">
         <div className="hero-background">
-          <ul className="background-bubbles">{[...Array(10)].map((_, i) => (<li key={i}></li>))}</ul>
+          <ul className="background-bubbles">
+            {[...Array(10)].map((_, i) => (
+              <li key={i}></li>
+            ))}
+          </ul>
         </div>
         <Container className="text-center">
-          <motion.div initial="initial" animate="animate" variants={staggerContainer} className="hero-content">
+          <motion.div
+            initial="initial"
+            animate="animate"
+            variants={staggerContainer}
+            className="hero-content"
+          >
             <motion.div variants={fadeInUp} className="hero-avatar">
               <div className="avatar-icon">{hero?.icon}</div>
             </motion.div>
             <motion.h1 variants={fadeInUp} className="hero-title">
-              {hero?.greetingPrefix || "Witaj,"} <span className="username">{userName}</span>!
-              <br />{hero?.greetingSuffix || "w Twojej"} {" "}
+              {hero?.greetingPrefix || "Witaj,"}{" "}
+              <span className="username">{userName}</span>!
+              <br />
+              {hero?.greetingSuffix || "w Twojej"}{" "}
               <span className="gradient-text">{hero?.highlight}</span>
             </motion.h1>
             {hero?.subtitle && (
-              <motion.p variants={fadeInUp} className="hero-subtitle">{hero.subtitle}</motion.p>
+              <motion.p variants={fadeInUp} className="hero-subtitle">
+                {hero.subtitle}
+              </motion.p>
             )}
             {hero?.features?.length > 0 && (
               <motion.div variants={fadeInUp} className="hero-features-list">
@@ -123,7 +147,10 @@ const WelcomePanelLayout = ({
           <AnimatedSection className="py-5" id="learn-section">
             {hero?.learnTitle && (
               <motion.div variants={fadeInUp} className="text-center">
-                <h2 className="section-title">{hero.learnTitleIcon}{hero.learnTitle}</h2>
+                <h2 className="section-title">
+                  {hero.learnTitleIcon}
+                  {hero.learnTitle}
+                </h2>
                 {hero?.learnSubtitle && (
                   <p className="section-subtitle">{hero.learnSubtitle}</p>
                 )}
@@ -149,13 +176,21 @@ const WelcomePanelLayout = ({
           {tools?.length > 0 && (
             <AnimatedSection className="py-5">
               <motion.div variants={fadeInUp} className="text-center">
-                <h2 className="section-title">{hero?.toolsTitleIcon}{hero?.toolsTitle}</h2>
-                {hero?.toolsSubtitle && <p className="section-subtitle">{hero.toolsSubtitle}</p>}
+                <h2 className="section-title">
+                  {hero?.toolsTitleIcon}
+                  {hero?.toolsTitle}
+                </h2>
+                {hero?.toolsSubtitle && (
+                  <p className="section-subtitle">{hero.toolsSubtitle}</p>
+                )}
               </motion.div>
               <Row className="g-4 mt-4 align-items-stretch justify-content-center">
                 {tools.map((tool, index) => (
                   <Col lg={5} md={6} key={index} className="d-flex">
-                    <motion.div variants={fadeInUp} className="flex-fill d-flex">
+                    <motion.div
+                      variants={fadeInUp}
+                      className="flex-fill d-flex"
+                    >
                       <Card className="tool-card w-100 h-100">
                         <Card.Body className="d-flex flex-column">
                           <div className="tool-icon">{tool.icon}</div>
@@ -174,8 +209,13 @@ const WelcomePanelLayout = ({
           {steps?.length > 0 && (
             <AnimatedSection className="py-5">
               <motion.div variants={fadeInUp} className="text-center">
-                <h2 className="section-title">{hero?.stepsTitleIcon}{hero?.stepsTitle}</h2>
-                {hero?.stepsSubtitle && (<p className="section-subtitle">{hero.stepsSubtitle}</p>)}
+                <h2 className="section-title">
+                  {hero?.stepsTitleIcon}
+                  {hero?.stepsTitle}
+                </h2>
+                {hero?.stepsSubtitle && (
+                  <p className="section-subtitle">{hero.stepsSubtitle}</p>
+                )}
               </motion.div>
               <Row className="g-4 mt-4 align-items-stretch">
                 {steps.map((item, index) => (
@@ -195,32 +235,25 @@ const WelcomePanelLayout = ({
             </AnimatedSection>
           )}
 
-          {/* Gamification intro */}
-          {variantIntro && (
-            <AnimatedSection className="pt-2 pb-4">
-              <motion.div variants={fadeInUp} className="d-flex justify-content-center">
-                <div style={{ width: "100%", maxWidth: 980 }}>
-                  <GamificationIntro variantType={variantType} />
-                </div>
-              </motion.div>
-            </AnimatedSection>
-          )}
-
           {/* AI section */}
           {aiSection && (
-            <AnimatedSection className="py-3">
+            <AnimatedSection className="mb-4">
               <motion.div variants={fadeInUp}>
                 <Card className="tool-card ai-support-card">
                   <Card.Body>
                     <div className="d-flex flex-column align-items-center text-center">
                       <div className="d-flex align-items-center mb-2">
                         {hero?.aiTitleIcon}
-                        <h5 className="mb-0">{hero?.aiTitle || "Wsparcie AI"}</h5>
+                        <h5 className="mb-0">
+                          {hero?.aiTitle || "Wsparcie AI"}
+                        </h5>
                       </div>
-                      <p className="text-secondary mb-3" style={{ maxWidth: 760 }}>
-                        {hero?.aiDescription || (
-                          "Możesz włączyć wsparcie AI, aby otrzymywać podpowiedzi, inspiracje i delikatne wskazówki podczas pracy. Jeśli wolisz pracować samodzielnie — po prostu wyłącz."
-                        )}
+                      <p
+                        className="text-secondary mb-3"
+                        style={{ maxWidth: 760 }}
+                      >
+                        {hero?.aiDescription ||
+                          "Możesz włączyć wsparcie AI, aby otrzymywać podpowiedzi, inspiracje i delikatne wskazówki podczas pracy. Jeśli wolisz pracować samodzielnie — po prostu wyłącz."}
                       </p>
                       <Form.Check
                         className="ai-toggle form-switch"
@@ -241,7 +274,12 @@ const WelcomePanelLayout = ({
                       />
                       {aiSaving && (
                         <div className="mt-2 small text-secondary d-flex align-items-center">
-                          <Spinner animation="border" size="sm" className="me-2" /> Zapisywanie…
+                          <Spinner
+                            animation="border"
+                            size="sm"
+                            className="me-2"
+                          />{" "}
+                          Zapisywanie…
                         </div>
                       )}
                     </div>
@@ -252,11 +290,29 @@ const WelcomePanelLayout = ({
           )}
         </Container>
 
+        {/* Gamification intro */}
+        {variantIntro && (
+          <AnimatedSection className="pt-2 pb-4">
+            <motion.div
+              variants={fadeInUp}
+              className="d-flex justify-content-center"
+            >
+              <div style={{ width: "100%", maxWidth: 980 }}>
+                <GamificationIntro variantType={variantType} />
+              </div>
+            </motion.div>
+          </AnimatedSection>
+        )}
         {/* Task preview section (full-bleed) */}
         {taskPreview && (
           <section className="task-preview-section">
             <Container>
-              <motion.div initial="initial" whileInView="animate" viewport={{ once: true, amount: 0.2 }} variants={staggerContainer}>
+              <motion.div
+                initial="initial"
+                whileInView="animate"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={staggerContainer}
+              >
                 <motion.div variants={fadeInUp}>
                   <Card className="task-preview-card border-0 bg-transparent">
                     <Card.Body className="text-center">
@@ -277,11 +333,26 @@ const WelcomePanelLayout = ({
         {finalCta && (
           <section className="section-final-cta py-5 position-relative overflow-hidden">
             <Container>
-              <motion.div initial="initial" whileInView="animate" viewport={{ once: true, amount: 0.2 }} variants={staggerContainer}>
-                <motion.div variants={fadeInUp} className="text-center text-white">
+              <motion.div
+                initial="initial"
+                whileInView="animate"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={staggerContainer}
+              >
+                <motion.div
+                  variants={fadeInUp}
+                  className="text-center text-white"
+                >
                   <h2 className="display-5 fw-bold mb-3">{finalCta.title}</h2>
-                  <p className="lead text-white-50 mb-4">{finalCta.description}</p>
-                  <Button size="lg" variant="light" className="rounded-pill px-5 fw-bold" onClick={onProceed}>
+                  <p className="lead text-white-50 mb-4">
+                    {finalCta.description}
+                  </p>
+                  <Button
+                    size="lg"
+                    variant="light"
+                    className="rounded-pill px-5 fw-bold"
+                    onClick={onProceed}
+                  >
                     {finalCta.button}
                   </Button>
                 </motion.div>

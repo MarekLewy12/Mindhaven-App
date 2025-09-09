@@ -285,7 +285,7 @@
 }
 .section-subtitle {
   color: #2c7da0;
-  max-width: 600px;
+  /*max-width: 600px;*/
   margin: 1rem auto 0;
   font-size: 1.1rem;
 }
@@ -644,6 +644,7 @@
 }
 .sztuka-optymizmu-page .section-subtitle {
   color: #7a3c36;
+  text-align: center;
 }
 
 .sztuka-optymizmu-page .step-number {
@@ -762,6 +763,7 @@
 }
 .pewny-krok-page .section-subtitle {
   color: #0f766e;
+  text-align: center;
 }
 
 .pewny-krok-page .step-number {
@@ -834,9 +836,11 @@
 }
 .mh-common-tools__header {
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 12px;
   margin: 8px 0 14px;
+  text-align: center;
 }
 .mh-common-tools__badge {
   font-size: 20px;
@@ -951,6 +955,32 @@
   --accent: #ff8a47;
   --accent2: #ffc174;
   --ring: rgba(255, 138, 71, 0.35);
+}
+
+.oaza-page .mh-common-tools__header,
+.pewny-krok-page .mh-common-tools__header,
+.sztuka-optymizmu-page .mh-common-tools__header {
+  display: block;
+  text-align: center;
+  margin: 8px 0 14px;
+}
+
+.oaza-page .mh-common-tools__header .section-subtitle,
+.pewny-krok-page .mh-common-tools__header .section-subtitle,
+.sztuka-optymizmu-page .mh-common-tools__header .section-subtitle {
+  text-align: center;
+}
+
+.oaza-page .mh-tool-card,
+.pewny-krok-page .mh-tool-card,
+.sztuka-optymizmu-page .mh-tool-card {
+  border: 2px solid var(--accent);
+}
+
+.oaza-page .mh-tool-card:hover,
+.pewny-krok-page .mh-tool-card:hover,
+.sztuka-optymizmu-page .mh-tool-card:hover {
+  border-color: transparent; /* pozwala pokazać gradient border */
 }
 /* ======== Motyw: Oaza Spokoju – baza ======== */
 .theme-oaza_spokoju {
