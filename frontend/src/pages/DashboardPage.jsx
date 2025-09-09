@@ -102,6 +102,7 @@ const DashboardPage = () => {
         <DashboardHeader
           userName={dashboardData?.user?.display_name}
           gamificationData={dashboardData?.gamification}
+          pathCodeName={dashboardData?.user?.path_code_name}
         />
 
         <div className="dashboard-grid-2 mb-4">

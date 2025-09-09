@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Sun, Moon, Leaf, Sparkles, Award, TrendingUp } from "lucide-react";
 
-const DashboardHeader = ({ userName, gamificationData }) => {
+const DashboardHeader = ({ userName, gamificationData, pathCodeName }) => {
   // Logika dla dynamicznego powitania zależnego od pory dnia
   const getGreeting = () => {
     const hour = new Date().getHours();
@@ -98,6 +98,19 @@ const DashboardHeader = ({ userName, gamificationData }) => {
 
   const dynamicSubtitle = getDynamicSubtitle();
 
+  const getPathTagline = () => {
+    switch (pathCodeName) {
+      case "PEWNY_KROK":
+        return "Twoje miejsce na pewne kroki.";
+      case "SZTUKA_OPTYMIZMU":
+        return "Twoja strefa sztuki optymizmu.";
+      case "OAZA_SPOKOJU":
+        return "Oto Twoja oaza spokoju.";
+      default:
+        return "Witaj w Positive!";
+    }
+  };
+
   // Wyliczenia gamifikacji – do lekkich informacji w hero
   const gamData = gamificationData || {};
   const { current_level, xp_current, xp_for_current_level, xp_for_next_level } = gamData;
@@ -142,7 +155,7 @@ const DashboardHeader = ({ userName, gamificationData }) => {
             </motion.h1>
           </div>
           <p className="hero-full-tagline mb-2">
-            Oto Twoja oaza spokoju. {dynamicSubtitle}
+            {getPathTagline()} {dynamicSubtitle}
           </p>
           <div className="hero-full-meta">
             {typeof current_level === "number" && (
