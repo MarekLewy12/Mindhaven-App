@@ -620,9 +620,7 @@
   max-width: 1320px;
   margin: 0 auto;
 }
-.dashboard-page-wrapper .oaza-page {
-  background-color: transparent !important;
-}
+
 .hero-full-title {
   display: flex;
   align-items: center;
@@ -697,6 +695,12 @@
 .card-variant-activity .dh-section-icon {
   background: linear-gradient(135deg, #ffb55e, #ff8a47); /* ciepły pomarańcz */
 }
+
+/* Oaza Spokoju: dostosowanie wariantu "activity" do niebiesko-turkusowych akcentów */
+.theme-oaza_spokoju .card-variant-activity .dh-section-header::before,
+.theme-oaza_spokoju .card-variant-activity .dh-section-icon {
+  background: linear-gradient(135deg, #48cae4, #00b4d8);
+}
 .card-variant-common .dh-section-header::before,
 .card-variant-common .dh-section-icon {
   background: linear-gradient(135deg, #48cae4, #00b4d8); /* turkus/niebieski */
@@ -761,12 +765,29 @@
   background-image: none;
 }
 
+/* Oaza Spokoju: delikatny, spójny akcent u góry karty aktywności */
+.theme-oaza_spokoju .card-variant-activity .card-body::before {
+  background: linear-gradient(
+    180deg,
+    rgba(72, 202, 228, 0.14),
+    rgba(72, 202, 228, 0)
+  );
+}
+
 /* Specjalny, wyraźny pomarańczowy border dla Strefy Detoksu */
 .dashboard-page-wrapper .detox-promo-card.card-variant-activity {
   border-color: rgba(255, 181, 94, 0.9) !important; /* mocno widoczny pomarańcz */
 }
 .dashboard-page-wrapper .detox-promo-card.card-variant-activity:hover {
   border-color: rgba(255, 209, 160, 0.95) !important; /* jaśniejszy na hover */
+}
+
+/* Oaza Spokoju: granica karty promo w kolorystyce motywu */
+.theme-oaza_spokoju .dashboard-page-wrapper .detox-promo-card.card-variant-activity {
+  border-color: var(--theme-card-border) !important;
+}
+.theme-oaza_spokoju .dashboard-page-wrapper .detox-promo-card.card-variant-activity:hover {
+  border-color: var(--theme-card-border) !important;
 }
 
 .card-variant-common .card-body::before {

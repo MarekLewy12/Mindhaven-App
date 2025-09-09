@@ -71,20 +71,6 @@ const DashboardPage = () => {
     ? `theme-${dashboardData.user.path_code_name.toLowerCase()}`
     : "theme-default";
 
-  const themedPageClass = (() => {
-    const code = dashboardData?.user?.path_code_name || "";
-    switch (code) {
-      case "OAZA_SPOKOJU":
-        return "oaza-page";
-      case "PEWNY_KROK":
-        return "pewny-page";
-      case "SZTUKA_OPTYMIZMU":
-        return "optymizm-page";
-      default:
-        return "";
-    }
-  })();
-
   if (welcomePanelSeen === null || !dashboardData) {
     return (
       <div
@@ -140,7 +126,7 @@ const DashboardPage = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
-          className={`mb-4 ${themedPageClass}`}
+          className="mb-4"
         >
           <div className="mb-3">
             <DetoxPromoCard />
