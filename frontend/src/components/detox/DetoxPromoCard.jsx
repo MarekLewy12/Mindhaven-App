@@ -1,8 +1,9 @@
-import React, { useState } from "react";
-import { Card, Button, Modal } from "react-bootstrap";
+import React from "react";
+import { Card, Button } from "react-bootstrap";
 import { motion } from "framer-motion";
 import { CloudRain, Trees, Eye, Heart, Volume2, Maximize2 } from "lucide-react";
 import { logActivity } from "../../api/analytics";
+import { useNavigate } from "react-router-dom";
 
 const affirmations = [
   "Jesteś wystarczający/a",
@@ -11,21 +12,18 @@ const affirmations = [
 ];
 
 export default function DetoxPromoCard() {
-  const [showModal, setShowModal] = useState(false);
-  const [affIdx] = useState(() => Math.floor(Math.random() * affirmations.length));
+  const navigate = useNavigate();
+  const [affIdx] = React.useState(() => Math.floor(Math.random() * affirmations.length));
 
-  const openModal = () => {
-    setShowModal(true);
+  const goToDetox = () => {
     logActivity("RELAXATION_PROMO_OPEN").catch(() => {});
+    navigate("/detox");
   };
 
-  const closeModal = () => setShowModal(false);
-
-  // W kolejnych krokach podłączymy logikę presetów i przejście do pełnej Strefy
+  // W kolejnych krokach podłączymy logikę presetów na stronie /detox
   const presetClick = (preset) => {
     logActivity("RELAXATION_PRESET_PREVIEW", { preset }).catch(() => {});
-    // Na razie tylko zamykamy modal — pełna strefa w następnym PR
-    setShowModal(false);
+    navigate("/detox");
   };
 
   return (
@@ -60,7 +58,7 @@ export default function DetoxPromoCard() {
                   <Button
                     variant="light"
                     className="detox-enter-btn"
-                    onClick={openModal}
+                    onClick={goToDetox}
                     aria-label="Wejdź do strefy detoksu"
                   >
                     Wejdź do strefy
@@ -75,19 +73,19 @@ export default function DetoxPromoCard() {
               <div className="detox-right">
                 <div className="detox-presets-label">Presety do wyboru</div>
                 <div className="detox-visual" aria-label="Podgląd presetów">
-                  <button className="detox-preview preview-rain" onClick={openModal} aria-label="Uspokojenie – deszcz">
+                  <button className="detox-preview preview-rain" onClick={() => presetClick("uspokojenie")} aria-label="Uspokojenie – deszcz">
                     <span className="pi icon"><CloudRain size={16} /></span>
                     <span className="pi title">Uspokojenie</span>
                     <span className="pi sub">5 min • deszcz</span>
                     <span className="pi hint">Gdy czujesz napięcie i chcesz wyciszenia.</span>
                   </button>
-                  <button className="detox-preview preview-forest" onClick={openModal} aria-label="Oddech – las">
+                  <button className="detox-preview preview-forest" onClick={() => presetClick("oddech")} aria-label="Oddech – las">
                     <span className="pi icon"><Trees size={16} /></span>
                     <span className="pi title">Oddech</span>
                     <span className="pi sub">4 min • las</span>
                     <span className="pi hint">Gdy potrzebujesz rytmu i koncentracji.</span>
                   </button>
-                  <button className="detox-preview preview-eye" onClick={openModal} aria-label="Pauza dla oczu">
+                  <button className="detox-preview preview-eye" onClick={() => presetClick("pauza")} aria-label="Pauza dla oczu">
                     <span className="pi icon"><Eye size={16} /></span>
                     <span className="pi title">Pauza dla oczu</span>
                     <span className="pi sub">60 s • punkt</span>
@@ -100,33 +98,7 @@ export default function DetoxPromoCard() {
         </Card>
       </motion.div>
 
-      <Modal show={showModal} onHide={closeModal} centered aria-labelledby="detox-modal-title">
-        <Modal.Header closeButton>
-          <Modal.Title id="detox-modal-title">Czego teraz potrzebujesz?</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          <div className="detox-presets-grid">
-            <button className="detox-preset" onClick={() => presetClick("uspokojenie")}>
-              <span className="icon"><CloudRain size={18} /></span>
-              <span className="title">Uspokojenie</span>
-              <span className="desc">5 min • deszcz • afirmacje ON</span>
-            </button>
-            <button className="detox-preset" onClick={() => presetClick("oddech")}>
-              <span className="icon"><Trees size={18} /></span>
-              <span className="title">Oddech</span>
-              <span className="desc">4 min • las • pacer 4–6</span>
-            </button>
-            <button className="detox-preset" onClick={() => presetClick("pauza")}>
-              <span className="icon"><Eye size={18} /></span>
-              <span className="title">Pauza dla oczu</span>
-              <span className="desc">60 s • punkt ognisko • bez dźwięku</span>
-            </button>
-          </div>
-          <p className="text-muted small mt-3 mb-0">
-            To tylko podgląd. W następnym kroku uruchomimy pełną Strefę z pełnym ekranem, audio i licznikiem.
-          </p>
-        </Modal.Body>
-      </Modal>
+      {null}
     </>
   );
 }
