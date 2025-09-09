@@ -9,8 +9,8 @@
 }
 
 .dashboard-welcome-section {
-  margin-bottom: 2rem;
-  padding: 0 0 1.25rem;
+  margin-bottom: 0.5rem;
+  padding: 0 0 0.5rem;
 }
 
 .dashboard-greeting {
@@ -255,8 +255,8 @@
 /* ===== Dashboard – Hero pełnej szerokości z gradientem i dolnym borderem ===== */
 .dashboard-hero-full {
   position: relative;
-  margin: calc(-1.25rem) -1rem 1.25rem -1rem;
-  padding: 22px 1.25rem;
+  margin: calc(-1.25rem) -1rem 0.25rem -1rem;
+  padding: 22px 1.25rem 12px;
   background: radial-gradient(
       900px circle at -10% -20%,
       rgba(0, 180, 216, 0.12),
@@ -696,7 +696,6 @@
   background: linear-gradient(135deg, #ffb55e, #ff8a47); /* ciepły pomarańcz */
 }
 
-/* Oaza Spokoju: dostosowanie wariantu "activity" do niebiesko-turkusowych akcentów */
 .theme-oaza_spokoju .card-variant-activity .dh-section-header::before,
 .theme-oaza_spokoju .card-variant-activity .dh-section-icon {
   background: linear-gradient(135deg, #48cae4, #00b4d8);
@@ -765,7 +764,6 @@
   background-image: none;
 }
 
-/* Oaza Spokoju: delikatny, spójny akcent u góry karty aktywności */
 .theme-oaza_spokoju .card-variant-activity .card-body::before {
   background: linear-gradient(
     180deg,
@@ -782,7 +780,6 @@
   border-color: rgba(255, 209, 160, 0.95) !important; /* jaśniejszy na hover */
 }
 
-/* Oaza Spokoju: granica karty promo w kolorystyce motywu */
 .theme-oaza_spokoju .dashboard-page-wrapper .detox-promo-card.card-variant-activity {
   border-color: var(--theme-card-border) !important;
 }
