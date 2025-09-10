@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
@@ -8,6 +8,7 @@ import Sidebar from "./Sidebar";
 import "./AppLayout.css";
 
 const AppLayout = () => {
+  const location = useLocation();
   const navigate = useNavigate();
   const { welcomePanelSeen } = useAuth();
   const [dashboardData, setDashboardData] = useState(null);
@@ -33,7 +34,7 @@ const AppLayout = () => {
         setLoading(false);
       }
     },
-    [navigate]
+    [navigate],
   );
 
   useEffect(() => {
@@ -122,14 +123,23 @@ const AppLayout = () => {
       </AnimatePresence>
 
       <main className="main-content">
-        <motion.div
-          className="content-wrapper"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.1 }}
-        >
-          <Outlet context={{ dashboardData }} />
-        </motion.div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={location.pathname}
+            className="content-wrapper"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }} // Dodajemy animację wyjścia dla płynności
+            transition={{ duration: 0.3 }}
+          >
+            <Outlet
+              context={{
+                dashboardData,
+                refetchDashboardData: fetchDashboardData,
+              }}
+            />
+          </motion.div>
+        </AnimatePresence>
       </main>
     </div>
   );

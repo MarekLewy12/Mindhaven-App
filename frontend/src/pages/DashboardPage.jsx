@@ -1,9 +1,7 @@
-import React, { useEffect, useState, useCallback } from "react";
-import { Spinner, Alert, Button } from "react-bootstrap";
+import React, { useState } from "react";
+import { Spinner, Alert } from "react-bootstrap";
+import { useOutletContext, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import axiosInstance from "../api/axiosInstance";
-import { useNavigate, useOutletContext } from "react-router-dom";
-import { logActivity } from "../api/analytics";
 import { motion } from "framer-motion";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import GamificationWidget from "../components/dashboard/GamificationWidget";
@@ -16,39 +14,12 @@ import "../components/dashboard/styles/Dashboard.css";
 const DashboardPage = () => {
   const navigate = useNavigate();
   const { welcomePanelSeen } = useAuth();
-  const outletContext = useOutletContext();
-  const dashboardData = outletContext?.dashboardData;
+
+  const { dashboardData } = useOutletContext();
+
   const [error, setError] = useState(null);
-  const [refetchTrigger, setRefetchTrigger] = useState(0);
 
-  const fetchDashboardData = useCallback(
-    async (signal) => {
-      try {
-        setError(null);
-        const response = await axiosInstance.get("/dashboard/", { signal });
-
-        logActivity("DASHBOARD_VISIT").catch(() => {});
-
-        setRefetchTrigger((prev) => prev + 1);
-      } catch (err) {
-        if (err.name === "CanceledError" || err.code === "ERR_CANCELED") {
-          console.log("Żądanie pobrania danych dashboardu zostało anulowane.");
-          return;
-        }
-        if (err.response?.status === 401) {
-          navigate("/login", { replace: true });
-          return;
-        }
-        setError(
-          "Nie udało się pobrać danych do Twojego panelu. Spróbuj ponownie."
-        );
-        console.error("Błąd pobierania danych dashboardu:", err);
-      }
-    },
-    [navigate]
-  );
-
-  useEffect(() => {
+  React.useEffect(() => {
     if (welcomePanelSeen === false) {
       navigate("/welcome-panel", {
         replace: true,
@@ -57,21 +28,14 @@ const DashboardPage = () => {
           userName: dashboardData?.user?.display_name || null,
         },
       });
-    } else if (welcomePanelSeen === true && dashboardData) {
-      const controller = new AbortController();
-      fetchDashboardData(controller.signal);
-
-      return () => {
-        controller.abort();
-      };
     }
-  }, [welcomePanelSeen, navigate, fetchDashboardData, dashboardData]);
+  }, [welcomePanelSeen, navigate, dashboardData]);
 
   const themeClassName = dashboardData?.user?.path_code_name
     ? `theme-${dashboardData.user.path_code_name.toLowerCase()}`
     : "theme-default";
 
-  if (welcomePanelSeen === null || !dashboardData) {
+  if (!dashboardData) {
     return (
       <div
         className="d-flex justify-content-center align-items-center"
@@ -86,7 +50,6 @@ const DashboardPage = () => {
     return (
       <div className="text-center py-5">
         <Alert variant="danger">{error}</Alert>
-        <Button onClick={() => fetchDashboardData()}>Spróbuj ponownie</Button>
       </div>
     );
   }

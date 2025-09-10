@@ -54,126 +54,111 @@ function AppContent() {
   return (
     <div className="App">
       {shouldShowNavbar && <Navbar />}
-      <SwitchTransition mode="out-in">
-        <CSSTransition
-          key={location.pathname}
-          classNames="fade"
-          timeout={500}
-          onExited={() => setTimeout(() => window.scrollTo(0, 0), 0)}
-        >
-          <Routes location={location}>
-            <Route path="/" element={<MainPage />} />
+      <Routes location={location}>
+        <Route path="/" element={<MainPage />} />
 
-            <Route element={<Layout />}>
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/register" element={<RegisterPage />} />
-              <Route path="/onboarding" element={<OnboardingPage />} />
-              <Route path="/welcome-panel" element={<WelcomePanelPage />} />
-              <Route path="/quotes" element={<QuotesPage />} />
-              <Route
-                path="/positive-articles"
-                element={<PositiveArticlesPage />}
-              />
-              <Route
-                path="/positive-gallery"
-                element={<PositiveGalleryPage />}
-              />
-              <Route path="/ai-chat" element={<AIchat />} />
-            </Route>
+        <Route element={<Layout />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/onboarding" element={<OnboardingPage />} />
+          <Route path="/welcome-panel" element={<WelcomePanelPage />} />
+          <Route path="/quotes" element={<QuotesPage />} />
+          <Route path="/positive-articles" element={<PositiveArticlesPage />} />
+          <Route path="/positive-gallery" element={<PositiveGalleryPage />} />
+          <Route path="/ai-chat" element={<AIchat />} />
+        </Route>
 
-            <Route element={<AppLayout />}>
-              <Route
-                path="/dashboard"
-                element={
-                  <RequireOnboarding>
-                    <DashboardPage />
-                  </RequireOnboarding>
-                }
-              />
-              <Route
-                path="/tools"
-                element={
-                  <RequireOnboarding>
-                    <ToolsPage />
-                  </RequireOnboarding>
-                }
-              />
-              <Route
-                path="/progress"
-                element={
-                  <RequireOnboarding>
-                    <ProgressPage />
-                  </RequireOnboarding>
-                }
-              />
-              <Route
-                path="/achievements"
-                element={
-                  <RequireOnboarding>
-                    <AchievementsPage />
-                  </RequireOnboarding>
-                }
-              />
-              <Route
-                path="/settings"
-                element={
-                  <RequireOnboarding>
-                    <SettingsPage />
-                  </RequireOnboarding>
-                }
-              />
-              <Route
-                path="/help"
-                element={
-                  <RequireOnboarding>
-                    <HelpPage />
-                  </RequireOnboarding>
-                }
-              />
-              <Route
-                path="/gratitude-journal"
-                element={
-                  <RequireOnboarding>
-                    <GratitudeJournalPage />
-                  </RequireOnboarding>
-                }
-              />
-              <Route
-                path="/detox"
-                element={
-                  <RequireOnboarding>
-                    <DetoxZonePage />
-                  </RequireOnboarding>
-                }
-              />
-              <Route
-                path="/tools/stress-journal"
-                element={
-                  <RequireOnboarding>
-                    <StressJournalPage />
-                  </RequireOnboarding>
-                }
-              />
-              <Route
-                path="/tools/stress-journal/new"
-                element={
-                  <RequireOnboarding>
-                    <StressJournalNewPage />
-                  </RequireOnboarding>
-                }
-              />
-              <Route
-                path="/tools/stress-journal/:id"
-                element={
-                  <RequireOnboarding>
-                    <StressJournalDetail />
-                  </RequireOnboarding>
-                }
-              />
-            </Route>
-          </Routes>
-        </CSSTransition>
-      </SwitchTransition>
+        <Route element={<AppLayout />}>
+          <Route
+            path="/dashboard"
+            element={
+              <RequireOnboarding>
+                <DashboardPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/tools"
+            element={
+              <RequireOnboarding>
+                <ToolsPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/progress"
+            element={
+              <RequireOnboarding>
+                <ProgressPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/achievements"
+            element={
+              <RequireOnboarding>
+                <AchievementsPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <RequireOnboarding>
+                <SettingsPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/help"
+            element={
+              <RequireOnboarding>
+                <HelpPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/gratitude-journal"
+            element={
+              <RequireOnboarding>
+                <GratitudeJournalPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/detox"
+            element={
+              <RequireOnboarding>
+                <DetoxZonePage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/tools/stress-journal"
+            element={
+              <RequireOnboarding>
+                <StressJournalPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/tools/stress-journal/new"
+            element={
+              <RequireOnboarding>
+                <StressJournalNewPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/tools/stress-journal/:id"
+            element={
+              <RequireOnboarding>
+                <StressJournalDetail />
+              </RequireOnboarding>
+            }
+          />
+        </Route>
+      </Routes>
     </div>
   );
 }
