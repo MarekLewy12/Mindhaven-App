@@ -1,74 +1,41 @@
 [
   {
-    "model": "gamification.experiencelevel",
-    "pk": 1,
-    "fields": {
-      "level_number": 1,
-      "required_xp": 0,
-      "name": "Nowicjusz",
-      "description": "Początek Twojej podróży",
-      "icon_url": null,
-      "rewards": null,
-      "created_at": "2024-01-01T00:00:00Z"
-    }
+    "model": "gamification.experiencelevel", "pk": 1, "fields": { "level_number": 1, "required_xp": 0, "name": "Nowicjusz", "description": "Pierwszy krok na ścieżce." }
   },
   {
-    "model": "gamification.experiencelevel",
-    "pk": 2,
-    "fields": {
-      "level_number": 2,
-      "required_xp": 100,
-      "name": "Odkrywca",
-      "description": "Zdobyłeś pierwsze doświadczenie",
-      "icon_url": null,
-      "rewards": null,
-      "created_at": "2024-01-01T00:00:00Z"
-    }
+    "model": "gamification.experiencelevel", "pk": 2, "fields": { "level_number": 2, "required_xp": 100, "name": "Odkrywca", "description": "Zaczynasz odkrywać swoją wewnętrzną siłę." }
   },
   {
-    "model": "gamification.experiencelevel",
-    "pk": 3,
-    "fields": {
-      "level_number": 3,
-      "required_xp": 250,
-      "name": "Praktyk",
-      "description": "Twoja systematyczność przynosi efekty",
-      "icon_url": null,
-      "rewards": null,
-      "created_at": "2024-01-01T00:00:00Z"
-    }
+    "model": "gamification.experiencelevel", "pk": 3, "fields": { "level_number": 3, "required_xp": 250, "name": "Praktyk", "description": "Twoja regularność przynosi pierwsze owoce." }
   },
   {
-    "model": "gamification.experiencelevel",
-    "pk": 4,
-    "fields": {
-      "level_number": 4,
-      "required_xp": 500,
-      "name": "Mistrz podstaw",
-      "description": "Solidny fundament umiejętności",
-      "icon_url": null,
-      "rewards": null,
-      "created_at": "2024-01-01T00:00:00Z"
-    }
+    "model": "gamification.experiencelevel", "pk": 4, "fields": { "level_number": 4, "required_xp": 500, "name": "Adept", "description": "Coraz pewniej poruszasz się po ścieżce." }
   },
   {
-    "model": "gamification.storychapter",
-    "pk": 1,
-    "fields": {
-      "chapter_number": 1,
-      "title": "Początek podróży",
-      "description": "Wkraczasz na ścieżkę budowania odporności psychicznej.",
-      "unlock_criteria": {}
-    }
+    "model": "gamification.experiencelevel", "pk": 5, "fields": { "level_number": 5, "required_xp": 1000, "name": "Mistrz Podstaw", "description": "Opanowałeś podstawowe narzędzia." }
   },
   {
-    "model": "gamification.storychapter",
-    "pk": 2,
-    "fields": {
-      "chapter_number": 2,
-      "title": "Pierwsze kroki",
-      "description": "Zapisz pierwszy wpis w dzienniku stresu, aby iść dalej.",
-      "unlock_criteria": {"tool": "StressJournal", "count": 1}
-    }
+    "model": "gamification.achievementbadge", "pk": 1, "fields": { "code_name": "STRESS_JOURNAL_FIRST", "display_name": "Pierwszy Wpis", "description": "Ukończono pierwszy wpis w Dzienniku Stresu.", "rarity": "COMMON", "criteria": { "tool": "StressJournal", "type": "count", "threshold": 1 } }
+  },
+  {
+    "model": "gamification.achievementbadge", "pk": 2, "fields": { "code_name": "STRESS_JOURNAL_5", "display_name": "Dziennikarz Stresu", "description": "Ukończono 5 wpisów w Dzienniku Stresu.", "rarity": "UNCOMMON", "criteria": { "tool": "StressJournal", "type": "count", "threshold": 5 } }
+  },
+  {
+    "model": "gamification.achievementbadge", "pk": 3, "fields": { "code_name": "CONFIDENCE_FIRST", "display_name": "Pewny Start", "description": "Ukończono pierwszy wpis w Konstruktorze Pewności Siebie.", "rarity": "COMMON", "criteria": { "tool": "ConfidenceBuilder", "type": "count", "threshold": 1 } }
+  },
+  {
+    "model": "gamification.achievementbadge", "pk": 4, "fields": { "code_name": "CONFIDENCE_5", "display_name": "Architekt Pewności", "description": "Ukończono 5 wpisów w Konstruktorze Pewności Siebie.", "rarity": "UNCOMMON", "criteria": { "tool": "ConfidenceBuilder", "type": "count", "threshold": 5 } }
+  },
+  {
+    "model": "gamification.achievementbadge", "pk": 5, "fields": { "code_name": "RELAXATION_FIRST", "display_name": "Chwila Wytchnienia", "description": "Ukończono pierwsze ćwiczenie relaksacyjne.", "rarity": "COMMON", "criteria": { "tool": "RelaxationExerciseHistory", "type": "count", "threshold": 1 } }
+  },
+  {
+    "model": "gamification.storychapter", "pk": 1, "fields": { "chapter_number": 1, "title": "Początek Podróży", "description": "Wkraczasz na ścieżkę budowania odporności psychicznej.", "unlock_criteria": {} }
+  },
+  {
+    "model": "gamification.storychapter", "pk": 2, "fields": { "chapter_number": 2, "title": "Pierwsze Kroki", "description": "Zapisz swój pierwszy wpis w dzienniku, aby kontynuować opowieść.", "unlock_criteria": { "tool": "StressJournal", "count": 1 } }
+  },
+  {
+    "model": "gamification.storychapter", "pk": 3, "fields": { "chapter_number": 3, "title": "Odkrycie Siły", "description": "Docenienie swojego pierwszego sukcesu otwiera nowy rozdział.", "unlock_criteria": { "tool": "ConfidenceBuilder", "count": 1 } }
   }
 ]
