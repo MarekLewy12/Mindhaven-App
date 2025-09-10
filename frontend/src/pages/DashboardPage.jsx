@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Spinner, Alert } from "react-bootstrap";
 import { useOutletContext, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { motion } from "framer-motion";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import GamificationWidget from "../components/dashboard/GamificationWidget";
 import ToolsShortcutWidget from "../components/dashboard/ToolsShortcutWidget";
@@ -55,12 +54,7 @@ const DashboardPage = () => {
   }
 
   return (
-    <motion.div
-      className={`${themeClassName} dashboard-page-new`}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
+    <div className={`${themeClassName} dashboard-page-new`}>
       <div className="dashboard-page-wrapper">
         <DashboardHeader
           userName={dashboardData?.user?.display_name}
@@ -69,45 +63,27 @@ const DashboardPage = () => {
         />
 
         <div className="dashboard-grid-2 mb-4">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
+          <div>
             <GamificationWidget gamification={dashboardData?.gamification} />
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
+          <div>
             <ToolsShortcutWidget tools={dashboardData?.tools} />
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="mb-4"
-        >
+        <div className="mb-4">
           <div className="mb-3">
             <DetoxPromoCard />
           </div>
           <CommonToolsStrip variant="dashboard" />
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="mb-4"
-        >
+        <div className="mb-4">
           <RecentActivityWidget activities={dashboardData?.recent_activities} />
-        </motion.div>
+        </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

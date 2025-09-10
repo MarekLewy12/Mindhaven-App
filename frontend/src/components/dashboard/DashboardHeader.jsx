@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { Sun, Moon, Leaf, Sparkles, Award, TrendingUp } from "lucide-react";
 
 const DashboardHeader = ({ userName, gamificationData, pathCodeName }) => {
@@ -62,39 +61,11 @@ const DashboardHeader = ({ userName, gamificationData, pathCodeName }) => {
     }
   };
 
-  // Warianty animacji dla kontenera (całego zdania)
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1, // Opóźnienie między animacjami słów
-      },
-    },
-  };
-
-  // Warianty animacji dla pojedynczego słowa
-  const wordVariants = {
-    hidden: {
-      opacity: 0,
-      y: 20,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 12,
-      },
-    },
-  };
 
   // Przygotowanie tekstu powitania
   const greeting = getGreeting();
   const displayName = userName || "przyjacielu";
   const fullGreeting = `${greeting}, ${displayName}!`;
-  const words = fullGreeting.split(" ");
 
   const dynamicSubtitle = getDynamicSubtitle();
 
@@ -133,26 +104,15 @@ const DashboardHeader = ({ userName, gamificationData, pathCodeName }) => {
             <span className="day-icon" aria-hidden>
               {isNight ? <Moon size={18} /> : <Sun size={18} />}
             </span>
-            <motion.h1
-              className="fw-bold mb-1"
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              {words.map((word, index) => (
-                <motion.span
-                  key={index}
-                  variants={wordVariants}
-                  style={{ display: "inline-block", marginRight: "0.3em" }}
-                >
-                  {word === displayName ? (
-                    <span className="user-name-highlight">{word}</span>
-                  ) : (
-                    word
-                  )}
-                </motion.span>
-              ))}
-            </motion.h1>
+            <h1 className="fw-bold mb-1">
+              {greeting},{" "}
+              {displayName ? (
+                <span className="user-name-highlight">{displayName}</span>
+              ) : (
+                displayName
+              )}
+              !
+            </h1>
           </div>
           <p className="hero-full-tagline mb-2">
             {getPathTagline()} {dynamicSubtitle}

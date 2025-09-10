@@ -12,7 +12,6 @@ import {
   Wind,
   Keyboard,
 } from "lucide-react";
-import { motion } from "framer-motion";
 import { logActivity } from "../api/analytics";
 import "../components/dashboard/styles/Dashboard.css";
 import SectionHeader from "../components/dashboard/SectionHeader";
@@ -63,12 +62,7 @@ export default function DetoxZonePage() {
         <div className="wave wave-2" />
       </div>
       <div className="detox-content">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="text-center detox-hero-center"
-        >
+        <div className="text-center detox-hero-center">
           <h1 className="detox-hero-title">
             Witaj{" "}
             {name ? <span className="user-name-highlight">{name}</span> : ""} w
@@ -94,14 +88,9 @@ export default function DetoxZonePage() {
               <Heart size={16} /> dobrostan
             </span>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="detox-section"
-        >
+        <div className="detox-section">
           {/* Szybki start */}
           <div className="detox-quickstart-card card shadow-sm card-variant-activity mb-4">
             <div className="card-body">
@@ -278,7 +267,7 @@ export default function DetoxZonePage() {
               </p>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

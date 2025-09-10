@@ -264,6 +264,7 @@
   padding: 1.25rem 1rem;
   max-width: 1320px;
   margin: 0 auto;
+  will-change: opacity;
 }
 
 .content-wrapper:has(.dashboard-hero-full) {

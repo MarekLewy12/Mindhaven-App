@@ -120,14 +120,14 @@ const AppLayout = () => {
       </AnimatePresence>
 
       <main className="main-content">
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="sync">
           <motion.div
             key={location.pathname}
             className="content-wrapper"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }} // Dodajemy animację wyjścia dla płynności
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28, ease: "easeOut" }}
           >
             <Outlet
               context={{
