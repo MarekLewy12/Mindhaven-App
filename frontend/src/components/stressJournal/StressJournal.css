@@ -113,7 +113,8 @@
     margin: 0 auto 2rem;
 }
 .sj-section-header { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
-.sj-section-title { margin: 0; color: #0b2f4a; font-weight: 700; }
+.sj-section-header { justify-content: center; }
+.sj-section-title { margin: 0; color: #0b2f4a; font-weight: 700; text-align: center; }
 .sj-section-icon { color: #2563eb; }
 
 .sj-info-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 6px; }
@@ -268,4 +269,105 @@
   }
 
   .sj-benefit-card { height: 100%; }
+}
+
+/* --- Lista wpisów (feed) --- */
+.sj-feed-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 576px) {
+  .sj-feed-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 992px) {
+  .sj-feed-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.sj-feed-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fff;
+  border: 2px solid rgba(2, 132, 199, 0.18);
+  border-radius: 14px;
+  padding: 14px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 6px 18px rgba(16,38,80,0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+.sj-feed-card:hover, .sj-feed-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(2, 132, 199, 0.45);
+  box-shadow: 0 12px 28px rgba(2, 132, 199, 0.16);
+  background: #f7fbff;
+}
+.sj-feed-card-top { display: flex; justify-content: space-between; gap: 8px; font-size: 0.9rem; color: #345; }
+.sj-feed-level { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.sj-feed-date { display: inline-flex; align-items: center; gap: 6px; color: #5b7083; }
+.sj-feed-title { font-weight: 800; color: #013a63; margin-top: 2px; }
+.sj-feed-text { color: #445b6e; }
+.sj-feed-cta { display: inline-flex; align-items: center; gap: 6px; color: #0369a1; font-weight: 600; margin-top: 4px; }
+
+/* Przyciski: dodaj/wycofaj */
+.sj-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  border: none;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(59, 130, 246, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.sj-add-btn:hover, .sj-add-btn:focus-visible {
+  filter: brightness(1.03);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.3);
+  transform: translateY(-1px);
+}
+.sj-add-btn:active { transform: translateY(0px); }
+
+.sj-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  color: #1e3a8a;
+  background: rgba(59, 130, 246, 0.06);
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.sj-back-btn:hover, .sj-back-btn:focus-visible {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.5);
+  transform: translateY(-1px);
+}
+
+/* Wersje motywów (Oaza spokoju – podbicie kolorów) */
+.theme-oaza_spokoju .stress-journal-page .sj-add-btn {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(59, 130, 246, 0.25);
+}
+.theme-oaza_spokoju .stress-journal-page .sj-add-btn:hover,
+.theme-oaza_spokoju .stress-journal-page .sj-add-btn:focus-visible {
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.3);
+}
+.theme-oaza_spokoju .stress-journal-page .sj-back-btn {
+  color: #1e40af;
+  background: rgba(59, 130, 246, 0.06);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+.theme-oaza_spokoju .stress-journal-page .sj-back-btn:hover,
+.theme-oaza_spokoju .stress-journal-page .sj-back-btn:focus-visible {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.5);
 }

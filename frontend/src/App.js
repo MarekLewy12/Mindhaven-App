@@ -25,6 +25,8 @@ import HelpPage from "./pages/HelpPage";
 import WelcomePanelPage from "./pages/WelcomePanelPage";
 import DetoxZonePage from "./pages/DetoxZonePage";
 import StressJournalPage from "./pages/StressJournalPage";
+import StressJournalNewPage from "./pages/StressJournalNewPage";
+import StressJournalDetail from "./components/stressJournal/StressJournalDetail";
 import RequireOnboarding from "./components/auth/RequireOnboarding";
 import Layout from "./components/layout/Layout";
 import AppLayout from "./components/layout/AppLayout";
@@ -149,6 +151,22 @@ function AppContent() {
                 element={
                   <RequireOnboarding>
                     <StressJournalPage />
+                  </RequireOnboarding>
+                }
+              />
+              <Route
+                path="/tools/stress-journal/new"
+                element={
+                  <RequireOnboarding>
+                    <StressJournalNewPage />
+                  </RequireOnboarding>
+                }
+              />
+              <Route
+                path="/tools/stress-journal/:id"
+                element={
+                  <RequireOnboarding>
+                    <StressJournalDetail />
                   </RequireOnboarding>
                 }
               />

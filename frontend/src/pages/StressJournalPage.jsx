@@ -1,38 +1,17 @@
-import React, { useState } from "react";
+import React from "react";
 import { Container } from "react-bootstrap";
-import StressJournalWizard from "../components/stressJournal/StressJournalWizard";
+import { Link } from "react-router-dom";
+import StressJournalFeed from "../components/stressJournal/StressJournalFeed";
 import {
   BookHeart,
-  Heart,
-  Brain,
-  BarChart2,
   Sparkles,
   Clock,
   Lock,
-  Lightbulb,
-  BookText,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import "../components/stressJournal/StressJournal.css";
 
 const StressJournalPage = () => {
-  const [sjStep, setSjStep] = useState(1);
-
-  const infoSectionVariants = {
-    visible: {
-      opacity: 1,
-      y: 0,
-      height: "auto",
-      transition: { duration: 0.5, ease: "easeOut" },
-    },
-    hidden: {
-      opacity: 0,
-      y: -20,
-      height: 0,
-      transition: { duration: 0.5, ease: "easeOut" },
-    },
-  };
-
   return (
     <div className="stress-journal-page">
       <div className="sj-hero">
@@ -62,92 +41,14 @@ const StressJournalPage = () => {
         </div>
       </div>
 
-      <motion.div
-        variants={infoSectionVariants}
-        animate={sjStep === 1 ? "visible" : "hidden"}
-        initial="visible"
-        className="sj-section"
-      >
-        <div className="sj-info-grid">
-          <div className="sj-info-col">
-            <div className="sj-section-header">
-              <Heart size={18} className="sj-section-icon" aria-hidden />
-              <h2 className="sj-section-title">Dlaczego to działa</h2>
-            </div>
-            <div className="sj-benefits-grid">
-              <div className="sj-benefit-card">
-                <div className="b-icon" aria-hidden>
-                  <Heart size={18} />
-                </div>
-                <div className="b-title">Ulga poprzez nazwanie</div>
-                <div className="b-text">
-                  Krótki opis sytuacji i uczuć zmniejsza ich intensywność — to
-                  jak „oddanie głosu” emocjom.
-                </div>
-              </div>
-              <div className="sj-benefit-card">
-                <div className="b-icon" aria-hidden>
-                  <Brain size={18} />
-                </div>
-                <div className="b-title">Świadomość wzorców</div>
-                <div className="b-text">
-                  Zauważenie powtarzających się myśli i reakcji to pierwszy krok
-                  do zmiany.
-                </div>
-              </div>
-              <div className="sj-benefit-card">
-                <div className="b-icon" aria-hidden>
-                  <BarChart2 size={18} />
-                </div>
-                <div className="b-title">Mierzalny postęp</div>
-                <div className="b-text">
-                  Ocena intensywności dziś pomoże dostrzec różnicę za tydzień.
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="sj-info-col">
-            <div className="sj-section-header">
-              <Sparkles size={18} className="sj-section-icon" aria-hidden />
-              <h2 className="sj-section-title">Jak to działa</h2>
-            </div>
-            <div className="sj-benefits-grid">
-              <div className="sj-benefit-card">
-                <div className="b-icon" aria-hidden>
-                  <BookText size={18} />
-                </div>
-                <div className="b-title">Opisz sytuację</div>
-                <div className="b-text">
-                  Co się stało, gdzie i kiedy. Bez ocen — tylko fakty.
-                </div>
-              </div>
-              <div className="sj-benefit-card">
-                <div className="b-icon" aria-hidden>
-                  <BarChart2 size={18} />
-                </div>
-                <div className="b-title">Oceń i nazwij</div>
-                <div className="b-text">
-                  Skala 1–10 oraz nazwanie emocji i myśli — dla jasności.
-                </div>
-              </div>
-              <div className="sj-benefit-card">
-                <div className="b-icon" aria-hidden>
-                  <Lightbulb size={18} />
-                </div>
-                <div className="b-title">Reakcja i wniosek</div>
-                <div className="b-text">
-                  Co zrobiłeś/aś i jaka mała lekcja na przyszłość.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-
       <motion.div layout>
         <Container className="sj-container">
+          <div className="d-flex justify-content-between align-items-center mb-2">
+            <h3 className="sj-title m-0">Twoje wpisy</h3>
+            <Link className="sj-add-btn" to="/tools/stress-journal/new">Dodaj nowy wpis</Link>
+          </div>
           <motion.div className="sj-card" layout>
-            <StressJournalWizard onStepChange={setSjStep} />
+            <StressJournalFeed />
           </motion.div>
         </Container>
       </motion.div>
