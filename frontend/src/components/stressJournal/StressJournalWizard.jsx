@@ -84,7 +84,7 @@ const StressJournalWizard = ({ onStepChange }) => {
       const response = await axiosInstance.post("/tools/stressjournal/", payload);
       const newId = response?.data?.id;
       if (newId) {
-        navigate(`/tools/stress-journal/${newId}`);
+        navigate(`/tools/stress-journal/${newId}`, { state: { reward: true } });
       } else {
         navigate("/tools/stress-journal");
       }

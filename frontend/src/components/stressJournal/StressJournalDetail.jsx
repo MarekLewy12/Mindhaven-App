@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useMemo, useRef } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useLocation, useNavigate } from "react-router-dom";
 import { Alert, Spinner } from "react-bootstrap";
-import { ChevronLeft, Bot, CheckCircle2, Clock } from "lucide-react";
+import { ChevronLeft, Bot, CheckCircle2, Clock, Activity, Smile, Brain, Zap, Sparkles } from "lucide-react";
 import axiosInstance from "../../api/axiosInstance";
 import "./StressJournal.css";
 import RewardModal from "../gamification/RewardModal";
@@ -33,6 +33,9 @@ const StressJournalDetail = () => {
   const [error, setError] = useState(null);
   const [showReward, setShowReward] = useState(false);
   const pollRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const rewardFromNav = location.state?.reward === true;
 
   useEffect(() => {
     let mounted = true;
@@ -43,11 +46,12 @@ const StressJournalDetail = () => {
         const { data } = await axiosInstance.get(`/tools/stressjournal/${id}/`);
         if (!mounted) return;
         setItem(data);
-        // Jeżeli AI włączone i odpowiedź już jest -> pokaż modal
+        // Pokazuj modal/polling tylko gdy przyszliśmy z kreatora (rewardFromNav)
+        if (!rewardFromNav) return;
+
         if (data.ai_enabled && data.ai_response) {
           setShowReward(true);
         }
-        // Jeżeli AI włączone i brak odpowiedzi -> uruchom polling
         if (data.ai_enabled && !data.ai_response) {
           if (pollRef.current) clearInterval(pollRef.current);
           const start = Date.now();
@@ -60,10 +64,9 @@ const StressJournalDetail = () => {
                 clearInterval(pollRef.current);
                 pollRef.current = null;
                 setShowReward(true);
-              } else if (Date.now() - start > 60000) { // timeout 60s
+              } else if (Date.now() - start > 60000) {
                 clearInterval(pollRef.current);
                 pollRef.current = null;
-                // Po timeout – pokaż modal mimo braku odpowiedzi (AI wciąż pracuje)
                 setShowReward(true);
               }
             } catch (e) {
@@ -71,7 +74,6 @@ const StressJournalDetail = () => {
             }
           }, 3000);
         }
-        // Jeżeli AI wyłączone -> pokaż modal od razu
         if (!data.ai_enabled) {
           setShowReward(true);
         }
@@ -91,7 +93,7 @@ const StressJournalDetail = () => {
         pollRef.current = null;
       }
     };
-  }, [id]);
+  }, [id, rewardFromNav]);
 
   const xpBreakdown = useMemo(() => {
     if (!item) return { base: 10, bonus: 0 };
@@ -138,11 +140,26 @@ const StressJournalDetail = () => {
 
       <div className="sj-card mb-3">
         <h5 className="mb-2">Reakcje i strategie</h5>
-        <div className="mb-2"><strong>Reakcje fizyczne:</strong> <span className="text-muted">{item.physical_reactions || "—"}</span></div>
-        <div className="mb-2"><strong>Reakcje emocjonalne:</strong> <span className="text-muted">{item.emotional_reactions || "—"}</span></div>
-        <div className="mb-2"><strong>Wzorce myślowe:</strong> <span className="text-muted">{item.thought_patterns || "—"}</span></div>
-        <div className="mb-2"><strong>Strategia radzenia sobie:</strong> <span className="text-muted">{item.coping_strategy || "—"}</span></div>
-        <div className="mb-0"><strong>Wnioski/insighty:</strong> <span className="text-muted">{item.insights || "—"}</span></div>
+        <div className="mb-2 d-flex align-items-start gap-2">
+          <div style={{ color: "#0077b6" }}><Activity size={18} /></div>
+          <div><strong>Reakcje fizyczne:</strong> <span className="text-muted">{item.physical_reactions || "—"}</span></div>
+        </div>
+        <div className="mb-2 d-flex align-items-start gap-2">
+          <div style={{ color: "#0077b6" }}><Smile size={18} /></div>
+          <div><strong>Reakcje emocjonalne:</strong> <span className="text-muted">{item.emotional_reactions || "—"}</span></div>
+        </div>
+        <div className="mb-2 d-flex align-items-start gap-2">
+          <div style={{ color: "#0077b6" }}><Brain size={18} /></div>
+          <div><strong>Wzorce myślowe:</strong> <span className="text-muted">{item.thought_patterns || "—"}</span></div>
+        </div>
+        <div className="mb-2 d-flex align-items-start gap-2">
+          <div style={{ color: "#0077b6" }}><Zap size={18} /></div>
+          <div><strong>Strategia radzenia sobie:</strong> <span className="text-muted">{item.coping_strategy || "—"}</span></div>
+        </div>
+        <div className="mb-0 d-flex align-items-start gap-2">
+          <div style={{ color: "#0077b6" }}><Sparkles size={18} /></div>
+          <div><strong>Wnioski/insighty:</strong> <span className="text-muted">{item.insights || "—"}</span></div>
+        </div>
       </div>
 
       <div className="sj-card">
@@ -166,7 +183,14 @@ const StressJournalDetail = () => {
         )}
       </div>
 
-      <RewardModal show={showReward} onClose={() => setShowReward(false)} xpBreakdown={xpBreakdown} />
+      <RewardModal
+        show={showReward}
+        onClose={() => {
+          setShowReward(false);
+          navigate(location.pathname, { replace: true, state: {} });
+        }}
+        xpBreakdown={xpBreakdown}
+      />
     </div>
   );
 };
