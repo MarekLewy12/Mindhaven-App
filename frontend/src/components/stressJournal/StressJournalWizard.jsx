@@ -81,9 +81,13 @@ const StressJournalWizard = ({ onStepChange }) => {
     };
 
     try {
-      await axiosInstance.post("/tools/stressjournal/", payload);
-      // TODO: np. dodać przekierowanie na stronę z podziękowaniem i przyznanymi punktami XP
-      navigate("/dashboard");
+      const response = await axiosInstance.post("/tools/stressjournal/", payload);
+      const newId = response?.data?.id;
+      if (newId) {
+        navigate(`/tools/stress-journal/${newId}`);
+      } else {
+        navigate("/tools/stress-journal");
+      }
     } catch (err) {
       setError("Wystąpił błąd podczas zapisywania wpisu. Spróbuj ponownie.");
       console.error(err);

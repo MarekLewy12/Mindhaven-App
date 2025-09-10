@@ -25,6 +25,9 @@ class StressJournalViewSet(viewsets.ModelViewSet):
     def perform_create(self, serializer):
         instance = serializer.save(user=self.request.user)
         
+        if instance.ai_enabled:
+            generate_ai_response_task.delay('StressJournal', instance.id)
+        
         xp_awarded = process_activity(
             user=self.request.user,
             action_type='ADD_STRESS_JOURNAL',

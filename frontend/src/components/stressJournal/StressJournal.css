@@ -107,6 +107,48 @@
   color: #7aa0cc;
 }
 
+/* Przycisk powrotu w szczegółach wpisu */
+.sj-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, transform 0.06s ease;
+}
+.sj-back-btn:active { transform: translateY(0.5px); }
+
+/* Wariant – Oaza Spokoju */
+.theme-oaza_spokoju .sj-back-btn {
+  color: #1e3a8a;
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.28);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.12);
+}
+.theme-oaza_spokoju .sj-back-btn:hover,
+.theme-oaza_spokoju .sj-back-btn:focus-visible {
+  color: #1e40af;
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
+  outline: none;
+}
+
+/* Fallback – inne motywy */
+.sj-back-btn {
+  color: #0b3a53;
+  background: #eef7ff;
+  border-color: rgba(11, 58, 83, 0.18);
+}
+.sj-back-btn:hover,
+.sj-back-btn:focus-visible { 
+  background: #e0f0ff; 
+  border-color: rgba(11, 58, 83, 0.3);
+}
+
 /* Sekcje informacyjne nad kartą */
 .sj-section { max-width: 1280px;
     padding: 8px 16px 12px;

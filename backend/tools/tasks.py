@@ -1,6 +1,8 @@
 from celery import shared_task
 from django.apps import apps
 from gamification.services import AIServiceFactory
+from analytics.services import log_user_activity
+from analytics.models import ActivityType
 import logging
 
 logger = logging.getLogger(__name__)
@@ -36,6 +38,37 @@ def get_prompts_for_instance(instance):
     if model_name == 'GoodMomentsJournal':
         system_prompt = "Jesteś empatycznym, wspierającym przyjacielem. Twoim zadaniem jest celebrowanie małych radości razem z użytkownikiem. Odpowiedz w języku polskim, w ciepłym, entuzjastycznym, ale nienachalnym tonie. Skup się na wzmocnieniu pozytywnych emocji."
         user_prompt = f"Użytkownik podzielił się ze mną swoim dobrym momentem. Tytuł: '{instance.title}'. Treść: '{instance.content}'. Napisz krótki, ciepły i autentyczny komentarz, który sprawi, że użytkownik poczuje się zauważony i doceniony. Nie dawaj rad, po prostu ciesz się razem z nim."
+        return system_prompt, user_prompt
+
+    if model_name == 'StressJournal':
+        system_prompt = (
+            "Jesteś empatycznym, uważnym coachem dobrostanu. Odpowiadasz krótko, po polsku,"
+            " w ciepłym i wspierającym tonie. Pomagasz nazwać emocje, zauważyć wzorce"
+            " i podpowiadasz 1–2 delikatne strategie radzenia sobie. Unikaj oceny, moralizowania"
+            " i specjalistycznego żargonu. Zadbaj o normalizację reakcji i poczucie sprawczości."
+        )
+        def map_stress(level):
+            mapping = {
+                'VERY_LOW': 'bardzo niski',
+                'LOW': 'niski',
+                'MEDIUM': 'średni',
+                'HIGH': 'wysoki',
+                'VERY_HIGH': 'bardzo wysoki',
+            }
+            return mapping.get(level, str(level).lower())
+
+        user_prompt = (
+            f"Sytuacja: '{(instance.situation_description or '').strip()}'.\n"
+            f"Poziom stresu: {map_stress(instance.stress_level)}.\n"
+            f"Reakcje fizyczne: '{(instance.physical_reactions or 'brak').strip()}'.\n"
+            f"Emocje: '{(instance.emotional_reactions or 'brak').strip()}'.\n"
+            f"Wzorce myślowe: '{(instance.thought_patterns or 'brak').strip()}'.\n"
+            f"Strategia radzenia sobie: '{(instance.coping_strategy or 'brak').strip()}',"
+            f" skuteczność: {getattr(instance, 'strategy_effectiveness', 0)}/10.\n"
+            f"Wnioski/insighty: '{(instance.insights or 'brak').strip()}'.\n\n"
+            "Proszę: 1) krótka, empatyczna normalizacja, 2) jedno zwięzłe spostrzeżenie,"
+            " 3) 1–2 łagodne sugestie dalszych kroków lub ćwiczeń oddechowych/relaksacyjnych."
+        )
         return system_prompt, user_prompt
 
     # TODO: Dodać prompty dla innych narzędzi
@@ -75,6 +108,18 @@ def generate_ai_response_task(self, model_name, instance_id):
                  instance.ai_reframed_narrative = ai_response_text
             instance.save(update_fields=['ai_response'] if not hasattr(instance, 'ai_reframed_narrative') else ['ai_response', 'ai_reframed_narrative'])
             logger.info(f"Pomyślnie zapisano odpowiedź AI dla {model_name} o ID: {instance_id}")
+            try:
+                log_user_activity(
+                    user=instance.user,
+                    activity_type=ActivityType.AI_RESPONSE_GENERATED,
+                    activity_data={
+                        'tool': model_name,
+                        'entry_id': instance.id,
+                    },
+                    xp_earned=0,
+                )
+            except Exception:
+                logger.warning("Nie udało się zalogować aktywności AI_RESPONSE_GENERATED")
 
     except Model.DoesNotExist:
         logger.error(f"Obiekt {model_name} o ID {instance_id} nie istnieje.")

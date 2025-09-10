@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
-import { Alert, Spinner, Button } from "react-bootstrap";
+import { Alert, Spinner } from "react-bootstrap";
 import { ChevronLeft, Bot, CheckCircle2, Clock } from "lucide-react";
 import axiosInstance from "../../api/axiosInstance";
 import "./StressJournal.css";
+import RewardModal from "../gamification/RewardModal";
 
 const formatDate = (iso) => {
   try {
@@ -30,6 +31,8 @@ const StressJournalDetail = () => {
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [showReward, setShowReward] = useState(false);
+  const pollRef = useRef(null);
 
   useEffect(() => {
     let mounted = true;
@@ -38,7 +41,40 @@ const StressJournalDetail = () => {
       setError(null);
       try {
         const { data } = await axiosInstance.get(`/tools/stressjournal/${id}/`);
-        if (mounted) setItem(data);
+        if (!mounted) return;
+        setItem(data);
+        // Jeżeli AI włączone i odpowiedź już jest -> pokaż modal
+        if (data.ai_enabled && data.ai_response) {
+          setShowReward(true);
+        }
+        // Jeżeli AI włączone i brak odpowiedzi -> uruchom polling
+        if (data.ai_enabled && !data.ai_response) {
+          if (pollRef.current) clearInterval(pollRef.current);
+          const start = Date.now();
+          pollRef.current = setInterval(async () => {
+            try {
+              const { data: fresh } = await axiosInstance.get(`/tools/stressjournal/${id}/`);
+              if (!mounted) return;
+              setItem(fresh);
+              if (fresh.ai_response) {
+                clearInterval(pollRef.current);
+                pollRef.current = null;
+                setShowReward(true);
+              } else if (Date.now() - start > 60000) { // timeout 60s
+                clearInterval(pollRef.current);
+                pollRef.current = null;
+                // Po timeout – pokaż modal mimo braku odpowiedzi (AI wciąż pracuje)
+                setShowReward(true);
+              }
+            } catch (e) {
+              // pojedynczy błąd pollingu pomijamy
+            }
+          }, 3000);
+        }
+        // Jeżeli AI wyłączone -> pokaż modal od razu
+        if (!data.ai_enabled) {
+          setShowReward(true);
+        }
       } catch (err) {
         if (mounted)
           setError("Nie udało się pobrać wpisu. Sprawdź adres lub spróbuj później.");
@@ -50,8 +86,19 @@ const StressJournalDetail = () => {
     fetchItem();
     return () => {
       mounted = false;
+      if (pollRef.current) {
+        clearInterval(pollRef.current);
+        pollRef.current = null;
+      }
     };
   }, [id]);
+
+  const xpBreakdown = useMemo(() => {
+    if (!item) return { base: 10, bonus: 0 };
+    const base = 10; // zgodnie z ACTION_REWARDS.ADD_STRESS_JOURNAL.base_xp
+    const bonus = (item?.situation_description?.length || 0) >= 150 ? 5 : 0; // deep_reflection_bonus_xp
+    return { base, bonus };
+  }, [item]);
 
   if (loading) {
     return (
@@ -71,10 +118,8 @@ const StressJournalDetail = () => {
   return (
     <div className="sj-detail">
       <div className="d-flex justify-content-between align-items-center mb-3">
-        <Link to="/tools/stress-journal">
-          <Button variant="outline-secondary" size="sm">
-            <ChevronLeft size={16} /> Powrót do listy
-          </Button>
+        <Link to="/tools/stress-journal" className="sj-back-btn">
+          <ChevronLeft size={16} /> Powrót do listy
         </Link>
         <div className="text-muted small d-inline-flex align-items-center gap-1">
           <Clock size={14} /> {formatDate(item.created_at)}
@@ -120,6 +165,8 @@ const StressJournalDetail = () => {
           </div>
         )}
       </div>
+
+      <RewardModal show={showReward} onClose={() => setShowReward(false)} xpBreakdown={xpBreakdown} />
     </div>
   );
 };
