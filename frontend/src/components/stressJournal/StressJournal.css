@@ -135,6 +135,137 @@
 .sj-tips { margin-top: 18px; }
 .sj-tips-list { margin: 8px 0 0; padding-left: 18px; color: #527187; }
 
-/* Motyw Oaza Spokoju – kolor obramowań kart sekcji informacyjnych */
 .theme-oaza_spokoju .sj-benefit-card,
 .theme-oaza_spokoju .sj-step { border-color: rgba(59, 130, 246, 0.9); }
+
+/* "Jak to działa?" (druga kolumna) */
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-section-icon { color: #7c3aed; }
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-section-title { color: #2f1f66; }
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card {
+  border-color: rgba(124, 58, 237, 0.35);
+  background: #fbf8ff;
+}
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card .b-icon { color: #7c3aed; }
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card .b-title { color: #2f1f66; }
+
+/* Hover/focus efekt dla kart w sekcji "Jak to działa?" */
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease, background-color 0.25s ease;
+}
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card:hover,
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(124, 58, 237, 0.18);
+  border-color: rgba(124, 58, 237, 0.55);
+  background: #f9f5ff;
+}
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(600px circle at 50% 0%, rgba(124, 58, 237, 0.10), transparent 40%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card:hover::after,
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card:focus-within::after {
+  opacity: 1;
+}
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card .b-title,
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card .b-icon {
+  transition: color 0.25s ease;
+}
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card:hover .b-title,
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card:focus-within .b-title {
+  color: #5721d4;
+}
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card:hover .b-icon,
+.sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card:focus-within .b-icon {
+  color: #6d28d9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card {
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card:hover,
+  .sj-info-grid > .sj-info-col:nth-of-type(2) .sj-benefit-card:focus-within {
+    transform: none;
+  }
+}
+
+/* Hover/focus efekt dla kart w sekcji "Dlaczego to działa" (pierwsza kolumna) */
+.sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease, background-color 0.25s ease;
+}
+.sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card:hover,
+.sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.55);
+  background: #f7faff;
+}
+.sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(600px circle at 50% 0%, rgba(59, 130, 246, 0.10), transparent 40%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card:hover::after,
+.sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card:focus-within::after {
+  opacity: 1;
+}
+.sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card .b-title,
+.sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card .b-icon {
+  transition: color 0.25s ease;
+}
+.sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card:hover .b-title,
+.sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card:focus-within .b-title {
+  color: #1e40af;
+}
+.sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card:hover .b-icon,
+.sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card:focus-within .b-icon {
+  color: #2563eb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card {
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card:hover,
+  .sj-info-grid > .sj-info-col:nth-of-type(1) .sj-benefit-card:focus-within {
+    transform: none;
+  }
+}
+
+@media (min-width: 992px) {
+  .sj-info-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: stretch;
+  }
+
+  .sj-info-grid > .sj-info-col { display: contents; }
+
+  .sj-info-grid > .sj-info-col .sj-section-header { grid-row: 1; }
+
+  .sj-info-grid > .sj-info-col .sj-benefits-grid {
+    grid-row: 2;
+    height: 100%;
+    align-items: stretch;
+    align-content: stretch;
+    grid-auto-rows: 1fr;
+  }
+
+  .sj-benefit-card { height: 100%; }
+}
