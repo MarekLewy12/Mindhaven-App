@@ -43,7 +43,7 @@ services:
       - ./backend:/app
     env_file:
       - ./backend/.env
-    command: sh -lc "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    command: sh -lc "python manage.py migrate && python manage.py loaddata initial_gamification_data.json && python manage.py runserver 0.0.0.0:8000"
     depends_on:
       - db
       - redis
