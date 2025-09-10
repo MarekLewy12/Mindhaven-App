@@ -73,14 +73,26 @@ const WelcomePanelLayout = ({
     <div className={pageClass}>
       {showFab && (
         <div className="fab-quick-start-wrap">
-          <Link
-            to={fabHref}
-            className="fab-quick-start"
-            aria-label="Przejdź do dashboardu"
-            title="Przejdź do dashboardu"
-          >
-            {hero?.fabIcon}
-          </Link>
+          {typeof onProceed === "function" ? (
+            <button
+              type="button"
+              onClick={onProceed}
+              className="fab-quick-start"
+              aria-label="Przejdź do dashboardu"
+              title="Przejdź do dashboardu"
+            >
+              {hero?.fabIcon}
+            </button>
+          ) : (
+            <Link
+              to={fabHref}
+              className="fab-quick-start"
+              aria-label="Przejdź do dashboardu"
+              title="Przejdź do dashboardu"
+            >
+              {hero?.fabIcon}
+            </Link>
+          )}
           <span className="fab-quick-start-label">{fabLabel}</span>
         </div>
       )}

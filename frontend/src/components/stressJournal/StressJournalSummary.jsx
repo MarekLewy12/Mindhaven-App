@@ -1,7 +1,7 @@
 import React from "react";
 import { Card, ListGroup } from "react-bootstrap";
 import { motion } from "framer-motion";
-import { BookText, BarChart2, Smile, Zap, Brain, Sparkles } from "lucide-react";
+import { BookText, BarChart2, Smile, Zap, Brain, Sparkles, Activity } from "lucide-react";
 
 const StressJournalSummary = ({ formData }) => {
   const getIntensityFeedback = (value) => {
@@ -96,6 +96,11 @@ const StressJournalSummary = ({ formData }) => {
               <Smile size={20} />,
               "Twoje emocje",
               formData.emotional_reactions,
+            )}
+            {renderListItem(
+              <Activity size={20} />,
+              "Twoje reakcje fizyczne",
+              formData.physical_reactions,
             )}
             {renderListItem(
               <Brain size={20} />,

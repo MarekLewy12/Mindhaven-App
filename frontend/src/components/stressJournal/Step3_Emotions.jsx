@@ -26,7 +26,7 @@ const Step3_Emotions = ({ formData, setFormData }) => {
 
       <Row>
         {/* Pole na Emocje */}
-        <Col md={6}>
+        <Col md={4}>
           <Form.Group controlId="emotionalReactions">
             <Form.Label className="mb-2 sj-label">
               Jakie emocje Ci towarzyszyły?
@@ -44,7 +44,7 @@ const Step3_Emotions = ({ formData, setFormData }) => {
         </Col>
 
         {/* Pole na Myśli */}
-        <Col md={6}>
+        <Col md={4}>
           <Form.Group controlId="thoughtPatterns">
             <Form.Label className="mb-2 sj-label">
               Jakie myśli krążyły Ci po głowie?
@@ -55,6 +55,24 @@ const Step3_Emotions = ({ formData, setFormData }) => {
               name="thought_patterns"
               placeholder="np. „Nie dam rady”, „To niesprawiedliwe”, „Co oni sobie o mnie pomyślą?”..."
               value={formData.thought_patterns}
+              onChange={handleChange}
+              className="shadow-sm sj-form-control"
+            />
+          </Form.Group>
+        </Col>
+
+        {/* Pole na Reakcje Fizyczne */}
+        <Col md={4}>
+          <Form.Group controlId="physicalReactions">
+            <Form.Label className="mb-2 sj-label">
+              Jakie reakcje fizyczne zauważyłeś/aś?
+            </Form.Label>
+            <Form.Control
+              as="textarea"
+              rows={5}
+              name="physical_reactions"
+              placeholder="np. napięcie mięśni, przyspieszone bicie serca, ból brzucha, potliwość..."
+              value={formData.physical_reactions}
               onChange={handleChange}
               className="shadow-sm sj-form-control"
             />

@@ -18,12 +18,13 @@ const TOTAL_STEPS = 7;
 
 const StressJournalWizard = ({ onStepChange }) => {
   const navigate = useNavigate();
-  const { aiSupportDefaultEnabled } = useAuth();
+  const { aiSupportEnabled } = useAuth();
 
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
     situation_description: "",
     stress_level: 5,
+    physical_reactions: "",
     emotional_reactions: "",
     thought_patterns: "",
     coping_strategy: "",
@@ -36,13 +37,13 @@ const StressJournalWizard = ({ onStepChange }) => {
 
   // Ustawienie domyślnej wartości AI na podstawie profilu użytkownika
   useEffect(() => {
-    if (aiSupportDefaultEnabled !== null) {
+    if (aiSupportEnabled !== null) {
       setFormData((prevData) => ({
         ...prevData,
-        ai_enabled: aiSupportDefaultEnabled,
+        ai_enabled: aiSupportEnabled,
       }));
     }
-  }, [aiSupportDefaultEnabled]);
+  }, [aiSupportEnabled]);
 
   // --- LOGIKA NAWIGACJI ---
   const handleNext = () => {
@@ -114,7 +115,7 @@ const StressJournalWizard = ({ onStepChange }) => {
           <Step6_AISupport
             formData={formData}
             setFormData={setFormData}
-            defaultAiEnabled={aiSupportDefaultEnabled}
+            defaultAiEnabled={aiSupportEnabled}
           />
         );
       case 7:
