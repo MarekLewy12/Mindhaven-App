@@ -30,13 +30,8 @@ const Step2_Intensity = ({ formData, setFormData }) => {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="text-center"
     >
-      <h2 className="mb-3" style={{ color: "#0077b6" }}>
-        Jak silne to było?
-      </h2>
-      <p
-        className="text-muted mb-5"
-        style={{ maxWidth: "600px", margin: "0 auto 2.5rem" }}
-      >
+      <h2 className="mb-3 sj-title">Jak silne to było?</h2>
+      <p className="sj-sub mb-5">
         Na skali od 1 do 10, jak intensywny był stres, który odczułeś/aś w tej
         sytuacji? To pomoże Ci później śledzić swoje postępy.
       </p>

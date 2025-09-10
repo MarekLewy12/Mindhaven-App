@@ -19,27 +19,18 @@ const Step6_AISupport = ({ formData, setFormData, defaultAiEnabled }) => {
       className="text-center"
     >
       <div className="d-flex justify-content-center align-items-center mb-3">
-        <Sparkles size={32} color="#0077b6" className="me-2" />
-        <h2 className="mb-0" style={{ color: "#0077b6" }}>
-          Dodatkowe Wsparcie?
-        </h2>
+        <Sparkles size={32} className="me-2 sj-hero-icon" />
+        <h2 className="mb-0 sj-title">Dodatkowe Wsparcie?</h2>
       </div>
 
-      <p
-        className="text-muted mb-4"
-        style={{ maxWidth: "600px", margin: "0 auto 1.5rem" }}
-      >
+      <p className="sj-sub">
         Nasz asystent AI może przeanalizować Twój wpis i zaproponować
         empatyczną, wspierającą perspektywę. Czy chcesz z niego skorzystać dla
         tej konkretnej sytuacji?
       </p>
 
       <div
-        className="d-inline-flex align-items-center p-3 rounded-pill"
-        style={{
-          backgroundColor: "#e0f7fa",
-          border: "1px solid #b2ebf2",
-        }}
+        className="d-inline-flex align-items-center p-3 rounded-pill sj-switch"
       >
         <Form.Check
           type="switch"
@@ -57,7 +48,7 @@ const Step6_AISupport = ({ formData, setFormData, defaultAiEnabled }) => {
 
       <p className="text-muted mt-3 fst-italic small">
         Pamiętaj: Twoja domyślna preferencja to
-        <strong style={{ color: defaultAiEnabled ? "#5DBB63" : "#FF4500" }}>
+        <strong className={defaultAiEnabled ? "text-success" : "text-danger"}>
           {defaultAiEnabled ? " WŁĄCZONE" : " WYŁĄCZONE"}
         </strong>
         .

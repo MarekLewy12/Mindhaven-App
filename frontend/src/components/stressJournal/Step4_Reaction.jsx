@@ -37,13 +37,8 @@ const Step4_Reaction = ({ formData, setFormData }) => {
       transition={{ duration: 0.5, ease: "easeOut" }}
     >
       <div className="text-center">
-        <h2 className="mb-3" style={{ color: "#0077b6" }}>
-          Jak zareagowałeś/aś?
-        </h2>
-        <p
-          className="text-muted mb-4"
-          style={{ maxWidth: "600px", margin: "0 auto 1.5rem" }}
-        >
+        <h2 className="mb-3 sj-title">Jak zareagowałeś/aś?</h2>
+        <p className="sj-sub">
           Zastanów się, co zrobiłeś/aś w odpowiedzi na swoje myśli i uczucia.
           Nie ma dobrych ani złych odpowiedzi.
         </p>
@@ -51,10 +46,7 @@ const Step4_Reaction = ({ formData, setFormData }) => {
 
       {/* Pole na opis reakcji */}
       <Form.Group controlId="copingStrategy" className="mb-5">
-        <Form.Label
-          className="mb-2"
-          style={{ color: "#01497c", fontWeight: "600" }}
-        >
+        <Form.Label className="mb-2 sj-label">
           Twoja reakcja lub sposób poradzenia sobie:
         </Form.Label>
         <Form.Control
@@ -63,22 +55,13 @@ const Step4_Reaction = ({ formData, setFormData }) => {
           placeholder="np. Wziąłem/am kilka głębokich oddechów, unikałem/am rozmowy, poszedłem/am na spacer..."
           value={formData.coping_strategy}
           onChange={handleTextChange}
-          className="shadow-sm"
-          style={{
-            borderColor: "#b2ebf2",
-            borderRadius: "15px",
-            padding: "1rem",
-            "--bs-focus-ring-color": "rgba(0, 180, 216, .25)",
-          }}
+          className="shadow-sm sj-form-control"
         />
       </Form.Group>
 
       {/* Suwak do oceny skuteczności */}
       <div className="text-center">
-        <Form.Label
-          className="mb-4"
-          style={{ color: "#01497c", fontWeight: "600", fontSize: "1.1rem" }}
-        >
+        <Form.Label className="mb-4 sj-label">
           Jak skuteczna była Twoja reakcja w obniżeniu stresu?
         </Form.Label>
         <div style={{ maxWidth: "500px", margin: "0 auto" }}>

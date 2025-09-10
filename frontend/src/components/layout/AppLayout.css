@@ -276,6 +276,12 @@
   padding: 0;
 }
 
+/* Pełnoekranowy layout dla Dziennika Stresu – tło poza contentem */
+.content-wrapper:has(.stress-journal-page) {
+  max-width: none;
+  padding: 0;
+}
+
 .app-layout-loading {
   display: flex;
   justify-content: center;

@@ -17,13 +17,8 @@ const Step1_Situation = ({ formData, setFormData }) => {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="text-center"
     >
-      <h2 className="mb-3" style={{ color: "#0077b6" }}>
-        Co się wydarzyło?
-      </h2>
-      <p
-        className="text-muted mb-4"
-        style={{ maxWidth: "600px", margin: "0 auto 1.5rem" }}
-      >
+      <h2 className="mb-3 sj-title">Co się wydarzyło?</h2>
+      <p className="sj-sub">
         Zacznijmy od prostego faktu, bez oceniania. Opisz krótko sytuację, która
         wywołała u Ciebie stres. Gdzie byłeś/aś? Co się działo?
       </p>
@@ -35,13 +30,7 @@ const Step1_Situation = ({ formData, setFormData }) => {
           placeholder="Np. Miałem/am ważną prezentację w pracy i bałem/am się, że nie wypadnę dobrze..."
           value={formData.situation_description}
           onChange={handleChange}
-          className="shadow-sm"
-          style={{
-            borderColor: "#b2ebf2",
-            borderRadius: "15px",
-            padding: "1rem",
-            "--bs-focus-ring-color": "rgba(0, 180, 216, .25)",
-          }}
+          className="shadow-sm sj-form-control"
         />
       </Form.Group>
     </motion.div>

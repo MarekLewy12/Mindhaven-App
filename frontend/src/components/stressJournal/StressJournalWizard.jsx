@@ -118,30 +118,32 @@ const StressJournalWizard = () => {
   };
 
   return (
-    <div style={{ maxWidth: "800px", margin: "0 auto" }}>
-      <ProgressBar
-        now={(currentStep / TOTAL_STEPS) * 100}
-        label={
-          currentStep < TOTAL_STEPS
-            ? `Krok ${currentStep}/${TOTAL_STEPS - 1}`
-            : "Podsumowanie"
-        }
-        className="mb-4"
-        style={{ height: "12px", borderRadius: "10px" }}
-        variant="info"
-      />
+    <div className="sj-wizard">
+      <div className="sj-step-header">
+        <div className="sj-step-label">
+          {currentStep < TOTAL_STEPS
+            ? `Krok ${currentStep} z ${TOTAL_STEPS - 1}`
+            : "Podsumowanie"}
+        </div>
+        <ProgressBar
+          now={(currentStep / TOTAL_STEPS) * 100}
+          className="sj-progress"
+          variant="info"
+        />
+      </div>
 
       {error && <Alert variant="danger">{error}</Alert>}
 
       <AnimatePresence mode="wait">
-        <div key={currentStep} className="step-content">
+        <div key={currentStep} className="sj-step-content">
           {renderCurrentStep()}
         </div>
       </AnimatePresence>
 
-      <div className="d-flex justify-content-between mt-5">
+      <div className="d-flex justify-content-between mt-5 sj-actions">
         <Button
           variant="outline-secondary"
+          size="lg"
           onClick={handlePrev}
           disabled={currentStep === 1 || loading}
         >
@@ -149,15 +151,22 @@ const StressJournalWizard = () => {
         </Button>
 
         {currentStep < TOTAL_STEPS ? (
-          <Button variant="primary" onClick={handleNext} disabled={loading}>
+          <Button
+            variant="primary"
+            size="lg"
+            className="sj-next-btn"
+            onClick={handleNext}
+            disabled={loading}
+          >
             {currentStep === TOTAL_STEPS - 1 ? "Zobacz podsumowanie" : "Dalej"}
           </Button>
         ) : (
           <Button
             variant="success"
+            size="lg"
+            className="sj-submit-btn"
             onClick={handleSubmit}
             disabled={loading}
-            style={{ minWidth: "150px" }}
           >
             {loading ? (
               <Spinner as="span" animation="border" size="sm" />
