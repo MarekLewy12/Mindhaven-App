@@ -94,14 +94,11 @@ const AppLayout = () => {
         )}
       </AnimatePresence>
 
-      <motion.div
+      <div
         className={`sidebar-wrapper d-none d-lg-block ${sidebarOpen ? "mobile-open" : ""}`}
-        initial={{ x: -280 }}
-        animate={{ x: 0 }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
       >
         <Sidebar dashboardData={dashboardData} />
-      </motion.div>
+      </div>
 
       <AnimatePresence>
         {sidebarOpen && (

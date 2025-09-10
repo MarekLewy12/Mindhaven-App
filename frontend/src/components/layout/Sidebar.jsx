@@ -62,12 +62,7 @@ const Sidebar = ({ dashboardData }) => {
   const renderNavItem = (item, index) => {
     const Icon = item.icon;
     return (
-      <motion.li
-        key={item.to}
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.3, delay: index * 0.1 }}
-      >
+      <li key={item.to}>
         <NavLink
           to={item.to}
           className={({ isActive }) =>
@@ -79,7 +74,7 @@ const Sidebar = ({ dashboardData }) => {
           <Icon size={20} />
           <span>{item.label}</span>
         </NavLink>
-      </motion.li>
+      </li>
     );
   };
 
@@ -99,12 +94,7 @@ const Sidebar = ({ dashboardData }) => {
   })();
 
   return (
-    <motion.div
-      className="sidebar"
-      initial={{ opacity: 0, x: -100 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.4 }}
-    >
+    <div className="sidebar">
       <div className="sidebar-content">
         <div className="sidebar-profile-section">
           {dashboardData?.user && (
@@ -196,14 +186,7 @@ const Sidebar = ({ dashboardData }) => {
             {applicationItems.map((item, index) =>
               renderNavItem(item, navigationItems.length + index),
             )}
-            <motion.li
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{
-                duration: 0.3,
-                delay: (navigationItems.length + applicationItems.length) * 0.1,
-              }}
-            >
+            <li>
               <button
                 onClick={handleLogout}
                 className="nav-link d-flex align-items-center gap-3 px-3 py-3 rounded-3 sidebar-nav-item logout-btn w-100 text-start"
@@ -211,11 +194,11 @@ const Sidebar = ({ dashboardData }) => {
                 <LogOut size={20} />
                 <span>Wyloguj się</span>
               </button>
-            </motion.li>
+            </li>
           </Nav>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
