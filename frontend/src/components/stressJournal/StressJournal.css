@@ -27,6 +27,9 @@
 .sj-hero-icon { color: #0077b6; }
 .sj-hero-title { font-weight: 800; color: #013a63; margin-top: 8px; }
 .sj-hero-sub { color: #5b7083; font-size: 1.1rem; margin: 6px auto 0; max-width: 720px; }
+/* Chips informacyjne pod hero */
+.sj-info-chips { display: inline-flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+.sj-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; font-size: 0.9rem; border: 1px solid rgba(59,130,246,0.25); background: rgba(59,130,246,0.08); color: #244b77; }
 
 /* Kontener treści */
 .sj-container { padding-bottom: 48px; }
@@ -103,3 +106,32 @@
 .theme-oaza_spokoju .stress-journal-page .sj-form-control::placeholder {
   color: #7aa0cc;
 }
+
+/* Sekcje informacyjne nad kartą */
+.sj-section { max-width: 1280px; margin: 0 auto; padding: 8px 16px 12px; }
+.sj-section-header { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+.sj-section-title { margin: 0; color: #0b2f4a; font-weight: 700; }
+.sj-section-icon { color: #2563eb; }
+
+.sj-info-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 6px; }
+@media (min-width: 992px) { .sj-info-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.sj-info-col {}
+.sj-benefits-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; align-items: stretch; }
+@media (min-width: 576px) { .sj-benefits-grid { grid-template-columns: repeat(3, 1fr); } }
+.sj-benefit-card { background: #fff; border: 2px solid var(--theme-card-border, #e6edf7); border-radius: 14px; padding: 12px; box-shadow: 0 6px 18px rgba(16,38,80,0.06); height: 100%; display: flex; flex-direction: column; min-height: 160px; }
+.sj-benefit-card .b-icon { color: #2563eb; margin-bottom: 4px; }
+.sj-benefit-card .b-title { font-weight: 700; color: #143a57; }
+.sj-benefit-card .b-text { color: #527187; margin-top: 2px; }
+
+.sj-steps { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; }
+.sj-step { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; background: #fff; border: 2px solid var(--theme-card-border, #e6edf7); border-radius: 14px; padding: 10px; box-shadow: 0 6px 18px rgba(16,38,80,0.06); }
+.sj-step .s-num { width: 28px; height: 28px; border-radius: 999px; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); color: #1e3a8a; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.sj-step .s-title { font-weight: 700; color: #143a57; display: inline-flex; gap: 6px; align-items: center; }
+.sj-step .s-text { color: #527187; margin-top: 2px; }
+
+.sj-tips { margin-top: 18px; }
+.sj-tips-list { margin: 8px 0 0; padding-left: 18px; color: #527187; }
+
+/* Motyw Oaza Spokoju – kolor obramowań kart sekcji informacyjnych */
+.theme-oaza_spokoju .sj-benefit-card,
+.theme-oaza_spokoju .sj-step { border-color: rgba(59, 130, 246, 0.9); }

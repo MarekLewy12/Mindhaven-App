@@ -16,7 +16,7 @@ import StressJournalSummary from "./StressJournalSummary";
 
 const TOTAL_STEPS = 7;
 
-const StressJournalWizard = () => {
+const StressJournalWizard = ({ onStepChange }) => {
   const navigate = useNavigate();
   const { aiSupportDefaultEnabled } = useAuth();
 
@@ -51,6 +51,13 @@ const StressJournalWizard = () => {
   const handlePrev = () => {
     if (currentStep > 1) setCurrentStep(currentStep - 1);
   };
+
+  // Powiadamiaj rodzica o zmianie kroku (np. do sterowania sekcjami info)
+  useEffect(() => {
+    if (typeof onStepChange === "function") {
+      onStepChange(currentStep);
+    }
+  }, [currentStep, onStepChange]);
 
   // Funkcja mapująca numeryczną wartość stresu na tekstową oczekiwaną przez API
   const mapStressLevel = (level) => {
