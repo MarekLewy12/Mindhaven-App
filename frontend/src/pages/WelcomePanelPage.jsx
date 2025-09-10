@@ -6,7 +6,7 @@ import { logActivity } from "../api/analytics";
 import OazaSpokojuWelcomePanel from "../components/welcome/OazaSpokojuWelcomePanel";
 import PewnyKrokWelcomePanel from "../components/welcome/PewnyKrokWelcomePanel";
 import SztukaOptymizmuWelcomePanel from "../components/welcome/SztukaOptymizmuWelcomePanel";
-import { pathCodeToPageClass } from "../utils/pathTheme";
+import { pathCodeToPageClass } from "../utils/pathTheme.ts";
 
 const WelcomePanelPage = () => {
   const navigate = useNavigate();

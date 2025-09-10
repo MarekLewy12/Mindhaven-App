@@ -24,6 +24,7 @@ import SettingsPage from "./pages/SettingsPage";
 import HelpPage from "./pages/HelpPage";
 import WelcomePanelPage from "./pages/WelcomePanelPage";
 import DetoxZonePage from "./pages/DetoxZonePage";
+import StressJournalPage from "./pages/StressJournalPage";
 import RequireOnboarding from "./components/auth/RequireOnboarding";
 import Layout from "./components/layout/Layout";
 import AppLayout from "./components/layout/AppLayout";
@@ -42,6 +43,7 @@ function AppContent() {
     "/help",
     "/gratitude-journal",
     "/detox",
+    "/tools/stress-journal",
   ];
   const shouldShowNavbar = !appLayoutPaths.some((path) =>
     location.pathname.startsWith(path),
@@ -139,6 +141,14 @@ function AppContent() {
                 element={
                   <RequireOnboarding>
                     <DetoxZonePage />
+                  </RequireOnboarding>
+                }
+              />
+              <Route
+                path="/tools/stress-journal"
+                element={
+                  <RequireOnboarding>
+                    <StressJournalPage />
                   </RequireOnboarding>
                 }
               />

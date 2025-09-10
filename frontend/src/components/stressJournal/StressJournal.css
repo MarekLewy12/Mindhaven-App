@@ -1,0 +1,27 @@
+/* Motyw "Oaza Spokoju" – odcienie niebieskiego, delikatne cienie */
+.stress-journal-wrapper {
+  background: #f4f8ff;
+  border: 1px solid #e1e9ff;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.sj-header h2 {
+  margin: 0 0 8px 0;
+  color: #1e5bd2;
+}
+
+.sj-subtitle {
+  margin: 0;
+  color: #6b7aa1;
+}
+
+.sj-content-placeholder {
+  margin-top: 16px;
+  background: #ffffff;
+  border: 1px solid #e8efff;
+  border-radius: 12px;
+  padding: 16px;
+  color: #3a4a73;
+}
+
