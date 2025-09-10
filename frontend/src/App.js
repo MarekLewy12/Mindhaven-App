@@ -54,7 +54,7 @@ function AppContent() {
   return (
     <div className="App">
       {shouldShowNavbar && <Navbar />}
-      <Routes location={location}>
+      <Routes>
         <Route path="/" element={<MainPage />} />
 
         <Route element={<Layout />}>
