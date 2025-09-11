@@ -100,3 +100,26 @@ class AIJournalEntry(models.Model):
 
     def __str__(self):
         return f"Wpis #{self.id} ({self.get_tool_type_display()})"
+
+
+class AIMemoryFragment(models.Model):
+    class MemoryType(models.TextChoices):
+        INSIGHT = 'INSIGHT', 'Insight'
+        WORRY = 'WORRY', 'Zmartwienie'
+        MANTRA = 'MANTRA', 'Mantra'
+
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='ai_memory_fragments')
+    path_code = models.CharField(max_length=50, help_text="Kod ścieżki, np. OAZA_SPOKOJU")
+    source_tool = models.CharField(max_length=64, help_text="Źródło fragmentu, np. NAVIGATOR_SPOKOJU")
+    memory_type = models.CharField(max_length=16, choices=MemoryType.choices)
+    summary = EncryptedTextField(help_text="Zwięzłe podsumowanie (do ~20 słów)")
+    payload = EncryptedJSONField(null=True, blank=True, help_text="Ustrukturyzowany destylat: {tags, context, details}")
+    importance = models.FloatField(default=0.5)
+    is_pinned = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.user_id}@{self.path_code}:{self.memory_type} — {self.summary[:30]}"

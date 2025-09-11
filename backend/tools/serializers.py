@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from tools.models import AIJournalEntry
+from .models import AIMemoryFragment
 
 
 class AIJournalEntryCreateSerializer(serializers.ModelSerializer):
@@ -24,3 +25,13 @@ class AIJournalEntryDetailSerializer(serializers.ModelSerializer):
             "current_stage",
             "selected_perspective",
         ]
+
+
+class AIMemoryFragmentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AIMemoryFragment
+        fields = [
+            'id', 'path_code', 'source_tool', 'memory_type', 'summary',
+            'payload', 'importance', 'is_pinned', 'created_at'
+        ]
+        read_only_fields = ['id', 'created_at']

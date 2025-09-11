@@ -6,6 +6,8 @@ import { useAuth } from "../../context/AuthContext";
 import axiosInstance from "../../api/axiosInstance";
 import Sidebar from "./Sidebar";
 import "./AppLayout.css";
+import FragmentsDrawer from "../memory/FragmentsDrawer";
+import { getMemoryFragments, pinMemoryFragment, unpinMemoryFragment, deleteMemoryFragment, clearAllMemoryFragments } from "../../api/aiJournalService";
 
 const AppLayout = () => {
   const location = useLocation();
@@ -14,6 +16,9 @@ const AppLayout = () => {
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [memoryOpen, setMemoryOpen] = useState(false);
+  const [memoryLoading, setMemoryLoading] = useState(false);
+  const [fragments, setFragments] = useState([]);
 
   const fetchDashboardData = useCallback(
     async (signal) => {
@@ -73,6 +78,45 @@ const AppLayout = () => {
     ? `theme-${dashboardData.user.path_code_name.toLowerCase()}`
     : "theme-default";
 
+  const refreshFragments = useCallback(async () => {
+    setMemoryLoading(true);
+    try {
+      const path = dashboardData?.user?.path_code_name;
+      const data = await getMemoryFragments({ path, limit: 50 });
+      setFragments(Array.isArray(data) ? data : data?.results || data || []);
+    } catch (e) {
+      console.error('getMemoryFragments error', e);
+    } finally {
+      setMemoryLoading(false);
+    }
+  }, [dashboardData]);
+
+  const handleToggleMemory = async () => {
+    if (memoryOpen) {
+      setMemoryOpen(false);
+    } else {
+      setMemoryOpen(true);
+      await refreshFragments();
+    }
+  };
+
+  const handlePin = async (id) => {
+    try { await pinMemoryFragment(id); await refreshFragments(); } catch(e){}
+  };
+  const handleUnpin = async (id) => {
+    try { await unpinMemoryFragment(id); await refreshFragments(); } catch(e){}
+  };
+  const handleDelete = async (id) => {
+    try { await deleteMemoryFragment(id); await refreshFragments(); } catch(e){}
+  };
+  const handleClearAll = async () => {
+    try {
+      if (!window.confirm('Na pewno usunąć całą pamięć tej ścieżki?')) return;
+      await clearAllMemoryFragments();
+      await refreshFragments();
+    } catch(e){}
+  };
+
   if (loading) {
     return (
       <div className="app-layout-loading">
@@ -111,7 +155,7 @@ const AppLayout = () => {
       <div
         className={`sidebar-wrapper d-none d-lg-block ${sidebarOpen ? "mobile-open" : ""}`}
       >
-        <Sidebar dashboardData={dashboardData} />
+        <Sidebar dashboardData={dashboardData} onOpenMemory={handleToggleMemory} />
       </div>
 
       <AnimatePresence>
@@ -128,7 +172,7 @@ const AppLayout = () => {
                 <X size={24} />
               </button>
             </div>
-            <Sidebar dashboardData={dashboardData} />
+            <Sidebar dashboardData={dashboardData} onOpenMemory={handleToggleMemory} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -153,6 +197,27 @@ const AppLayout = () => {
           </motion.div>
         </AnimatePresence>
       </main>
+      <AnimatePresence>
+        {memoryOpen && (
+          <motion.div
+            className="aj-drawer-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setMemoryOpen(false)}
+          />
+        )}
+      </AnimatePresence>
+      <FragmentsDrawer
+        open={memoryOpen}
+        onClose={() => setMemoryOpen(false)}
+        fragments={fragments}
+        onPin={handlePin}
+        onUnpin={handleUnpin}
+        onDelete={handleDelete}
+        onClearAll={handleClearAll}
+        loading={memoryLoading}
+      />
     </div>
   );
 };

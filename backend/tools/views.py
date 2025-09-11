@@ -4,6 +4,7 @@ from .models import AIJournalEntry
 from .serializers import (
     AIJournalEntryCreateSerializer,
     AIJournalEntryDetailSerializer,
+    AIMemoryFragmentSerializer,
 )
 from .ai_services import get_ai_response
 from gamification.services import process_activity
@@ -11,6 +12,9 @@ from analytics.services import log_user_activity
 from analytics.models import ActivityType
 from rest_framework.response import Response
 from rest_framework.decorators import action
+from rest_framework.views import APIView
+from rest_framework import mixins, viewsets
+from .tasks import distill_and_save_memory
 
 # Narzędzia jednostrzałowe (bez inicjowania sesji)
 ONE_SHOT_TOOLS = {
@@ -27,103 +31,6 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
         if getattr(self, 'action', None) == 'create':
             return AIJournalEntryCreateSerializer
         return AIJournalEntryDetailSerializer
-
-    @action(detail=False, methods=['get'])
-    def memory(self, request, *args, **kwargs):
-        """
-        Panel Pamięci: zwraca skróty ostatnich sesji oraz (opcjonalnie) pełną historię bieżącej.
-
-        Parametry query:
-        - current_id: ID bieżącej sesji (opcjonalny) – jeśli podany, dołączamy conversation_history tej sesji
-        """
-        current_id = request.query_params.get('current_id')
-        current_session = None
-
-        if current_id:
-            try:
-                current = AIJournalEntry.objects.get(pk=current_id, user=request.user)
-                current_session = {
-                    'id': current.id,
-                    'session_id': str(current.session_id),
-                    'tool_type': current.tool_type,
-                    'created_at': current.created_at,
-                    'current_stage': current.current_stage,
-                    'conversation_history': current.conversation_history or [],
-                }
-            except AIJournalEntry.DoesNotExist:
-                current_session = None
-
-        def summarize(entry: AIJournalEntry):
-            # Podsumowanie sesji do listy ostatnich
-            # Priorytet: diagnostic_summary.podsumowanie/summary -> user_input fragment
-            summary = None
-            try:
-                ds = entry.diagnostic_summary or {}
-                if isinstance(ds, dict):
-                    summary = ds.get('podsumowanie') or ds.get('summary')
-            except Exception:
-                summary = None
-            if not summary:
-                ui = (entry.user_input or '')
-                summary = (ui[:140] + '…') if len(ui) > 140 else ui
-
-            # Toolkit skrót
-            tk = entry.intervention_toolkit or {}
-            if isinstance(tk, dict):
-                toolkit = {
-                    'technika': tk.get('technika'),
-                    'mikro_eksperyment': tk.get('mikro_eksperyment'),
-                    'pytanie_kompas': tk.get('pytanie_kompas'),
-                }
-            else:
-                toolkit = None
-
-            return {
-                'id': entry.id,
-                'created_at': entry.created_at,
-                'tool_type': entry.tool_type,
-                'summary': summary,
-                'cognitive_distortion_identified': entry.cognitive_distortion_identified,
-                'toolkit': toolkit,
-            }
-
-        recent_qs = AIJournalEntry.objects.filter(user=request.user).order_by('-created_at')[:10]
-        recent = [summarize(e) for e in recent_qs]
-
-        return Response({
-            'current_session': current_session,
-            'recent_sessions': recent,
-        }, status=status.HTTP_200_OK)
-
-    @action(detail=True, methods=['post'])
-    def clear_memory(self, request, pk=None):
-        """
-        Czyści conversation_history dla wskazanej sesji użytkownika.
-        """
-        try:
-            entry = AIJournalEntry.objects.get(pk=pk, user=request.user)
-        except AIJournalEntry.DoesNotExist:
-            return Response({"detail": "Nie znaleziono sesji lub brak uprawnień."}, status=status.HTTP_404_NOT_FOUND)
-
-        entry.conversation_history = []
-        entry.save(update_fields=['conversation_history'])
-
-        serializer = AIJournalEntryDetailSerializer(entry)
-        return Response(serializer.data, status=status.HTTP_200_OK)
-
-    @action(detail=False, methods=['post'])
-    def clear_all_memory(self, request):
-        """
-        Czyści conversation_history dla wszystkich sesji zalogowanego użytkownika.
-        """
-        qs = AIJournalEntry.objects.filter(user=request.user)
-        cleared = 0
-        for entry in qs:
-            if entry.conversation_history:
-                entry.conversation_history = []
-                entry.save(update_fields=['conversation_history'])
-                cleared += 1
-        return Response({'cleared_count': cleared}, status=status.HTTP_200_OK)
 
     def create(self, request, *args, **kwargs):
         # a) walidacja
@@ -415,6 +322,11 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
                 return Response({"detail": "AI zwróciło niepoprawną odpowiedź przy kompozycji pakietu interwencji."}, status=status.HTTP_502_BAD_GATEWAY)
             instance.intervention_toolkit = toolkit_result
             updated_fields.append('intervention_toolkit')
+            # uruchom destylację pamięci asynchronicznie
+            try:
+                distill_and_save_memory.delay(instance.id)
+            except Exception:
+                pass
             history.append({"role": "ai", "type": "toolkit", "payload": toolkit_result, "ts": now_iso})
 
             # Nagródź i zaloguj ukończenie sesji
@@ -490,3 +402,109 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
         if open_chat_reply is not None:
             data['open_chat_reply'] = open_chat_reply
         return Response(data, status=status.HTTP_200_OK)
+
+
+class PathChatView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request, *args, **kwargs):
+        """
+        Główny czat dla ścieżki – wstrzykuje 5–10 najnowszych fragmentów pamięci jako kontekst.
+        """
+        message = (request.data or {}).get('message')
+        path_code = (request.data or {}).get('path_code')
+        if not message:
+            return Response({"detail": "Pole 'message' jest wymagane."}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Ustal path_code z wyboru użytkownika jeśli nie podano
+        if not path_code:
+            try:
+                from onboarding.models import UserPathSelection
+                sel = UserPathSelection.objects.filter(user=request.user).select_related('path').first()
+                path_code = sel.path.code_name if sel and sel.path else None
+            except Exception:
+                path_code = None
+        path_code = path_code or 'UNKNOWN_PATH'
+
+        # Pobierz fragmenty pamięci
+        from .models import AIMemoryFragment
+        fragments = list(
+            AIMemoryFragment.objects.filter(user=request.user, path_code=path_code)
+            .order_by('-created_at')[:10]
+        )
+        used_ids = [f.id for f in fragments]
+        context_lines = []
+        for f in fragments:
+            try:
+                label = f.memory_type.lower()
+                context_lines.append(f"- [{label}] {f.summary}")
+            except Exception:
+                continue
+        context_block = "\n".join(context_lines)
+
+        # Przygotuj prompty
+        from .prompts import PATH_CHAT_SYSTEM_PROMPT
+        system_prompt = PATH_CHAT_SYSTEM_PROMPT + ("\n\nKontekst z pamięci użytkownika (ostatnie wpisy):\n" + context_block if context_block else "")
+        user_prompt = message
+
+        # Wybór modelu AI
+        from gamification.services import AIServiceFactory
+        preference = getattr(getattr(request.user, "profile", None), "ai_model_preference", None)
+        alias = {"gpt-4o": "gpt", "deepseek": "deepseek", "claude-3-sonnet": "claude"}.get(preference, "gpt")
+        ai_service = AIServiceFactory.create_service(alias)
+        try:
+            reply = ai_service.generate_response(system_prompt, user_prompt)
+        except Exception as e:
+            return Response({"detail": str(e)}, status=status.HTTP_502_BAD_GATEWAY)
+
+        return Response({
+            'reply': reply,
+            'used_fragment_ids': used_ids,
+            'path_code': path_code,
+        }, status=status.HTTP_200_OK)
+
+
+class AIMemoryFragmentViewSet(mixins.ListModelMixin,
+                              mixins.DestroyModelMixin,
+                              viewsets.GenericViewSet):
+    permission_classes = [permissions.IsAuthenticated]
+    serializer_class = AIMemoryFragmentSerializer
+
+    def get_queryset(self):
+        qs = self.request.user.ai_memory_fragments.all().order_by('-created_at')
+        path = self.request.query_params.get('path')
+        pinned = self.request.query_params.get('pinned')
+        try:
+            limit = int(self.request.query_params.get('limit') or 0)
+        except Exception:
+            limit = 0
+        if path:
+            qs = qs.filter(path_code=path)
+        if pinned is not None:
+            if pinned.lower() in ('1', 'true', 'yes'):
+                qs = qs.filter(is_pinned=True)
+            if pinned.lower() in ('0', 'false', 'no'):
+                qs = qs.filter(is_pinned=False)
+        if limit and limit > 0:
+            qs = qs[:limit]
+        return qs
+
+    @action(detail=True, methods=['post'])
+    def pin(self, request, pk=None):
+        fragment = self.get_object()
+        fragment.is_pinned = True
+        fragment.save(update_fields=['is_pinned'])
+        return Response(self.get_serializer(fragment).data)
+
+    @action(detail=True, methods=['post'])
+    def unpin(self, request, pk=None):
+        fragment = self.get_object()
+        fragment.is_pinned = False
+        fragment.save(update_fields=['is_pinned'])
+        return Response(self.get_serializer(fragment).data)
+
+    @action(detail=False, methods=['post'])
+    def clear_all(self, request):
+        qs = self.request.user.ai_memory_fragments.all()
+        deleted, _ = qs.delete()
+        return Response({'deleted': deleted})

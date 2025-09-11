@@ -17,9 +17,6 @@ import DiagnosticMessage from "../components/aiJournal/DiagnosticMessage";
 import AssistanceMessage from "../components/aiJournal/AssistanceMessage";
 import ToolkitMessage from "../components/aiJournal/ToolkitMessage";
 import PerspectiveSelector from "../components/aiJournal/PerspectiveSelector";
-import MemoryDrawer from "../components/aiJournal/MemoryDrawer";
-import SessionSummaryModal from "../components/aiJournal/SessionSummaryModal";
-import { getAiJournalMemory, clearAllAiJournalMemory } from "../api/aiJournalService";
 
 const TOOL_TYPE = "NAVIGATOR_SPOKOJU";
 
@@ -76,20 +73,16 @@ const AIJournalPage = () => {
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState([]);
   const [selectedPerspective, setSelectedPerspective] = useState(null);
-  const [memoryOpen, setMemoryOpen] = useState(false);
-  const [memoryData, setMemoryData] = useState(null);
-  const [summaryModalOpen, setSummaryModalOpen] = useState(false);
-  const [summarySession, setSummarySession] = useState(null);
 
   const scrollRef = useAutoScroll(messages);
 
   const stage = useMemo(() => {
     if (!session) return 0;
     const s = session.current_stage;
-    if (s === 'identification') return 1;
-    if (s === 'assistance') return 2;
-    if (s === 'toolkit') return 3;
-    if (s === 'open_chat') return 4;
+    if (s === "identification") return 1;
+    if (s === "assistance") return 2;
+    if (s === "toolkit") return 3;
+    if (s === "open_chat") return 4;
     // fallback heurystyczny
     if (!session.cognitive_distortion_identified) return 1;
     if (!session.reframing_challenge_data) return 2;
@@ -119,7 +112,11 @@ const AIJournalPage = () => {
       } else if (data?.result) {
         // one-shot
         setMessages([
-          { from: "ai", type: "text", payload: JSON.stringify(data.result, null, 2) },
+          {
+            from: "ai",
+            type: "text",
+            payload: JSON.stringify(data.result, null, 2),
+          },
         ]);
       } else {
         setError("Nie udało się zainicjować sesji.");
@@ -139,7 +136,10 @@ const AIJournalPage = () => {
     const enhanced = selectedPerspective
       ? `[PERSPEKTYWA:${selectedPerspective}] ${userText}`
       : userText;
-    setMessages((prev) => [...prev, { from: "me", type: "text", payload: userText }]);
+    setMessages((prev) => [
+      ...prev,
+      { from: "me", type: "text", payload: userText },
+    ]);
     setInput("");
     try {
       const updated = await respondAiJournalEntry(session.id, enhanced);
@@ -147,22 +147,46 @@ const AIJournalPage = () => {
 
       if (!updated.cognitive_distortion_identified) {
         // neutralny komunikat jeśli brak odpowiedzi
-        setMessages((prev) => [...prev, { from: "ai", type: "text", payload: "Dziękuję. Zastanawiam się nad tym…" }]);
+        setMessages((prev) => [
+          ...prev,
+          {
+            from: "ai",
+            type: "text",
+            payload: "Dziękuję. Zastanawiam się nad tym…",
+          },
+        ]);
       } else if (!updated.reframing_challenge_data) {
         // identyfikacja zwrócona, ale bez wyzwania...
-        setMessages((prev) => [...prev, { from: "ai", type: "text", payload: `Zauważone zniekształcenie: ${updated.cognitive_distortion_identified}` }]);
+        setMessages((prev) => [
+          ...prev,
+          {
+            from: "ai",
+            type: "text",
+            payload: `Zauważone zniekształcenie: ${updated.cognitive_distortion_identified}`,
+          },
+        ]);
       } else if (!updated.intervention_toolkit) {
         // Wygenerowano wyzwanie
         setMessages((prev) => [
           ...prev,
-          { from: "ai", type: "assistance", payload: updated.reframing_challenge_data },
-          { from: "ai", type: "text", payload: "Daj znać, czy któraś z propozycji pomocy jest dla Ciebie najbardziej użyteczna." },
+          {
+            from: "ai",
+            type: "assistance",
+            payload: updated.reframing_challenge_data,
+          },
+          {
+            from: "ai",
+            type: "text",
+            payload:
+              "Daj znać, czy któraś z propozycji pomocy jest dla Ciebie najbardziej użyteczna.",
+          },
         ]);
       } else {
         // Po toolkicie – może to być pierwsze zakończenie (toolkit) lub dalsza rozmowa (open_chat_reply)
         if (updated.open_chat_reply !== undefined) {
           const oc = updated.open_chat_reply;
-          const replyText = typeof oc === 'string' ? oc : (oc?.reply || JSON.stringify(oc));
+          const replyText =
+            typeof oc === "string" ? oc : oc?.reply || JSON.stringify(oc);
           setMessages((prev) => [
             ...prev,
             { from: "ai", type: "text", payload: replyText },
@@ -170,8 +194,17 @@ const AIJournalPage = () => {
         } else {
           setMessages((prev) => [
             ...prev,
-            { from: "ai", type: "toolkit", payload: updated.intervention_toolkit },
-            { from: "ai", type: "text", payload: "Świetna robota. Jeśli chcesz, możesz kontynuować rozmowę." },
+            {
+              from: "ai",
+              type: "toolkit",
+              payload: updated.intervention_toolkit,
+            },
+            {
+              from: "ai",
+              type: "text",
+              payload:
+                "Świetna robota. Jeśli chcesz, możesz kontynuować rozmowę.",
+            },
           ]);
         }
       }
@@ -187,31 +220,6 @@ const AIJournalPage = () => {
     setMessages([]);
     setInput("");
     setError(null);
-  };
-
-  const toggleMemory = async () => {
-    const open = !memoryOpen;
-    setMemoryOpen(open);
-    if (open) {
-      try {
-        const data = await getAiJournalMemory(session?.id || null);
-        setMemoryData(data);
-      } catch (e) {
-        // pomiń błędy ciszej
-      }
-    }
-  };
-
-  const clearAllMemory = async () => {
-    try {
-      // opcjonalne potwierdzenie
-      if (!window.confirm('Na pewno usunąć całą pamięć? Tego nie można cofnąć.')) return;
-      await clearAllAiJournalMemory();
-      const data = await getAiJournalMemory(session?.id || null);
-      setMemoryData(data);
-    } catch (e) {
-      // pomiń błędy czyszczenia – w przyszłości dodamy toast
-    }
   };
 
   const steps = [
@@ -231,11 +239,6 @@ const AIJournalPage = () => {
             Konwersacyjny przewodnik po ukojenie i klarowność. Zada pytania,
             pomoże nazwać wzorce i zaproponuje mini‑pakiet interwencji.
           </p>
-          <div style={{ marginTop: 8 }}>
-            <button className="aj-btn memory" onClick={toggleMemory} aria-label="Otwórz pamięć">
-              <Brain size={16} /> Pamięć
-            </button>
-          </div>
         </div>
       </div>
 
@@ -255,16 +258,23 @@ const AIJournalPage = () => {
 
         <motion.div className="aj-card" layout>
           {session?.intervention_toolkit && (
-            <PerspectiveSelector selected={selectedPerspective} onSelect={setSelectedPerspective} />
+            <PerspectiveSelector
+              selected={selectedPerspective}
+              onSelect={setSelectedPerspective}
+            />
           )}
           <div className="aj-chat" ref={scrollRef}>
             <AnimatePresence initial={false}>
               {messages.map((m, idx) => {
                 const renderContent = () => {
-                  if (m.type === "diagnostic") return <DiagnosticMessage data={m.payload} />;
-                  if (m.type === "assistance") return <AssistanceMessage data={m.payload} />;
-                  if (m.type === "toolkit") return <ToolkitMessage data={m.payload} />;
-                  const text = typeof m?.payload === 'string' ? m.payload : (m.text || "");
+                  if (m.type === "diagnostic")
+                    return <DiagnosticMessage data={m.payload} />;
+                  if (m.type === "assistance")
+                    return <AssistanceMessage data={m.payload} />;
+                  if (m.type === "toolkit")
+                    return <ToolkitMessage data={m.payload} />;
+                  const text =
+                    typeof m?.payload === "string" ? m.payload : m.text || "";
                   return text;
                 };
                 return (
@@ -315,10 +325,13 @@ const AIJournalPage = () => {
               <textarea
                 className="aj-input"
                 placeholder={
-                  stage === 1 ? "Twoja odpowiedź…"
-                  : stage === 2 ? "Która z propozycji pomocy jest dla Ciebie najbardziej użyteczna?"
-                  : stage === 3 ? "Gotowe – możesz dopytać lub poprosić o doprecyzowanie…"
-                  : "Kontynuuj rozmowę…"
+                  stage === 1
+                    ? "Twoja odpowiedź…"
+                    : stage === 2
+                      ? "Która z propozycji pomocy jest dla Ciebie najbardziej użyteczna?"
+                      : stage === 3
+                        ? "Gotowe – możesz dopytać lub poprosić o doprecyzowanie…"
+                        : "Kontynuuj rozmowę…"
                 }
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -342,18 +355,7 @@ const AIJournalPage = () => {
           )}
         </motion.div>
       </Container>
-      <MemoryDrawer
-        open={memoryOpen}
-        onClose={() => setMemoryOpen(false)}
-        data={memoryData}
-        onSelectSession={(s) => { setSummarySession(s); setSummaryModalOpen(true); }}
-        onClearAll={clearAllMemory}
-      />
-      <SessionSummaryModal
-        show={summaryModalOpen}
-        onHide={() => setSummaryModalOpen(false)}
-        session={summarySession}
-      />
+      {/* Globalny panel pamięci dostępny z sidebaru */}
     </div>
   );
 };

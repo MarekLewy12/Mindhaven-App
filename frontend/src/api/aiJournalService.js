@@ -89,6 +89,61 @@ export async function clearAllAiJournalMemory() {
   }
 }
 
+// --- Global Memory API (AIMemoryFragment) ---
+export async function getMemoryFragments({ path, limit, pinned } = {}) {
+  try {
+    const params = {};
+    if (path) params.path = path;
+    if (limit) params.limit = limit;
+    if (typeof pinned !== 'undefined') params.pinned = pinned;
+    const { data } = await axiosInstance.get('/tools/memory/fragments/', { params });
+    return data;
+  } catch (error) {
+    console.error('getMemoryFragments error:', error);
+    throw error;
+  }
+}
+
+export async function pinMemoryFragment(id) {
+  try {
+    const { data } = await axiosInstance.post(`/tools/memory/fragments/${id}/pin/`);
+    return data;
+  } catch (error) {
+    console.error('pinMemoryFragment error:', error);
+    throw error;
+  }
+}
+
+export async function unpinMemoryFragment(id) {
+  try {
+    const { data } = await axiosInstance.post(`/tools/memory/fragments/${id}/unpin/`);
+    return data;
+  } catch (error) {
+    console.error('unpinMemoryFragment error:', error);
+    throw error;
+  }
+}
+
+export async function deleteMemoryFragment(id) {
+  try {
+    const { data } = await axiosInstance.delete(`/tools/memory/fragments/${id}/`);
+    return data;
+  } catch (error) {
+    console.error('deleteMemoryFragment error:', error);
+    throw error;
+  }
+}
+
+export async function clearAllMemoryFragments() {
+  try {
+    const { data } = await axiosInstance.post(`/tools/memory/fragments/clear_all/`);
+    return data;
+  } catch (error) {
+    console.error('clearAllMemoryFragments error:', error);
+    throw error;
+  }
+}
+
 /**
  * Odpowiada w sesji AI Journal (kolejne etapy konwersacji).
  * POST `/tools/ai-journal/:id/respond/` z body { response }

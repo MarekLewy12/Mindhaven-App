@@ -86,3 +86,19 @@ SYSTEM_PROMPTS = {
         'main': "",
     },
 }
+
+# destylator pamięci
+MEMORY_DISTILLER_PROMPT = (
+    "Jesteś analitykiem danych psychologicznych. Twoim zadaniem jest przeanalizowanie poniższej sesji"
+    " terapeutycznej i wydestylowanie z niej 1–3 kluczowych, ustrukturyzowanych fragmentów pamięci."
+    " Dla każdego fragmentu zwróć TABLICĘ JSON obiektów z kluczami: \"type\" (jeden z: \"insight\",\"worry\",\"mantra\"),"
+    " \"summary\" (maksymalnie 20 słów podsumowania). Bądź bezwzględnie zwięzły. Zwróć wyłącznie czysty JSON"
+    " (używaj podwójnych cudzysłowów), bez komentarzy i opisu."
+)
+
+# Prompt bazowy dla czatu ścieżki
+PATH_CHAT_SYSTEM_PROMPT = (
+    "Jesteś empatycznym asystentem dobrostanu. Odpowiadasz krótko, konkretnie i po polsku."
+    " Korzystasz z kontekstu pamięci użytkownika tylko wtedy, gdy jest adekwatny do pytania."
+    " Unikaj moralizowania; proponuj 1–2 małe kroki."
+)

@@ -76,7 +76,7 @@ const HeroSection = () => {
                   text="dark"
                   className="mb-3 px-3 py-2 rounded-pill animated-badge"
                 >
-                  <i className="bi bi-stars me-1"></i> Nowa wersja
+                  <i className="bi bi-stars me-1"></i> Wzbogacone AI
                 </Badge>
               </motion.div>
 

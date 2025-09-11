@@ -153,13 +153,47 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(107, 120, 255, 0.1);
-  color: #6b78ff;
+  background: rgba(17, 24, 39, 0.04);
+  color: #374151;
   padding: 0.375rem 0.75rem;
   border-radius: 1rem;
   font-size: 0.875rem;
   font-weight: 500;
 }
+
+/* Wyeksponowany przycisk "Pamięć" w sidebarze */
+.sidebar-memory-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 2px solid rgba(17, 24, 39, 0.20);
+  background: #ffffff;
+  color: #111827;
+  font-weight: 800;
+  letter-spacing: .2px;
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.06);
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .06s ease;
+}
+.sidebar-memory-btn:hover {
+  background: #f3f4f6;
+  border-color: rgba(17, 24, 39, 0.28);
+  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.12);
+  transform: translateY(-1px);
+}
+.sidebar-memory-btn:active { transform: translateY(0); }
+.sidebar-memory-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(99,102,241, .22); }
+
+/* Akcenty tematyczne – delikatne podkolorowanie przycisku */
+.theme-oaza_spokoju .sidebar-memory-btn { border-color: rgba(14,116,144,.35); background: rgba(14,116,144,.06); color: #0e7490; }
+.theme-oaza_spokoju .sidebar-memory-btn:hover { background: rgba(14,116,144,.10); border-color: rgba(14,116,144,.5); box-shadow: 0 10px 22px rgba(14,116,144,.15); }
+
+.theme-pewny_krok .sidebar-memory-btn { border-color: rgba(5,150,105,.35); background: rgba(5,150,105,.06); color: #065f46; }
+.theme-pewny_krok .sidebar-memory-btn:hover { background: rgba(5,150,105,.10); border-color: rgba(5,150,105,.5); box-shadow: 0 10px 22px rgba(5,150,105,.15); }
+
+.theme-sztuka_optymizmu .sidebar-memory-btn { border-color: rgba(124,45,18,.35); background: rgba(124,45,18,.06); color: #7c2d12; }
+.theme-sztuka_optymizmu .sidebar-memory-btn:hover { background: rgba(124,45,18,.10); border-color: rgba(124,45,18,.5); box-shadow: 0 10px 22px rgba(124,45,18,.15); }
 
 .path-emoji {
   font-size: 1.1rem;
@@ -282,6 +316,60 @@
   max-width: none;
   padding: 0;
 }
+
+/* Global drawer (Pamięć) – współdzielone style */
+.aj-drawer { position: fixed; top: 0; right: 0; height: 100vh; width: 380px; max-width: 92vw; background: #fff; border-left: 1px solid rgba(17,24,39,.08); box-shadow: -12px 0 28px rgba(16,24,40,.12); transform: translateX(100%); transition: transform .25s ease; z-index: 2000; display: grid; grid-template-rows: auto 1fr; }
+.aj-drawer.open { transform: translateX(0); }
+.aj-drawer-overlay { position: fixed; inset: 0; background: rgba(17,24,39,.42); backdrop-filter: blur(1px); z-index: 1900; }
+.aj-drawer-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid rgba(17,24,39,.08); }
+.aj-drawer-title { display: inline-flex; gap: 8px; align-items: center; font-weight: 900; color: #111827; }
+.aj-drawer-close { border: 1px solid rgba(17,24,39,.08); background: #fff; padding: 6px; border-radius: 8px; }
+.aj-drawer-content { overflow: auto; padding: 12px; display: grid; gap: 14px; }
+.aj-drawer-action { border: 2px solid rgba(17,24,39,.2); background: #fff; padding: 6px 10px; border-radius: 999px; font-weight: 800; color: #374151; }
+.aj-drawer-action:hover { background: #f3f4f6; }
+.aj-mem-list { display: grid; gap: 8px; }
+.aj-mem-item-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.aj-mem-item { text-align: left; border: 1px solid rgba(17,24,39,.08); padding: 10px 12px; border-radius: 12px; background: #fff; transition: border-color .2s ease, box-shadow .2s ease; }
+.aj-mem-item:hover { box-shadow: 0 8px 18px rgba(16,24,40,.08); border-color: rgba(17,24,39,.14); }
+.aj-mem-item .title { font-weight: 800; color: #111827; margin-bottom: 2px; }
+.aj-mem-item .meta { font-size: .9rem; color: #475569; display: inline-flex; align-items: center; gap: 6px; }
+.aj-mem-item .aj-badge { margin-left: 8px; font-size: .72rem; padding: 2px 8px; border-radius: 999px; background: #f3f4f6; color: #374151; border: 1px solid rgba(17,24,39,.08); }
+.aj-mem-item.pinned { border-color: rgba(99,102,241,.28); box-shadow: 0 8px 20px rgba(99,102,241,.12); }
+.aj-inline-action { border: 1px solid rgba(17,24,39,.08); background: #fff; padding: 6px 10px; border-radius: 999px; color: #374151; font-weight: 700; }
+.aj-inline-action:hover { background: #f9fafb; }
+
+/* Theming dla drawer: oaza */
+.theme-oaza_spokoju .aj-drawer { border-left-color: rgba(14,116,144,.18); box-shadow: -12px 0 28px rgba(14,116,144,.12); background: #fff; }
+.theme-oaza_spokoju .aj-drawer-header { border-bottom-color: rgba(14,116,144,.18); }
+.theme-oaza_spokoju .aj-drawer-title { color: #0e7490; }
+.theme-oaza_spokoju .aj-drawer-action { border-color: rgba(14,116,144,.35); color: #0e7490; }
+.theme-oaza_spokoju .aj-mem-item { border-color: rgba(14,116,144,.18); }
+.theme-oaza_spokoju .aj-mem-item:hover { box-shadow: 0 10px 22px rgba(14,116,144,.15); border-color: rgba(14,116,144,.28); }
+.theme-oaza_spokoju .aj-inline-action { border-color: rgba(14,116,144,.24); color: #0e7490; }
+.theme-oaza_spokoju .aj-inline-action:hover { background: rgba(14,116,144,.06); }
+.theme-oaza_spokoju .aj-mem-item .aj-badge { background: rgba(14,116,144,.10); color: #0e7490; border-color: rgba(14,116,144,.24); }
+
+/* Theming dla drawer: pewny krok */
+.theme-pewny_krok .aj-drawer { border-left-color: rgba(5,150,105,.18); box-shadow: -12px 0 28px rgba(5,150,105,.12); background: #fff; }
+.theme-pewny_krok .aj-drawer-header { border-bottom-color: rgba(5,150,105,.18); }
+.theme-pewny_krok .aj-drawer-title { color: #065f46; }
+.theme-pewny_krok .aj-drawer-action { border-color: rgba(5,150,105,.35); color: #065f46; }
+.theme-pewny_krok .aj-mem-item { border-color: rgba(5,150,105,.18); }
+.theme-pewny_krok .aj-mem-item:hover { box-shadow: 0 10px 22px rgba(5,150,105,.15); border-color: rgba(5,150,105,.28); }
+.theme-pewny_krok .aj-inline-action { border-color: rgba(5,150,105,.24); color: #065f46; }
+.theme-pewny_krok .aj-inline-action:hover { background: rgba(5,150,105,.06); }
+.theme-pewny_krok .aj-mem-item .aj-badge { background: rgba(5,150,105,.10); color: #065f46; border-color: rgba(5,150,105,.24); }
+
+/* Theming dla drawer: sztuka optymizmu */
+.theme-sztuka_optymizmu .aj-drawer { border-left-color: rgba(124,45,18,.18); box-shadow: -12px 0 28px rgba(124,45,18,.12); background: #fff; }
+.theme-sztuka_optymizmu .aj-drawer-header { border-bottom-color: rgba(124,45,18,.18); }
+.theme-sztuka_optymizmu .aj-drawer-title { color: #7c2d12; }
+.theme-sztuka_optymizmu .aj-drawer-action { border-color: rgba(124,45,18,.35); color: #7c2d12; }
+.theme-sztuka_optymizmu .aj-mem-item { border-color: rgba(124,45,18,.18); }
+.theme-sztuka_optymizmu .aj-mem-item:hover { box-shadow: 0 10px 22px rgba(124,45,18,.15); border-color: rgba(124,45,18,.28); }
+.theme-sztuka_optymizmu .aj-inline-action { border-color: rgba(124,45,18,.24); color: #7c2d12; }
+.theme-sztuka_optymizmu .aj-inline-action:hover { background: rgba(124,45,18,.06); }
+.theme-sztuka_optymizmu .aj-mem-item .aj-badge { background: rgba(124,45,18,.10); color: #7c2d12; border-color: rgba(124,45,18,.24); }
 
 .app-layout-loading {
   display: flex;

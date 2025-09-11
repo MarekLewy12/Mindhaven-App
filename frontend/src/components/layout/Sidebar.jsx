@@ -10,6 +10,7 @@ import {
   Settings,
   HelpCircle,
   LogOut,
+  Brain,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import UserProfileWidget from "../dashboard/UserProfileWidget";
@@ -50,7 +51,7 @@ const applicationItems = [
   },
 ];
 
-const Sidebar = ({ dashboardData }) => {
+const Sidebar = ({ dashboardData, onOpenMemory }) => {
   const { logoutUser } = useAuth();
   const navigate = useNavigate();
 
@@ -113,6 +114,17 @@ const Sidebar = ({ dashboardData }) => {
                 <div className="sidebar-path-badge">
                   <span className="path-emoji">{pathEmoji}</span>
                   <span className="path-name">{pathName}</span>
+                </div>
+                <div className="mt-2">
+                  <button
+                    type="button"
+                    className="sidebar-memory-btn"
+                    onClick={onOpenMemory}
+                    aria-label="Pamięć ścieżki"
+                  >
+                    <Brain size={16} />
+                    <span>Pamięć</span>
+                  </button>
                 </div>
               </div>
 

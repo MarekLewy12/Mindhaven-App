@@ -1,10 +1,12 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import AIJournalEntryViewSet
+from .views import AIJournalEntryViewSet, PathChatView, AIMemoryFragmentViewSet
 
 router = DefaultRouter()
 router.register(r'ai-journal', AIJournalEntryViewSet, basename='ai-journal')
+router.register(r'memory/fragments', AIMemoryFragmentViewSet, basename='memory-fragments')
 
 urlpatterns = [
     path('', include(router.urls)),
+    path('path-chat/', PathChatView.as_view(), name='path-chat'),
 ]
