@@ -7,12 +7,13 @@ import WorryTransformer from "../components/tools/WorryTransformer";
 import "../components/stressJournal/StressJournal.css";
 
 const WorryTransformerPage = () => {
-  const { refetchDashboardData } = useOutletContext() || {};
+  const { refetchDashboardData, refetchDashboardDataSilent } = useOutletContext() || {};
 
   const handleSuccess = () => {
-    if (typeof refetchDashboardData === "function") {
-      // Odśwież pasek XP/poziomu po udanej interakcji (przyznane XP)
-      refetchDashboardData();
+    const fn = typeof refetchDashboardDataSilent === 'function' ? refetchDashboardDataSilent : refetchDashboardData;
+    if (typeof fn === 'function') {
+      // Ciche odświeżenie paska XP bez wywoływania globalnego spinnera/layoutu
+      fn();
     }
   };
 

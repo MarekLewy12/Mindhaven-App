@@ -37,6 +37,20 @@ const AppLayout = () => {
     [navigate],
   );
 
+  // Ciche odświeżenie (bez globalnego spinnera i bez unmountu contentu)
+  const refetchDashboardDataSilent = useCallback(async () => {
+    try {
+      const response = await axiosInstance.get("/dashboard/");
+      setDashboardData(response.data);
+    } catch (err) {
+      if (err.response?.status === 401) {
+        navigate("/login", { replace: true });
+        return;
+      }
+      console.error("Błąd cichego odświeżenia AppLayout:", err);
+    }
+  }, [navigate]);
+
   useEffect(() => {
     if (welcomePanelSeen !== null) {
       const controller = new AbortController();
@@ -133,6 +147,7 @@ const AppLayout = () => {
               context={{
                 dashboardData,
                 refetchDashboardData: fetchDashboardData,
+                refetchDashboardDataSilent,
               }}
             />
           </motion.div>
