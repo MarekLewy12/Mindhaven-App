@@ -4,7 +4,7 @@ import { Sparkles, Lock, Clock } from "lucide-react";
 import { useOutletContext } from "react-router-dom";
 import { motion } from "framer-motion";
 import WorryTransformer from "../components/tools/WorryTransformer";
-import "../components/stressJournal/StressJournal.css";
+import "../styles/aiJournal.css";
 
 const WorryTransformerPage = () => {
   const { refetchDashboardData, refetchDashboardDataSilent } = useOutletContext() || {};
@@ -19,11 +19,11 @@ const WorryTransformerPage = () => {
 
   return (
     <div className="worry-transformer-page">
-      <div className="sj-hero">
-        <div className="sj-hero-inner text-center">
-          <Sparkles size={56} className="sj-hero-icon" />
-          <h1 className="sj-hero-title">Transformator Zmartwień</h1>
-          <p className="sj-hero-sub">
+      <div className="aj-hero">
+        <div className="aj-hero-inner text-center">
+          <Sparkles size={56} className="aj-hero-icon" />
+          <h1 className="aj-hero-title">Transformator Zmartwień</h1>
+          <p className="aj-hero-sub">
             Wpisz swoje zmartwienie, a AI zaproponuje mantrę na uspokojenie,
             jeden mały krok do działania oraz pytanie do refleksji.
           </p>
@@ -43,7 +43,7 @@ const WorryTransformerPage = () => {
       </div>
 
       <motion.div layout>
-        <Container className="sj-container">
+        <Container className="aj-container">
           <WorryTransformer onSuccess={handleSuccess} />
         </Container>
       </motion.div>

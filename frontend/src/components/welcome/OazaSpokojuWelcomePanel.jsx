@@ -37,8 +37,8 @@ const OazaSpokojuWelcomePanel = ({ onProceed }) => {
   const tools = [
     {
       icon: <BarChart3 size={40} />,
-      title: "Dziennik Stresu i Strategii",
-      text: "Twoje prywatne laboratorium do obserwacji. Zapisuj sytuacje, odkrywaj wzorce myślowe i sprawdzaj, jakie strategie radzenia sobie działają dla Ciebie najlepiej.",
+      title: "Navigator Spokoju (AI)",
+      text: "Konwersacyjny przewodnik: pomaga nazwać emocje i wzorce, a na końcu dobiera mini‑pakiet interwencji dopasowany do Ciebie.",
     },
     {
       icon: <Heart size={40} />,
@@ -48,15 +48,15 @@ const OazaSpokojuWelcomePanel = ({ onProceed }) => {
   ];
 
   const steps = [
-    { step: "1", title: "Obserwuj", text: "Codziennie notuj swoje doświadczenia ze stresem w Dzienniku. Zauważaj, co czujesz i myślisz." },
-    { step: "2", title: "Odkrywaj", text: "Korzystaj z Transformatora Zmartwień — zamieniaj napięcie na mały, konkretny krok i spokojniejszą perspektywę." },
-    { step: "3", title: "Rozwijaj się", text: "Buduj swoją osobistą bibliotekę skutecznych technik, by z czasem reagować na stres ze spokojem i pewnością." },
+    { step: "1", title: "Obserwuj", text: "Zacznij rozmowę z Navigatorem Spokoju — opowiedz krótko o sytuacji i uczuciach." },
+    { step: "2", title: "Odkrywaj", text: "Z pomocą AI nazwij wzorzec myślowy i przejdź przez małe wyzwanie przeformułowania." },
+    { step: "3", title: "Rozwijaj się", text: "Otrzymasz mini‑pakiet interwencji — technika, mikro‑eksperyment i pytanie‑kompas." },
   ];
 
   const taskPreview = {
     icon: <BookOpen size={22} className="me-2 task-icon" />,
     title: "Twoje pierwsze zadanie w Oazie Spokoju",
-    text: "Zacznij od małego kroku. Otwórz swój Dziennik Stresu i zapisz jedną, nawet drobną sytuację z dzisiaj, która wywołała w Tobie napięcie. Nie musi być idealnie — liczy się sam gest.",
+    text: "Zacznij od małego kroku. Otwórz Navigator Spokoju i opisz krótko sytuację, która dziś wywołała napięcie. Wystarczy kilka zdań.",
   };
 
   const finalCta = {

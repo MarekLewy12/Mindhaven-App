@@ -98,7 +98,7 @@ class DashboardSerializer(serializers.Serializer):
 
         if path_code == 'OAZA_SPOKOJU':
             return [
-                {"name": "Dziennik Stresu", "url": "/tools/stress-journal"},
+                {"name": "Navigator Spokoju (AI)", "url": "/tools/ai-journal"},
                 {"name": "Transformator Zmartwień", "url": "/tools/worry-transformer"}
             ]
         elif path_code == 'PEWNY_KROK':

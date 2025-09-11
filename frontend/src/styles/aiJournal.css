@@ -1,0 +1,109 @@
+.aj-page {
+  /* Bazowe zmienne (łatwe do nadpisania w wariantach ścieżek) */
+  --aj-bg: linear-gradient(135deg, #f7faff 0%, #fff8fb 50%, #f8f7ff 100%);
+  --aj-card: #ffffff;
+  --aj-border: rgba(16,24,40,0.08);
+  --aj-primary: #6b78ff;
+  --aj-primary-600: #5a68e6;
+  --aj-text: #1f2937;
+  --aj-muted: #6b7280;
+  --aj-green: #16a34a;
+  --aj-start-grad-from: #3b82f6; /* start button gradient from */
+  --aj-start-grad-to: #60a5fa;   /* start button gradient to */
+
+  min-height: 100vh;
+  background: var(--aj-bg);
+}
+
+/* Przykładowe nadpisania dla wariantów ścieżek */
+.theme-oaza_spokoju .aj-page {
+  --aj-primary: #00acc1;
+  --aj-primary-600: #0097a7;
+  --aj-start-grad-from: #06b6d4;
+  --aj-start-grad-to: #22d3ee;
+  --aj-bg: linear-gradient(135deg, #ecfeff 0%, #f0fdf4 100%);
+}
+.theme-pewny_krok .aj-page {
+  --aj-primary: #10b981;
+  --aj-primary-600: #059669;
+  --aj-start-grad-from: #34d399;
+  --aj-start-grad-to: #10b981;
+  --aj-bg: linear-gradient(135deg, #f0fff7 0%, #f7fee7 100%);
+}
+.theme-sztuka_optymizmu .aj-page {
+  --aj-primary: #fb923c;
+  --aj-primary-600: #f97316;
+  --aj-start-grad-from: #f59e0b;
+  --aj-start-grad-to: #fb923c;
+  --aj-bg: linear-gradient(135deg, #fff7ed 0%, #fff1f2 100%);
+}
+.aj-hero { padding: 56px 0 24px; }
+.aj-hero-inner { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+.aj-hero-title { margin: 12px 0 8px; font-weight: 900; letter-spacing: 0.2px; }
+.aj-hero-sub { margin: 0 auto; max-width: 720px; color: var(--aj-muted); }
+.aj-hero-icon { color: var(--aj-primary); filter: drop-shadow(0 2px 8px rgba(107,120,255,.3)); }
+
+.aj-container { max-width: 1160px; padding: 0 6px 36px; }
+.aj-card {
+  background: var(--aj-card);
+  border: 1px solid var(--aj-border);
+  box-shadow: 0 12px 28px rgba(16, 24, 40, 0.06);
+  border-radius: 16px;
+  padding: 16px;
+}
+.aj-steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 12px; }
+.aj-step-pill { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 999px; border: 1px solid var(--aj-border); background: #fff; color: var(--aj-muted); }
+.aj-step-pill.active { color: var(--aj-text); border-color: rgba(107,120,255,.35); box-shadow: 0 6px 16px rgba(107,120,255,.12); }
+.aj-step-pill.done { color: var(--aj-green); border-color: rgba(22,163,74,.3); }
+.aj-step-icon { width: 28px; height: 28px; display: grid; place-items: center; background: rgba(107,120,255,.08); color: var(--aj-primary); border-radius: 999px; }
+.aj-step-label { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.aj-step-label .num { font-variant-numeric: tabular-nums; opacity: .6; }
+
+.aj-chat { height: 38vh; min-height: 280px; max-height: 46vh; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px; background: linear-gradient(180deg, rgba(248,249,255,0.8), rgba(255,255,255,0.7)); border-radius: 12px; border: 1px dashed rgba(16,24,40,.08); }
+.msg { display: flex; }
+.msg .bubble { max-width: 82%; padding: 10px 12px; border-radius: 14px; font-size: 0.96rem; line-height: 1.35; white-space: pre-wrap; }
+.msg.ai { justify-content: flex-start; }
+.msg.ai .bubble { background: #f4f6ff; border: 1px solid rgba(107,120,255,.25); color: #1e1b4b; }
+.msg.me { justify-content: flex-end; }
+.msg.me .bubble { background: #eefdf3; border: 1px solid rgba(16,185,129,.2); color: #064e3b; }
+
+.typing { display: inline-flex; gap: 4px; align-items: center; }
+.typing span { width: 6px; height: 6px; border-radius: 999px; background: #a5adff; display: inline-block; animation: blink 1.2s infinite ease-in-out; }
+.typing span:nth-child(2) { animation-delay: 0.12s; }
+.typing span:nth-child(3) { animation-delay: 0.24s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+
+.aj-input-wrap { display: grid; gap: 8px; margin-top: 10px; }
+.aj-input { resize: vertical; border-radius: 12px; background: #fff; border: 1px solid var(--aj-border); padding: 10px 12px; outline: none; }
+.aj-input:focus { border-color: rgba(107,120,255,.6); box-shadow: 0 0 0 3px rgba(107,120,255,.12); }
+.aj-btn { border: 1px solid var(--aj-border); background: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 800; letter-spacing: .15px; transition: transform .06s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; }
+.aj-btn.primary { background: var(--aj-primary); color: #fff; border-color: var(--aj-primary); }
+.aj-btn.primary:hover { background: var(--aj-primary-600); border-color: var(--aj-primary-600); }
+.aj-btn.ghost { background: #fff; color: var(--aj-muted); }
+.aj-btn[disabled] { opacity: .6; cursor: not-allowed; }
+.aj-btn:active { transform: translateY(1px); }
+
+/* Specjalny przycisk start – gradient Oazy i subtelny glow */
+.aj-btn.start {
+  border: none;
+  color: #fff;
+  background: linear-gradient(90deg, var(--aj-start-grad-from), var(--aj-start-grad-to));
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--aj-start-grad-from) 30%, transparent);
+}
+.aj-btn.start:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--aj-start-grad-from) 36%, transparent);
+}
+.aj-btn.start:active { transform: translateY(1px); }
+
+.aj-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+.aj-error { margin: 8px 0; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; padding: 8px 12px; border-radius: 10px; }
+
+@media (max-width: 768px) {
+  .aj-chat { height: 36vh; max-height: 42vh; }
+  .aj-container { padding: 0 4px 28px; }
+}
+
+/* Proste znaczniki chipsów informacyjnych wykorzystywane w stronach narzędzi */
+.sj-info-chips { display: inline-flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+.sj-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; font-size: 0.9rem; border: 1px solid rgba(107,120,255,0.25); background: rgba(107,120,255,0.08); color: #374151; }

@@ -277,8 +277,8 @@
   padding: 0;
 }
 
-/* Pełnoekranowy layout dla Dziennika Stresu – tło poza contentem */
-.content-wrapper:has(.stress-journal-page) {
+/* Pełnoekranowy layout dla AI Journal – tło poza contentem */
+.content-wrapper:has(.aj-page) {
   max-width: none;
   padding: 0;
 }
