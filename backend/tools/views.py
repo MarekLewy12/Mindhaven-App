@@ -96,9 +96,29 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
             return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
         if stage1_response is None:
             return Response({"detail": "AI zwróciło niepoprawną lub pustą odpowiedź na etapie diagnostyki."}, status=status.HTTP_502_BAD_GATEWAY)
-        # d) zapis wyniku do diagnostic_summary
+        # d) zapis wyniku do diagnostic_summary + inicjacja historii i etapu
         instance.diagnostic_summary = stage1_response
-        instance.save(update_fields=['diagnostic_summary'])
+        # historia
+        history = instance.conversation_history or []
+        if not isinstance(history, list):
+            history = []
+        from django.utils import timezone
+        now_iso = timezone.now().isoformat()
+        history.append({"role": "user", "type": "text", "payload": user_input, "ts": now_iso})
+        history.append({"role": "ai", "type": "diagnostic", "payload": stage1_response, "ts": now_iso})
+        # pytanie od AI jeśli dostępne
+        try:
+            if isinstance(stage1_response, dict):
+                q = stage1_response.get('pytanie_diagnostyczne') or stage1_response.get('pytanie') or stage1_response.get('question')
+            else:
+                q = None
+        except Exception:
+            q = None
+        if q:
+            history.append({"role": "ai", "type": "text", "payload": q, "ts": now_iso})
+        instance.conversation_history = history
+        instance.current_stage = AIJournalEntry.ConversationStage.IDENTIFICATION
+        instance.save(update_fields=['diagnostic_summary', 'conversation_history', 'current_stage'])
 
         # Logika grywalizacji i analityki
         action_map = {
@@ -141,6 +161,27 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
             return Response({"detail": "Pole 'response' jest wymagane."}, status=status.HTTP_400_BAD_REQUEST)
 
         updated_fields = []
+        # Perspektywa z prefiksu [PERSPEKTYWA:...]
+        perspective = None
+        if isinstance(user_reply, str) and user_reply.startswith('[PERSPEKTYWA:'):
+            try:
+                p = user_reply.split(']', 1)[0].split(':', 1)[1].strip().lower()
+                if p in {'mentor', 'analityk', 'pragmatyk'}:
+                    perspective = p
+                    user_reply = user_reply.split(']', 1)[1].strip()
+            except Exception:
+                pass
+        if perspective and getattr(instance, 'selected_perspective', None) != perspective:
+            instance.selected_perspective = perspective
+            updated_fields.append('selected_perspective')
+
+        # Historia konwersacji – dopisz wiadomość użytkownika
+        from django.utils import timezone
+        history = instance.conversation_history or []
+        if not isinstance(history, list):
+            history = []
+        now_iso = timezone.now().isoformat()
+        history.append({"role": "user", "type": "text", "payload": user_reply, "ts": now_iso})
         open_chat_reply = None
 
         # Etap 2: identyfikacja zniekształcenia i wygenerowanie wyzwania
@@ -207,7 +248,7 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
                     instance.tool_type,
                     ctx_str,
                     request.user,
-                    stage='stage_2_challenge_generation',
+                    stage='stage_2_assistance_generation',
                 )
             except Exception as e:
                 return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
@@ -215,6 +256,13 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
                 return Response({"detail": "AI zwróciło niepoprawną odpowiedź przy generowaniu wyzwania."}, status=status.HTTP_502_BAD_GATEWAY)
             instance.reframing_challenge_data = challenge_result
             updated_fields.append('reframing_challenge_data')
+            # zapisz do historii jako 'assistance'
+            history.append({"role": "ai", "type": "assistance", "payload": challenge_result, "ts": now_iso})
+            instance.current_stage = AIJournalEntry.ConversationStage.ASSISTANCE
+            updated_fields.append('current_stage')
+            # ustaw aktualny etap
+            instance.current_stage = AIJournalEntry.ConversationStage.ASSISTANCE
+            updated_fields.append('current_stage')
 
         # Jeśli zidentyfikowano zniekształcenie, ale brakuje wyzwania – wygeneruj je
         elif not instance.reframing_challenge_data:
@@ -233,7 +281,7 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
                     instance.tool_type,
                     ctx_str,
                     request.user,
-                    stage='stage_2_challenge_generation',
+                    stage='stage_2_assistance_generation',
                 )
             except Exception as e:
                 return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
@@ -241,6 +289,7 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
                 return Response({"detail": "AI zwróciło niepoprawną odpowiedź przy generowaniu wyzwania."}, status=status.HTTP_502_BAD_GATEWAY)
             instance.reframing_challenge_data = challenge_result
             updated_fields.append('reframing_challenge_data')
+            history.append({"role": "ai", "type": "assistance", "payload": challenge_result, "ts": now_iso})
 
         # Etap 3: finalny pakiet interwencji
         elif not instance.intervention_toolkit:
@@ -269,6 +318,7 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
                 return Response({"detail": "AI zwróciło niepoprawną odpowiedź przy kompozycji pakietu interwencji."}, status=status.HTTP_502_BAD_GATEWAY)
             instance.intervention_toolkit = toolkit_result
             updated_fields.append('intervention_toolkit')
+            history.append({"role": "ai", "type": "toolkit", "payload": toolkit_result, "ts": now_iso})
 
             # Nagródź i zaloguj ukończenie sesji
             action_map = {
@@ -297,6 +347,9 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
                 },
                 xp_earned=xp_awarded,
             )
+            # przejście do otwartego dialogu
+            instance.current_stage = AIJournalEntry.ConversationStage.OPEN_CHAT
+            updated_fields.append('current_stage')
         else:
             # Etap 4: otwarty dialog eksploracyjny – nie zapisujemy do modelu, zwracamy jako pole dodatkowe
             full_context = {
@@ -324,7 +377,14 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
             if oc_result is None:
                 return Response({"detail": "AI zwróciło niepoprawną odpowiedź w otwartym dialogu."}, status=status.HTTP_502_BAD_GATEWAY)
             open_chat_reply = oc_result
+            # dopisz odpowiedź AI do historii jako tekst
+            reply_text = oc_result if isinstance(oc_result, str) else (oc_result.get('reply') if isinstance(oc_result, dict) else str(oc_result))
+            history.append({"role": "ai", "type": "text", "payload": reply_text, "ts": now_iso})
 
+        # zapisz historię
+        instance.conversation_history = history
+        if 'conversation_history' not in updated_fields:
+            updated_fields.append('conversation_history')
         if updated_fields:
             instance.save(update_fields=updated_fields)
 

@@ -69,6 +69,30 @@ class AIJournalEntry(models.Model):
         choices=AIFeedback.choices,
         default=AIFeedback.NO_FEEDBACK,
     )
+    # Historia konwersacji (lista komunikatów: {role, type, payload, ts})
+    conversation_history = EncryptedJSONField(null=True, blank=True)
+    
+    class ConversationStage(models.TextChoices):
+        DIAGNOSTIC = 'diagnostic', 'Diagnostyka'
+        IDENTIFICATION = 'identification', 'Identyfikacja'
+        ASSISTANCE = 'assistance', 'Pomoc'
+        TOOLKIT = 'toolkit', 'Toolkit'
+        OPEN_CHAT = 'open_chat', 'Otwarty dialog'
+
+    current_stage = models.CharField(
+        max_length=20,
+        choices=ConversationStage.choices,
+        null=True,
+        blank=True,
+        help_text="Aktualna faza sesji.",
+    )
+
+    selected_perspective = models.CharField(
+        max_length=16,
+        null=True,
+        blank=True,
+        help_text="Wybrany ton rozmowy: analityk/mentor/pragmatyk.",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

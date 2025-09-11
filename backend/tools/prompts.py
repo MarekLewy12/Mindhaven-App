@@ -31,6 +31,15 @@ SYSTEM_PROMPTS = {
             "   \"wskazowka\": \"krótka, empatyczna wskazówka jak podejść do zadania\"\n"
             " }"
         ),
+        'stage_2_assistance_generation': (
+            "Wygeneruj zwięzłe, konkretne propozycje pomocy dopasowane do kontekstu"
+            " (diagnoza + odpowiedź użytkownika + zaklasyfikowane zniekształcenie). Odpowiadasz po polsku."
+            " Zwróć ZAWSZE czysty JSON (używaj podwójnych cudzysłowów) o strukturze:\n"
+            " {\n"
+            "   \"opcje_pomocy\": [\"2–4 krótkie, konkretne propozycje działań/technik\"],\n"
+            "   \"wskazowka\": \"jedna krótka, empatyczna wskazówka\"\n"
+            " }"
+        ),
         'stage_3_toolkit_composition': (
             "Zbuduj końcowy mini-pakiet interwencji złożony z trzech elementów. Bądź zwięzły,"
             " empatyczny i konkretny. Odpowiadasz po polsku. Zwróć ZAWSZE czysty JSON (używaj podwójnych cudzysłowów) o strukturze:\n"

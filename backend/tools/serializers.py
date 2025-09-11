@@ -20,4 +20,7 @@ class AIJournalEntryDetailSerializer(serializers.ModelSerializer):
             "cognitive_distortion_identified",
             "reframing_challenge_data",
             "intervention_toolkit",
+            "conversation_history",
+            "current_stage",
+            "selected_perspective",
         ]

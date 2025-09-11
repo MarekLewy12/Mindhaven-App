@@ -14,7 +14,7 @@ import {
 } from "../api/aiJournalService";
 import "../styles/aiJournal.css";
 import DiagnosticMessage from "../components/aiJournal/DiagnosticMessage";
-import ChallengeMessage from "../components/aiJournal/ChallengeMessage";
+import AssistanceMessage from "../components/aiJournal/AssistanceMessage";
 import ToolkitMessage from "../components/aiJournal/ToolkitMessage";
 import PerspectiveSelector from "../components/aiJournal/PerspectiveSelector";
 
@@ -78,10 +78,16 @@ const AIJournalPage = () => {
 
   const stage = useMemo(() => {
     if (!session) return 0;
-    if (!session.cognitive_distortion_identified) return 1; // po diagnostyce, etap 2
-    if (!session.reframing_challenge_data) return 2; // generowanie wyzwania
-    if (!session.intervention_toolkit) return 3; // toolkit
-    return 4; // koniec
+    const s = session.current_stage;
+    if (s === 'identification') return 1;
+    if (s === 'assistance') return 2;
+    if (s === 'toolkit') return 3;
+    if (s === 'open_chat') return 4;
+    // fallback heurystyczny
+    if (!session.cognitive_distortion_identified) return 1;
+    if (!session.reframing_challenge_data) return 2;
+    if (!session.intervention_toolkit) return 3;
+    return 4;
   }, [session]);
 
   const startConversation = async () => {
@@ -142,8 +148,8 @@ const AIJournalPage = () => {
         // Wygenerowano wyzwanie
         setMessages((prev) => [
           ...prev,
-          { from: "ai", type: "challenge", payload: updated.reframing_challenge_data },
-          { from: "ai", type: "text", payload: "Daj znać, co przychodzi Ci do głowy po tym wyzwaniu." },
+          { from: "ai", type: "assistance", payload: updated.reframing_challenge_data },
+          { from: "ai", type: "text", payload: "Daj znać, czy któraś z propozycji pomocy jest dla Ciebie najbardziej użyteczna." },
         ]);
       } else {
         // Po toolkicie – może to być pierwsze zakończenie (toolkit) lub dalsza rozmowa (open_chat_reply)
@@ -179,7 +185,7 @@ const AIJournalPage = () => {
   const steps = [
     { step: 1, label: "Diagnoza", icon: Compass },
     { step: 2, label: "Identyfikacja", icon: Brain },
-    { step: 3, label: "Wyzwanie", icon: MessageSquare },
+    { step: 3, label: "Pomoc", icon: MessageSquare },
     { step: 4, label: "Toolkit", icon: CheckCircle2 },
   ];
 
@@ -219,7 +225,7 @@ const AIJournalPage = () => {
               {messages.map((m, idx) => {
                 const renderContent = () => {
                   if (m.type === "diagnostic") return <DiagnosticMessage data={m.payload} />;
-                  if (m.type === "challenge") return <ChallengeMessage data={m.payload} />;
+                  if (m.type === "assistance") return <AssistanceMessage data={m.payload} />;
                   if (m.type === "toolkit") return <ToolkitMessage data={m.payload} />;
                   const text = typeof m?.payload === 'string' ? m.payload : (m.text || "");
                   return text;
@@ -273,7 +279,7 @@ const AIJournalPage = () => {
                 className="aj-input"
                 placeholder={
                   stage === 1 ? "Twoja odpowiedź…"
-                  : stage === 2 ? "Co pojawiło się po wyzwaniu?"
+                  : stage === 2 ? "Która z propozycji pomocy jest dla Ciebie najbardziej użyteczna?"
                   : stage === 3 ? "Gotowe – możesz dopytać lub poprosić o doprecyzowanie…"
                   : "Kontynuuj rozmowę…"
                 }
