@@ -1,7 +1,10 @@
 import uuid
 from django.db import models
 from users.models import CustomUser
-from cryptography.fields import EncryptedTextField, EncryptedJSONField
+try:
+    from fernet_fields import EncryptedTextField, EncryptedJSONField
+except Exception:  # pragma: no cover - fallback for alternate import paths
+    from fernet_fields.fields import EncryptedTextField, EncryptedJSONField
 
 class StressLevel(models.TextChoices):
     VERY_LOW = 'VERY_LOW', 'Bardzo niski'
