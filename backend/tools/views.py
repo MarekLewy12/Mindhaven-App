@@ -1,4 +1,4 @@
-from rest_framework import permissions, viewsets
+from rest_framework import permissions, viewsets, status
 from .models import AIJournalEntry
 from .serializers import (
     AIJournalEntryCreateSerializer,
@@ -8,7 +8,7 @@ from .ai_services import get_ai_response
 from gamification.services import process_activity
 from analytics.services import log_user_activity
 from analytics.models import ActivityType
-
+from rest_framework.response import Response
 
 class AIJournalEntryViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
@@ -21,14 +21,18 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
             return AIJournalEntryCreateSerializer
         return AIJournalEntryDetailSerializer
 
-    def perform_create(self, serializer):
-        tool_type = serializer.validated_data.get('tool_type')
-        user_input = serializer.validated_data.get('user_input')
+    def create(self, request, *args, **kwargs):
+        # walidacja
+        create_serializer = self.get_serializer(data=request.data)
+        create_serializer.is_valid(raise_exception=True)
+
+        tool_type = create_serializer.validated_data.get('tool_type')
+        user_input = create_serializer.validated_data.get('user_input')
 
         response_from_ai = get_ai_response(tool_type, user_input, self.request.user)
-        instance = serializer.save(user=self.request.user, ai_response=response_from_ai)
+        instance = create_serializer.save(user=self.request.user, ai_response=response_from_ai)
 
-        # Mapowanie tool_type -> action_type (grywalizacja)
+        # Logika grywalizacji i analityki
         action_map = {
             'NAVIGATOR_SPOKOJU': 'AI_TOOL_NAVIGATOR_SPOKOJU',
             'TRANSFORMATOR_ZMARTWIEN': 'AI_TOOL_TRANSFORMATOR_ZMARTWIEN',
@@ -38,14 +42,9 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
             'GENERATOR_PERSPEKTYW': 'AI_TOOL_GENERATOR_PERSPEKTYW',
         }
         action_type = action_map.get(tool_type, 'AI_TOOL_GENERIC_ENTRY')
-
         xp_awarded = process_activity(
-            user=self.request.user,
-            action_type=action_type,
-            instance=instance,
+            user=self.request.user, action_type=action_type, instance=instance
         )
-
-        # Log analityczny
         log_user_activity(
             user=self.request.user,
             activity_type=ActivityType.AI_RESPONSE_GENERATED,
@@ -56,3 +55,7 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
             },
             xp_earned=xp_awarded,
         )
+
+        detail_serializer = AIJournalEntryDetailSerializer(instance)
+        headers = self.get_success_headers(detail_serializer.data)
+        return Response(detail_serializer.data, status=status.HTTP_201_CREATED, headers=headers)
