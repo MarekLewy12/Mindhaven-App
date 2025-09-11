@@ -68,7 +68,7 @@ const HelpPage = () => {
           <h5 className="text-muted">Strona w budowie</h5>
           <p className="text-muted mb-0">
             Wkrótce znajdziesz tutaj pełną dokumentację i wsparcie dla aplikacji
-            Positive!
+            MindHaven!
           </p>
         </Card.Body>
       </Card>

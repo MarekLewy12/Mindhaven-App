@@ -74,7 +74,7 @@ const AppUpdatesModal = ({ show, onHide }) => {
           <Modal.Header className="pb-0">
             <Modal.Title className="text-white d-flex align-items-baseline">
               <span className="me-2">🆕</span>
-              <p>Aktualizacje aplikacji Positive</p>
+              <p>Aktualizacje aplikacji MindHaven</p>
             </Modal.Title>
           </Modal.Header>
 

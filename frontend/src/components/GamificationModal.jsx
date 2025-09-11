@@ -44,7 +44,7 @@ const GamificationModal = () => {
               <h6 className="mb-2">Co to w ogóle jest?</h6>
               <p className="mb-0">
                 Grywalizacja wykorzystuje mechaniki znane z gier (punkty, poziomy, odznaki,
-                wyzwania), aby uprzyjemnić codzienne, małe kroki. W Positive! nie chodzi o
+                wyzwania), aby uprzyjemnić codzienne, małe kroki. W MindHaven nie chodzi o
                 rywalizację z innymi, tylko o życzliwe wsparcie Twojej regularności i
                 budowanie dobrych nawyków w tempie, które Ci pasuje.
               </p>
@@ -126,7 +126,7 @@ const GamificationModal = () => {
             </div>
 
             <div className="mb-4">
-              <h6 className="mb-2">Jak to pomaga w Positive!</h6>
+              <h6 className="mb-2">Jak to pomaga w MindHaven</h6>
               <ul className="mb-0">
                 <li>Motywacja do małych, regularnych kroków zamiast presji na wynik.</li>
                 <li>Jasna struktura i widoczny postęp, który wzmacnia nawyki.</li>

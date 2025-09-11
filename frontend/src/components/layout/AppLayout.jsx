@@ -76,7 +76,7 @@ const AppLayout = () => {
         <div className="mobile-logo">
           <img
             src="/mindhaven_no_text.png"
-            alt="Positive!"
+            alt="MindHaven"
             className="mobile-logo-img"
           />
         </div>

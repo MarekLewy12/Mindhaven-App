@@ -10,7 +10,7 @@ const FinalCTASection = () => {
             <div className="mb-2">
               <span className="badge bg-light text-dark px-3 py-2 rounded-pill">✨ Ostatni krok</span>
             </div>
-            <h2 className="display-5 fw-bold mb-3 text-white">Czas zacząć – dołącz do Positive!</h2>
+            <h2 className="display-5 fw-bold mb-3 text-white">Czas zacząć – dołącz do MindHaven!</h2>
             <p className="lead text-white-50 mb-3">
               Utwórz konto w mniej niż minutę - wybierz ścieżkę - zacznij od krótkich ćwiczeń.
             </p>
@@ -31,7 +31,7 @@ const FinalCTASection = () => {
             </div>
           </div>
           <div className="col-lg-5 text-center">
-            <img src="/positive_new_logo.png" alt="Positive logo" className="img-fluid" style={{ maxWidth: 240 }} />
+            <img src="/positive_new_logo.png" alt="MindHaven logo" className="img-fluid" style={{ maxWidth: 240 }} />
           </div>
         </div>
       </div>

@@ -16,7 +16,7 @@ import SectionHeader from "./SectionHeader";
 const activityDetails = {
   USER_REGISTERED: {
     icon: <UserPlus size={18} className="text-success" />,
-    text: "Witaj w Positive! Konto zostało utworzone.",
+    text: "Witaj w MindHaven! Konto zostało utworzone.",
   },
   FIRST_LOGIN_REWARDED: {
     icon: <LogIn size={18} className="text-info" />,

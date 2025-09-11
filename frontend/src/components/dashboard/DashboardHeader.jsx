@@ -78,7 +78,7 @@ const DashboardHeader = ({ userName, gamificationData, pathCodeName }) => {
       case "OAZA_SPOKOJU":
         return "Oto Twoja oaza spokoju.";
       default:
-        return "Witaj w Positive!";
+        return "Witaj w MindHaven!";
     }
   };
 

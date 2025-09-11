@@ -155,7 +155,7 @@ const HeroSection = () => {
               >
                 <motion.img
                   src="/mindhaven_no_text.png"
-                  alt="Logo Positive"
+                  alt="Logo MindHaven"
                   className="site_logo"
                   whileHover={{
                     rotate: [0, -2, 2, -2, 0],

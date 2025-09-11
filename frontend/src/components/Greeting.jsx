@@ -6,7 +6,7 @@ const Greeting = () => {
 
   return (
     <div className="greeting-section">
-      <h1>Witaj w Positive! Miło mi Ciebie widzieć! </h1>
+      <h1>Witaj w MindHaven! Miło mi Ciebie widzieć! </h1>
       <div className="features">
         <div className="feature">
           <div className="feature-description">

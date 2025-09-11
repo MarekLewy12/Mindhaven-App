@@ -131,7 +131,7 @@ const Register = () => {
       <div className="text-center mb-4">
         <img
           src="/positive_new_logo.png"
-          alt="Positive Logo"
+          alt="MindHaven Logo"
           className="auth-logo"
         />
         <h2 className="mt-4 mb-2">Utwórz nowe konto</h2>

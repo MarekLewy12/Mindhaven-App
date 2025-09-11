@@ -39,10 +39,10 @@ const Navbar = () => {
           <Link to="/" className="brand-link text-decoration-none">
             <img
               src="positive_new_logo.png"
-              alt="Positive! logo"
+              alt="MindHaven logo"
               className="brand-logo"
             />
-            <span>Positive! by Marek Lewandowski</span>
+            <span>MindHaven by Marek Lewandowski</span>
           </Link>
         </h1>
 

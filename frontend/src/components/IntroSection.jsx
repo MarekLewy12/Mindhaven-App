@@ -17,7 +17,7 @@ const IntroSection = () => {
               </div>
 
               <h1 className="display-3 fw-bold mb-4 text-gradient">
-                Witaj w <span className="text-primary">Positive!</span>
+                Witaj w <span className="text-primary">MindHaven</span>
               </h1>
 
               <p className="lead fs-4 mb-4 text-dark-75">

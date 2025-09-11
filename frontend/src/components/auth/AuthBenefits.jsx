@@ -225,7 +225,7 @@ const AuthBenefits = ({ variant = "register" }) => {
 
               {/* Krótkie świadectwo/quote */}
               <p className="mt-3 mb-0" style={{ color: "#f8382bff" }}>
-                Positive! to w 100% aplikacja nastawiona na pomoc - nie na zysk.
+                MindHaven to w 100% aplikacja nastawiona na pomoc - nie na zysk.
                 🤗
               </p>
             </>
