@@ -1,7 +1,21 @@
 from django.utils import timezone
 from datetime import timedelta
 
-from tools.models import ConfidenceBuilder, StressJournal, InnerCriticReframer, PositivePerspective, RelaxationExerciseHistory
+try:
+    from tools.models import (
+        ConfidenceBuilder,
+        StressJournal,
+        InnerCriticReframer,
+        PositivePerspective,
+        RelaxationExerciseHistory,
+    )
+except Exception:
+    # Modele narzędzi mogą być niedostępne (np. po ich usunięciu w wersji 2.0)
+    ConfidenceBuilder = None
+    StressJournal = None
+    InnerCriticReframer = None
+    PositivePerspective = None
+    RelaxationExerciseHistory = None
 from .models import UserExperience, ExperienceLevel, AchievementBadge, UserBadge, UserStoryProgress, StoryChapter
 from onboarding.models import GamificationUserAssignment, VariantType
 from analytics.services import log_user_activity
@@ -220,13 +234,17 @@ def add_experience(user, xp_to_add):
     
     return experience
 
-TOOL_MODEL_MAP = {
-    "StressJournal": StressJournal,
-    "ConfidenceBuilder": ConfidenceBuilder,
-    "InnerCriticReframer": InnerCriticReframer,
-    "PositivePerspective": PositivePerspective,
-    "RelaxationExerciseHistory": RelaxationExerciseHistory,
-}
+TOOL_MODEL_MAP = {}
+if StressJournal:
+    TOOL_MODEL_MAP["StressJournal"] = StressJournal
+if ConfidenceBuilder:
+    TOOL_MODEL_MAP["ConfidenceBuilder"] = ConfidenceBuilder
+if InnerCriticReframer:
+    TOOL_MODEL_MAP["InnerCriticReframer"] = InnerCriticReframer
+if PositivePerspective:
+    TOOL_MODEL_MAP["PositivePerspective"] = PositivePerspective
+if RelaxationExerciseHistory:
+    TOOL_MODEL_MAP["RelaxationExerciseHistory"] = RelaxationExerciseHistory
 
 
 def check_and_award_badges(user):

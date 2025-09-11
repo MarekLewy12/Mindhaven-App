@@ -4,7 +4,6 @@ from celery import shared_task
 import logging
 from users.models import CustomUser
 from analytics.models import UserActivity, ResearchMetrics, ActivityType
-from tools.models import RelaxationExerciseHistory, ConfidenceBuilder, PositivePerspective
 from django.db.models import Avg, F, Count
 from onboarding.models import UserPathSelection, GamificationUserAssignment
 
