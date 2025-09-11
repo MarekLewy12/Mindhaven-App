@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { Card, Form, Button, Spinner, Alert } from 'react-bootstrap';
+import { Spinner } from 'react-bootstrap';
 import { createAiJournalEntry } from '../../api/aiJournalService';
+import { Heart, CheckCircle2, HelpCircle } from 'lucide-react';
+import './styles/WorryTransformer.css';
 
-const WorryTransformer = () => {
+const WorryTransformer = ({ onSuccess }) => {
   const [userInput, setUserInput] = useState('');
   const [aiResponse, setAiResponse] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -17,6 +19,9 @@ const WorryTransformer = () => {
     try {
       const data = await createAiJournalEntry('TRANSFORMATOR_ZMARTWIEN', userInput);
       setAiResponse(data?.ai_response ?? null);
+      if (typeof onSuccess === 'function') {
+        try { onSuccess(); } catch (_) {}
+      }
     } catch (err) {
       console.error('WorryTransformer submit error:', err);
       setError('Nie udało się przetworzyć. Spróbuj ponownie.');
@@ -26,64 +31,84 @@ const WorryTransformer = () => {
   };
 
   return (
-    <Card>
-      <Card.Body>
-        <Card.Title>Transformator Zmartwień</Card.Title>
-        <Form onSubmit={handleSubmit}>
-          <Form.Group controlId="worryTransformerInput">
-            <Form.Label>Opisz zmartwienie</Form.Label>
-            <Form.Control
-              as="textarea"
-              rows={5}
+    <div className="wt-wrap">
+      <div className="wt-grid">
+        {/* FORM SECTION */}
+        <section className="wt-section">
+          <form onSubmit={handleSubmit} className="wt-form" aria-label="Transformator Zmartwień – formularz">
+            <label htmlFor="wt-input" className="wt-label">Opisz zmartwienie</label>
+            <textarea
+              id="wt-input"
+              className="wt-textarea sj-form-control"
+              rows={7}
               value={userInput}
               onChange={(e) => setUserInput(e.target.value)}
-              placeholder="Opisz swoje zmartwienie..."
+              placeholder="Opisz swoje zmartwienie... (co się dzieje? co najbardziej martwi?)"
               disabled={isLoading}
             />
-          </Form.Group>
-          <div className="mt-3">
-            <Button type="submit" disabled={isLoading || !userInput.trim()}>
-              {isLoading ? (
-                <>
-                  <Spinner as="span" size="sm" animation="border" role="status" className="me-2" />
-                  Analizuję...
-                </>
-              ) : (
-                'Przetransformuj'
-              )}
-            </Button>
-          </div>
-        </Form>
+            <div className="wt-actions">
+              <button
+                type="submit"
+                className="wt-submit-btn"
+                disabled={isLoading || !userInput.trim()}
+                aria-disabled={isLoading || !userInput.trim()}
+              >
+                {isLoading ? (
+                  <>
+                    <Spinner as="span" size="sm" animation="border" role="status" className="me-2" />
+                    Analizuję…
+                  </>
+                ) : (
+                  'Przetransformuj'
+                )}
+              </button>
+              <p className="wt-helper">Wynik pojawi się po prawej stronie.</p>
+            </div>
+            {error && (
+              <div className="wt-alert" role="alert">{error}</div>
+            )}
+          </form>
+        </section>
 
-        {error && (
-          <Alert variant="danger" className="mt-3">
-            {error}
-          </Alert>
-        )}
-
-        {aiResponse && (
-          <Card className="mt-3">
-            <Card.Body>
-              <Card.Subtitle className="mb-2 text-muted">Wynik AI</Card.Subtitle>
-              <div>
-                <strong>Mantra:</strong>
-                <div>{aiResponse.mantra ?? '—'}</div>
+        {/* RESPONSE SECTION */}
+        <aside className="wt-section wt-response">
+          {!aiResponse ? (
+            <div className="wt-placeholder" aria-live="polite">
+              <div className="wt-ph-title">Wynik AI pojawi się tutaj</div>
+              <p className="wt-ph-sub">Po wysłaniu zmartwienia zobaczysz mantrę, krok i pytanie do refleksji.</p>
+            </div>
+          ) : (
+            <div className="wt-response-content" aria-live="polite">
+              <div className="wt-response-header">Wynik AI</div>
+              <div className="wt-items">
+                <div className="wt-item">
+                  <div className="wt-item-icon mantra"><Heart size={18} /></div>
+                  <div className="wt-item-content">
+                    <div className="wt-item-title">Mantra</div>
+                    <div className="wt-item-text">{aiResponse.mantra ?? '—'}</div>
+                  </div>
+                </div>
+                <div className="wt-item">
+                  <div className="wt-item-icon step"><CheckCircle2 size={18} /></div>
+                  <div className="wt-item-content">
+                    <div className="wt-item-title">Mały krok</div>
+                    <div className="wt-item-text">{aiResponse.krok ?? '—'}</div>
+                  </div>
+                </div>
+                <div className="wt-item">
+                  <div className="wt-item-icon question"><HelpCircle size={18} /></div>
+                  <div className="wt-item-content">
+                    <div className="wt-item-title">Pytanie do refleksji</div>
+                    <div className="wt-item-text">{aiResponse.pytanie ?? '—'}</div>
+                  </div>
+                </div>
               </div>
-              <div className="mt-2">
-                <strong>Krok:</strong>
-                <div>{aiResponse.krok ?? '—'}</div>
-              </div>
-              <div className="mt-2">
-                <strong>Pytanie:</strong>
-                <div>{aiResponse.pytanie ?? '—'}</div>
-              </div>
-            </Card.Body>
-          </Card>
-        )}
-      </Card.Body>
-    </Card>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
   );
 };
 
 export default WorryTransformer;
-

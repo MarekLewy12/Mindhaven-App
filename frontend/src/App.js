@@ -27,6 +27,7 @@ import DetoxZonePage from "./pages/DetoxZonePage";
 import StressJournalPage from "./pages/StressJournalPage";
 import StressJournalNewPage from "./pages/StressJournalNewPage";
 import StressJournalDetail from "./components/stressJournal/StressJournalDetail";
+import WorryTransformerPage from "./pages/WorryTransformerPage";
 import RequireOnboarding from "./components/auth/RequireOnboarding";
 import Layout from "./components/layout/Layout";
 import AppLayout from "./components/layout/AppLayout";
@@ -47,6 +48,7 @@ function AppContent() {
     "/gratitude-journal",
     "/detox",
     "/tools/stress-journal",
+    "/tools/worry-transformer",
   ];
   const shouldShowNavbar = !appLayoutPaths.some((path) =>
     location.pathname.startsWith(path),
@@ -155,6 +157,14 @@ function AppContent() {
             element={
               <RequireOnboarding>
                 <StressJournalDetail />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/tools/worry-transformer"
+            element={
+              <RequireOnboarding>
+                <WorryTransformerPage />
               </RequireOnboarding>
             }
           />

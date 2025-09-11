@@ -42,14 +42,14 @@ const OazaSpokojuWelcomePanel = ({ onProceed }) => {
     },
     {
       icon: <Heart size={40} />,
-      title: "Kieszonkowy Trener Relaksu",
-      text: "Twoja apteczka pierwszej pomocy na trudne chwile. Znajdziesz tu krótkie, prowadzone ćwiczenia oddechowe i relaksacyjne, które przynoszą ulgę tu i teraz.",
+      title: "Transformator Zmartwień",
+      text: "Szybkie wsparcie AI: wpisz zmartwienie, a otrzymasz mantrę na uspokojenie, jeden mały krok do działania i pytanie do refleksji.",
     },
   ];
 
   const steps = [
     { step: "1", title: "Obserwuj", text: "Codziennie notuj swoje doświadczenia ze stresem w Dzienniku. Zauważaj, co czujesz i myślisz." },
-    { step: "2", title: "Odkrywaj", text: "Testuj różne techniki z Trenera Relaksu. Sprawdzaj, które z nich przynoszą Ci największą ulgę." },
+    { step: "2", title: "Odkrywaj", text: "Korzystaj z Transformatora Zmartwień — zamieniaj napięcie na mały, konkretny krok i spokojniejszą perspektywę." },
     { step: "3", title: "Rozwijaj się", text: "Buduj swoją osobistą bibliotekę skutecznych technik, by z czasem reagować na stres ze spokojem i pewnością." },
   ];
 

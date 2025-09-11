@@ -1,0 +1,101 @@
+/* WorryTransformer – wygląd w stylistyce Oazy Spokoju */
+
+.wt-wrap { width: 100%; }
+.wt-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+@media (min-width: 992px) {
+  .wt-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
+}
+
+.wt-section {
+  background: #ffffff;
+  border: 2px solid rgba(59, 130, 246, 0.18);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(16,38,80,0.06);
+  padding: 18px;
+}
+.theme-pewny_krok .wt-section { border-color: rgba(16,185,129,0.22); }
+.theme-sztuka_optymizmu .wt-section { border-color: rgba(251,146,60,0.28); }
+
+.wt-label {
+  display: block;
+  font-weight: 700;
+  color: #01497c;
+  margin-bottom: 8px;
+}
+
+.wt-form { display: flex; flex-direction: column; width: 100%; }
+
+.wt-textarea {
+  resize: vertical;
+  min-height: 160px;
+  background: #f9fbff;
+  width: 100%;
+}
+
+.wt-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.wt-submit-btn {
+  appearance: none;
+  border: 0;
+  outline: none;
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: #fff;
+  background: linear-gradient(90deg, #00acc1, #26c6da);
+  box-shadow: 0 10px 24px rgba(0, 172, 193, 0.28);
+  transition: transform 0.06s ease, box-shadow 0.2s ease, filter 0.15s ease;
+}
+.wt-submit-btn:hover { filter: brightness(1.02); box-shadow: 0 12px 28px rgba(0, 172, 193, 0.34); }
+.wt-submit-btn:active { transform: translateY(0.5px); }
+.wt-submit-btn[disabled], .wt-submit-btn[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.wt-helper { margin: 0; color: #527187; font-size: 0.92rem; }
+
+.wt-alert {
+  margin-top: 12px;
+  background: rgba(229, 107, 111, 0.08);
+  border: 1px solid rgba(229, 107, 111, 0.35);
+  color: #7a2b2d;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 600;
+}
+
+/* Odpowiedź AI */
+.wt-response { position: relative; overflow: hidden; }
+.wt-placeholder { text-align: center; padding: 28px 8px; color: #527187; }
+.wt-ph-title { font-weight: 800; color: #013a63; }
+.wt-ph-sub { max-width: 520px; margin: 6px auto 0; }
+
+.wt-response-content {}
+.wt-response-header { font-weight: 800; color: #013a63; margin-bottom: 12px; }
+.wt-items { display: grid; gap: 12px; }
+.wt-item {
+  display: grid; grid-template-columns: auto 1fr; gap: 10px;
+  align-items: start;
+  border: 2px solid rgba(59, 130, 246, 0.22);
+  background: #ffffff;
+  border-radius: 14px; padding: 12px;
+}
+.wt-item-icon { width: 28px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #fff; }
+.wt-item-icon.mantra { background: linear-gradient(135deg, #e56b6f, #ef9f9a); }
+.wt-item-icon.step { background: linear-gradient(135deg, #10b981, #34d399); }
+.wt-item-icon.question { background: linear-gradient(135deg, #6366f1, #818cf8); }
+.wt-item-title { font-weight: 700; color: #0b2f4a; }
+.wt-item-text { color: #355c7d; margin-top: 2px; }
