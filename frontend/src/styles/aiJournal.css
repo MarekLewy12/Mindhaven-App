@@ -93,6 +93,24 @@
 .aj-btn[disabled] { opacity: .6; cursor: not-allowed; }
 .aj-btn:active { transform: translateY(1px); }
 
+/* Przycisk Pamięć – bardziej widoczny */
+.aj-btn.memory {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--aj-primary) 70%, #000 0%);
+  background: #fff;
+  color: color-mix(in srgb, var(--aj-primary) 90%, #111 10%);
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.06);
+}
+.aj-btn.memory:hover {
+  background: color-mix(in srgb, var(--aj-primary) 6%, #fff 94%);
+  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.12);
+  border-color: color-mix(in srgb, var(--aj-primary) 85%, #000 0%);
+}
+
 /* Specjalny przycisk start – gradient Oazy i subtelny glow */
 .aj-btn.start {
   border: none;
@@ -126,6 +144,33 @@
 .aj-tk-item {}
 .aj-tk-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: color-mix(in srgb, var(--aj-primary) 85%, #111 15%); }
 .aj-tk-text { color: #1f2937; }
+
+/* Drawer pamięci */
+.aj-drawer { position: fixed; top: 0; right: 0; height: 100vh; width: 380px; max-width: 92vw; background: #fff; border-left: 1px solid var(--aj-border); box-shadow: -12px 0 28px rgba(16,24,40,.12); transform: translateX(100%); transition: transform .25s ease; z-index: 50; display: grid; grid-template-rows: auto 1fr; }
+.aj-drawer.open { transform: translateX(0); }
+.aj-drawer-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--aj-border); }
+.aj-drawer-title { display: inline-flex; gap: 8px; align-items: center; font-weight: 900; color: var(--aj-text); }
+.aj-drawer-close { border: 1px solid var(--aj-border); background: #fff; padding: 6px; border-radius: 8px; }
+.aj-drawer-action { border: 2px solid color-mix(in srgb, var(--aj-primary) 70%, #000 0%); background: #fff; padding: 6px 10px; border-radius: 999px; font-weight: 800; color: color-mix(in srgb, var(--aj-primary) 90%, #111 10%); }
+.aj-drawer-action:hover { background: color-mix(in srgb, var(--aj-primary) 6%, #fff 94%); }
+.aj-drawer-content { overflow: auto; padding: 12px; display: grid; gap: 14px; }
+.aj-mem-section { display: grid; gap: 8px; }
+.aj-mem-subtitle { font-weight: 800; color: #334155; display: inline-flex; align-items: center; gap: 6px; }
+.aj-mem-current { display: grid; gap: 6px; border: 1px dashed var(--aj-border); padding: 8px; border-radius: 12px; background: #f9fafb; }
+.aj-mem-msg .label { font-size: .8rem; color: #475569; font-weight: 700; margin-bottom: 2px; }
+.aj-mem-msg .text { color: #1f2937; }
+.aj-mem-list { display: grid; gap: 8px; }
+.aj-mem-item-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.aj-mem-item { text-align: left; border: 1px solid var(--aj-border); padding: 10px 12px; border-radius: 12px; background: #fff; transition: border-color .2s ease, box-shadow .2s ease; }
+.aj-mem-item:hover { border-color: color-mix(in srgb, var(--aj-primary) 42%, transparent); box-shadow: 0 8px 18px rgba(16,24,40,.06); }
+.aj-mem-item .title { font-weight: 800; color: #111827; margin-bottom: 2px; }
+.aj-mem-item .meta { font-size: .9rem; color: #475569; }
+.aj-inline-action { border: 1px solid var(--aj-border); background: #fff; padding: 6px 10px; border-radius: 999px; color: #374151; font-weight: 700; }
+.aj-inline-action:hover { background: #f9fafb; }
+
+@media (max-width: 768px) {
+  .aj-drawer { width: 92vw; }
+}
 
 @media (max-width: 768px) {
   .aj-chat { height: 40vh; max-height: 46vh; }

@@ -28,6 +28,103 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
             return AIJournalEntryCreateSerializer
         return AIJournalEntryDetailSerializer
 
+    @action(detail=False, methods=['get'])
+    def memory(self, request, *args, **kwargs):
+        """
+        Panel Pamięci: zwraca skróty ostatnich sesji oraz (opcjonalnie) pełną historię bieżącej.
+
+        Parametry query:
+        - current_id: ID bieżącej sesji (opcjonalny) – jeśli podany, dołączamy conversation_history tej sesji
+        """
+        current_id = request.query_params.get('current_id')
+        current_session = None
+
+        if current_id:
+            try:
+                current = AIJournalEntry.objects.get(pk=current_id, user=request.user)
+                current_session = {
+                    'id': current.id,
+                    'session_id': str(current.session_id),
+                    'tool_type': current.tool_type,
+                    'created_at': current.created_at,
+                    'current_stage': current.current_stage,
+                    'conversation_history': current.conversation_history or [],
+                }
+            except AIJournalEntry.DoesNotExist:
+                current_session = None
+
+        def summarize(entry: AIJournalEntry):
+            # Podsumowanie sesji do listy ostatnich
+            # Priorytet: diagnostic_summary.podsumowanie/summary -> user_input fragment
+            summary = None
+            try:
+                ds = entry.diagnostic_summary or {}
+                if isinstance(ds, dict):
+                    summary = ds.get('podsumowanie') or ds.get('summary')
+            except Exception:
+                summary = None
+            if not summary:
+                ui = (entry.user_input or '')
+                summary = (ui[:140] + '…') if len(ui) > 140 else ui
+
+            # Toolkit skrót
+            tk = entry.intervention_toolkit or {}
+            if isinstance(tk, dict):
+                toolkit = {
+                    'technika': tk.get('technika'),
+                    'mikro_eksperyment': tk.get('mikro_eksperyment'),
+                    'pytanie_kompas': tk.get('pytanie_kompas'),
+                }
+            else:
+                toolkit = None
+
+            return {
+                'id': entry.id,
+                'created_at': entry.created_at,
+                'tool_type': entry.tool_type,
+                'summary': summary,
+                'cognitive_distortion_identified': entry.cognitive_distortion_identified,
+                'toolkit': toolkit,
+            }
+
+        recent_qs = AIJournalEntry.objects.filter(user=request.user).order_by('-created_at')[:10]
+        recent = [summarize(e) for e in recent_qs]
+
+        return Response({
+            'current_session': current_session,
+            'recent_sessions': recent,
+        }, status=status.HTTP_200_OK)
+
+    @action(detail=True, methods=['post'])
+    def clear_memory(self, request, pk=None):
+        """
+        Czyści conversation_history dla wskazanej sesji użytkownika.
+        """
+        try:
+            entry = AIJournalEntry.objects.get(pk=pk, user=request.user)
+        except AIJournalEntry.DoesNotExist:
+            return Response({"detail": "Nie znaleziono sesji lub brak uprawnień."}, status=status.HTTP_404_NOT_FOUND)
+
+        entry.conversation_history = []
+        entry.save(update_fields=['conversation_history'])
+
+        serializer = AIJournalEntryDetailSerializer(entry)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    @action(detail=False, methods=['post'])
+    def clear_all_memory(self, request):
+        """
+        Czyści conversation_history dla wszystkich sesji zalogowanego użytkownika.
+        """
+        qs = AIJournalEntry.objects.filter(user=request.user)
+        cleared = 0
+        for entry in qs:
+            if entry.conversation_history:
+                entry.conversation_history = []
+                entry.save(update_fields=['conversation_history'])
+                cleared += 1
+        return Response({'cleared_count': cleared}, status=status.HTTP_200_OK)
+
     def create(self, request, *args, **kwargs):
         # a) walidacja
         create_serializer = self.get_serializer(data=request.data)

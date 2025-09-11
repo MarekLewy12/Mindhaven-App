@@ -17,6 +17,9 @@ import DiagnosticMessage from "../components/aiJournal/DiagnosticMessage";
 import AssistanceMessage from "../components/aiJournal/AssistanceMessage";
 import ToolkitMessage from "../components/aiJournal/ToolkitMessage";
 import PerspectiveSelector from "../components/aiJournal/PerspectiveSelector";
+import MemoryDrawer from "../components/aiJournal/MemoryDrawer";
+import SessionSummaryModal from "../components/aiJournal/SessionSummaryModal";
+import { getAiJournalMemory, clearAllAiJournalMemory } from "../api/aiJournalService";
 
 const TOOL_TYPE = "NAVIGATOR_SPOKOJU";
 
@@ -73,6 +76,10 @@ const AIJournalPage = () => {
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState([]);
   const [selectedPerspective, setSelectedPerspective] = useState(null);
+  const [memoryOpen, setMemoryOpen] = useState(false);
+  const [memoryData, setMemoryData] = useState(null);
+  const [summaryModalOpen, setSummaryModalOpen] = useState(false);
+  const [summarySession, setSummarySession] = useState(null);
 
   const scrollRef = useAutoScroll(messages);
 
@@ -182,6 +189,31 @@ const AIJournalPage = () => {
     setError(null);
   };
 
+  const toggleMemory = async () => {
+    const open = !memoryOpen;
+    setMemoryOpen(open);
+    if (open) {
+      try {
+        const data = await getAiJournalMemory(session?.id || null);
+        setMemoryData(data);
+      } catch (e) {
+        // pomiń błędy ciszej
+      }
+    }
+  };
+
+  const clearAllMemory = async () => {
+    try {
+      // opcjonalne potwierdzenie
+      if (!window.confirm('Na pewno usunąć całą pamięć? Tego nie można cofnąć.')) return;
+      await clearAllAiJournalMemory();
+      const data = await getAiJournalMemory(session?.id || null);
+      setMemoryData(data);
+    } catch (e) {
+      // pomiń błędy czyszczenia – w przyszłości dodamy toast
+    }
+  };
+
   const steps = [
     { step: 1, label: "Diagnoza", icon: Compass },
     { step: 2, label: "Identyfikacja", icon: Brain },
@@ -199,6 +231,11 @@ const AIJournalPage = () => {
             Konwersacyjny przewodnik po ukojenie i klarowność. Zada pytania,
             pomoże nazwać wzorce i zaproponuje mini‑pakiet interwencji.
           </p>
+          <div style={{ marginTop: 8 }}>
+            <button className="aj-btn memory" onClick={toggleMemory} aria-label="Otwórz pamięć">
+              <Brain size={16} /> Pamięć
+            </button>
+          </div>
         </div>
       </div>
 
@@ -305,6 +342,18 @@ const AIJournalPage = () => {
           )}
         </motion.div>
       </Container>
+      <MemoryDrawer
+        open={memoryOpen}
+        onClose={() => setMemoryOpen(false)}
+        data={memoryData}
+        onSelectSession={(s) => { setSummarySession(s); setSummaryModalOpen(true); }}
+        onClearAll={clearAllMemory}
+      />
+      <SessionSummaryModal
+        show={summaryModalOpen}
+        onHide={() => setSummaryModalOpen(false)}
+        session={summarySession}
+      />
     </div>
   );
 };

@@ -43,6 +43,53 @@ export async function getAiJournalEntries() {
 }
 
 /**
+ * Pobiera dane do panelu "Pamięć".
+ * GET `/tools/ai-journal/memory/?current_id=...`
+ *
+ * @param {number|string|null} currentId - ID bieżącej sesji (opcjonalnie)
+ */
+export async function getAiJournalMemory(currentId = null) {
+  try {
+    const params = currentId ? { current_id: currentId } : undefined;
+    const response = await axiosInstance.get("/tools/ai-journal/memory/", { params });
+    return response.data;
+  } catch (error) {
+    console.error("getAiJournalMemory error:", error);
+    throw error;
+  }
+}
+
+/**
+ * Czyści conversation_history dla danej sesji AI Journal.
+ * POST `/tools/ai-journal/:id/clear_memory/`
+ *
+ * @param {number|string} id - ID sesji (AIJournalEntry.pk)
+ */
+export async function clearAiJournalMemory(id) {
+  try {
+    const response = await axiosInstance.post(`/tools/ai-journal/${id}/clear_memory/`);
+    return response.data;
+  } catch (error) {
+    console.error("clearAiJournalMemory error:", error);
+    throw error;
+  }
+}
+
+/**
+ * Czyści conversation_history dla wszystkich sesji użytkownika.
+ * POST `/tools/ai-journal/clear_all_memory/`
+ */
+export async function clearAllAiJournalMemory() {
+  try {
+    const response = await axiosInstance.post(`/tools/ai-journal/clear_all_memory/`);
+    return response.data;
+  } catch (error) {
+    console.error("clearAllAiJournalMemory error:", error);
+    throw error;
+  }
+}
+
+/**
  * Odpowiada w sesji AI Journal (kolejne etapy konwersacji).
  * POST `/tools/ai-journal/:id/respond/` z body { response }
  *
