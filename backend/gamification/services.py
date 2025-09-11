@@ -1,21 +1,6 @@
 from django.utils import timezone
 from datetime import timedelta
-
-try:
-    from tools.models import (
-        ConfidenceBuilder,
-        StressJournal,
-        InnerCriticReframer,
-        PositivePerspective,
-        RelaxationExerciseHistory,
-    )
-except Exception:
-    # Modele narzędzi mogą być niedostępne (np. po ich usunięciu w wersji 2.0)
-    ConfidenceBuilder = None
-    StressJournal = None
-    InnerCriticReframer = None
-    PositivePerspective = None
-    RelaxationExerciseHistory = None
+from tools.models import AIJournalEntry
 from .models import UserExperience, ExperienceLevel, AchievementBadge, UserBadge, UserStoryProgress, StoryChapter
 from onboarding.models import GamificationUserAssignment, VariantType
 from analytics.services import log_user_activity
@@ -278,42 +263,26 @@ def add_experience(user, xp_to_add):
     
     return experience
 
-TOOL_MODEL_MAP = {}
-if StressJournal:
-    TOOL_MODEL_MAP["StressJournal"] = StressJournal
-if ConfidenceBuilder:
-    TOOL_MODEL_MAP["ConfidenceBuilder"] = ConfidenceBuilder
-if InnerCriticReframer:
-    TOOL_MODEL_MAP["InnerCriticReframer"] = InnerCriticReframer
-if PositivePerspective:
-    TOOL_MODEL_MAP["PositivePerspective"] = PositivePerspective
-if RelaxationExerciseHistory:
-    TOOL_MODEL_MAP["RelaxationExerciseHistory"] = RelaxationExerciseHistory
-
-
 def check_and_award_badges(user):
     """
-    Sprawdza, czy użytkownik spełnia warunki do zdobycia odznak i przyznaje je
+    Sprawdza, czy użytkownik spełnia warunki do zdobycia odznak i przyznaje je.
+    Wersja 2.0+: kryteria bazują na AIJournalEntry (narzędzia AI),
+    np. criteria = {"ai_tool_type": "TRANSFORMATOR_ZMARTWIEN", "type": "count", "threshold": 5}
     """
     awarded = []
     for badge in AchievementBadge.objects.all():
-        criteria = badge.criteria
-        tool = criteria.get("tool")
-        badge_type = criteria.get("type")
+        criteria = badge.criteria or {}
+        ctype = criteria.get("type")
         threshold = criteria.get("threshold")
 
-        if tool in TOOL_MODEL_MAP and badge_type == "count":
-            Model = TOOL_MODEL_MAP[tool]
-            count = Model.objects.filter(user=user).count()
+        # Nowy format kryteriów dla narzędzi AI
+        ai_tool_type = criteria.get("ai_tool_type")
+        if ai_tool_type and ctype == "count" and isinstance(threshold, int):
+            count = AIJournalEntry.objects.filter(user=user, tool_type=ai_tool_type).count()
             if count >= threshold:
-                user_badge, created = UserBadge.objects.get_or_create(
-                    user=user,
-                    badge=badge
-                )
+                user_badge, created = UserBadge.objects.get_or_create(user=user, badge=badge)
                 if created:
                     awarded.append(user_badge)
-                    
-                    # Logowanie zdobycia odznaki
                     log_user_activity(
                         user=user,
                         activity_type=ActivityType.BADGE_EARNED,
@@ -321,7 +290,7 @@ def check_and_award_badges(user):
                             'badge_id': badge.id,
                             'badge_code_name': badge.code_name,
                             'badge_rarity': badge.rarity,
-                            'criteria_met': {'tool': tool, 'count': count, 'threshold': threshold}
+                            'criteria_met': {'ai_tool_type': ai_tool_type, 'count': count, 'threshold': threshold}
                         },
                         xp_earned=0
                     )
@@ -356,22 +325,18 @@ def check_and_update_narrative_progress(user):
     if not next_chapter:
         return
 
-    criteria = next_chapter.unlock_criteria
-    tool_name = criteria.get("tool")
+    criteria = next_chapter.unlock_criteria or {}
+    ai_tool_type = criteria.get("ai_tool_type")
     required_count = criteria.get("count")
 
-    if tool_name in TOOL_MODEL_MAP and required_count is not None:
-        Model = TOOL_MODEL_MAP[tool_name]
-        current_count = Model.objects.filter(user=user).count()
-
+    if ai_tool_type and isinstance(required_count, int):
+        current_count = AIJournalEntry.objects.filter(user=user, tool_type=ai_tool_type).count()
         if current_count >= required_count:
-            # Użytkownik spełnia warunki do odblokowania następnego rozdziału
             previous_chapter = progress.current_chapter
             progress.current_chapter = next_chapter
             progress.progress_in_chapter = {}
             progress.save()
-            
-            # Logowanie postępu w narracji
+
             log_user_activity(
                 user=user,
                 activity_type=ActivityType.STORY_PROGRESS,
@@ -379,7 +344,7 @@ def check_and_update_narrative_progress(user):
                     'previous_chapter_number': previous_chapter.chapter_number,
                     'new_chapter_number': next_chapter.chapter_number,
                     'chapter_title': next_chapter.title,
-                    'unlock_criteria_met': {'tool': tool_name, 'count': current_count, 'required': required_count}
+                    'unlock_criteria_met': {'ai_tool_type': ai_tool_type, 'count': current_count, 'required': required_count}
                 },
                 xp_earned=0
             )
