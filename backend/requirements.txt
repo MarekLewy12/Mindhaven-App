@@ -13,4 +13,5 @@ openai
 anthropic
 freezegun
 cron-descriptor==1.4.5
-djfernet
+django-fernet-encrypted-fields>=0.1
+cryptography>=42
