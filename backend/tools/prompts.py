@@ -40,6 +40,16 @@ SYSTEM_PROMPTS = {
             "   \"pytanie_kompas\": \"1 pytanie, które pomaga wrócić do równowagi\"\n"
             " }"
         ),
+        'stage_4_open_chat': (
+            "Kontynuujemy otwarty dialog po wygenerowaniu toolkitu. Jesteś empatycznym,"
+            " spokojnym partnerem rozmowy. Odpowiadasz krótko i konkretnie po polsku,"
+            " odwołując się do pełnego kontekstu (problem, diagnoza, zniekształcenie, wyzwanie, toolkit)."
+            " Możesz proponować role‑playing, doprecyzowania lub proste następne kroki."
+            " ZAWSZE zwracaj czysty JSON (używaj podwójnych cudzysłowów) o strukturze:\n"
+            " {\n"
+            "   \"reply\": \"krótka, życzliwa odpowiedź do użytkownika\"\n"
+            " }"
+        ),
     },
 
     'TRENER_PEWNOSCI': {

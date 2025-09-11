@@ -16,6 +16,7 @@ import "../styles/aiJournal.css";
 import DiagnosticMessage from "../components/aiJournal/DiagnosticMessage";
 import ChallengeMessage from "../components/aiJournal/ChallengeMessage";
 import ToolkitMessage from "../components/aiJournal/ToolkitMessage";
+import PerspectiveSelector from "../components/aiJournal/PerspectiveSelector";
 
 const TOOL_TYPE = "NAVIGATOR_SPOKOJU";
 
@@ -71,6 +72,7 @@ const AIJournalPage = () => {
   const [session, setSession] = useState(null);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState([]);
+  const [selectedPerspective, setSelectedPerspective] = useState(null);
 
   const scrollRef = useAutoScroll(messages);
 
@@ -121,10 +123,13 @@ const AIJournalPage = () => {
     setError(null);
     setLoading(true);
     const userText = input.trim();
+    const enhanced = selectedPerspective
+      ? `[PERSPEKTYWA:${selectedPerspective}] ${userText}`
+      : userText;
     setMessages((prev) => [...prev, { from: "me", type: "text", payload: userText }]);
     setInput("");
     try {
-      const updated = await respondAiJournalEntry(session.id, userText);
+      const updated = await respondAiJournalEntry(session.id, enhanced);
       setSession(updated);
 
       if (!updated.cognitive_distortion_identified) {
@@ -141,12 +146,21 @@ const AIJournalPage = () => {
           { from: "ai", type: "text", payload: "Daj znać, co przychodzi Ci do głowy po tym wyzwaniu." },
         ]);
       } else {
-        // Toolkit gotowy (koniec)
-        setMessages((prev) => [
-          ...prev,
-          { from: "ai", type: "toolkit", payload: updated.intervention_toolkit },
-          { from: "ai", type: "text", payload: "Świetna robota. Jeśli chcesz, możesz zacząć nową sesję." },
-        ]);
+        // Po toolkicie – może to być pierwsze zakończenie (toolkit) lub dalsza rozmowa (open_chat_reply)
+        if (updated.open_chat_reply !== undefined) {
+          const oc = updated.open_chat_reply;
+          const replyText = typeof oc === 'string' ? oc : (oc?.reply || JSON.stringify(oc));
+          setMessages((prev) => [
+            ...prev,
+            { from: "ai", type: "text", payload: replyText },
+          ]);
+        } else {
+          setMessages((prev) => [
+            ...prev,
+            { from: "ai", type: "toolkit", payload: updated.intervention_toolkit },
+            { from: "ai", type: "text", payload: "Świetna robota. Jeśli chcesz, możesz kontynuować rozmowę." },
+          ]);
+        }
       }
     } catch (e) {
       setError(e?.response?.data?.detail || "Błąd podczas odpowiedzi.");
@@ -197,6 +211,9 @@ const AIJournalPage = () => {
         </motion.div>
 
         <motion.div className="aj-card" layout>
+          {session?.intervention_toolkit && (
+            <PerspectiveSelector selected={selectedPerspective} onSelect={setSelectedPerspective} />
+          )}
           <div className="aj-chat" ref={scrollRef}>
             <AnimatePresence initial={false}>
               {messages.map((m, idx) => {
@@ -250,16 +267,15 @@ const AIJournalPage = () => {
             </div>
           )}
 
-          {session && stage < 4 && (
+          {session && (
             <div className="aj-input-wrap">
               <textarea
                 className="aj-input"
                 placeholder={
-                  stage === 1
-                    ? "Twoja odpowiedź…"
-                    : stage === 2
-                      ? "Co pojawiło się po wyzwaniu?"
-                      : "Jak chcesz zamknąć tę sesję?"
+                  stage === 1 ? "Twoja odpowiedź…"
+                  : stage === 2 ? "Co pojawiło się po wyzwaniu?"
+                  : stage === 3 ? "Gotowe – możesz dopytać lub poprosić o doprecyzowanie…"
+                  : "Kontynuuj rozmowę…"
                 }
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -278,14 +294,6 @@ const AIJournalPage = () => {
                 disabled={loading}
               >
                 Zacznij od nowa
-              </button>
-            </div>
-          )}
-
-          {session && stage === 4 && (
-            <div className="aj-actions">
-              <button className="aj-btn primary" onClick={resetAll}>
-                Nowa sesja
               </button>
             </div>
           )}

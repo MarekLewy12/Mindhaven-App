@@ -140,11 +140,8 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
         if not user_reply:
             return Response({"detail": "Pole 'response' jest wymagane."}, status=status.HTTP_400_BAD_REQUEST)
 
-        # Sesja zakończona – brak dalszych kroków
-        if instance.intervention_toolkit:
-            return Response({"detail": "Sesja została już zakończona."}, status=status.HTTP_400_BAD_REQUEST)
-
         updated_fields = []
+        open_chat_reply = None
 
         # Etap 2: identyfikacja zniekształcenia i wygenerowanie wyzwania
         if not instance.cognitive_distortion_identified:
@@ -300,9 +297,39 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
                 },
                 xp_earned=xp_awarded,
             )
+        else:
+            # Etap 4: otwarty dialog eksploracyjny – nie zapisujemy do modelu, zwracamy jako pole dodatkowe
+            full_context = {
+                'user_input': instance.user_input,
+                'diagnostic_summary': instance.diagnostic_summary,
+                'cognitive_distortion_identified': instance.cognitive_distortion_identified,
+                'reframing_challenge_data': instance.reframing_challenge_data,
+                'intervention_toolkit': instance.intervention_toolkit,
+                'user_reply': user_reply,
+            }
+            try:
+                full_ctx_str = json.dumps(full_context, ensure_ascii=False)
+            except Exception:
+                full_ctx_str = str(full_context)
+
+            try:
+                oc_result = get_ai_response(
+                    instance.tool_type,
+                    full_ctx_str,
+                    request.user,
+                    stage='stage_4_open_chat',
+                )
+            except Exception as e:
+                return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+            if oc_result is None:
+                return Response({"detail": "AI zwróciło niepoprawną odpowiedź w otwartym dialogu."}, status=status.HTTP_502_BAD_GATEWAY)
+            open_chat_reply = oc_result
 
         if updated_fields:
             instance.save(update_fields=updated_fields)
 
         serializer = AIJournalEntryDetailSerializer(instance)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        data = serializer.data
+        if open_chat_reply is not None:
+            data['open_chat_reply'] = open_chat_reply
+        return Response(data, status=status.HTTP_200_OK)
