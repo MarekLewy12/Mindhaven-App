@@ -69,6 +69,50 @@ ACTION_REWARDS = {
     'COMPLETE_RELAXATION': {
         'base_xp': 10,
     },
+
+    # NARZĘDZIA AI (AIJournalEntry)
+    'AI_TOOL_NAVIGATOR_SPOKOJU': {
+        'base_xp': 10,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_input',
+    },
+    'AI_TOOL_TRANSFORMATOR_ZMARTWIEN': {
+        'base_xp': 12,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_input',
+    },
+    'AI_TOOL_TRENER_PEWNOSCI': {
+        'base_xp': 12,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_input',
+    },
+    'AI_TOOL_SKARBIEC_DOWODOW': {
+        'base_xp': 12,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_input',
+    },
+    'AI_TOOL_KULTYWATOR_NADZIEI': {
+        'base_xp': 12,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_input',
+    },
+    'AI_TOOL_GENERATOR_PERSPEKTYW': {
+        'base_xp': 12,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_input',
+    },
+    'AI_TOOL_GENERIC_ENTRY': {
+        'base_xp': 10,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_input',
+    },
 }
 
 def compute_dashboard_streak_and_reward(user):

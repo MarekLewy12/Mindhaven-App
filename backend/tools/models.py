@@ -1,6 +1,7 @@
 import uuid
 from django.db import models
 from users.models import CustomUser
+from cryptography.fields import EncryptedTextField, EncryptedJSONField
 
 class StressLevel(models.TextChoices):
     VERY_LOW = 'VERY_LOW', 'Bardzo niski'
@@ -34,8 +35,8 @@ class AIJournalEntry(models.Model):
         choices=ToolType.choices,
     )
     session_id = models.UUIDField(default=uuid.uuid4, editable=False)
-    user_input = models.TextField()
-    ai_response = models.JSONField(null=True, blank=True)
+    user_input = EncryptedTextField()
+    ai_response = EncryptedJSONField(null=True, blank=True)
     user_feedback = models.CharField(
         max_length=11,
         choices=AIFeedback.choices,
