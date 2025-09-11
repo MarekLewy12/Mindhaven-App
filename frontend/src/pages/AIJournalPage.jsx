@@ -13,6 +13,9 @@ import {
   respondAiJournalEntry,
 } from "../api/aiJournalService";
 import "../styles/aiJournal.css";
+import DiagnosticMessage from "../components/aiJournal/DiagnosticMessage";
+import ChallengeMessage from "../components/aiJournal/ChallengeMessage";
+import ToolkitMessage from "../components/aiJournal/ToolkitMessage";
 
 const TOOL_TYPE = "NAVIGATOR_SPOKOJU";
 
@@ -92,24 +95,16 @@ const AIJournalPage = () => {
         const question =
           (ds && (ds.pytanie_diagnostyczne || ds.pytanie || ds.question)) ||
           "Z czym chcesz dziś popracować?";
-        const summary = (ds && (ds.podsumowanie || ds.summary)) || null;
-        const signals = (ds && (ds.sygnaly_reakcji || ds.signals)) || null;
-        const intro = [];
-        if (summary) intro.push(`Podsumowanie: ${summary}`);
-        if (signals && Array.isArray(signals) && signals.length)
-          intro.push(`Sygnały: ${signals.join(", ")}`);
 
-        setMessages(
-          [
-            { from: "ai", text: intro.length ? intro.join("\n") : null },
-            { from: "ai", text: question },
-          ].filter(Boolean),
-        );
+        setMessages([
+          { from: "ai", type: "diagnostic", payload: ds },
+          { from: "ai", type: "text", payload: question },
+        ]);
         setInput("");
       } else if (data?.result) {
         // one-shot
         setMessages([
-          { from: "ai", text: JSON.stringify(data.result, null, 2) },
+          { from: "ai", type: "text", payload: JSON.stringify(data.result, null, 2) },
         ]);
       } else {
         setError("Nie udało się zainicjować sesji.");
@@ -126,7 +121,7 @@ const AIJournalPage = () => {
     setError(null);
     setLoading(true);
     const userText = input.trim();
-    setMessages((prev) => [...prev, { from: "me", text: userText }]);
+    setMessages((prev) => [...prev, { from: "me", type: "text", payload: userText }]);
     setInput("");
     try {
       const updated = await respondAiJournalEntry(session.id, userText);
@@ -134,61 +129,23 @@ const AIJournalPage = () => {
 
       if (!updated.cognitive_distortion_identified) {
         // neutralny komunikat jeśli brak odpowiedzi
-        setMessages((prev) => [
-          ...prev,
-          { from: "ai", text: "Dziękuję. Zastanawiam się nad tym…" },
-        ]);
+        setMessages((prev) => [...prev, { from: "ai", type: "text", payload: "Dziękuję. Zastanawiam się nad tym…" }]);
       } else if (!updated.reframing_challenge_data) {
         // identyfikacja zwrócona, ale bez wyzwania...
-        setMessages((prev) => [
-          ...prev,
-          {
-            from: "ai",
-            text: `Zauważone zniekształcenie: ${updated.cognitive_distortion_identified}`,
-          },
-        ]);
+        setMessages((prev) => [...prev, { from: "ai", type: "text", payload: `Zauważone zniekształcenie: ${updated.cognitive_distortion_identified}` }]);
       } else if (!updated.intervention_toolkit) {
         // Wygenerowano wyzwanie
-        const ch = updated.reframing_challenge_data;
-        const wyzwanie = ch?.wyzwanie || ch?.challenge || null;
-        const pytania = ch?.pytania_pomocnicze || ch?.questions || [];
-        const wskazowka = ch?.wskazowka || ch?.tip || null;
-
-        const lines = [];
-        if (updated.cognitive_distortion_identified) {
-          lines.push(
-            `Zauważone zniekształcenie: ${updated.cognitive_distortion_identified}`,
-          );
-        }
-        if (wyzwanie) lines.push(`Wyzwanie: ${wyzwanie}`);
-        if (Array.isArray(pytania) && pytania.length)
-          lines.push(`Pytania pomocnicze: ${pytania.join(" · ")}`);
-        if (wskazowka) lines.push(`Wskazówka: ${wskazowka}`);
-
         setMessages((prev) => [
           ...prev,
-          { from: "ai", text: lines.join("\n") },
-          {
-            from: "ai",
-            text: "Daj znać, co przychodzi Ci do głowy po tym wyzwaniu.",
-          },
+          { from: "ai", type: "challenge", payload: updated.reframing_challenge_data },
+          { from: "ai", type: "text", payload: "Daj znać, co przychodzi Ci do głowy po tym wyzwaniu." },
         ]);
       } else {
         // Toolkit gotowy (koniec)
-        const tk = updated.intervention_toolkit || {};
-        const technika = tk.technika || tk.technique || "Technika";
-        const eksperyment =
-          tk.mikro_eksperyment || tk.experiment || "Mikro-eksperyment";
-        const kompas = tk.pytanie_kompas || tk.compass || "Pytanie kompas";
         setMessages((prev) => [
           ...prev,
-          { from: "ai", text: `Technika: ${technika}` },
-          { from: "ai", text: `Mikro-eksperyment: ${eksperyment}` },
-          { from: "ai", text: `Pytanie kompas: ${kompas}` },
-          {
-            from: "ai",
-            text: "Świetna robota. Jeśli chcesz, możesz zacząć nową sesję.",
-          },
+          { from: "ai", type: "toolkit", payload: updated.intervention_toolkit },
+          { from: "ai", type: "text", payload: "Świetna robota. Jeśli chcesz, możesz zacząć nową sesję." },
         ]);
       }
     } catch (e) {
@@ -242,11 +199,20 @@ const AIJournalPage = () => {
         <motion.div className="aj-card" layout>
           <div className="aj-chat" ref={scrollRef}>
             <AnimatePresence initial={false}>
-              {messages.map((m, idx) => (
-                <Message from={m.from} key={idx}>
-                  {m.text}
-                </Message>
-              ))}
+              {messages.map((m, idx) => {
+                const renderContent = () => {
+                  if (m.type === "diagnostic") return <DiagnosticMessage data={m.payload} />;
+                  if (m.type === "challenge") return <ChallengeMessage data={m.payload} />;
+                  if (m.type === "toolkit") return <ToolkitMessage data={m.payload} />;
+                  const text = typeof m?.payload === 'string' ? m.payload : (m.text || "");
+                  return text;
+                };
+                return (
+                  <Message from={m.from} key={idx}>
+                    {renderContent()}
+                  </Message>
+                );
+              })}
               {loading && (
                 <motion.div
                   key="typing"

@@ -99,6 +99,24 @@
 .aj-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
 .aj-error { margin: 8px 0; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; padding: 8px 12px; border-radius: 10px; }
 
+/* Komponenty prezentacyjne w bąbelkach AI */
+.aj-diagnostic { display: grid; gap: 8px; }
+.aj-diag-header { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: color-mix(in srgb, var(--aj-primary) 85%, #111 15%); }
+.aj-diag-summary { color: #1f2937; }
+.aj-diag-signals-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+.aj-diag-signals ul { margin: 0; padding-left: 18px; color: #374151; }
+
+.aj-challenge { display: grid; gap: 10px; }
+.aj-ch-item {}
+.aj-ch-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: color-mix(in srgb, var(--aj-primary) 85%, #111 15%); }
+.aj-ch-text { color: #1f2937; }
+.aj-ch-list { margin: 0; padding-left: 18px; color: #374151; }
+
+.aj-toolkit { display: grid; gap: 10px; }
+.aj-tk-item {}
+.aj-tk-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: color-mix(in srgb, var(--aj-primary) 85%, #111 15%); }
+.aj-tk-text { color: #1f2937; }
+
 @media (max-width: 768px) {
   .aj-chat { height: 36vh; max-height: 42vh; }
   .aj-container { padding: 0 4px 28px; }
