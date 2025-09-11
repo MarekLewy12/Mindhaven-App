@@ -37,8 +37,34 @@ class AIJournalEntry(models.Model):
     )
     session_id = models.UUIDField(default=uuid.uuid4, editable=False)
     user_input = EncryptedTextField()
-    ai_response = EncryptedJSONField(null=True, blank=True)
-    user_feedback = models.CharField(
+    # Etap 1: diagnostyka
+    diagnostic_summary = EncryptedJSONField(
+        null=True,
+        blank=True,
+        help_text="Ustrukturyzowane podsumowanie sytuacji przez AI po etapie diagnostyki.",
+    )
+    cognitive_distortion_identified = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True,
+        help_text="Kod zidentyfikowanego zniekształcenia poznawczego, np. 'katastrofizacja'.",
+    )
+
+    # Etap 2: arena przeformułowań
+    reframing_challenge_data = EncryptedJSONField(
+        null=True,
+        blank=True,
+        help_text="Zapis interakcji z Areny Przeformułowań (wyzwanie AI, odpowiedź usera).",
+    )
+
+    # Etap 3: finalny pakiet interwencji
+    intervention_toolkit = EncryptedJSONField(
+        null=True,
+        blank=True,
+        help_text="Finalny, wygenerowany przez AI pakiet: {technika, mikro_eksperyment, pytanie_kompas}",
+    )
+
+    session_feedback = models.CharField(
         max_length=11,
         choices=AIFeedback.choices,
         default=AIFeedback.NO_FEEDBACK,

@@ -5,11 +5,13 @@ from .prompts import SYSTEM_PROMPTS
 from gamification.services import AIServiceFactory
 
 
-def get_ai_response(tool_type: str, user_input: str, user):
+def get_ai_response(tool_type: str, user_input: str, user, stage: str = 'main'):
     """
     Szkielet funkcji zwracającej odpowiedź AI dla danego narzędzia.
 
-    - Pobiera system_prompt z SYSTEM_PROMPTS na podstawie tool_type.
+    - Pobiera słownik promptów z SYSTEM_PROMPTS na podstawie tool_type.
+    - Próbuje znaleźć klucz odpowiadający `stage`; w przeciwnym razie używa klucza 'main'.
+    - Jeśli nie znajdzie odpowiedniego promptu, zgłasza błąd.
     - Buduje prosty user_prompt z user_input.
     - Tworzy instancję serwisu AI w oparciu o preferencje użytkownika.
     - Zwraca tekst odpowiedzi wygenerowany przez serwis AI (lub None w razie błędu).
@@ -17,9 +19,22 @@ def get_ai_response(tool_type: str, user_input: str, user):
     logger = logging.getLogger(__name__)
 
     try:
-        system_prompt = SYSTEM_PROMPTS.get(tool_type)
-        if not system_prompt:
-            raise ValueError(f"Brak promptu systemowego dla tool_type='{tool_type}'")
+        prompts_for_tool = SYSTEM_PROMPTS.get(tool_type)
+        selected_system_prompt = None
+
+        # 1) Upewnij się, że mamy słownik promptów dla danego narzędzia
+        if isinstance(prompts_for_tool, dict):
+            # 2) Spróbuj dopasować przekazany stage
+            selected_system_prompt = prompts_for_tool.get(stage)
+            # 3) Jeśli nie znaleziono lub None, spróbuj klucza 'main'
+            if not selected_system_prompt:
+                selected_system_prompt = prompts_for_tool.get('main')
+
+        # 4) Jeśli nic nie wybrano, zgłoś błąd
+        if not selected_system_prompt:
+            raise ValueError(
+                f"Brak zdefiniowanego system_prompt dla tool_type='{tool_type}', stage='{stage}' ani domyślnego 'main'"
+            )
 
         user_prompt = (
             f"Kontekst: Użytkownik podzielił się następującym zmartwieniem: {user_input}"
@@ -35,14 +50,14 @@ def get_ai_response(tool_type: str, user_input: str, user):
         service_alias = alias_map.get(preference, "gpt")
 
         ai_service = AIServiceFactory.create_service(service_alias)
-        response_text = ai_service.generate_response(system_prompt, user_prompt)
+        response_text = ai_service.generate_response(selected_system_prompt, user_prompt)
 
         # Parsowanie do JSON
         parsed = None
         try:
             parsed = json.loads(response_text)
         except Exception:
-            # Spróbuj wyciągnąć fragment JSON jeśli model dodał opis/ozdobniki
+            # fragment JSON jeśli model dodał opis/ozdobniki
             if isinstance(response_text, str):
                 start = response_text.find('{')
                 end = response_text.rfind('}')

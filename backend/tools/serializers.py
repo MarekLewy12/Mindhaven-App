@@ -12,4 +12,12 @@ class AIJournalEntryDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = AIJournalEntry
         fields = "__all__"
-        read_only_fields = ["user", "created_at", "ai_response"]
+        read_only_fields = [
+            "user",
+            "session_id",
+            "created_at",
+            "diagnostic_summary",
+            "cognitive_distortion_identified",
+            "reframing_challenge_data",
+            "intervention_toolkit",
+        ]
