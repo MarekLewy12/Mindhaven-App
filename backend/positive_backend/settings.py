@@ -163,4 +163,4 @@ SIMPLE_JWT = {
     'UPDATE_LAST_LOGIN': True,
 }
 
-FERNET_KEYS = [env('FERNET_KEY')]
+SALT_KEY = env('SALT_KEY')
