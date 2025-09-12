@@ -589,6 +589,7 @@
 
 /* Chips (promo-badge) w temacie sztuka optymizmu */
 .theme-sztuka_optymizmu .promo-badge { background: rgba(255,122,89,0.10); color: #7c2d12; border-color: rgba(255,122,89,0.24); }
+.theme-sztuka_optymizmu .promo-badge { background: rgba(255,122,89,0.10); color: #7c2d12; border-color: rgba(255,122,89,0.24); }
 
 @media (max-width: 991.98px) {
   .main-content {

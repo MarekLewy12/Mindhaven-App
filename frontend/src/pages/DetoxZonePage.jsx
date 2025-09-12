@@ -1,4 +1,5 @@
 import React from "react";
+import { createPortal } from "react-dom";
 import { useOutletContext } from "react-router-dom";
 import {
   CloudRain,
@@ -7,10 +8,14 @@ import {
   Heart,
   Volume2,
   Maximize2,
+  Minimize2,
   Sparkles,
   Clock,
   Wind,
   Keyboard,
+  Pause,
+  Play,
+  VolumeX,
 } from "lucide-react";
 import { logActivity } from "../api/analytics";
 import "../components/dashboard/styles/Dashboard.css";
@@ -46,10 +51,152 @@ const presets = [
 export default function DetoxZonePage() {
   const outletContext = useOutletContext();
   const name = outletContext?.dashboardData?.user?.display_name || "";
+  const refetchDashboardDataSilent = outletContext?.refetchDashboardDataSilent;
+
+  const [session, setSession] = React.useState(null); // { code, title, plannedSec, startedAt }
+  const [remaining, setRemaining] = React.useState(0);
+  const [running, setRunning] = React.useState(false);
+  const [justFinished, setJustFinished] = React.useState(null); // { xpEarned }
+  const [muted, setMuted] = React.useState(true);
+  const videoRef = React.useRef(null);
+  const overlayRef = React.useRef(null);
+  const [isFs, setIsFs] = React.useState(false);
+
+  const PRESET_CONFIG = React.useMemo(() => ({
+    calm: { seconds: 300 },
+    breath: { seconds: 240 },
+    eyes: { seconds: 60 },
+  }), []);
+  const VIDEO_SRC = React.useMemo(() => ({
+    calm: "/videos/rain.mp4",
+    breath: "/videos/forest.mp4",
+    eyes: "/videos/eye-focus.mp4",
+  }), []);
+
+  // Można dodać telemetry w przyszłości; na razie bez wywołań API przy otwarciu strefy
 
   React.useEffect(() => {
-    logActivity("RELAXATION_ZONE_OPEN").catch(() => {});
+    if (!running || !session) return;
+    const id = setInterval(() => {
+      setRemaining((prev) => {
+        if (prev <= 1) {
+          clearInterval(id);
+          handleFinish();
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running, session?.code]);
+
+  React.useEffect(() => {
+    const onFs = () => setIsFs(!!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement));
+    document.addEventListener('fullscreenchange', onFs);
+    document.addEventListener('webkitfullscreenchange', onFs);
+    document.addEventListener('mozfullscreenchange', onFs);
+    document.addEventListener('MSFullscreenChange', onFs);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFs);
+      document.removeEventListener('webkitfullscreenchange', onFs);
+      document.removeEventListener('mozfullscreenchange', onFs);
+      document.removeEventListener('MSFullscreenChange', onFs);
+    };
   }, []);
+
+  function enterFullscreen() {
+    const v = videoRef.current;
+    // iOS Safari: wejdź w fullscreen bezpośrednio na video
+    if (v && v.webkitEnterFullscreen) {
+      try { v.webkitEnterFullscreen(); setIsFs(true); return; } catch (_) {}
+    }
+    const el = overlayRef.current;
+    if (!el) return;
+    if (el.requestFullscreen) return el.requestFullscreen();
+    if (el.webkitRequestFullscreen) return el.webkitRequestFullscreen();
+    if (el.mozRequestFullScreen) return el.mozRequestFullScreen();
+    if (el.msRequestFullscreen) return el.msRequestFullscreen();
+  }
+
+  function exitFullscreen() {
+    if (document.exitFullscreen) return document.exitFullscreen();
+    if (document.webkitExitFullscreen) return document.webkitExitFullscreen();
+    if (document.mozCancelFullScreen) return document.mozCancelFullScreen();
+    if (document.msExitFullscreen) return document.msExitFullscreen();
+  }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60).toString().padStart(2, "0");
+    const s = Math.floor(sec % 60).toString().padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function startPreset(code) {
+    const cfg = PRESET_CONFIG[code] || { seconds: 300 };
+    const plannedSec = cfg.seconds;
+    setSession({ code, title: presets.find((p) => p.code === code)?.title || code, plannedSec, startedAt: Date.now() });
+    setRemaining(plannedSec);
+    setRunning(true);
+    setJustFinished(null);
+    setMuted(true); // autoplay zgodny z przeglądarką
+    // wideo z osadzonym audio
+    const vsrc = VIDEO_SRC[code];
+    const v = videoRef.current;
+    if (v && vsrc) {
+      try { v.pause(); } catch (_) {}
+      v.src = vsrc;
+      v.loop = true;
+      v.muted = true; // start muted for autoplay
+      v.playsInline = true;
+      v.play().catch(() => {});
+    }
+  }
+
+  function togglePause() {
+    if (!session) return;
+    setRunning((r) => {
+      const next = !r;
+      const v = videoRef.current;
+      try {
+        if (next) { v?.play?.(); } else { v?.pause?.(); }
+      } catch (_) {}
+      return next;
+    });
+  }
+
+  async function handleFinish() {
+    if (!session) return;
+    setRunning(false);
+    const v = videoRef.current; if (v) { try { v.pause(); v.src = ""; } catch (_) {} }
+    const actualSec = Math.max(0, Math.round((session.startedAt ? (Date.now() - session.startedAt) / 1000 : session.plannedSec - remaining)));
+    try {
+      const resp = await logActivity("RELAXATION_COMPLETED", {
+        source: "detox_zone",
+        preset: session.code,
+        planned_seconds: session.plannedSec,
+        actual_seconds: actualSec,
+      });
+      const xpEarned = resp?.data?.xp_earned || 0;
+      setJustFinished({ xpEarned });
+      if (typeof refetchDashboardDataSilent === "function") {
+        try { await refetchDashboardDataSilent(); } catch (_) {}
+      }
+    } catch (_) {
+      // ignore
+    } finally {
+      setSession(null);
+      setRemaining(0);
+    }
+  }
+
+  function handleCancel() {
+    // Wyjście bez zapisu
+    setRunning(false);
+    const v = videoRef.current; if (v) { try { v.pause(); v.src = ""; } catch (_) {} }
+    setSession(null);
+    setRemaining(0);
+  }
 
   return (
     <div className="detox-zone-page">
@@ -115,13 +262,28 @@ export default function DetoxZonePage() {
                     Domyślne uspokojenie. Idealne, gdy chcesz na chwilę odciąć
                     hałas dnia.
                   </p>
-                  <button
-                    className="btn btn-light rounded-pill px-4 fw-bold"
-                    type="button"
-                    disabled
-                  >
-                    Start (wkrótce)
-                  </button>
+                  {!session && (
+                    <button
+                      className="btn btn-light rounded-pill px-4 fw-bold"
+                      type="button"
+                      onClick={() => startPreset("calm")}
+                    >
+                      Start
+                    </button>
+                  )}
+                  {session && (
+                    <div className="d-flex align-items-center gap-2 flex-wrap">
+                      <span className="badge rounded-pill text-bg-light border">
+                        Pozostało: {formatTime(remaining)}
+                      </span>
+                      <button className="btn btn-outline-secondary rounded-pill px-3" onClick={togglePause} type="button">
+                        {running ? "Pauza" : "Wznów"}
+                      </button>
+                      <button className="btn btn-primary rounded-pill px-3" onClick={handleFinish} type="button">
+                        Zakończ i zapisz
+                      </button>
+                    </div>
+                  )}
                 </div>
                 <div className="qs-right" aria-hidden>
                   <div className="qs-visual-breath">
@@ -142,16 +304,14 @@ export default function DetoxZonePage() {
                 key={code}
                 className={`detox-zone-card ${className}`}
                 aria-label={`${title} – ${sub}`}
-                onClick={() => {
-                  /* w kolejnej iteracji uruchomimy preset */
-                }}
+                onClick={() => startPreset(code)}
               >
                 <span className="dzc-icon" aria-hidden>
                   <Icon size={20} />
                 </span>
                 <span className="dzc-title">{title}</span>
                 <span className="dzc-sub">{sub}</span>
-                <span className="dzc-hint">{hint}</span>
+              <span className="dzc-hint">{hint}</span>
               </button>
             ))}
           </div>
@@ -267,8 +427,37 @@ export default function DetoxZonePage() {
               </p>
             </div>
           </div>
+          {justFinished && (
+            <div className="card shadow-sm card-variant-activity mt-3">
+              <div className="card-body d-flex align-items-center justify-content-between flex-wrap" role="status" aria-live="polite">
+                <div className="text-secondary">Sesja detoksu zapisana. Dziękuję za zadbanie o siebie.</div>
+                <div className="fw-bold">+{justFinished.xpEarned || 0} XP</div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
+      {/* Fullscreen overlay session */}
+      {session && createPortal(
+        <div ref={overlayRef} className={`detox-overlay preset-${session.code}`} role="dialog" aria-label={`Sesja: ${session.title}`}>
+          <div className="detox-overlay-controls">
+            <button className="ovl-btn" onClick={() => (isFs ? exitFullscreen() : enterFullscreen())} aria-label={isFs ? "Zamknij fullscreen" : "Pełny ekran"}>
+              {isFs ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+            </button>
+            <button className="ovl-btn" onClick={() => setMuted((m) => { const v = videoRef.current; const next = !m; if (v) v.muted = next; return next; })} aria-label={muted ? "Włącz dźwięk" : "Wycisz"}>
+              {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+            </button>
+            <button className="ovl-btn" onClick={togglePause} aria-label={running ? "Pauza" : "Wznów"}>
+              {running ? <Pause size={18} /> : <Play size={18} />}
+            </button>
+            <button className="ovl-btn primary" onClick={handleFinish} aria-label="Zakończ i zapisz">
+              Zakończ
+            </button>
+          </div>
+          <video ref={videoRef} className="detox-overlay-video" playsInline loop muted />
+          <div className="detox-overlay-timer" aria-live="polite">{formatTime(remaining)}</div>
+        </div>
+      , document.body)}
     </div>
   );
 }

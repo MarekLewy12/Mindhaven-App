@@ -5,6 +5,7 @@ from rest_framework import status
 
 from .services import log_user_activity
 from gamification.services import compute_dashboard_streak_and_reward
+from gamification.services import process_activity
 from .models import ActivityType
 
 
@@ -35,6 +36,13 @@ class LogActivityView(APIView):
         if activity_type == ActivityType.DASHBOARD_VISIT:
             streak, xp_earned = compute_dashboard_streak_and_reward(request.user)
             extra_data = {"streak": streak, "rewarded_xp": xp_earned}
+        elif activity_type == ActivityType.RELAXATION_COMPLETED:
+            # Nagroda za ukończoną sesję relaksacyjną (np. detoks w Oazie Spokoju)
+            # Przyznanie XP zgodnie z konfiguracją 'COMPLETE_RELAXATION'
+            try:
+                xp_earned = process_activity(user=request.user, action_type='COMPLETE_RELAXATION') or 0
+            except Exception:
+                xp_earned = 0
 
         payload = {}
         if isinstance(activity_data, dict):
