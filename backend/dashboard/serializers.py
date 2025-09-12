@@ -103,13 +103,13 @@ class DashboardSerializer(serializers.Serializer):
             ]
         elif path_code == 'PEWNY_KROK':
             return [
-                {"name": "Konstruktor Pewności", "url": "/tools/confidence-builder"},
-                {"name": "Rozbrajacz Krytyka", "url": "/tools/inner-critic-reframer"}
+                {"name": "Trener Pewności", "url": "/tools/trener-pewnosci"},
+                {"name": "Skarbiec Dowodów", "url": "/tools/skarbiec-dowodow"}
             ]
         elif path_code == 'SZTUKA_OPTYMIZMU':
             return [
-                {"name": "Pozytywna Perspektywa", "url": "/tools/positive-perspective"},
-                {"name": "Dziennik Dobrych Chwil", "url": "/tools/good-moments-journal"}
+                {"name": "Kultywator Nadziei", "url": "/tools/kultywator-nadziei"},
+                {"name": "Generator Perspektyw", "url": "/tools/generator-perspektyw"}
             ]
         
         return []

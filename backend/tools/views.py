@@ -19,6 +19,8 @@ from .tasks import distill_and_save_memory
 # Narzędzia jednostrzałowe (bez inicjowania sesji)
 ONE_SHOT_TOOLS = {
     AIJournalEntry.ToolType.TRANSFORMATOR_ZMARTWIEN,
+    AIJournalEntry.ToolType.SKARBIEC_DOWODOW,
+    AIJournalEntry.ToolType.GENERATOR_PERSPEKTYW,
 }
 
 class AIJournalEntryViewSet(viewsets.ModelViewSet):
@@ -522,6 +524,8 @@ class WorryTransformerSaveMemoryView(APIView):
         user_input = (request.data or {}).get('user_input')
         mantra = (request.data or {}).get('mantra')
         pytanie = (request.data or {}).get('pytanie')
+        # Opcjonalne źródło (dla wariantów one-shot, np. SKARBIEC_DOWODOW)
+        source_tool = (request.data or {}).get('source_tool') or 'TRANSFORMATOR_ZMARTWIEN'
         if not user_input:
             return Response({"detail": "Pole 'user_input' jest wymagane."}, status=status.HTTP_400_BAD_REQUEST)
 
@@ -540,15 +544,15 @@ class WorryTransformerSaveMemoryView(APIView):
             summary_w = (user_input or '')
             if len(summary_w) > 160:
                 summary_w = ' '.join(summary_w.split()[:20])
-            created.append(AIMemoryFragment.objects.create(
-                user=request.user,
-                path_code=path_code,
-                source_tool='TRANSFORMATOR_ZMARTWIEN',
-                memory_type=AIMemoryFragment.MemoryType.WORRY,
-                summary=summary_w,
-                payload={'raw': user_input},
-                importance=0.6,
-            ))
+                created.append(AIMemoryFragment.objects.create(
+                    user=request.user,
+                    path_code=path_code,
+                    source_tool=source_tool,
+                    memory_type=AIMemoryFragment.MemoryType.WORRY,
+                    summary=summary_w,
+                    payload={'raw': user_input},
+                    importance=0.6,
+                ))
         except Exception:
             pass
         # MANTRA
@@ -558,7 +562,7 @@ class WorryTransformerSaveMemoryView(APIView):
                 created.append(AIMemoryFragment.objects.create(
                     user=request.user,
                     path_code=path_code,
-                    source_tool='TRANSFORMATOR_ZMARTWIEN',
+                    source_tool=source_tool,
                     memory_type=AIMemoryFragment.MemoryType.MANTRA,
                     summary=summary_m,
                     payload={'raw': mantra},
@@ -573,7 +577,7 @@ class WorryTransformerSaveMemoryView(APIView):
                 created.append(AIMemoryFragment.objects.create(
                     user=request.user,
                     path_code=path_code,
-                    source_tool='TRANSFORMATOR_ZMARTWIEN',
+                    source_tool=source_tool,
                     memory_type=AIMemoryFragment.MemoryType.INSIGHT,
                     summary=summary_i,
                     payload={'raw': pytanie},

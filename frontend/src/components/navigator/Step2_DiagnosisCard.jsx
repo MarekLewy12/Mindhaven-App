@@ -12,16 +12,17 @@ function getSignals(ds) {
   return Array.isArray(arr) ? arr : [];
 }
 
-export default function Step2_DiagnosisCard({ diagnosticSummary, distortionCode }) {
+export default function Step2_DiagnosisCard({ diagnosticSummary, distortionCode, title }) {
   const summary = getSummary(diagnosticSummary);
   const signals = getSignals(diagnosticSummary);
+  const heading = title || 'Zidentyfikowany wzorzec myślowy';
 
   return (
     <div className="nw-step nw-step2">
       <div className="nw-section">
         <div className="nw-section-header">
           <Brain size={18} />
-          <span>Zidentyfikowany wzorzec myślowy</span>
+          <span>{heading}</span>
         </div>
         <div className="nw-diagnosis-code">
           {distortionCode ? distortionCode : "(w trakcie identyfikacji)"}
@@ -51,4 +52,3 @@ export default function Step2_DiagnosisCard({ diagnosticSummary, distortionCode 
     </div>
   );
 }
-

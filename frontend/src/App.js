@@ -23,6 +23,10 @@ import WelcomePanelPage from "./pages/WelcomePanelPage";
 import DetoxZonePage from "./pages/DetoxZonePage";
 import AIJournalPage from "./pages/AIJournalPage";
 import WorryTransformerPage from "./pages/WorryTransformerPage";
+import EvidenceVaultPage from "./pages/EvidenceVaultPage";
+import PerspectiveGeneratorPage from "./pages/PerspectiveGeneratorPage";
+import TrenerPewnosciPage from "./pages/TrenerPewnosciPage";
+import KultywatorNadzieiPage from "./pages/KultywatorNadzieiPage";
 import NavigatorSpokojuPage from "./pages/NavigatorSpokojuPage";
 import RequireOnboarding from "./components/auth/RequireOnboarding";
 import Layout from "./components/layout/Layout";
@@ -46,6 +50,10 @@ function AppContent() {
     "/tools/ai-journal",
     "/tools/worry-transformer",
     "/tools/navigator-spokoju",
+    "/tools/trener-pewnosci",
+    "/tools/skarbiec-dowodow",
+    "/tools/kultywator-nadziei",
+    "/tools/generator-perspektyw",
   ];
   const shouldShowNavbar = !appLayoutPaths.some((path) =>
     location.pathname.startsWith(path),
@@ -133,7 +141,11 @@ function AppContent() {
           />
           <Route path="/tools/ai-journal" element={<RequireOnboarding><AIJournalPage /></RequireOnboarding>} />
           <Route path="/tools/worry-transformer" element={<RequireOnboarding><WorryTransformerPage /></RequireOnboarding>} />
+          <Route path="/tools/skarbiec-dowodow" element={<RequireOnboarding><EvidenceVaultPage /></RequireOnboarding>} />
+          <Route path="/tools/generator-perspektyw" element={<RequireOnboarding><PerspectiveGeneratorPage /></RequireOnboarding>} />
           <Route path="/tools/navigator-spokoju" element={<RequireOnboarding><NavigatorSpokojuPage /></RequireOnboarding>} />
+          <Route path="/tools/trener-pewnosci" element={<RequireOnboarding><TrenerPewnosciPage /></RequireOnboarding>} />
+          <Route path="/tools/kultywator-nadziei" element={<RequireOnboarding><KultywatorNadzieiPage /></RequireOnboarding>} />
           
         </Route>
       </Routes>

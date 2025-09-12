@@ -16,7 +16,7 @@ function toArrayMaybe(v) {
   return [];
 }
 
-export default function Step4_ToolkitCard({ toolkit }) {
+export default function Step4_ToolkitCard({ toolkit, mantraLabel, compassLabel }) {
   const technika = getField(toolkit, ["technika", "technique"]);
   const eksperyment = getField(toolkit, ["mikro_eksperyment", "experiment"]);
   const pytanie = getField(toolkit, ["pytanie_kompas", "compass"]);
@@ -24,6 +24,8 @@ export default function Step4_ToolkitCard({ toolkit }) {
   const steps = toArrayMaybe(getField(toolkit, ["kroki", "steps"]));
   const note = getField(toolkit, ["notatka", "wskazowka", "note", "tip"]);
   const duration = getField(toolkit, ["czas", "czas_trwania", "duration"]);
+  const mLabel = mantraLabel || 'Twoja mantra wzmacniająca';
+  const cLabel = compassLabel || 'Twoje pytanie‑kompas';
 
   return (
     <div className="nw-step nw-step4">
@@ -70,13 +72,13 @@ export default function Step4_ToolkitCard({ toolkit }) {
         <div className="nw-support-cards">
           {mantra && (
             <div className="nw-support-card">
-              <div className="nw-support-label"><MessageSquare size={14} /> Twoja mantra wzmacniająca</div>
+              <div className="nw-support-label"><MessageSquare size={14} /> {mLabel}</div>
               <div className="nw-support-text">{mantra}</div>
             </div>
           )}
           {pytanie && (
             <div className="nw-support-card">
-              <div className="nw-support-label"><Compass size={14} /> Twoje pytanie‑kompas</div>
+              <div className="nw-support-label"><Compass size={14} /> {cLabel}</div>
               <div className="nw-support-text">{pytanie}</div>
             </div>
           )}

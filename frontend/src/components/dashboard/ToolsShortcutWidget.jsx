@@ -1,7 +1,7 @@
 import React from "react";
 import { Card } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { PenSquare, Wind, Wrench, Sparkles, Compass } from "lucide-react";
+import { PenSquare, Wind, Wrench, Sparkles, Compass, ShieldCheck, Trophy, Sunrise } from "lucide-react";
 import "./styles/Dashboard.css";
 import SectionHeader from "./SectionHeader";
 
@@ -9,6 +9,10 @@ const toolIconMap = {
   "Navigator Spokoju (AI)": Compass,
   "Trener Relaksu": Wind,
   "Transformator Zmartwień": Sparkles,
+  "Trener Pewności": ShieldCheck,
+  "Skarbiec Dowodów": Trophy,
+  "Kultywator Nadziei": Sunrise,
+  "Generator Perspektyw": Sparkles,
   default: PenSquare,
 };
 

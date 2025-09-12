@@ -179,13 +179,15 @@ export async function postPathChat({ message, pathCode }) {
 }
 
 // --- Transformator Zmartwień: zapis do pamięci ---
-export async function saveWorryTransformerMemory({ userInput, mantra, pytanie }) {
+export async function saveWorryTransformerMemory({ userInput, mantra, pytanie, sourceTool }) {
   try {
-    const { data } = await axiosInstance.post('/tools/transformer/save-memory/', {
+    const payload = {
       user_input: userInput,
       mantra,
       pytanie,
-    });
+    };
+    if (sourceTool) payload.source_tool = sourceTool;
+    const { data } = await axiosInstance.post('/tools/transformer/save-memory/', payload);
     return data;
   } catch (error) {
     console.error('saveWorryTransformerMemory error:', error);

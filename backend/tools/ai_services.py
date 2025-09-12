@@ -37,7 +37,7 @@ def get_ai_response(tool_type: str, user_input: str, user, stage: str = 'main'):
             )
 
         user_prompt = (
-            f"Kontekst: Użytkownik podzielił się następującym zmartwieniem: {user_input}"
+            f"Kontekst użytkownika: {user_input}"
         )
 
         # Mapowanie preferencji profilu użytkownika na aliasy fabryki
