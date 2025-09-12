@@ -164,3 +164,18 @@ export async function respondAiJournalEntry(id, responseText) {
     throw error;
   }
 }
+
+// --- Transformator Zmartwień: zapis do pamięci ---
+export async function saveWorryTransformerMemory({ userInput, mantra, pytanie }) {
+  try {
+    const { data } = await axiosInstance.post('/tools/transformer/save-memory/', {
+      user_input: userInput,
+      mantra,
+      pytanie,
+    });
+    return data;
+  } catch (error) {
+    console.error('saveWorryTransformerMemory error:', error);
+    throw error;
+  }
+}

@@ -508,3 +508,78 @@ class AIMemoryFragmentViewSet(mixins.ListModelMixin,
         qs = self.request.user.ai_memory_fragments.all()
         deleted, _ = qs.delete()
         return Response({'deleted': deleted})
+
+
+class WorryTransformerSaveMemoryView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request, *args, **kwargs):
+        """
+        Zapisuje 3 fragmenty pamięci po sesji Transformatora Zmartwień.
+        Oczekuje JSON: { user_input: str, mantra: str, pytanie: str }
+        Tworzy fragmenty typu: WORRY (user_input), MANTRA (mantra), INSIGHT (pytanie).
+        """
+        user_input = (request.data or {}).get('user_input')
+        mantra = (request.data or {}).get('mantra')
+        pytanie = (request.data or {}).get('pytanie')
+        if not user_input:
+            return Response({"detail": "Pole 'user_input' jest wymagane."}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Ustal path_code z wyboru użytkownika
+        try:
+            from onboarding.models import UserPathSelection
+            sel = UserPathSelection.objects.filter(user=request.user).select_related('path').first()
+            path_code = sel.path.code_name if sel and sel.path else 'UNKNOWN_PATH'
+        except Exception:
+            path_code = 'UNKNOWN_PATH'
+
+        created = []
+        from .models import AIMemoryFragment
+        # WORRY
+        try:
+            summary_w = (user_input or '')
+            if len(summary_w) > 160:
+                summary_w = ' '.join(summary_w.split()[:20])
+            created.append(AIMemoryFragment.objects.create(
+                user=request.user,
+                path_code=path_code,
+                source_tool='TRANSFORMATOR_ZMARTWIEN',
+                memory_type=AIMemoryFragment.MemoryType.WORRY,
+                summary=summary_w,
+                payload={'raw': user_input},
+                importance=0.6,
+            ))
+        except Exception:
+            pass
+        # MANTRA
+        if mantra:
+            try:
+                summary_m = mantra if len(mantra) <= 160 else ' '.join(mantra.split()[:20])
+                created.append(AIMemoryFragment.objects.create(
+                    user=request.user,
+                    path_code=path_code,
+                    source_tool='TRANSFORMATOR_ZMARTWIEN',
+                    memory_type=AIMemoryFragment.MemoryType.MANTRA,
+                    summary=summary_m,
+                    payload={'raw': mantra},
+                    importance=0.7,
+                ))
+            except Exception:
+                pass
+        # INSIGHT (pytanie)
+        if pytanie:
+            try:
+                summary_i = pytanie if len(pytanie) <= 160 else ' '.join(pytanie.split()[:20])
+                created.append(AIMemoryFragment.objects.create(
+                    user=request.user,
+                    path_code=path_code,
+                    source_tool='TRANSFORMATOR_ZMARTWIEN',
+                    memory_type=AIMemoryFragment.MemoryType.INSIGHT,
+                    summary=summary_i,
+                    payload={'raw': pytanie},
+                    importance=0.6,
+                ))
+            except Exception:
+                pass
+
+        return Response({'created': len(created), 'ids': [c.id for c in created]}, status=status.HTTP_201_CREATED)

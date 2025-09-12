@@ -1,112 +1,137 @@
 import React, { useState } from 'react';
-import { Spinner } from 'react-bootstrap';
-import { createAiJournalEntry } from '../../api/aiJournalService';
-import { Heart, CheckCircle2, HelpCircle } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { createAiJournalEntry, saveWorryTransformerMemory } from '../../api/aiJournalService';
+import { Heart, CheckCircle2, HelpCircle, Sparkles } from 'lucide-react';
 import './styles/WorryTransformer.css';
 
 const WorryTransformer = ({ onSuccess }) => {
+  const navigate = useNavigate();
   const [userInput, setUserInput] = useState('');
   const [aiResponse, setAiResponse] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [stage, setStage] = useState('input'); // input | transforming | result
   const [error, setError] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!userInput.trim()) return;
     setError('');
-    setIsLoading(true);
     setAiResponse(null);
+    setStage('transforming');
 
     try {
-      const data = await createAiJournalEntry('TRANSFORMATOR_ZMARTWIEN', userInput);
-      setAiResponse(data?.ai_response ?? null);
+      const data = await createAiJournalEntry('TRANSFORMATOR_ZMARTWIEN', userInput.trim());
+      const result = data?.result || data?.ai_response || null;
+      setAiResponse(result);
       if (typeof onSuccess === 'function') {
         try { onSuccess(); } catch (_) {}
       }
+      setStage('result');
     } catch (err) {
       console.error('WorryTransformer submit error:', err);
       setError('Nie udało się przetworzyć. Spróbuj ponownie.');
-    } finally {
-      setIsLoading(false);
+      setStage('input');
+    }
+  };
+
+  const handleSaveAndFinish = async () => {
+    if (!aiResponse) return;
+    try {
+      await saveWorryTransformerMemory({
+        userInput,
+        mantra: aiResponse?.mantra,
+        pytanie: aiResponse?.pytanie,
+      });
+      navigate('/tools');
+    } catch (e) {
+      setError('Nie udało się zapisać do Pamięci. Spróbuj ponownie.');
     }
   };
 
   return (
-    <div className="wt-wrap">
-      <div className="wt-grid">
-        {/* FORM SECTION */}
-        <section className="wt-section">
-          <form onSubmit={handleSubmit} className="wt-form" aria-label="Transformator Zmartwień – formularz">
-            <label htmlFor="wt-input" className="wt-label">Opisz zmartwienie</label>
+    <div className="wt-machine">
+      {stage === 'input' && (
+        <section className="wt-card" aria-label="Transformator Zmartwień – wejście">
+          <div className="wt-card-sub">Opisz swoje zmartwienie — zajmie to chwilę.</div>
+          <form onSubmit={handleSubmit} className="wt-form">
             <textarea
-              id="wt-input"
               className="wt-textarea sj-form-control"
               rows={7}
               value={userInput}
               onChange={(e) => setUserInput(e.target.value)}
               placeholder="Opisz swoje zmartwienie... (co się dzieje? co najbardziej martwi?)"
-              disabled={isLoading}
+              disabled={stage !== 'input'}
             />
             <div className="wt-actions">
-              <button
-                type="submit"
-                className="wt-submit-btn"
-                disabled={isLoading || !userInput.trim()}
-                aria-disabled={isLoading || !userInput.trim()}
-              >
-                {isLoading ? (
-                  <>
-                    <Spinner as="span" size="sm" animation="border" role="status" className="me-2" />
-                    Analizuję…
-                  </>
-                ) : (
-                  'Przetransformuj'
-                )}
+              <button type="submit" className="wt-submit-btn" disabled={!userInput.trim()}>
+                Przetransformuj
               </button>
-              <p className="wt-helper">Wynik pojawi się po prawej stronie.</p>
+              <p className="wt-magic-hint">Kliknij i zobacz, jak Twoje zmartwienie zmienia perspektywę.</p>
             </div>
-            {error && (
-              <div className="wt-alert" role="alert">{error}</div>
-            )}
+            {error && <div className="wt-alert" role="alert">{error}</div>}
           </form>
         </section>
+      )}
 
-        {/* RESPONSE SECTION */}
-        <aside className="wt-section wt-response">
-          {!aiResponse ? (
-            <div className="wt-placeholder" aria-live="polite">
-              <div className="wt-ph-title">Wynik AI pojawi się tutaj</div>
-              <p className="wt-ph-sub">Po wysłaniu zmartwienia zobaczysz mantrę, krok i pytanie do refleksji.</p>
-            </div>
-          ) : (
-            <div className="wt-response-content" aria-live="polite">
-              <div className="wt-response-header">Wynik AI</div>
-              <div className="wt-items">
-                <div className="wt-item">
-                  <div className="wt-item-icon mantra"><Heart size={18} /></div>
-                  <div className="wt-item-content">
-                    <div className="wt-item-title">Mantra</div>
-                    <div className="wt-item-text">{aiResponse.mantra ?? '—'}</div>
-                  </div>
+      {stage === 'transforming' && (
+        <section className="wt-card transforming" aria-label="Trwa transformacja">
+          <div className="wt-transformer-spinner">
+            <div className="orb" />
+            <div className="label">Transformuję…</div>
+          </div>
+        </section>
+      )}
+
+      {stage === 'result' && (
+        <section className="wt-result vertical" aria-label="Wynik transformacji">
+          {/* 1) Punkt wyjścia */}
+          <div className="wt-origin-card">
+            <div className="wt-origin-title">Punkt wyjścia: Twoje zmartwienie</div>
+            <div className="wt-origin-text">{userInput}</div>
+          </div>
+
+          {/* 2) Magiczny łącznik */}
+          <div className="wt-transform-link" aria-hidden>
+            <div className="wt-link-line" />
+            <div className="wt-link-icon"><Sparkles size={16} /></div>
+          </div>
+
+          {/* 3) Plan działania */}
+          <div className="wt-plan">
+            <div className="wt-plan-header">Wynik transformacji: Twój plan działania</div>
+            <div className="wt-items">
+              <div className="wt-item mantra-card">
+                <div className="wt-item-icon mantra"><Heart size={18} /></div>
+                <div className="wt-item-content">
+                  <div className="wt-item-title">Twoja Mantra na Uspokojenie</div>
+                  <div className="wt-item-text">{aiResponse?.mantra ?? '—'}</div>
                 </div>
-                <div className="wt-item">
-                  <div className="wt-item-icon step"><CheckCircle2 size={18} /></div>
-                  <div className="wt-item-content">
-                    <div className="wt-item-title">Mały krok</div>
-                    <div className="wt-item-text">{aiResponse.krok ?? '—'}</div>
-                  </div>
+              </div>
+              <div className="wt-item">
+                <div className="wt-item-icon step"><CheckCircle2 size={18} /></div>
+                <div className="wt-item-content">
+                  <div className="wt-item-title">Twój Mały Krok do Działania</div>
+                  <div className="wt-item-text">{aiResponse?.krok ?? '—'}</div>
                 </div>
-                <div className="wt-item">
-                  <div className="wt-item-icon question"><HelpCircle size={18} /></div>
-                  <div className="wt-item-content">
-                    <div className="wt-item-title">Pytanie do refleksji</div>
-                    <div className="wt-item-text">{aiResponse.pytanie ?? '—'}</div>
-                  </div>
+              </div>
+              <div className="wt-item">
+                <div className="wt-item-icon question"><HelpCircle size={18} /></div>
+                <div className="wt-item-content">
+                  <div className="wt-item-title">Twoje Pytanie do Refleksji</div>
+                  <div className="wt-item-text">{aiResponse?.pytanie ?? '—'}</div>
                 </div>
               </div>
             </div>
-          )}
-        </aside>
-      </div>
+            <div className="wt-result-actions">
+              <button className="wt-submit-btn" onClick={handleSaveAndFinish}>
+                <CheckCircle2 size={16} className="me-1" /> Zapisz w Pamięci i Zakończ
+              </button>
+              <button type="button" className="wt-reset-btn" onClick={() => { setStage('input'); setAiResponse(null); setError(''); }}>
+                Zacznij od nowa
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 };

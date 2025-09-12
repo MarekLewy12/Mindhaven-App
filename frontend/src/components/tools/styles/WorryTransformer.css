@@ -1,24 +1,28 @@
 /* WorryTransformer – wygląd w stylistyce Oazy Spokoju */
 
-.wt-wrap { width: 100%; }
-.wt-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
+.wt-machine { width: 100%; min-height: 280px; display: grid; place-items: center; }
+.wt-card {
+  width: 100%; max-width: 880px; background: #fff; border: 2px solid rgba(59,130,246,.2);
+  border-radius: 16px; box-shadow: 0 10px 28px rgba(16,38,80,0.06); padding: 18px;
+  transform-origin: center; transition: transform .3s ease;
 }
-@media (min-width: 992px) {
-  .wt-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
-}
+.theme-pewny_krok .wt-card { border-color: rgba(16,185,129,0.22); }
+.theme-sztuka_optymizmu .wt-card { border-color: rgba(251,146,60,0.28); }
+.wt-card-header { display: inline-flex; align-items: center; gap: 8px; font-weight: 900; color: #013a63; }
+.wt-card-sub { color: #527187; margin-top: 4px; margin-bottom: 10px; }
 
-.wt-section {
-  background: #ffffff;
-  border: 2px solid rgba(59, 130, 246, 0.18);
-  border-radius: 16px;
-  box-shadow: 0 10px 28px rgba(16,38,80,0.06);
-  padding: 18px;
-}
-.theme-pewny_krok .wt-section { border-color: rgba(16,185,129,0.22); }
-.theme-sztuka_optymizmu .wt-section { border-color: rgba(251,146,60,0.28); }
+.wt-card.transforming { display: grid; place-items: center; padding: 40px 18px; }
+.wt-transformer-spinner { display: grid; gap: 10px; justify-items: center; }
+.wt-transformer-spinner .orb { width: 60px; height: 60px; border-radius: 999px; background: radial-gradient(circle at 30% 30%, #26c6da, #00acc1); animation: pulse 1.2s infinite ease-in-out; box-shadow: 0 10px 24px rgba(0,172,193,.28); }
+.wt-transformer-spinner .label { color: #01497c; font-weight: 800; }
+@keyframes pulse { 0% { transform: scale(0.92);} 50% { transform: scale(1.04);} 100% { transform: scale(0.92);} }
+
+.wt-result { width: 100%; max-width: 880px; display: grid; gap: 14px; grid-template-columns: 1fr; }
+.wt-origin-card { border: 2px solid rgba(59,130,246,.2); border-radius: 14px; background: #fff; padding: 14px; box-shadow: 0 10px 22px rgba(16,38,80,.06); }
+.wt-origin-title { font-weight: 900; color: #013a63; margin-bottom: 6px; text-transform: uppercase; font-size: .95rem; letter-spacing: .2px; }
+.wt-origin-text { color: #355c7d; white-space: pre-wrap; }
+.theme-pewny_krok .wt-origin-card { border-color: rgba(16,185,129,0.22); }
+.theme-sztuka_optymizmu .wt-origin-card { border-color: rgba(251,146,60,0.28); }
 
 .wt-label {
   display: block;
@@ -30,10 +34,50 @@
 .wt-form { display: flex; flex-direction: column; width: 100%; }
 
 .wt-textarea {
+  width: 100%;
   resize: vertical;
   min-height: 160px;
-  background: #f9fbff;
-  width: 100%;
+  border-radius: 14px;
+  padding: 14px 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #0f172a;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(180deg, rgba(59,130,246,0.16), rgba(59,130,246,0.06)) border-box;
+  box-shadow: 0 6px 18px rgba(16,38,80,0.06);
+  transition: box-shadow .2s ease, background .2s ease, filter .15s ease;
+}
+.wt-textarea:hover { filter: brightness(1.01); box-shadow: 0 10px 22px rgba(16,38,80,0.08); }
+.wt-textarea:focus { outline: none; background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(180deg, #26c6da, #00acc1) border-box; box-shadow: 0 0 0 4px rgba(0,172,193,0.18), 0 12px 26px rgba(0,172,193,0.14); }
+.wt-textarea::placeholder { color: #93a3b1; }
+.wt-textarea[disabled] { opacity: .75; filter: grayscale(10%); }
+
+/* Warianty motywów dla bordera */
+.theme-pewny_krok .wt-textarea {
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(180deg, rgba(16,185,129,0.18), rgba(16,185,129,0.08)) border-box;
+}
+.theme-pewny_krok .wt-textarea:focus {
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(180deg, #34d399, #10b981) border-box;
+  box-shadow: 0 0 0 4px rgba(16,185,129,0.18), 0 12px 26px rgba(16,185,129,0.14);
+}
+.theme-sztuka_optymizmu .wt-textarea {
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(180deg, rgba(251,146,60,0.22), rgba(251,146,60,0.10)) border-box;
+}
+.theme-sztuka_optymizmu .wt-textarea:focus {
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(180deg, #f59e0b, #fb923c) border-box;
+  box-shadow: 0 0 0 4px rgba(251,146,60,0.18), 0 12px 26px rgba(251,146,60,0.14);
 }
 
 .wt-actions {
@@ -42,6 +86,7 @@
   gap: 12px;
   margin-top: 12px;
 }
+.wt-magic-hint { margin: 0; color: #64748b; font-size: 0.92rem; }
 
 .wt-submit-btn {
   appearance: none;
@@ -78,24 +123,36 @@
 }
 
 /* Odpowiedź AI */
-.wt-response { position: relative; overflow: hidden; }
-.wt-placeholder { text-align: center; padding: 28px 8px; color: #527187; }
-.wt-ph-title { font-weight: 800; color: #013a63; }
-.wt-ph-sub { max-width: 520px; margin: 6px auto 0; }
-
-.wt-response-content {}
-.wt-response-header { font-weight: 800; color: #013a63; margin-bottom: 12px; }
 .wt-items { display: grid; gap: 12px; }
-.wt-item {
-  display: grid; grid-template-columns: auto 1fr; gap: 10px;
-  align-items: start;
-  border: 2px solid rgba(59, 130, 246, 0.22);
-  background: #ffffff;
-  border-radius: 14px; padding: 12px;
-}
+.wt-item { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; border: 2px solid rgba(59,130,246,.22); background: #ffffff; border-radius: 14px; padding: 12px; }
+.wt-item.mantra-card { border-color: rgba(229, 107, 111, 0.45); background: linear-gradient(180deg, #ffffff, #fff6f7); box-shadow: 0 10px 22px rgba(229, 107, 111, 0.12); }
 .wt-item-icon { width: 28px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #fff; }
 .wt-item-icon.mantra { background: linear-gradient(135deg, #e56b6f, #ef9f9a); }
 .wt-item-icon.step { background: linear-gradient(135deg, #10b981, #34d399); }
 .wt-item-icon.question { background: linear-gradient(135deg, #6366f1, #818cf8); }
 .wt-item-title { font-weight: 700; color: #0b2f4a; }
 .wt-item-text { color: #355c7d; margin-top: 2px; }
+.wt-item.mantra-card .wt-item-text { font-size: 1.05rem; font-weight: 800; color: #0f172a; }
+
+.wt-result-actions { display: flex; gap: 12px; margin-top: 14px; }
+.wt-reset-btn { background: transparent; border: 0; color: #6b7280; font-weight: 600; }
+
+/* Magiczny łącznik */
+.wt-transform-link { position: relative; height: 56px; display: grid; place-items: center; }
+.wt-link-line { width: 2px; height: 100%; background-image: repeating-linear-gradient(to bottom, rgba(38,198,218,.9) 0 8px, rgba(38,198,218,0) 8px 16px); }
+.wt-link-icon { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; color: #fff; background: linear-gradient(135deg, #26c6da, #00acc1); box-shadow: 0 8px 18px rgba(0,172,193,.22); }
+
+.wt-plan-header { font-weight: 900; color: #013a63; margin-bottom: 6px; }
+
+/* Miękki fade-in dla narracji wyników */
+@keyframes wtFadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.wt-origin-card { animation: wtFadeInUp 360ms ease both; }
+.wt-transform-link { animation: wtFadeInUp 360ms ease 80ms both; }
+.wt-plan-header { animation: wtFadeInUp 360ms ease 140ms both; }
+.wt-plan .wt-items .wt-item { opacity: 0; animation: wtFadeInUp 420ms ease both; }
+.wt-plan .wt-items .wt-item:nth-child(1) { animation-delay: 180ms; }
+.wt-plan .wt-items .wt-item:nth-child(2) { animation-delay: 280ms; }
+.wt-plan .wt-items .wt-item:nth-child(3) { animation-delay: 380ms; }
