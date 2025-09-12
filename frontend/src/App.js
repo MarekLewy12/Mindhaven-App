@@ -7,10 +7,7 @@ import {
 } from "react-router-dom";
 import { CSSTransition, SwitchTransition } from "react-transition-group";
 import Navbar from "./components/Navbar";
-import QuotesPage from "./pages/QuotesPage";
-import PositiveArticlesPage from "./pages/PositiveArticlesPage";
-import PositiveGalleryPage from "./pages/PositiveGalleryPage";
-import AIchat from "./pages/AIchat";
+// Usunięto strony: Cytaty, Artykuły, Galeria
 import MainPage from "./pages/MainPage";
 import ToolsPage from "./pages/ToolsPage";
 import GratitudeJournalPage from "./pages/GratitudeJournalPage";
@@ -49,7 +46,6 @@ function AppContent() {
     "/tools/ai-journal",
     "/tools/worry-transformer",
     "/tools/navigator-spokoju",
-    "/ai-chat",
   ];
   const shouldShowNavbar = !appLayoutPaths.some((path) =>
     location.pathname.startsWith(path),
@@ -66,9 +62,7 @@ function AppContent() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/onboarding" element={<OnboardingPage />} />
           <Route path="/welcome-panel" element={<WelcomePanelPage />} />
-          <Route path="/quotes" element={<QuotesPage />} />
-          <Route path="/positive-articles" element={<PositiveArticlesPage />} />
-          <Route path="/positive-gallery" element={<PositiveGalleryPage />} />
+          
           {/* AI chat przeniesiony do AppLayout */}
         </Route>
 
@@ -137,38 +131,10 @@ function AppContent() {
               </RequireOnboarding>
             }
           />
-          <Route
-            path="/tools/ai-journal"
-            element={
-              <RequireOnboarding>
-                <AIJournalPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/tools/worry-transformer"
-            element={
-              <RequireOnboarding>
-                <WorryTransformerPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/tools/navigator-spokoju"
-            element={
-              <RequireOnboarding>
-                <NavigatorSpokojuPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/ai-chat"
-            element={
-              <RequireOnboarding>
-                <AIchat />
-              </RequireOnboarding>
-            }
-          />
+          <Route path="/tools/ai-journal" element={<RequireOnboarding><AIJournalPage /></RequireOnboarding>} />
+          <Route path="/tools/worry-transformer" element={<RequireOnboarding><WorryTransformerPage /></RequireOnboarding>} />
+          <Route path="/tools/navigator-spokoju" element={<RequireOnboarding><NavigatorSpokojuPage /></RequireOnboarding>} />
+          
         </Route>
       </Routes>
     </div>

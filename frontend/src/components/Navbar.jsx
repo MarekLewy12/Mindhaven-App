@@ -92,11 +92,7 @@ const Navbar = () => {
                 Ścieżki do wyboru
               </Link>
             </li>
-            <li>
-              <NavLink to="/ai-chat" className="nav-link" onClick={closeMenu}>
-                AI Chat
-              </NavLink>
-            </li>
+            
 
             <li>
               <div className="login-button-container">

@@ -17,7 +17,7 @@ const AppLayout = () => {
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const isPathChat = location.pathname.startsWith('/ai-chat');
+  // Usunięto starą trasę "/ai-chat"; wszystkie elementy layoutu renderujemy bez warunków
   const [memoryOpen, setMemoryOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [memoryLoading, setMemoryLoading] = useState(false);
@@ -70,7 +70,6 @@ const AppLayout = () => {
   }, [welcomePanelSeen, fetchDashboardData]);
 
   const toggleSidebar = () => {
-    if (isPathChat) return;
     setSidebarOpen(!sidebarOpen);
   };
 
@@ -152,7 +151,6 @@ const AppLayout = () => {
 
   return (
     <div className={`app-layout ${themeClassName}`}>
-      {!isPathChat && (
       <div className="mobile-header d-lg-none">
         <button className="mobile-menu-toggle" onClick={toggleSidebar}>
           <Menu size={24} />
@@ -165,9 +163,7 @@ const AppLayout = () => {
           />
         </div>
       </div>
-      )}
 
-      {!isPathChat && (
         <AnimatePresence>
           {sidebarOpen && (
             <motion.div
@@ -179,17 +175,13 @@ const AppLayout = () => {
             />
           )}
         </AnimatePresence>
-      )}
 
-      {!isPathChat && (
         <div
           className={`sidebar-wrapper d-none d-lg-block ${sidebarOpen ? "mobile-open" : ""}`}
         >
         <Sidebar dashboardData={dashboardData} onOpenMemory={handleToggleMemory} onOpenChat={openPathChat} />
         </div>
-      )}
 
-      {!isPathChat && (
         <AnimatePresence>
           {sidebarOpen && (
             <motion.div
@@ -208,7 +200,6 @@ const AppLayout = () => {
             </motion.div>
           )}
         </AnimatePresence>
-      )}
 
       <main className="main-content">
         <AnimatePresence initial={false} mode="wait">
@@ -231,7 +222,6 @@ const AppLayout = () => {
           </motion.div>
         </AnimatePresence>
       </main>
-      {!isPathChat && (
         <>
       <AnimatePresence>
         {memoryOpen && (
@@ -273,7 +263,6 @@ const AppLayout = () => {
         pathCode={dashboardData?.user?.path_code_name}
       />
         </>
-      )}
     </div>
   );
 };

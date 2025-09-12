@@ -440,6 +440,20 @@
   }
 }
 
+/* Uniwersalne pastylki promocyjne (dopasowywane przez theme) */
+.promo-badge { 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 6px; 
+  padding: 6px 10px; 
+  border-radius: 999px; 
+  border: 1px solid rgba(17,24,39,.12); 
+  background: rgba(17,24,39,.04); 
+  color: #334155; 
+  font-weight: 700; 
+  font-size: 0.9rem;
+}
+
 .theme-oaza_spokoju {
   background: linear-gradient(135deg, #e0f7fa 0%, #f1ecff 100%);
 }
@@ -481,6 +495,9 @@
 .theme-oaza_spokoju .sidebar-xp-progress {
   border: 1px solid rgba(0, 188, 212, 0.1);
 }
+
+/* Chips (promo-badge) w temacie oazy */
+.theme-oaza_spokoju .promo-badge { background: rgba(0,188,212,0.10); color: #007b83; border-color: rgba(0,188,212,0.24); }
 
 .theme-pewny_krok {
   /* Miętowo‑zielony motyw spójny z Welcome Panel */
@@ -525,6 +542,9 @@
   border: 1px solid rgba(153, 246, 228, 0.35);
 }
 
+/* Chips (promo-badge) w temacie pewny krok */
+.theme-pewny_krok .promo-badge { background: rgba(16,185,129,0.10); color: #065f46; border-color: rgba(16,185,129,0.24); }
+
 .theme-sztuka_optymizmu {
   background: linear-gradient(135deg, #fff3e6 0%, #ffeaf2 100%);
 }
@@ -566,6 +586,9 @@
 .theme-sztuka_optymizmu .sidebar-xp-progress {
   border: 1px solid rgba(255, 183, 3, 0.20);
 }
+
+/* Chips (promo-badge) w temacie sztuka optymizmu */
+.theme-sztuka_optymizmu .promo-badge { background: rgba(255,122,89,0.10); color: #7c2d12; border-color: rgba(255,122,89,0.24); }
 
 @media (max-width: 991.98px) {
   .main-content {

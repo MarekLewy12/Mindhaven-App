@@ -5,59 +5,18 @@ import { Card, Button, Container } from "react-bootstrap";
 const ToolsSection = () => {
   const tools = [
     {
-      title: "Nawigator Spokoju (AI)",
-      description:
-        "Ustrukturyzowana wyprawa 4‑krokowa: diagnoza → pomoc → toolkit.",
-      link: "/tools/navigator-spokoju",
-    },
-    {
-      title: "Inspirujące cytaty",
-      description:
-        "Inspirujące cytaty, które dodadzą Ci energii i motywacji do działania każdego dnia.",
-      link: "/quotes",
-    },
-    {
-      title: "Pozytywne artykuły",
-      description:
-        "Pozytywne artykuły, które poprawią Twój nastrój i pomogą Ci spojrzeć na życie z lepszej perspektywy.",
-      link: "/positive-articles",
-    },
-    {
-      title: "Galeria pozytywnych obrazów",
-      description:
-        "Galeria pozytywnych obrazów, które Cię zainspirują i dodadzą koloru Twojemu dniu.",
-      link: "/positive-gallery",
-    },
-    {
       title: "Dziennik wdzięczności",
       description:
         "Dziennik wdzięczności, który pomoże Ci docenić małe rzeczy i cieszyć się codziennymi chwilami.",
       link: "/gratitude-journal",
     },
-    {
-      title: "Wsparcie AI",
-      description:
-        "Wsparcie AI, które pomoże Ci w trudnych chwilach i dostarczy cennych porad.",
-      link: "/ai-chat",
-    },
-    {
-      title: "Motywacyjne filmy",
-      description:
-        "Kolekcja motywacyjnych filmów, które dodadzą Ci energii i zainspirują do działania.",
-      link: "/motivational-videos",
-    },
   ];
 
   return (
     <div className="tools-section-content">
-      <div className="text-center mb-5">
-        <h2 className="mb-4">Moje narzędzia dla Ciebie</h2>
-        <p className="text-muted fs-5">
-          Tutaj znajdziesz starannie przygotowane narzędzia do poprawy Twojego
-          samopoczucia i zdrowia psychicznego.
-          <br />
-          Miłego korzystania! 😊
-        </p>
+      <div className="text-center mb-4">
+        <h2 className="mb-2">Narzędzia</h2>
+        <p className="text-muted">W tym badaniu dostępny jest Dziennik wdzięczności.</p>
       </div>
 
       <div className="row g-4">

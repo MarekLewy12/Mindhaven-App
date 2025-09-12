@@ -6,38 +6,42 @@ const AddMemory = ({ onSubmit, newPost, setNewPost }) => {
   return (
     <>
       <Form onSubmit={onSubmit}>
-        <Form.Group className="mb-3">
+        <Form.Group className="mb-4">
           <Form.Label>Tytuł wspomnienia</Form.Label>
           <Form.Control
             type="text"
             placeholder="Nadaj tytuł swojemu wspomnieniu"
             value={newPost.title}
             onChange={(e) => setNewPost({ ...newPost, title: e.target.value })}
-            className="mb-3"
+            className="mb-2"
           />
+          <div className="form-text">Krótka nazwa, która pomaga je odnaleźć.</div>
         </Form.Group>
-        <Form.Group className="mb-3">
+        <Form.Group className="mb-4">
           <Form.Label>Opis wspomnienia</Form.Label>
           <Form.Control
             as="textarea"
+            rows={3}
             placeholder="Krótko opisz za co jesteś wdzięczny/a"
             value={newPost.text}
             onChange={(e) => setNewPost({ ...newPost, text: e.target.value })}
-            className="mb-3"
+            className="mb-2"
           />
+          <div className="form-text">Jedno–dwa zdania wystarczą.</div>
         </Form.Group>
-        <Form.Group className="mb-3">
+        <Form.Group className="mb-4">
           <Form.Label>Szczegóły</Form.Label>
           <Form.Control
             as="textarea"
-            rows={4}
+            rows={5}
             placeholder="Opisz szczegółowo dlaczego czujesz wdzięczność"
             value={newPost.details}
             onChange={(e) =>
               setNewPost({ ...newPost, details: e.target.value })
             }
-            className="mb-3"
+            className="mb-2"
           />
+          <div className="form-text">Możesz dodać kontekst, emocje, osoby i miejsca.</div>
         </Form.Group>
         <Row>
           <Col md={10}>
@@ -51,7 +55,7 @@ const AddMemory = ({ onSubmit, newPost, setNewPost }) => {
             <div
               className="d-flex justify-content-center align-items-center"
               style={{
-                minHeight: "150px",
+                minHeight: "180px",
                 border: newPost.image ? "none" : "2px dashed #dca4ed",
                 borderRadius: "8px",
                 backgroundColor: "#f8f9fa",

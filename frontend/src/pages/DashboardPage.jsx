@@ -7,7 +7,7 @@ import GamificationWidget from "../components/dashboard/GamificationWidget";
 import ToolsShortcutWidget from "../components/dashboard/ToolsShortcutWidget";
 import RecentActivityWidget from "../components/dashboard/RecentActivityWidget";
 import ChatHeroCard from "../components/dashboard/ChatHeroCard";
-import CommonToolsStrip from "../components/welcome/CommonToolsStrip";
+import GratitudePromo from "../components/gratitude/GratitudePromo";
 import DetoxPromoCard from "../components/detox/DetoxPromoCard";
 import "../components/dashboard/styles/Dashboard.css";
 
@@ -83,7 +83,7 @@ const DashboardPage = () => {
           <div className="mb-3">
             <DetoxPromoCard />
           </div>
-          <CommonToolsStrip variant="dashboard" />
+          <GratitudePromo variant="dashboard" />
         </div>
 
         <div className="mb-4">

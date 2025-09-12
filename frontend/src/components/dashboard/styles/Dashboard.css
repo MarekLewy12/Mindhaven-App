@@ -1023,21 +1023,15 @@
 
 /* Motyw Oaza Spokoju – zmienne i tło tylko na dashboardzie */
 .theme-oaza_spokoju {
-  /* Profesjonalny, spokojny gradient: delikatny morski + chłodny błękit */
-  --theme-bg: radial-gradient(
-      1100px circle at 18% 0%,
-      #e9fbff 0%,
-      #eaf6ff 36%,
-      transparent 62%
-    ),
-    linear-gradient(160deg, #e7fbf5 0%, #e9f6ff 52%, #f2f1ff 100%);
-  --theme-primary-text: #013a63;
-  --theme-secondary-text: #2c7da0;
-  --theme-card-bg: rgba(255, 255, 255, 0.75);
-  --theme-card-border: rgba(144, 224, 239, 0.9);
-  --theme-card-shadow: rgba(30, 80, 130, 0.12);
-  --theme-accent-color: #00b4d8;
-  --theme-progress-bar-bg: linear-gradient(90deg, #48cae4 0%, #00b4d8 100%);
+    /* ZMIANA: Z gradientu na subtelne, profesjonalne tło */
+    --theme-bg: linear-gradient(180deg, #f9fafb 0%, #f3f4f6 100%);
+    --theme-primary-text: #013a63; /* Ciemny, profesjonalny granat */
+    --theme-secondary-text: #6b7280; /* Neutralny szary dla tekstów pomocniczych */
+    --theme-card-bg: #ffffff; /* Czysta biel dla kart */
+    --theme-card-border: rgba(0, 180, 216, 0.4); /* Subtelny, kolorowy akcent na borderze */
+    --theme-card-shadow: rgba(30, 80, 130, 0.08);
+    --theme-accent-color: #00b4d8; /* Główny kolor akcentu */
+    --theme-progress-bar-bg: linear-gradient(90deg, #48cae4 0%, #00b4d8 100%); /* Zachowujemy gradient dla wyróżnienia */
 }
 
 .theme-oaza_spokoju .dashboard-page-wrapper {
@@ -1406,8 +1400,7 @@
     0 10px 28px var(--theme-card-shadow);
 }
 
-/* ===== Dashboard – sekcja Narzędzia dla wszystkich (CommonToolsStrip) ===== */
-/* Stylujemy tylko, kiedy jest na dashboardzie, nie w welcome-panel. */
+/* Promocyjne bloki narzędzi na dashboardzie */
 .dashboard-page-wrapper .mh-common-tools {
   padding: 18px 20px 22px;
   border-radius: 20px;

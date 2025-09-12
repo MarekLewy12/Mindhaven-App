@@ -1,13 +1,10 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import { MessageSquareHeart, Clock, Lock, Brain } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 
 export default function ChatHeroCard({ onOpen }) {
-  const navigate = useNavigate();
   const go = () => {
     if (typeof onOpen === 'function') return onOpen();
-    navigate("/ai-chat");
   };
 
   return (

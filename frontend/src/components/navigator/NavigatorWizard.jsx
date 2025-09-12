@@ -1,6 +1,6 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import { Brain, HelpingHand, CheckCircle2 } from "lucide-react";
 import {
   createAiJournalEntry,
@@ -59,6 +59,8 @@ function ensureThreeOptions(arr) {
 
 export default function NavigatorWizard({ onStepChange }) {
   const navigate = useNavigate();
+  const outlet = useOutletContext();
+  const { openPathChat } = outlet || {};
   const [step, setStep] = React.useState(1);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState(null);
@@ -133,7 +135,11 @@ export default function NavigatorWizard({ onStepChange }) {
   }
 
   function handleOpenChat() {
-    navigate("/ai-chat", { replace: false });
+    if (typeof openPathChat === 'function') {
+      openPathChat();
+      return;
+    }
+    // fallback: brak nawigacji do starej trasy
   }
 
   function resetAll() {
