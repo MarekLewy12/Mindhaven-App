@@ -49,6 +49,7 @@ function AppContent() {
     "/tools/ai-journal",
     "/tools/worry-transformer",
     "/tools/navigator-spokoju",
+    "/ai-chat",
   ];
   const shouldShowNavbar = !appLayoutPaths.some((path) =>
     location.pathname.startsWith(path),
@@ -68,7 +69,7 @@ function AppContent() {
           <Route path="/quotes" element={<QuotesPage />} />
           <Route path="/positive-articles" element={<PositiveArticlesPage />} />
           <Route path="/positive-gallery" element={<PositiveGalleryPage />} />
-          <Route path="/ai-chat" element={<AIchat />} />
+          {/* AI chat przeniesiony do AppLayout */}
         </Route>
 
         <Route element={<AppLayout />}>
@@ -157,6 +158,14 @@ function AppContent() {
             element={
               <RequireOnboarding>
                 <NavigatorSpokojuPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/ai-chat"
+            element={
+              <RequireOnboarding>
+                <AIchat />
               </RequireOnboarding>
             }
           />

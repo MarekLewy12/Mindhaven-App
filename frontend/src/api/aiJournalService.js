@@ -165,6 +165,19 @@ export async function respondAiJournalEntry(id, responseText) {
   }
 }
 
+// --- Path Chat API ---
+export async function postPathChat({ message, pathCode }) {
+  try {
+    const payload = { message };
+    if (pathCode) payload.path_code = pathCode;
+    const { data } = await axiosInstance.post('/tools/path-chat/', payload);
+    return data;
+  } catch (error) {
+    console.error('postPathChat error:', error);
+    throw error;
+  }
+}
+
 // --- Transformator Zmartwień: zapis do pamięci ---
 export async function saveWorryTransformerMemory({ userInput, mantra, pytanie }) {
   try {

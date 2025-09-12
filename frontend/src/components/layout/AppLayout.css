@@ -188,6 +188,15 @@
 .sidebar-memory-btn:active { transform: translateY(0); }
 .sidebar-memory-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(99,102,241, .22); }
 
+/* Ułożenie akcji (Pamięć / Rozmowa) – centralnie i z odstępem */
+.sidebar-quick-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 /* Akcenty tematyczne – delikatne podkolorowanie przycisku */
 .theme-oaza_spokoju .sidebar-memory-btn { border-color: rgba(14,116,144,.35); background: rgba(14,116,144,.06); color: #0e7490; }
 .theme-oaza_spokoju .sidebar-memory-btn:hover { background: rgba(14,116,144,.10); border-color: rgba(14,116,144,.5); box-shadow: 0 10px 22px rgba(14,116,144,.15); }
@@ -322,6 +331,12 @@
 
 /* Pełnoekranowy layout dla Nawigatora Spokoju */
 .content-wrapper:has(.navigator-page) {
+  max-width: none;
+  padding: 0;
+}
+
+/* Pełnoekranowy layout dla Przestrzeni Rozmowy */
+.content-wrapper:has(.path-chat-page) {
   max-width: none;
   padding: 0;
 }

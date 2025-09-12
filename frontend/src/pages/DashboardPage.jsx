@@ -6,6 +6,7 @@ import DashboardHeader from "../components/dashboard/DashboardHeader";
 import GamificationWidget from "../components/dashboard/GamificationWidget";
 import ToolsShortcutWidget from "../components/dashboard/ToolsShortcutWidget";
 import RecentActivityWidget from "../components/dashboard/RecentActivityWidget";
+import ChatHeroCard from "../components/dashboard/ChatHeroCard";
 import CommonToolsStrip from "../components/welcome/CommonToolsStrip";
 import DetoxPromoCard from "../components/detox/DetoxPromoCard";
 import "../components/dashboard/styles/Dashboard.css";
@@ -14,7 +15,8 @@ const DashboardPage = () => {
   const navigate = useNavigate();
   const { welcomePanelSeen } = useAuth();
 
-  const { dashboardData } = useOutletContext();
+  const outlet = useOutletContext();
+  const { dashboardData, openPathChat } = outlet || {};
 
   const [error, setError] = useState(null);
 
@@ -61,6 +63,11 @@ const DashboardPage = () => {
           gamificationData={dashboardData?.gamification}
           pathCodeName={dashboardData?.user?.path_code_name}
         />
+
+        {/* Chat hero as primary, inviting entry point */}
+        <div className="mb-3">
+          <ChatHeroCard onOpen={openPathChat} />
+        </div>
 
         <div className="dashboard-grid-2 mb-4">
           <div>

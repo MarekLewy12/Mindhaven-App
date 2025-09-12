@@ -176,6 +176,49 @@
   width: 100%;
 }
 
+/* ===== Chat Hero Card ===== */
+.chat-hero-card {
+  position: relative;
+  border-radius: 16px;
+  border: 2px solid var(--theme-card-border, #d6e4f3);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 240ms ease, box-shadow 240ms ease, transform 80ms ease;
+}
+.chat-hero-card:hover { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(16,24,40,.12); }
+.chat-hero-card .chat-hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(900px circle at -10% -20%, rgba(0, 180, 216, 0.12), transparent 60%),
+    radial-gradient(600px circle at 120% -30%, rgba(72, 202, 228, 0.10), transparent 60%),
+    linear-gradient(160deg, #f5fbff 0%, #f7f9ff 100%);
+}
+.theme-pewny_krok .chat-hero-card .chat-hero-bg {
+  background: radial-gradient(900px circle at -10% -20%, rgba(16, 185, 129, 0.12), transparent 60%),
+    radial-gradient(600px circle at 120% -30%, rgba(153, 246, 228, 0.10), transparent 60%),
+    linear-gradient(160deg, #f0fff7 0%, #ecfdf5 100%);
+}
+.theme-sztuka_optymizmu .chat-hero-card .chat-hero-bg {
+  background: radial-gradient(900px circle at -10% -20%, rgba(251, 146, 60, 0.12), transparent 60%),
+    radial-gradient(600px circle at 120% -30%, rgba(245, 158, 11, 0.10), transparent 60%),
+    linear-gradient(160deg, #fff5f0 0%, #fff9e8 100%);
+}
+.chat-hero-layout { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; }
+.chat-hero-icon .icon-wrap { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; color: #0b7285; background: rgba(0,180,216,.14); box-shadow: 0 8px 18px rgba(0,180,216,.12); }
+.theme-pewny_krok .chat-hero-icon .icon-wrap { color: #065f46; background: rgba(16,185,129,.14); box-shadow: 0 8px 18px rgba(16,185,129,.12); }
+.theme-sztuka_optymizmu .chat-hero-icon .icon-wrap { color: #7c2d12; background: rgba(251,146,60,.14); box-shadow: 0 8px 18px rgba(251,146,60,.12); }
+.chat-hero-title { font-size: 1.4rem; font-weight: 900; margin: 0; color: #0f172a; }
+.chat-hero-sub { margin: 4px 0 0; color: #475569; max-width: 72ch; }
+.chat-hero-hint { margin-top: 6px; color: #64748b; font-size: .92rem; font-style: italic; }
+.chat-hero-action { display: grid; place-items: center; }
+.chat-hero-btn { font-weight: 900; border-radius: 999px; padding: 10px 20px; box-shadow: 0 10px 22px rgba(0, 180, 216, 0.18); background: linear-gradient(135deg, #00acc1, #26c6da); border: none; }
+.chat-hero-btn:hover { filter: brightness(1.03); }
+.theme-pewny_krok .chat-hero-btn { background: linear-gradient(135deg, #10b981, #34d399); box-shadow: 0 10px 22px rgba(16,185,129,.18); }
+.theme-sztuka_optymizmu .chat-hero-btn { background: linear-gradient(135deg, #fb923c, #f59e0b); box-shadow: 0 10px 22px rgba(251,146,60,.18); }
+.chat-hero-meta { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.chat-hero-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(0,180,216,.10); color: #0b7285; border: 1px solid rgba(0,180,216,.35); font-weight: 700; font-size: .78rem; }
+.theme-pewny_krok .chat-hero-chip { background: rgba(16,185,129,.10); color: #065f46; border-color: rgba(16,185,129,.35); }
+.theme-sztuka_optymizmu .chat-hero-chip { background: rgba(251,146,60,.10); color: #7c2d12; border-color: rgba(251,146,60,.35); }
+
 /* Siatka dla sekcji dashboardu (2 kolumny na desktopie) */
 .dashboard-grid-2 {
   display: grid;

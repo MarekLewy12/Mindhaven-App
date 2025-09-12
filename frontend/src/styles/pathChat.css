@@ -1,0 +1,27 @@
+.path-chat-page { min-height: 100%; display: grid; place-items: start center; padding: 10px 0 0; }
+.pc-wrap { width: 100%; max-width: 860px; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; min-height: calc(100vh - 90px); }
+.pc-header { text-align: center; padding: 8px 10px 0; }
+.pc-title { margin: 0; font-size: 1.6rem; font-weight: 900; }
+.pc-sub { margin: 6px 0 0; color: #64748b; }
+
+.pc-chat { padding: 10px 12px; overflow: auto; display: grid; gap: 8px; align-content: start; }
+.pc-msg { display: flex; }
+.pc-msg.me { justify-content: flex-end; }
+.pc-msg.ai { justify-content: flex-start; }
+.pc-bubble { max-width: 70%; border-radius: 14px; padding: 10px 12px; position: relative; box-shadow: 0 6px 16px rgba(16,24,40,.08); }
+.pc-msg.me .pc-bubble { background: linear-gradient(180deg, #e8f1ff, #dceafe); color: #0f172a; border: 1px solid rgba(37,99,235,.22); }
+.pc-msg.ai .pc-bubble { background: #ffffff; border: 1px solid rgba(17,24,39,.12); color: #0f172a; }
+.pc-memory { margin-left: 6px; opacity: .7; font-size: .95rem; }
+.pc-text { white-space: pre-wrap; }
+
+.pc-input { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 8px 12px 16px; }
+.pc-textarea { width: 100%; resize: vertical; min-height: 48px; border-radius: 12px; padding: 12px; border: 2px solid rgba(17,24,39,.08); box-shadow: 0 6px 16px rgba(16,24,40,.04); }
+.pc-textarea:focus { outline: none; border-color: rgba(37,99,235,.5); box-shadow: 0 0 0 4px rgba(37,99,235,.18); }
+.pc-send { padding: 10px 18px; border-radius: 12px; border: none; background: linear-gradient(180deg, #2563eb, #1d4ed8); color: #fff; font-weight: 800; box-shadow: 0 10px 22px rgba(37,99,235,.22); }
+.pc-send:disabled { opacity: .6; box-shadow: none; }
+
+.pc-typing { display: inline-flex; gap: 3px; }
+.pc-typing span { width: 6px; height: 6px; border-radius: 999px; background: #9aa6b2; display: inline-block; animation: pcDot 1.2s infinite ease-in-out; }
+.pc-typing span:nth-child(2) { animation-delay: .15s; }
+.pc-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes pcDot { 0% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-4px); opacity: 1; } 100% { transform: translateY(0); opacity: .5; } }

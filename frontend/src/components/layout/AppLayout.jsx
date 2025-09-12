@@ -7,6 +7,7 @@ import axiosInstance from "../../api/axiosInstance";
 import Sidebar from "./Sidebar";
 import "./AppLayout.css";
 import FragmentsDrawer from "../memory/FragmentsDrawer";
+import ChatDrawer from "../chat/ChatDrawer";
 import { getMemoryFragments, pinMemoryFragment, unpinMemoryFragment, deleteMemoryFragment, clearAllMemoryFragments } from "../../api/aiJournalService";
 
 const AppLayout = () => {
@@ -16,7 +17,9 @@ const AppLayout = () => {
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const isPathChat = location.pathname.startsWith('/ai-chat');
   const [memoryOpen, setMemoryOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const [memoryLoading, setMemoryLoading] = useState(false);
   const [fragments, setFragments] = useState([]);
 
@@ -67,6 +70,7 @@ const AppLayout = () => {
   }, [welcomePanelSeen, fetchDashboardData]);
 
   const toggleSidebar = () => {
+    if (isPathChat) return;
     setSidebarOpen(!sidebarOpen);
   };
 
@@ -100,6 +104,27 @@ const AppLayout = () => {
     }
   };
 
+  const openPathChat = useCallback(() => {
+    setChatOpen(true);
+  }, []);
+  const closePathChat = useCallback(() => setChatOpen(false), []);
+
+  // Globalny skrót: Ctrl+Shift+K (lub Cmd+Shift+K) – otwórz rozmowę
+  useEffect(() => {
+    const onKey = (e) => {
+      const t = e.target;
+      const tag = (t?.tagName || '').toLowerCase();
+      const isEditing = tag === 'input' || tag === 'textarea' || t?.isContentEditable;
+      if (isEditing) return;
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        setChatOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   const handlePin = async (id) => {
     try { await pinMemoryFragment(id); await refreshFragments(); } catch(e){}
   };
@@ -127,6 +152,7 @@ const AppLayout = () => {
 
   return (
     <div className={`app-layout ${themeClassName}`}>
+      {!isPathChat && (
       <div className="mobile-header d-lg-none">
         <button className="mobile-menu-toggle" onClick={toggleSidebar}>
           <Menu size={24} />
@@ -139,43 +165,50 @@ const AppLayout = () => {
           />
         </div>
       </div>
+      )}
 
-      <AnimatePresence>
-        {sidebarOpen && (
-          <motion.div
-            className="mobile-overlay d-lg-none"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeSidebar}
-          />
-        )}
-      </AnimatePresence>
+      {!isPathChat && (
+        <AnimatePresence>
+          {sidebarOpen && (
+            <motion.div
+              className="mobile-overlay d-lg-none"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={closeSidebar}
+            />
+          )}
+        </AnimatePresence>
+      )}
 
-      <div
-        className={`sidebar-wrapper d-none d-lg-block ${sidebarOpen ? "mobile-open" : ""}`}
-      >
-        <Sidebar dashboardData={dashboardData} onOpenMemory={handleToggleMemory} />
-      </div>
+      {!isPathChat && (
+        <div
+          className={`sidebar-wrapper d-none d-lg-block ${sidebarOpen ? "mobile-open" : ""}`}
+        >
+        <Sidebar dashboardData={dashboardData} onOpenMemory={handleToggleMemory} onOpenChat={openPathChat} />
+        </div>
+      )}
 
-      <AnimatePresence>
-        {sidebarOpen && (
-          <motion.div
-            className="mobile-sidebar d-lg-none"
-            initial={{ x: "-100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "-100%" }}
-            transition={{ type: "tween", duration: 0.3 }}
-          >
-            <div className="mobile-sidebar-header">
-              <button className="mobile-close-btn" onClick={closeSidebar}>
-                <X size={24} />
-              </button>
-            </div>
-            <Sidebar dashboardData={dashboardData} onOpenMemory={handleToggleMemory} />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {!isPathChat && (
+        <AnimatePresence>
+          {sidebarOpen && (
+            <motion.div
+              className="mobile-sidebar d-lg-none"
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "tween", duration: 0.3 }}
+            >
+              <div className="mobile-sidebar-header">
+                <button className="mobile-close-btn" onClick={closeSidebar}>
+                  <X size={24} />
+                </button>
+              </div>
+            <Sidebar dashboardData={dashboardData} onOpenMemory={handleToggleMemory} onOpenChat={openPathChat} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      )}
 
       <main className="main-content">
         <AnimatePresence initial={false} mode="wait">
@@ -192,11 +225,14 @@ const AppLayout = () => {
                 dashboardData,
                 refetchDashboardData: fetchDashboardData,
                 refetchDashboardDataSilent,
+                openPathChat,
               }}
             />
           </motion.div>
         </AnimatePresence>
       </main>
+      {!isPathChat && (
+        <>
       <AnimatePresence>
         {memoryOpen && (
           <motion.div
@@ -218,6 +254,26 @@ const AppLayout = () => {
         onClearAll={handleClearAll}
         loading={memoryLoading}
       />
+
+      {/* Chat drawer */}
+      <AnimatePresence>
+        {chatOpen && (
+          <motion.div
+            className="aj-drawer-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closePathChat}
+          />
+        )}
+      </AnimatePresence>
+      <ChatDrawer
+        open={chatOpen}
+        onClose={closePathChat}
+        pathCode={dashboardData?.user?.path_code_name}
+      />
+        </>
+      )}
     </div>
   );
 };

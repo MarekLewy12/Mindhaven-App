@@ -1,365 +1,104 @@
-import React, { useContext, useState } from "react";
-import { Container, Row, Col, Button, Form, Spinner } from "react-bootstrap";
-import {
-  ChatDots,
-  PersonCircle,
-  InfoCircle,
-  Star,
-} from "react-bootstrap-icons";
-import {
-  Frown,
-  Meh,
-  HelpCircle,
-  Cloud,
-  AlertTriangle,
-  UserMinus,
-  Angry,
-  Smile,
-  CloudDrizzle,
-  UserX,
-  BedSingle,
-  AlertOctagon,
-  ShieldAlert,
-} from "lucide-react";
-import { UserContext } from "../context/UserContext";
-import { CSSTransition, SwitchTransition } from "react-transition-group";
+import React from "react";
+import { useOutletContext } from "react-router-dom";
+import { postPathChat, getMemoryFragments } from "../api/aiJournalService";
+import "../styles/pathChat.css";
+
+function TypingDots() {
+  return (
+    <div className="pc-typing" aria-hidden>
+      <span />
+      <span />
+      <span />
+    </div>
+  );
+}
 
 const AIchat = () => {
-  const { name, setName, mood, setMood } = useContext(UserContext);
-  const [selectedMood, setSelectedMood] = useState(null);
-  const [selectedNeed, setSelectedNeed] = useState(null);
-  const [userMessage, setUserMessage] = useState("");
-  const [step, setStep] = useState(1);
+  const { dashboardData } = useOutletContext() || {};
+  const pathCode = dashboardData?.user?.path_code_name || null;
+  const [messages, setMessages] = React.useState([]);
+  const [input, setInput] = React.useState("");
+  const [typing, setTyping] = React.useState(false);
+  const scrollRef = React.useRef(null);
 
-  // AI response
-  const [aiResponse, setAiResponse] = useState("");
-  const [loading, setLoading] = useState(false);
+  React.useEffect(() => {
+    const init = async () => {
+      try {
+        const mem = await getMemoryFragments({ path: pathCode, limit: 1 });
+        const hasMem = Array.isArray(mem) ? mem.length > 0 : (mem?.results || []).length > 0;
+        const welcome = hasMem
+          ? "Witaj z powrotem w Twojej przestrzeni rozmowy. Pamiętam Twoje ostatnie wglądy i mantry. O czym chcesz dziś porozmawiać?"
+          : "Witaj w Twojej przestrzeni rozmowy. Z czasem będę uczyć się Ciebie, korzystając z narzędzi takich jak Nawigator Spokoju. Z czym dziś przychodzisz?";
+        setMessages([{ id: "welcome", role: "ai", text: welcome, usedMemory: false }]);
+      } catch (_) {
+        setMessages([{ id: "welcome", role: "ai", text: "Witaj w Twojej przestrzeni rozmowy. Z czym dziś przychodzisz?", usedMemory: false }]);
+      }
+    };
+    init();
+  }, [pathCode]);
 
-  const handleMoodSelection = (mood) => {
-    setSelectedMood(mood);
-    setMood(mood);
-    setStep(2);
-  };
+  React.useEffect(() => {
+    const el = scrollRef.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+  }, [messages, typing]);
 
-  const handleNeedSelection = (need) => {
-    setSelectedNeed(need);
-    setStep(3);
-    // AI chat
-  };
-
-  const handleMessageChange = (e) => {
-    setUserMessage(e.target.value);
-  };
-
-  const handleSendMessage = async () => {
-    console.log("User message:", userMessage);
-    setLoading(true);
-
+  const send = async () => {
+    if (!input.trim()) return;
+    const text = input.trim();
+    setMessages((m) => [...m, { id: Date.now() + "-me", role: "me", text }]);
+    setInput("");
+    setTyping(true);
     try {
-      const response = await fetch("http://localhost:5000/api/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          mood: selectedMood,
-          need: selectedNeed,
-          message: userMessage,
-        }),
-      });
-
-      const data = await response.json();
-      console.log("AI response:", data.message);
-      setAiResponse(data.message);
-    } catch (error) {
-      console.error("Error connecting to backend:", error);
-      setAiResponse(
-        "Przepraszam, wystąpił błąd podczas łączenia z serwerem. Spróbuj ponownie później.",
-      );
+      const data = await postPathChat({ message: text, pathCode });
+      const used = Array.isArray(data?.used_fragment_ids) && data.used_fragment_ids.length > 0;
+      setMessages((m) => [
+        ...m,
+        { id: Date.now() + "-ai", role: "ai", text: data?.reply || "", usedMemory: used },
+      ]);
+    } catch (e) {
+      setMessages((m) => [...m, { id: Date.now() + "-err", role: "ai", text: "Przepraszam, mam trudność z odpowiedzią. Spróbuj proszę ponownie.", usedMemory: false }]);
     } finally {
-      setLoading(false);
-      setStep(4);
+      setTyping(false);
     }
   };
 
-  const handleSendAnotherMessage = () => {
-    setUserMessage("");
-    setStep(3);
-  };
-
-  const handleChangeMoodOrNeed = () => {
-    setSelectedMood(null);
-    setSelectedNeed(null);
-    setUserMessage("");
-    setAiResponse("");
-    setStep(1);
-  };
-
   return (
-    <div className="page-layout">
-      <Container>
-        <div className="text-center mb-4">
-          <img
-            src="logo_bg_no_margins.png"
-            alt="Logo aplikacji"
-            width="300"
-            height="auto"
-            className="mt-4"
-          />
-          <h1 className="display-4 m-3">
-            Witaj w czacie AI
-            <span role="img" aria-label="wave" className="waving-hand">
-              👋
-            </span>
-          </h1>
-          <p className="lead">
-            Moja aplikacja pozwala Ci wyrazić swoje emocje i otrzymać wsparcie w
-            formie rozmowy z empatycznym czatem AI.
-          </p>
-          <p className="lead text-primary">
-            Dla Ciebie czat jest bezpłatny ale dla mnie każde użycie przez
-            użytkownika jest płatne, więc korzystaj z tego narzędzia tylko jeśli
-            naprawdę czujesz taką potrzebę. Dziękuję ⭐
-          </p>
+    <div className="path-chat-page">
+      <div className="pc-wrap">
+        <div className="pc-header">
+          <h1 className="pc-title">Twoja Przestrzeń Rozmowy</h1>
+          <p className="pc-sub">Miejsce na swobodną rozmowę i łączenie kropek z Twojej ścieżki.</p>
         </div>
-        <Row className="mb-5">
-          <Col md={6} className="mb-4 mb-md-0">
-            <div className="bg-white rounded-3 purple-border p-4 h-100 shadow-sm">
-              <h2 className="h4 mb-3">Jak to działa?</h2>
-              <ol>
-                <li className="mb-2">
-                  Wybierz emocję, która najlepiej opisuje Twój obecny stan
-                </li>
-                <li className="mb-2">
-                  Wybierz, czego potrzebujesz od asystenta
-                </li>
-                <li className="mb-2">Opisz swój problem w wiadomości</li>
-                <li className="mb-2">
-                  Kliknij "Wyślij" i poczekaj na odpowiedź AI
-                </li>
-              </ol>
+        <div className="pc-chat" ref={scrollRef}>
+          {messages.map((m) => (
+            <div key={m.id} className={`pc-msg ${m.role}`}>
+              <div className="pc-bubble">
+                <span className="pc-text">{m.text}</span>
+                {m.role === "ai" && m.usedMemory && (
+                  <span className="pc-memory" title="Ta odpowiedź została spersonalizowana na podstawie Twojej Pamięci.">🧠</span>
+                )}
+              </div>
             </div>
-          </Col>
-          <Col md={6}>
-            <div className="bg-white rounded-3 purple-border p-4 h-100 shadow-sm">
-              <h2 className="h4 mb-3">Dlaczego warto skorzystać?</h2>
-              <ul className="list-unstyled text-start">
-                <li className="mb-2">
-                  <Star className="me-2" />
-                  Nic to Ciebie nie kosztuje
-                </li>
-                <li className="mb-2">
-                  <Star className="me-2" />
-                  Anonimowość i poufność rozmów
-                </li>
-                <li className="mb-2">
-                  <Star className="me-2" />
-                  Spersonalizowane porady i wskazówki
-                </li>
-                <li className="mb-2">
-                  <Star className="me-2" />
-                  Możliwość wyrażenia emocji bez oceniania
-                </li>
-                <li className="mb-2">
-                  <Star className="me-2" />
-                  Mówienie o swoich problemach, zamiast tłumienia ich w sobie,
-                  jest głęboko uzdrawiające 🩷
-                </li>
-              </ul>
+          ))}
+          {typing && (
+            <div className="pc-msg ai">
+              <div className="pc-bubble"><TypingDots /></div>
             </div>
-          </Col>
-        </Row>
-        <SwitchTransition>
-          <CSSTransition
-            key={step}
-            timeout={300}
-            classNames="fade"
-            unmountOnExit
-          >
-            <div className="step-content">
-              {step === 1 && (
-                <>
-                  <p className="display-5 text-center">Jak się dziś czujesz?</p>
-                  <p
-                    className="lead text-center"
-                    style={{ fontSize: "1.8rem" }}
-                  >
-                    Wybierz emocję, która najlepiej opisuje Twój obecny stan:
-                  </p>
-                  <div className="mood-buttons-container">
-                    <button
-                      className="btn mood-btn"
-                      onClick={() => handleMoodSelection("smutek")}
-                    >
-                      Smutek <Frown className="ms-2" size={30} />
-                    </button>
-                    <button
-                      className="btn mood-btn"
-                      onClick={() => handleMoodSelection("stres")}
-                    >
-                      Stres <AlertTriangle className="ms-2" size={30} />
-                    </button>
-                    <button
-                      className="btn mood-btn"
-                      onClick={() => handleMoodSelection("złość")}
-                    >
-                      Złość <Angry className="ms-2" size={30} />
-                    </button>
-                    <button
-                      className="btn mood-btn"
-                      onClick={() => handleMoodSelection("lęk")}
-                    >
-                      Niepokój <AlertOctagon className="ms-2" size={30} />
-                    </button>
-                    <button
-                      className="btn mood-btn"
-                      onClick={() => handleMoodSelection("zmartwienie")}
-                    >
-                      Zmartwienie <CloudDrizzle className="ms-2" size={30} />
-                    </button>
-                    <button
-                      className="btn mood-btn"
-                      onClick={() => handleMoodSelection("samotność")}
-                    >
-                      Samotność <UserMinus className="ms-2" size={30} />
-                    </button>
-                    <button
-                      className="btn mood-btn"
-                      onClick={() => handleMoodSelection("rozczarowanie")}
-                    >
-                      Rozczarowanie <Meh className="ms-2" size={30} />
-                    </button>
-                    <button
-                      className="btn mood-btn"
-                      onClick={() => handleMoodSelection("zawstydzenie")}
-                    >
-                      Zawstydzenie <UserX className="ms-2" size={30} />
-                    </button>
-                  </div>
-                </>
-              )}
-              {step === 2 && (
-                <>
-                  <p
-                    className="lead text-center"
-                    style={{ fontSize: "1.8rem" }}
-                  >
-                    Czego potrzebujesz od swojego asystenta?
-                  </p>
-                  <div className="need-buttons-container">
-                    <button
-                      className="btn need-btn"
-                      onClick={() => handleNeedSelection("help")}
-                    >
-                      Chcę zrozumieć swoje uczucia i dowiedzieć się, jak sobie z
-                      nimi poradzić
-                    </button>
-                    <button
-                      className="btn need-btn"
-                      onClick={() => handleNeedSelection("listen")}
-                    >
-                      Potrzebuję, aby ktoś mnie wysłuchał i zrozumiał
-                    </button>
-                    <button
-                      className="btn need-btn"
-                      onClick={() => handleNeedSelection("relax")}
-                    >
-                      Chcę się zrelaksować i odprężyć
-                    </button>
-                    <button
-                      className="btn need-btn"
-                      onClick={() => handleNeedSelection("motivation")}
-                    >
-                      Szukam motywacji i inspiracji
-                    </button>
-                  </div>
-                </>
-              )}
-              {step === 3 && (
-                <>
-                  <p
-                    className="lead text-center"
-                    style={{ fontSize: "1.8rem" }}
-                  >
-                    Rozumiem, że czujesz <strong>{selectedMood}</strong>.
-                    Opowiedz mi proszę więcej.
-                  </p>
-                  <Form className="message-form">
-                    <Form.Group controlId="userMessage">
-                      <Form.Control
-                        as="textarea"
-                        rows={5}
-                        placeholder="Wpisz tutaj swoją wiadomość..."
-                        value={userMessage}
-                        onChange={handleMessageChange}
-                      />
-                    </Form.Group>
-                    <Button
-                      variant="primary"
-                      onClick={handleSendMessage}
-                      className="mt-3"
-                      disabled={loading}
-                    >
-                      {loading ? (
-                        <Spinner
-                          as="span"
-                          animation="border"
-                          size="sm"
-                          role="status"
-                          aria-hidden="true"
-                          className="me-2"
-                        />
-                      ) : null}
-                      {loading ? "Wysyłanie..." : "Wyślij"}
-                    </Button>
-                  </Form>
-                  <p className="text-center text-muted mt-2">
-                    Twoja rozmowa jest anonimowa i poufna. Nie przechowuję
-                    żadnych Twoich danych osobowych.
-                  </p>
-                </>
-              )}
-              {step === 4 && (
-                <>
-                  <div className="ai-response-container">
-                    {loading ? (
-                      <p>Ładowanie odpowiedzi...</p>
-                    ) : (
-                      <>
-                        <p
-                          className="lead text-center"
-                          style={{ fontSize: "1.8rem" }}
-                        >
-                          Odpowiedź AI:
-                        </p>
-                        <div className="ai-response">
-                          <p>{aiResponse}</p>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                  <div className="response-buttons-container">
-                    <Button
-                      variant="secondary"
-                      onClick={handleSendAnotherMessage}
-                      className="m-2"
-                    >
-                      Wyślij kolejną wiadomość
-                    </Button>
-                    <Button
-                      variant="outline-secondary"
-                      onClick={handleChangeMoodOrNeed}
-                      className="m-2"
-                    >
-                      Zmień emocję lub potrzebę
-                    </Button>
-                  </div>
-                </>
-              )}
-            </div>
-          </CSSTransition>
-        </SwitchTransition>
-      </Container>
+          )}
+        </div>
+        <div className="pc-input">
+          <textarea
+            className="pc-textarea"
+            rows={2}
+            placeholder="Napisz wiadomość…"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+          />
+          <button className="pc-send" onClick={send} disabled={!input.trim()}>
+            Wyślij
+          </button>
+        </div>
+      </div>
     </div>
   );
 };

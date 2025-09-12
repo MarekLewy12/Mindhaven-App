@@ -11,6 +11,7 @@ import {
   HelpCircle,
   LogOut,
   Brain,
+  MessageSquareHeart,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import UserProfileWidget from "../dashboard/UserProfileWidget";
@@ -51,7 +52,7 @@ const applicationItems = [
   },
 ];
 
-const Sidebar = ({ dashboardData, onOpenMemory }) => {
+const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat }) => {
   const { logoutUser } = useAuth();
   const navigate = useNavigate();
 
@@ -115,7 +116,7 @@ const Sidebar = ({ dashboardData, onOpenMemory }) => {
                   <span className="path-emoji">{pathEmoji}</span>
                   <span className="path-name">{pathName}</span>
                 </div>
-                <div className="mt-2">
+                <div className="mt-2 sidebar-quick-actions">
                   <button
                     type="button"
                     className="sidebar-memory-btn"
@@ -124,6 +125,16 @@ const Sidebar = ({ dashboardData, onOpenMemory }) => {
                   >
                     <Brain size={16} />
                     <span>Pamięć</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="sidebar-memory-btn"
+                    onClick={onOpenChat}
+                    aria-label="Twoja Przestrzeń Rozmowy (Ctrl+Shift+K)"
+                    title="Otwórz rozmowę (Ctrl+Shift+K)"
+                  >
+                    <MessageSquareHeart size={16} />
+                    <span>Rozmowa</span>
                   </button>
                 </div>
               </div>
