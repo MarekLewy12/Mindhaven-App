@@ -5,10 +5,10 @@ import { Card, Button, Container } from "react-bootstrap";
 const ToolsSection = () => {
   const tools = [
     {
-      title: "Navigator Spokoju (AI)",
+      title: "Nawigator Spokoju (AI)",
       description:
-        "Konwersacyjny przewodnik, który pomaga nazwać wzorce i dobrać mikro‑interwencję.",
-      link: "/tools/ai-journal",
+        "Ustrukturyzowana wyprawa 4‑krokowa: diagnoza → pomoc → toolkit.",
+      link: "/tools/navigator-spokoju",
     },
     {
       title: "Inspirujące cytaty",

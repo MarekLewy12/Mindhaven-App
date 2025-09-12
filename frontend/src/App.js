@@ -26,6 +26,7 @@ import WelcomePanelPage from "./pages/WelcomePanelPage";
 import DetoxZonePage from "./pages/DetoxZonePage";
 import AIJournalPage from "./pages/AIJournalPage";
 import WorryTransformerPage from "./pages/WorryTransformerPage";
+import NavigatorSpokojuPage from "./pages/NavigatorSpokojuPage";
 import RequireOnboarding from "./components/auth/RequireOnboarding";
 import Layout from "./components/layout/Layout";
 import AppLayout from "./components/layout/AppLayout";
@@ -47,6 +48,7 @@ function AppContent() {
     "/detox",
     "/tools/ai-journal",
     "/tools/worry-transformer",
+    "/tools/navigator-spokoju",
   ];
   const shouldShowNavbar = !appLayoutPaths.some((path) =>
     location.pathname.startsWith(path),
@@ -147,6 +149,14 @@ function AppContent() {
             element={
               <RequireOnboarding>
                 <WorryTransformerPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/tools/navigator-spokoju"
+            element={
+              <RequireOnboarding>
+                <NavigatorSpokojuPage />
               </RequireOnboarding>
             }
           />

@@ -653,6 +653,14 @@
   margin: 0 auto;
 }
 
+/* Karta sceny Nawigatora – więcej oddechu */
+.navigator-stage-card .card-body {
+  padding: 22px 28px 20px;
+}
+@media (min-width: 992px) {
+  .navigator-stage-card .card-body { padding: 26px 34px 24px; }
+}
+
 .hero-full-title {
   display: flex;
   align-items: center;
