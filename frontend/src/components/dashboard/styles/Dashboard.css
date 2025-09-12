@@ -1705,10 +1705,10 @@
   .detox-zone-grid { grid-template-columns: repeat(3, 1fr); }
 }
 /* ===== Detox Fullscreen Overlay ===== */
-.detox-overlay { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; 
-  background: radial-gradient(1000px 700px at 50% 30%, rgba(255,255,255,0.10), transparent 60%),
-              linear-gradient(180deg, rgba(17,24,39,0.35), rgba(17,24,39,0.65));
-  backdrop-filter: blur(2px);
+.detox-overlay { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center;
+  /*background: radial-gradient(1000px 700px at 50% 30%, rgba(255,255,255,0.10), transparent 60%),*/
+  /*            linear-gradient(180deg, rgba(17,24,39,0.35), rgba(17,24,39,0.65));*/
+  /*backdrop-filter: blur(2px);*/
 }
 .theme-oaza_spokoju .detox-overlay { background:
   radial-gradient(1000px 700px at 50% 30%, rgba(59,130,246,0.12), transparent 60%),
@@ -1720,13 +1720,13 @@
   radial-gradient(1000px 700px at 50% 30%, rgba(251,146,60,0.12), transparent 60%),
   linear-gradient(180deg, rgba(251,146,60,0.20), rgba(124,45,18,0.38)); }
 
-.detox-overlay-timer { font-weight: 900; letter-spacing: .5px; color: #fff; text-shadow: 0 6px 26px rgba(0,0,0,.35); 
+.detox-overlay-timer { font-weight: 900; letter-spacing: .5px; color: #fff; text-shadow: 0 6px 26px rgba(0,0,0,.35);
   font-size: clamp(48px, 15vw, 180px); line-height: 1; }
 .detox-overlay-controls { position: fixed; top: 16px; right: 16px; display: inline-flex; gap: 10px; }
-.detox-overlay-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
+.detox-overlay-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; pointer-events: none; }
 .detox-overlay .detox-overlay-timer { position: relative; z-index: 2; }
 .detox-overlay .detox-overlay-controls { z-index: 3; }
-.detox-overlay .ovl-btn { 
+.detox-overlay .ovl-btn {
   border: 2px solid var(--navigator-accent, #60a5fa);
   color: #fff;
   background: rgba(15,23,42,.38);
@@ -1931,4 +1931,34 @@
 .theme-sztuka_optymizmu .detox-tips-grid .shortcuts,
 .theme-sztuka_optymizmu .detox-callout {
   border-color: rgba(251, 146, 60, 0.9) !important;
+}
+
+/* Afirmacje w overlayu */
+.detox-overlay-affirmation {
+    position: relative;
+    z-index: 2;
+    margin-top: 14px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 700;
+    font-size: clamp(14px, 2.6vw, 26px);
+    letter-spacing: 0.2px;
+    color: #fff;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, .35);
+    background: rgba(15, 23, 42, .32);
+    backdrop-filter: blur(3px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.08);
+    animation: detoxAffFade 420ms ease both;
+    pointer-events: none;
+}
+
+@keyframes detoxAffFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Szacunek dla osób z ograniczeniem animacji */
+@media (prefers-reduced-motion: reduce) {
+    .detox-overlay-affirmation { animation: none; }
 }
