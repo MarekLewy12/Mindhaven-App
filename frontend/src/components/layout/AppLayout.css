@@ -379,6 +379,14 @@
 .theme-oaza_spokoju .aj-inline-action:hover { background: rgba(14,116,144,.06); }
 .theme-oaza_spokoju .aj-mem-item .aj-badge { background: rgba(14,116,144,.10); color: #0e7490; border-color: rgba(14,116,144,.24); }
 
+/* Szerszy drawer dla czatu (~+50%) */
+.chat-drawer { width: min(50vw, 900px); max-width: 96vw; background: #f7f9fc; border-top-left-radius: 16px; border-bottom-left-radius: 16px; }
+.chat-drawer .aj-drawer-header { background: transparent; border-bottom: 1px solid rgba(17,24,39,.08); }
+.chat-drawer .aj-drawer-title { font-weight: 900; gap: 8px; color: #0f172a; }
+.chat-drawer .aj-drawer-close { border-radius: 12px; padding: 6px 8px; box-shadow: 0 2px 8px rgba(16,24,40,.06); }
+.chat-drawer .aj-drawer-content { padding: 20px 16px; }
+.chat-input-footer { border-top: 1px solid rgba(17,24,39,.08) !important; padding: 10px 12px; background: rgba(255,255,255,.65); backdrop-filter: blur(2px); }
+
 /* Akcenty wizarda per ścieżka */
 .theme-oaza_spokoju { --navigator-accent: #2563eb; --navigator-accent-24: rgba(37, 99, 235, 0.24); }
 .theme-pewny_krok { --navigator-accent: #10b981; --navigator-accent-24: rgba(16, 185, 129, 0.24); }

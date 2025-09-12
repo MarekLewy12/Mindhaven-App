@@ -1,5 +1,5 @@
 import React from "react";
-import { X } from "lucide-react";
+import { X, MessageSquareHeart, Send } from "lucide-react";
 import { postPathChat, getMemoryFragments } from "../../api/aiJournalService";
 import "../../styles/pathChat.css";
 
@@ -63,9 +63,9 @@ export default function ChatDrawer({ open, onClose, pathCode }) {
   };
 
   return (
-    <div className={`aj-drawer ${open ? 'open' : ''}`} role="dialog" aria-label="Twoja Przestrzeń Rozmowy">
+    <div className={`aj-drawer chat-drawer ${open ? 'open' : ''}`} role="dialog" aria-label="Twoja Przestrzeń Rozmowy">
       <div className="aj-drawer-header">
-        <div className="aj-drawer-title">Twoja Przestrzeń Rozmowy</div>
+        <div className="aj-drawer-title"><MessageSquareHeart size={16} /> Twoja Przestrzeń Rozmowy</div>
         <button className="aj-drawer-close" onClick={onClose} aria-label="Zamknij">
           <X size={18} />
         </button>
@@ -89,11 +89,11 @@ export default function ChatDrawer({ open, onClose, pathCode }) {
           )}
         </div>
       </div>
-      <div className="aj-drawer-header" style={{ borderTop: '1px solid rgba(17,24,39,.08)' }}>
-        <div className="pc-input" style={{ padding: 0, gridTemplateColumns: '1fr auto' }}>
+      <div className="aj-drawer-header chat-input-footer">
+        <div className="pc-input">
           <textarea
             className="pc-textarea"
-            rows={2}
+            rows={3}
             placeholder="Napisz wiadomość…"
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -106,4 +106,3 @@ export default function ChatDrawer({ open, onClose, pathCode }) {
     </div>
   );
 }
-
