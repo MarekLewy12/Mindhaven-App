@@ -5,10 +5,8 @@ import { motion } from "framer-motion";
 import {
   LayoutDashboard,
   Wrench,
-  BarChart3,
   Award,
   Settings,
-  HelpCircle,
   LogOut,
   Brain,
   MessageSquareHeart,
@@ -27,11 +25,7 @@ const navigationItems = [
     icon: Wrench,
     label: "Twoje narzędzia",
   },
-  {
-    to: "/progress",
-    icon: BarChart3,
-    label: "Moje postępy",
-  },
+  // Usunięto "Moje postępy" w prototypie
   {
     to: "/achievements",
     icon: Award,
@@ -45,11 +39,7 @@ const applicationItems = [
     icon: Settings,
     label: "Ustawienia",
   },
-  {
-    to: "/help",
-    icon: HelpCircle,
-    label: "Pomoc",
-  },
+  // Usunięto "Pomoc" w prototypie
 ];
 
 const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat }) => {

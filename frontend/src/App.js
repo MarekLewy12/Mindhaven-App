@@ -15,10 +15,8 @@ import LoginPage from "./pages/Login";
 import RegisterPage from "./pages/Register";
 import OnboardingPage from "./pages/Onboarding";
 import DashboardPage from "./pages/DashboardPage";
-import ProgressPage from "./pages/ProgressPage";
 import AchievementsPage from "./pages/AchievementsPage";
 import SettingsPage from "./pages/SettingsPage";
-import HelpPage from "./pages/HelpPage";
 import WelcomePanelPage from "./pages/WelcomePanelPage";
 import DetoxZonePage from "./pages/DetoxZonePage";
 import AIJournalPage from "./pages/AIJournalPage";
@@ -41,10 +39,8 @@ function AppContent() {
   const appLayoutPaths = [
     "/dashboard",
     "/tools",
-    "/progress",
     "/achievements",
     "/settings",
-    "/help",
     "/gratitude-journal",
     "/detox",
     "/tools/ai-journal",
@@ -92,14 +88,6 @@ function AppContent() {
             }
           />
           <Route
-            path="/progress"
-            element={
-              <RequireOnboarding>
-                <ProgressPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
             path="/achievements"
             element={
               <RequireOnboarding>
@@ -112,14 +100,6 @@ function AppContent() {
             element={
               <RequireOnboarding>
                 <SettingsPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/help"
-            element={
-              <RequireOnboarding>
-                <HelpPage />
               </RequireOnboarding>
             }
           />
