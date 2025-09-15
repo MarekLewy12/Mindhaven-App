@@ -15,6 +15,8 @@ import RegisterPage from "./pages/Register";
 import OnboardingPage from "./pages/Onboarding";
 import DashboardPage from "./pages/DashboardPage";
 import AchievementsPage from "./pages/AchievementsPage";
+import JourneyPage from "./pages/JourneyPage";
+import ProgressPage from "./pages/ProgressPage";
 import SettingsPage from "./pages/SettingsPage";
 import WelcomePanelPage from "./pages/WelcomePanelPage";
 import DetoxZonePage from "./pages/DetoxZonePage";
@@ -40,6 +42,8 @@ function AppContent() {
     "/dashboard",
     "/tools",
     "/achievements",
+    "/progress",
+    "/journey",
     "/settings",
     "/gratitude-journal",
     "/detox",
@@ -52,7 +56,7 @@ function AppContent() {
     "/tools/generator-perspektyw",
   ];
   const shouldShowNavbar = !appLayoutPaths.some((path) =>
-    location.pathname.startsWith(path),
+    location.pathname.startsWith(path)
   );
 
   return (
@@ -93,6 +97,22 @@ function AppContent() {
             element={
               <RequireOnboarding>
                 <AchievementsPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/progress"
+            element={
+              <RequireOnboarding>
+                <ProgressPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/journey"
+            element={
+              <RequireOnboarding>
+                <JourneyPage />
               </RequireOnboarding>
             }
           />

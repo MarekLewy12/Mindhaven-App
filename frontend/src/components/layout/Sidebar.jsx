@@ -4,12 +4,16 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   LayoutDashboard,
-  Wrench,
-  Award,
   Settings,
   LogOut,
+  Award,
+  BarChart2,
+  BookOpen,
+  Wrench,
+  MemoryStick,
   Brain,
   MessageSquareHeart,
+  MessageSquare,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import UserProfileWidget from "../dashboard/UserProfileWidget";
@@ -25,26 +29,34 @@ const navigationItems = [
     icon: Wrench,
     label: "Twoje narzędzia",
   },
-  // Usunięto "Moje postępy" w prototypie
-  {
-    to: "/achievements",
-    icon: Award,
-    label: "Osiągnięcia",
-  },
-];
-
-const applicationItems = [
-  {
-    to: "/settings",
-    icon: Settings,
-    label: "Ustawienia",
-  },
-  // Usunięto "Pomoc" w prototypie
 ];
 
 const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat }) => {
   const { logoutUser } = useAuth();
   const navigate = useNavigate();
+
+  const getGamificationNavItem = () => {
+    const variantType = dashboardData?.gamification?.variant_type;
+
+    switch (variantType) {
+      case "POINTS_AND_LEVELS":
+        return { to: "/progress", label: "Postępy", icon: BarChart2 };
+      case "NARRATIVE_JOURNEY":
+        return { to: "/journey", label: "Podróż", icon: BookOpen };
+      case "BADGES_AND_ACHIEVEMENTS":
+      default:
+        return { to: "/achievements", label: "Osiągnięcia", icon: Award };
+    }
+  };
+
+  const applicationItems = [
+    getGamificationNavItem(),
+    {
+      to: "/settings",
+      icon: Settings,
+      label: "Ustawienia",
+    },
+  ];
 
   const handleLogout = () => {
     logoutUser();
@@ -143,12 +155,12 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat }) => {
                         <small className="xp-numbers">
                           {Math.max(
                             0,
-                            Number(dashboardData.gamification.xp_current || 0),
+                            Number(dashboardData.gamification.xp_current || 0)
                           ).toLocaleString("pl-PL")}{" "}
                           /{" "}
                           {Math.max(
                             1,
-                            Number(dashboardData.gamification.xp_needed || 1),
+                            Number(dashboardData.gamification.xp_needed || 1)
                           ).toLocaleString("pl-PL")}{" "}
                           XP
                         </small>
@@ -164,17 +176,17 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat }) => {
                                 (Math.max(
                                   0,
                                   Number(
-                                    dashboardData.gamification.xp_current || 0,
-                                  ),
+                                    dashboardData.gamification.xp_current || 0
+                                  )
                                 ) /
                                   Math.max(
                                     1,
                                     Number(
-                                      dashboardData.gamification.xp_needed || 1,
-                                    ),
+                                      dashboardData.gamification.xp_needed || 1
+                                    )
                                   )) *
-                                  100,
-                              ),
+                                  100
+                              )
                             )}%`,
                           }}
                           transition={{ duration: 1, ease: "easeOut" }}
@@ -197,7 +209,7 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat }) => {
         <div className="sidebar-application mt-auto">
           <Nav as="ul" className="flex-column">
             {applicationItems.map((item, index) =>
-              renderNavItem(item, navigationItems.length + index),
+              renderNavItem(item, navigationItems.length + index)
             )}
             <li>
               <button

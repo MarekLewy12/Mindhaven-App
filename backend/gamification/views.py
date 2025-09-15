@@ -61,17 +61,33 @@ class UserBadgeViewSet(viewsets.ReadOnlyModelViewSet):
         return UserBadge.objects.filter(user=self.request.user).select_related('badge').order_by('-earned_at')
 
 class NarrativeStatusView(RetrieveAPIView):
+    """
+    Zwraca aktualny postęp w narracji dla zalogowanego użytkownika.
+    Jeśli postęp nie istnieje, tworzy go, przypisując pierwszy rozdział.
+    """
     serializer_class = UserStoryProgressSerializer
     permission_classes = [permissions.IsAuthenticated]
 
     def get_object(self):
-        first_chapter = StoryChapter.objects.order_by('chapter_number').first()
+        user = self.request.user
+        
+        # Pobierz ścieżkę użytkownika, jest niezbędna do znalezienia pierwszego rozdziału
+        try:
+            user_path = user.path_selection.path
+        except UserPathSelection.DoesNotExist:
+            # To nie powinno się zdarzyć dla użytkownika w tym wariancie, ale zabezpieczamy
+            return None
 
-        obj, created = UserStoryProgress.objects.get_or_create(
-            user=self.request.user,
-            defaults={
-                'current_chapter': first_chapter,
-            }
+        # Znajdź pierwszy rozdział dla ścieżki użytkownika
+        first_chapter_for_path = StoryChapter.objects.filter(path=user_path).order_by('chapter_number').first()
+        
+        if not first_chapter_for_path:
+            # Jeśli dla danej ścieżki nie ma zdefiniowanych żadnych rozdziałów
+            return None
+
+        # Pobierz lub stwórz obiekt postępu dla użytkownika
+        progress, created = UserStoryProgress.objects.get_or_create(
+            user=user,
+            defaults={'current_chapter': first_chapter_for_path}
         )
-
-        return obj
+        return progress
