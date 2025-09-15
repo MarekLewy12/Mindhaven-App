@@ -5,6 +5,8 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.generics import RetrieveAPIView
 from .services import add_experience, check_and_award_badges
+from onboarding.models import UserPathSelection
+from django.db.models import Q
 
 class ExperienceLevelViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = ExperienceLevel.objects.all().order_by('level_number')
@@ -36,9 +38,20 @@ class AddExperienceView(APIView):
         return Response({"detail": "Invalid experience points."}, status=400)
 
 class AchievementBadgeViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = AchievementBadge.objects.all().order_by('id')
     serializer_class = AchievementBadgeSerializer
-    permission_classes = [permissions.AllowAny]
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        user = self.request.user
+
+        try:
+            user_path_selection = UserPathSelection.objects.get(user=user)
+            user_path = user_path_selection.path
+        except UserPathSelection.DoesNotExist:
+            return AchievementBadge.objects.filter(path__isnull=True).order_by('id')
+        
+        query = Q(path=user_path) | Q(path__isnull=True)
+        return AchievementBadge.objects.filter(query).order_by('id')
 
 class UserBadgeViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = UserBadgeSerializer

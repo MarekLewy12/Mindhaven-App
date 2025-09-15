@@ -10,6 +10,7 @@ from abc import ABC, abstractmethod
 from openai import OpenAI
 from anthropic import Anthropic
 import os
+from django.db.models import Q
 
 # KONFIGURACJA NAGRÓD ZA AKTYWNOŚCI
 ACTION_REWARDS = {
@@ -235,88 +236,117 @@ def add_experience(user, xp_to_add):
 def check_and_award_badges(user):
     """
     Sprawdza, czy użytkownik spełnia warunki do zdobycia odznak i przyznaje je.
-    Wersja 2.0+: kryteria bazują na AIJournalEntry (narzędzia AI),
-    np. criteria = {"ai_tool_type": "TRANSFORMATOR_ZMARTWIEN", "type": "count", "threshold": 5}
     """
     awarded = []
-    for badge in AchievementBadge.objects.all():
+
+    # Pobierz ścieżkę użytkownika, aby zawęzić pulę sprawdzanych odznak
+    try:
+        user_path = user.path_selection.path
+    except UserPathSelection.DoesNotExist:
+        user_path = None # Użytkownik nie ma jeszcze ścieżki
+
+    # filtrowana lista odznak do sprawdzenia
+    badges_to_check_query = AchievementBadge.objects.exclude(user_badges__user=user)
+
+    if user_path:
+        path_query = Q(path=user_path) | Q(path__isnull=True)
+        badges_to_check = badges_to_check_query.filter(path_query)
+    else:
+        badges_to_check = badges_to_check_query.filter(path__isnull=True)
+
+    for badge in badges_to_check:
         criteria = badge.criteria or {}
         ctype = criteria.get("type")
         threshold = criteria.get("threshold")
 
-        # Nowy format kryteriów dla narzędzi AI
+        if not ctype or not threshold:
+            continue
+
         ai_tool_type = criteria.get("ai_tool_type")
-        if ai_tool_type and ctype == "count" and isinstance(threshold, int):
+        if ai_tool_type:
             count = AIJournalEntry.objects.filter(user=user, tool_type=ai_tool_type).count()
             if count >= threshold:
+                # Warunek spełniony - przyznaj odznakę
                 user_badge, created = UserBadge.objects.get_or_create(user=user, badge=badge)
                 if created:
-                    awarded.append(user_badge)
                     log_user_activity(
                         user=user,
                         activity_type=ActivityType.BADGE_EARNED,
                         activity_data={
-                            'badge_id': badge.id,
-                            'badge_code_name': badge.code_name,
-                            'badge_rarity': badge.rarity,
-                            'criteria_met': {'ai_tool_type': ai_tool_type, 'count': count, 'threshold': threshold}
-                        },
-                        xp_earned=0
+                            "badge_id": badge.id,
+                            "badge_name": badge.display_name
+                        }
                     )
+                    awarded.append(badge)
+
     return awarded
 
 def check_and_update_narrative_progress(user):
     """
-    Sprawdza postęp użytkownika w narracji i aktualizuje jego status jeśli spełnia warunki
+    Sprawdza postęp użytkownika w narracji i aktualizuje jego status jeśli spełnia warunki.
+    Logika jest teraz świadoma ścieżki wybranej przez użytkownika.
     """
-    # sprawdzenie czy użytkownik jest w wariance grywalizacji wykorzystującej narrację
     try:
         assignment = user.gamification_assignment
-        if assignment.variant.variant_type != VariantType.NARRATIVE_JOURNEY:
-            return
+        if assignment.variant.variant_type != 'NARRATIVE_JOURNEY':
+            return None
     except GamificationUserAssignment.DoesNotExist:
-        return
-    
-    # pobranie pierwszego rozdziału
-    first_chapter = StoryChapter.objects.order_by('chapter_number').first()
-    if not first_chapter:
-        return 
+        return None
 
-    progress, created = UserStoryProgress.objects.get_or_create(
-        user=user,
-        defaults={'current_chapter': first_chapter}
-    )
+    # Pobranie ścieżki użytkownika
+    try:
+        user_path = user.path_selection.path
+    except UserPathSelection.DoesNotExist:
+        return None # Brak ścieżki = brak postępu w narracji
 
-    # znalezienie następnego rozdziału do odblokowania
+    # Pobranie lub utworzenie postępu dla użytkownika
+    progress, created = UserStoryProgress.objects.get_or_create(user=user, defaults={
+        'current_chapter': StoryChapter.objects.filter(path=user_path).order_by('chapter_number').first()
+    })
+
+    if not progress.current_chapter:
+        return None # Brak rozdziałów dla tej ścieżki
+
+    # Znalezienie następnego rozdziału do odblokowania
     next_chapter_number = progress.current_chapter.chapter_number + 1
-    next_chapter = StoryChapter.objects.filter(chapter_number=next_chapter_number).first()
+
+    next_chapter = StoryChapter.objects.filter(
+        path=user_path,
+        chapter_number=next_chapter_number
+    ).first()
 
     if not next_chapter:
-        return
+        return None # Użytkownik ukończył wszystkie rozdziały na tej ścieżce
 
+    # Sprawdzanie kryteriów
     criteria = next_chapter.unlock_criteria or {}
     ai_tool_type = criteria.get("ai_tool_type")
     required_count = criteria.get("count")
 
-    if ai_tool_type and isinstance(required_count, int):
-        current_count = AIJournalEntry.objects.filter(user=user, tool_type=ai_tool_type).count()
-        if current_count >= required_count:
-            previous_chapter = progress.current_chapter
-            progress.current_chapter = next_chapter
-            progress.progress_in_chapter = {}
-            progress.save()
+    if not ai_tool_type or not required_count:
+        return None # Nieprawidłowe kryteria
 
-            log_user_activity(
-                user=user,
-                activity_type=ActivityType.STORY_PROGRESS,
-                activity_data={
-                    'previous_chapter_number': previous_chapter.chapter_number,
-                    'new_chapter_number': next_chapter.chapter_number,
-                    'chapter_title': next_chapter.title,
-                    'unlock_criteria_met': {'ai_tool_type': ai_tool_type, 'count': current_count, 'required': required_count}
-                },
-                xp_earned=0
-            )
+    # Sprawdzenie, czy warunki zostały spełnione
+    current_count = AIJournalEntry.objects.filter(user=user, tool_type=ai_tool_type).count()
+
+    if current_count >= required_count:
+        previous_chapter = progress.current_chapter
+        progress.current_chapter = next_chapter
+        progress.save()
+
+        # Logowanie postępu w narracji
+        log_user_activity(
+            user=user,
+            activity_type=ActivityType.STORY_PROGRESS,
+            activity_data={
+                "previous_chapter": previous_chapter.chapter_number,
+                "new_chapter": next_chapter.chapter_number,
+                "chapter_title": next_chapter.title
+            }
+        )
+        return {"unlocked_chapter": next_chapter}
+
+    return None
 
 # --- SERWISY AI ---
 

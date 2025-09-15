@@ -1,5 +1,6 @@
 from django.db import models
 from users.models import CustomUser
+from onboarding.models import Path
 
 # --- XP ---
 class ExperienceLevel(models.Model):
@@ -34,6 +35,14 @@ class BadgeRarity(models.TextChoices):
     LEGENDARY = 'LEGENDARY', 'Legendarna'
 
 class AchievementBadge(models.Model):
+    path = models.ForeignKey(
+        Path,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='badges',
+        help_text="Ścieżka, do której przypisana jest ta odznaka. Może być pusta."
+    )
     code_name = models.CharField(max_length=100, unique=True, help_text="Unikalny kod odznaki, np. STRESS_JOURNAL_LVL1")
     display_name = models.CharField(max_length=150, help_text="Nazwa odznaki wyświetlana użytkownikowi")
 
@@ -60,7 +69,14 @@ class UserBadge(models.Model):
     
 # --- NARRACJA ---
 class StoryChapter(models.Model):
-    chapter_number = models.PositiveIntegerField(unique=True, help_text="Numer rozdziału")
+    path = models.ForeignKey(
+        Path,
+        on_delete=models.CASCADE,
+        related_name='story_chapters',
+        help_text="Ścieżka, do której należy ten rozdział fabularny."
+    )
+
+    chapter_number = models.PositiveIntegerField(help_text="Numer rozdziału")
     title = models.CharField(max_length=200, help_text="Tytuł rozdziału")
     description = models.TextField(help_text="Fabuła lub opis tego etapu podróży")
 
@@ -72,6 +88,7 @@ class StoryChapter(models.Model):
         ordering = ['chapter_number']
         verbose_name = "Rozdział"
         verbose_name_plural = "Rozdziały"
+        unique_together = ('path', 'chapter_number')
 
     def __str__(self):
         return f"Rozdział {self.chapter_number}: {self.title}"
