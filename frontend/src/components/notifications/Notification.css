@@ -1,0 +1,34 @@
+.notification-container {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    /* Responsywna szerokość: maks do 420px, inaczej z marginesami od krawędzi */
+    width: min(320px, calc(100vw - 40px));
+    pointer-events: none; /* nie blokuj kliknięć poza notyfikacjami */
+}
+
+/* Element notyfikacji wypełnia kontener i pozostaje klikalny */
+.notification-item {
+    width: 100%;
+    pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+  .notification-container {
+    right: 16px;
+    width: min(380px, calc(100vw - 32px));
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .notification-container {
+    right: 12px;
+    width: calc(100vw - 24px);
+  }
+}

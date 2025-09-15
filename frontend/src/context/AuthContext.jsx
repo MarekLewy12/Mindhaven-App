@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import axiosInstance from "../api/axiosInstance";
 import { getOnboardingStatus } from "../api/onboarding";
+import { useNotification } from "./NotificationContext";
 
 const AuthContext = createContext(null);
 
@@ -17,6 +18,8 @@ export const AuthProvider = ({ children }) => {
       ? JSON.parse(localStorage.getItem("authTokens"))
       : null,
   );
+
+  const { addNotification } = useNotification();
 
   const [profile, setProfile] = useState(null);
   const [variantType, setVariantType] = useState(null);
@@ -89,6 +92,7 @@ export const AuthProvider = ({ children }) => {
         const tokens = response.data;
         setAuthTokens(tokens);
         localStorage.setItem("authTokens", JSON.stringify(tokens));
+        addNotification("Zalogowano pomyślnie!", "success");
         return true;
       }
     } catch (error) {

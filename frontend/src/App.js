@@ -7,7 +7,6 @@ import {
 } from "react-router-dom";
 import { CSSTransition, SwitchTransition } from "react-transition-group";
 import Navbar from "./components/Navbar";
-// Usunięto strony: Cytaty, Artykuły, Galeria
 import MainPage from "./pages/MainPage";
 import ToolsPage from "./pages/ToolsPage";
 import GratitudeJournalPage from "./pages/GratitudeJournalPage";
@@ -29,6 +28,7 @@ import NavigatorSpokojuPage from "./pages/NavigatorSpokojuPage";
 import RequireOnboarding from "./components/auth/RequireOnboarding";
 import Layout from "./components/layout/Layout";
 import AppLayout from "./components/layout/AppLayout";
+import NotificationContainer from "./components/notifications/NotificationContainer";
 import "./App.css";
 import { AnimatePresence } from "framer-motion";
 
@@ -58,6 +58,7 @@ function AppContent() {
   return (
     <div className="App">
       {shouldShowNavbar && <Navbar />}
+      <NotificationContainer />
       <Routes>
         <Route path="/" element={<MainPage />} />
 
@@ -66,7 +67,7 @@ function AppContent() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/onboarding" element={<OnboardingPage />} />
           <Route path="/welcome-panel" element={<WelcomePanelPage />} />
-          
+
           {/* AI chat przeniesiony do AppLayout */}
         </Route>
 
@@ -119,14 +120,62 @@ function AppContent() {
               </RequireOnboarding>
             }
           />
-          <Route path="/tools/ai-journal" element={<RequireOnboarding><AIJournalPage /></RequireOnboarding>} />
-          <Route path="/tools/worry-transformer" element={<RequireOnboarding><WorryTransformerPage /></RequireOnboarding>} />
-          <Route path="/tools/skarbiec-dowodow" element={<RequireOnboarding><EvidenceVaultPage /></RequireOnboarding>} />
-          <Route path="/tools/generator-perspektyw" element={<RequireOnboarding><PerspectiveGeneratorPage /></RequireOnboarding>} />
-          <Route path="/tools/navigator-spokoju" element={<RequireOnboarding><NavigatorSpokojuPage /></RequireOnboarding>} />
-          <Route path="/tools/trener-pewnosci" element={<RequireOnboarding><TrenerPewnosciPage /></RequireOnboarding>} />
-          <Route path="/tools/kultywator-nadziei" element={<RequireOnboarding><KultywatorNadzieiPage /></RequireOnboarding>} />
-          
+          <Route
+            path="/tools/ai-journal"
+            element={
+              <RequireOnboarding>
+                <AIJournalPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/tools/worry-transformer"
+            element={
+              <RequireOnboarding>
+                <WorryTransformerPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/tools/skarbiec-dowodow"
+            element={
+              <RequireOnboarding>
+                <EvidenceVaultPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/tools/generator-perspektyw"
+            element={
+              <RequireOnboarding>
+                <PerspectiveGeneratorPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/tools/navigator-spokoju"
+            element={
+              <RequireOnboarding>
+                <NavigatorSpokojuPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/tools/trener-pewnosci"
+            element={
+              <RequireOnboarding>
+                <TrenerPewnosciPage />
+              </RequireOnboarding>
+            }
+          />
+          <Route
+            path="/tools/kultywator-nadziei"
+            element={
+              <RequireOnboarding>
+                <KultywatorNadzieiPage />
+              </RequireOnboarding>
+            }
+          />
         </Route>
       </Routes>
     </div>
