@@ -1,41 +1,82 @@
 [
   {
-    "model": "gamification.experiencelevel", "pk": 1, "fields": { "level_number": 1, "required_xp": 0, "name": "Nowicjusz", "description": "Pierwszy krok na ścieżce." }
+    "model": "gamification.experiencelevel", "pk": 1, "fields": { "level_number": 1, "required_xp": 0, "name": "Nowicjusz", "description": "Pierwszy krok na ścieżce.", "created_at": "2025-09-15T10:00:00Z" }
   },
   {
-    "model": "gamification.experiencelevel", "pk": 2, "fields": { "level_number": 2, "required_xp": 100, "name": "Odkrywca", "description": "Zaczynasz odkrywać swoją wewnętrzną siłę." }
+    "model": "gamification.experiencelevel", "pk": 2, "fields": { "level_number": 2, "required_xp": 100, "name": "Odkrywca", "description": "Zaczynasz odkrywać swoją wewnętrzną siłę.", "created_at": "2025-09-15T10:00:00Z" }
   },
   {
-    "model": "gamification.experiencelevel", "pk": 3, "fields": { "level_number": 3, "required_xp": 250, "name": "Praktyk", "description": "Twoja regularność przynosi pierwsze owoce." }
+    "model": "gamification.experiencelevel", "pk": 3, "fields": { "level_number": 3, "required_xp": 250, "name": "Praktyk", "description": "Twoja regularność przynosi pierwsze owoce.", "created_at": "2025-09-15T10:00:00Z" }
   },
   {
-    "model": "gamification.experiencelevel", "pk": 4, "fields": { "level_number": 4, "required_xp": 500, "name": "Adept", "description": "Coraz pewniej poruszasz się po ścieżce." }
+    "model": "gamification.experiencelevel", "pk": 4, "fields": { "level_number": 4, "required_xp": 500, "name": "Adept", "description": "Coraz pewniej poruszasz się po ścieżce.", "created_at": "2025-09-15T10:00:00Z" }
   },
   {
-    "model": "gamification.experiencelevel", "pk": 5, "fields": { "level_number": 5, "required_xp": 1000, "name": "Mistrz Podstaw", "description": "Opanowałeś podstawowe narzędzia." }
+    "model": "gamification.experiencelevel", "pk": 5, "fields": { "level_number": 5, "required_xp": 1000, "name": "Weteran", "description": "Opanowałeś podstawowe narzędzia.", "created_at": "2025-09-15T10:00:00Z" }
   },
   {
-    "model": "gamification.achievementbadge", "pk": 1, "fields": { "code_name": "STRESS_JOURNAL_FIRST", "display_name": "Pierwszy Wpis", "description": "Ukończono pierwszy wpis w Dzienniku Stresu.", "rarity": "COMMON", "criteria": { "tool": "StressJournal", "type": "count", "threshold": 1 } }
+    "model": "gamification.experiencelevel", "pk": 6, "fields": { "level_number": 6, "required_xp": 1750, "name": "Ekspert", "description": "Twoja wiedza i praktyka stają się inspiracją.", "created_at": "2025-09-15T10:00:00Z" }
   },
   {
-    "model": "gamification.achievementbadge", "pk": 2, "fields": { "code_name": "STRESS_JOURNAL_5", "display_name": "Dziennikarz Stresu", "description": "Ukończono 5 wpisów w Dzienniku Stresu.", "rarity": "UNCOMMON", "criteria": { "tool": "StressJournal", "type": "count", "threshold": 5 } }
+    "model": "gamification.experiencelevel", "pk": 7, "fields": { "level_number": 7, "required_xp": 3000, "name": "Mentor", "description": "Potrafisz już nie tylko pomóc sobie, ale i wesprzeć innych.", "created_at": "2025-09-15T10:00:00Z" }
   },
   {
-    "model": "gamification.achievementbadge", "pk": 3, "fields": { "code_name": "CONFIDENCE_FIRST", "display_name": "Pewny Start", "description": "Ukończono pierwszy wpis w Konstruktorze Pewności Siebie.", "rarity": "COMMON", "criteria": { "tool": "ConfidenceBuilder", "type": "count", "threshold": 1 } }
+    "model": "gamification.experiencelevel", "pk": 8, "fields": { "level_number": 8, "required_xp": 5000, "name": "Mistrz Spokoju", "description": "Osiągnąłeś głębokie zrozumienie swojej ścieżki.", "created_at": "2025-09-15T10:00:00Z" }
   },
   {
-    "model": "gamification.achievementbadge", "pk": 4, "fields": { "code_name": "CONFIDENCE_5", "display_name": "Architekt Pewności", "description": "Ukończono 5 wpisów w Konstruktorze Pewności Siebie.", "rarity": "UNCOMMON", "criteria": { "tool": "ConfidenceBuilder", "type": "count", "threshold": 5 } }
+    "model": "gamification.experiencelevel", "pk": 9, "fields": { "level_number": 9, "required_xp": 7500, "name": "Arcymistrz Wewnętrzny", "description": "Twoja odporność psychiczna jest Twoją supermocą.", "created_at": "2025-09-15T10:00:00Z" }
+  },
+
+  {
+    "model": "gamification.achievementbadge", "pk": 1, "fields": { "code_name": "NAVIGATOR_SPOKOJU_1", "display_name": "Pierwszy Krok do Spokoju", "description": "Ukończono pierwszą sesję z Nawigatorem Spokoju.", "rarity": "COMMON", "criteria": { "ai_tool_type": "NAVIGATOR_SPOKOJU", "type": "count", "threshold": 1 }, "created_at": "2025-09-15T10:00:00Z" }
   },
   {
-    "model": "gamification.achievementbadge", "pk": 5, "fields": { "code_name": "RELAXATION_FIRST", "display_name": "Chwila Wytchnienia", "description": "Ukończono pierwsze ćwiczenie relaksacyjne.", "rarity": "COMMON", "criteria": { "tool": "RelaxationExerciseHistory", "type": "count", "threshold": 1 } }
+    "model": "gamification.achievementbadge", "pk": 2, "fields": { "code_name": "NAVIGATOR_SPOKOJU_5", "display_name": "Wojownik Spokoju - Brąz", "description": "Ukończono 5 sesji z Nawigatorem Spokoju.", "rarity": "UNCOMMON", "criteria": { "ai_tool_type": "NAVIGATOR_SPOKOJU", "type": "count", "threshold": 5 }, "created_at": "2025-09-15T10:00:00Z" }
   },
   {
-    "model": "gamification.storychapter", "pk": 1, "fields": { "chapter_number": 1, "title": "Początek Podróży", "description": "Wkraczasz na ścieżkę budowania odporności psychicznej.", "unlock_criteria": {} }
+    "model": "gamification.achievementbadge", "pk": 3, "fields": { "code_name": "TRENER_PEWNOSCI_1", "display_name": "Uznanie Sukcesu", "description": "Ukończono pierwszą sesję z Trenerem Pewności.", "rarity": "COMMON", "criteria": { "ai_tool_type": "TRENER_PEWNOSCI", "type": "count", "threshold": 1 }, "created_at": "2025-09-15T10:00:00Z" }
   },
   {
-    "model": "gamification.storychapter", "pk": 2, "fields": { "chapter_number": 2, "title": "Pierwsze Kroki", "description": "Zapisz swój pierwszy wpis w dzienniku, aby kontynuować opowieść.", "unlock_criteria": { "tool": "StressJournal", "count": 1 } }
+    "model": "gamification.achievementbadge", "pk": 4, "fields": { "code_name": "TRENER_PEWNOSCI_5", "display_name": "Architekt Pewności - Brąz", "description": "Ukończono 5 sesji z Trenerem Pewności.", "rarity": "UNCOMMON", "criteria": { "ai_tool_type": "TRENER_PEWNOSCI", "type": "count", "threshold": 5 }, "created_at": "2025-09-15T10:00:00Z" }
   },
   {
-    "model": "gamification.storychapter", "pk": 3, "fields": { "chapter_number": 3, "title": "Odkrycie Siły", "description": "Docenienie swojego pierwszego sukcesu otwiera nowy rozdział.", "unlock_criteria": { "tool": "ConfidenceBuilder", "count": 1 } }
+    "model": "gamification.achievementbadge", "pk": 5, "fields": { "code_name": "KULTYWATOR_NADZIEI_1", "display_name": "Ziarno Optymizmu", "description": "Ukończono pierwszą sesję z Kultywatorem Nadziei.", "rarity": "COMMON", "criteria": { "ai_tool_type": "KULTYWATOR_NADZIEI", "type": "count", "threshold": 1 }, "created_at": "2025-09-15T10:00:00Z" }
+  },
+  {
+    "model": "gamification.achievementbadge", "pk": 6, "fields": { "code_name": "KULTYWATOR_NADZIEI_5", "display_name": "Kolekcjoner Perspektyw - Brąz", "description": "Ukończono 5 sesji z Kultywatorem Nadziei.", "rarity": "UNCOMMON", "criteria": { "ai_tool_type": "KULTYWATOR_NADZIEI", "type": "count", "threshold": 5 }, "created_at": "2025-09-15T10:00:00Z" }
+  },
+  {
+    "model": "gamification.achievementbadge", "pk": 7, "fields": { "code_name": "TRANSFORMATOR_ZMARTWIEN_1", "display_name": "Alchemik Myśli", "description": "Po raz pierwszy użyto Transformatora Zmartwień.", "rarity": "COMMON", "criteria": { "ai_tool_type": "TRANSFORMATOR_ZMARTWIEN", "type": "count", "threshold": 1 }, "created_at": "2025-09-15T10:00:00Z" }
+  },
+  {
+    "model": "gamification.achievementbadge", "pk": 8, "fields": { "code_name": "SKARBIEC_DOWODOW_1", "display_name": "Strażnik Skarbca", "description": "Po raz pierwszy użyto Skarbca Dowodów.", "rarity": "COMMON", "criteria": { "ai_tool_type": "SKARBIEC_DOWODOW", "type": "count", "threshold": 1 }, "created_at": "2025-09-15T10:00:00Z" }
+  },
+  {
+    "model": "gamification.achievementbadge", "pk": 9, "fields": { "code_name": "GENERATOR_PERSPEKTYW_1", "display_name": "Mistrz Perspektywy", "description": "Po raz pierwszy użyto Generatora Perspektyw.", "rarity": "COMMON", "criteria": { "ai_tool_type": "GENERATOR_PERSPEKTYW", "type": "count", "threshold": 1 }, "created_at": "2025-09-15T10:00:00Z" }
+  },
+  {
+    "model": "gamification.achievementbadge", "pk": 10, "fields": { "code_name": "NAVIGATOR_SPOKOJU_10", "display_name": "Wojownik Spokoju - Srebro", "description": "Ukończono 10 sesji z Nawigatorem Spokoju.", "rarity": "RARE", "criteria": { "ai_tool_type": "NAVIGATOR_SPOKOJU", "type": "count", "threshold": 10 }, "created_at": "2025-09-15T10:00:00Z" }
+  },
+  {
+    "model": "gamification.achievementbadge", "pk": 11, "fields": { "code_name": "TRENER_PEWNOSCI_10", "display_name": "Architekt Pewności - Srebro", "description": "Ukończono 10 sesji z Trenerem Pewności.", "rarity": "RARE", "criteria": { "ai_tool_type": "TRENER_PEWNOSCI", "type": "count", "threshold": 10 }, "created_at": "2025-09-15T10:00:00Z" }
+  },
+  {
+    "model": "gamification.achievementbadge", "pk": 12, "fields": { "code_name": "KULTYWATOR_NADZIEI_10", "display_name": "Kolekcjoner Perspektyw - Srebro", "description": "Ukończono 10 sesji z Kultywatorem Nadziei.", "rarity": "RARE", "criteria": { "ai_tool_type": "KULTYWATOR_NADZIEI", "type": "count", "threshold": 10 }, "created_at": "2025-09-15T10:00:00Z" }
+  },
+
+  {
+    "model": "gamification.storychapter", "pk": 1, "fields": { "chapter_number": 1, "title": "Początek Podróży", "description": "Wkraczasz na ścieżkę budowania odporności psychicznej. Twoja przygoda właśnie się rozpoczyna.", "unlock_criteria": {} }
+  },
+  {
+    "model": "gamification.storychapter", "pk": 2, "fields": { "chapter_number": 2, "title": "Pierwsze Spojrzenie w Głąb", "description": "Użycie Nawigatora Spokoju pozwala Ci lepiej zrozumieć swoje myśli i otwiera nowy rozdział.", "unlock_criteria": { "ai_tool_type": "NAVIGATOR_SPOKOJU", "count": 1 } }
+  },
+  {
+    "model": "gamification.storychapter", "pk": 3, "fields": { "chapter_number": 3, "title": "Odkrycie Wewnętrznej Siły", "description": "Docenienie swojego sukcesu z pomocą Trenera Pewności pokazuje Ci, jak wiele już potrafisz.", "unlock_criteria": { "ai_tool_type": "TRENER_PEWNOSCI", "count": 1 } }
+  },
+  {
+    "model": "gamification.storychapter", "pk": 4, "fields": { "chapter_number": 4, "title": "Sztuka Patrzenia Inaczej", "description": "Dzięki Kultywatorowi Nadziei uczysz się, że każda sytuacja ma w sobie ukrytą lekcję lub iskierkę dobra.", "unlock_criteria": { "ai_tool_type": "KULTYWATOR_NADZIEI", "count": 1 } }
+  },
+  {
+    "model": "gamification.storychapter", "pk": 5, "fields": { "chapter_number": 5, "title": "Droga Regularności", "description": "Konsekwentna praca z narzędziami przynosi efekty. Piąta sesja z Nawigatorem Spokoju utwierdza Cię w przekonaniu, że idziesz w dobrym kierunku.", "unlock_criteria": { "ai_tool_type": "NAVIGATOR_SPOKOJU", "count": 5 } }
   }
 ]

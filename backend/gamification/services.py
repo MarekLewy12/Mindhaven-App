@@ -13,51 +13,6 @@ import os
 
 # KONFIGURACJA NAGRÓD ZA AKTYWNOŚCI
 ACTION_REWARDS = {
-    # NAGRODY ZA WPISY I UŻYWANIE NARZĘDZI
-    'ADD_STRESS_JOURNAL': {
-        'base_xp': 10,
-        'deep_reflection_bonus_xp': 5,
-        'min_length_for_bonus': 150,
-        'reflection_field_name': 'situation_description',
-    },
-    'ADD_GRATITUDE_JOURNAL': {
-        'base_xp': 15,
-        'deep_reflection_bonus_xp': 5,
-        'min_length_for_bonus': 150,
-        # W dzienniku wdzięczności (Good Moments/Gratitude) używamy pola z treścią wpisu
-        'reflection_field_name': 'content',
-    },
-    'ADD_SUCCESS_JOURNAL': {
-        'base_xp': 15,
-        'deep_reflection_bonus_xp': 5,
-        'min_length_for_bonus': 150,
-        # Dziennik sukcesów (Confidence Builder)
-        'reflection_field_name': 'success_description',
-    },
-    'ADD_CONFIDENCE_BUILDER': {
-        'base_xp': 15,
-        'deep_reflection_bonus_xp': 5,
-        'min_length_for_bonus': 150,
-        'reflection_field_name': 'success_description',
-    },
-    'ADD_INNER_CRITIC_REFRAMER': {
-        'base_xp': 20,
-        'deep_reflection_bonus_xp': 10,
-        'min_length_for_bonus': 200,
-        'reflection_field_name': 'user_reframed_narrative',
-    },
-    'ADD_POSITIVE_PERSPECTIVE': {
-        'base_xp': 15,
-        'deep_reflection_bonus_xp': 5,
-        'min_length_for_bonus': 150,
-        'reflection_field_name': 'reframed_perspective',
-    },
-    'ADD_GOOD_MOMENTS_JOURNAL': {
-        'base_xp': 15,
-        'deep_reflection_bonus_xp': 5,
-        'min_length_for_bonus': 150,
-        'reflection_field_name': 'content',
-    },
     # NAGRODY ZA AKTYWNOŚCI SYSTEMOWE
     'USER_REGISTRATION': {
         'base_xp': 25,
