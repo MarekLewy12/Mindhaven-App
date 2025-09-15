@@ -12,6 +12,9 @@ const AchievementsPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const toArray = (data) =>
+    Array.isArray(data) ? data : (data?.results ?? []);
+
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
@@ -20,15 +23,22 @@ const AchievementsPage = () => {
     const fetchData = async () => {
       try {
         const [allRes, userRes] = await Promise.all([
-          axiosInstance.get("/gamification/badges/", { signal: controller.signal }),
-          axiosInstance.get("/gamification/user-badges/", { signal: controller.signal }),
+          axiosInstance.get("/gamification/badges/", {
+            signal: controller.signal,
+          }),
+          axiosInstance.get("/gamification/user-badges/", {
+            signal: controller.signal,
+          }),
         ]);
 
-        setAllBadges(Array.isArray(allRes.data) ? allRes.data : []);
-        setUserBadges(Array.isArray(userRes.data) ? userRes.data : []);
+        setAllBadges(toArray(allRes.data));
+        setUserBadges(toArray(userRes.data));
       } catch (err) {
         if (controller.signal.aborted) return;
-        const message = err?.response?.data?.detail || err?.message || "Błąd pobierania danych odznak";
+        const message =
+          err?.response?.data?.detail ||
+          err?.message ||
+          "Błąd pobierania danych odznak";
         setError(message);
       } finally {
         if (!controller.signal.aborted) setLoading(false);
@@ -77,7 +87,9 @@ const AchievementsPage = () => {
               <Award size={32} className="text-warning" />
               Osiągnięcia
             </h2>
-            <p className="text-muted">Kolekcja Twoich odznak i nagród za aktywność</p>
+            <p className="text-muted">
+              Kolekcja Twoich odznak i nagród za aktywność
+            </p>
           </div>
 
           <div className="achievements-grid">
