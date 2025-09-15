@@ -166,10 +166,11 @@ export async function respondAiJournalEntry(id, responseText) {
 }
 
 // --- Path Chat API ---
-export async function postPathChat({ message, pathCode }) {
+export async function postPathChat({ message, pathCode, mode }) {
   try {
     const payload = { message };
     if (pathCode) payload.path_code = pathCode;
+    if (mode) payload.mode = mode;
     const { data } = await axiosInstance.post('/tools/path-chat/', payload);
     return data;
   } catch (error) {

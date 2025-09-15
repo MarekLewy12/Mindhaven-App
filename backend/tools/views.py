@@ -446,7 +446,29 @@ class PathChatView(APIView):
 
         # Przygotuj prompty
         from .prompts import PATH_CHAT_SYSTEM_PROMPT
-        system_prompt = PATH_CHAT_SYSTEM_PROMPT + ("\n\nKontekst z pamięci użytkownika (ostatnie wpisy):\n" + context_block if context_block else "")
+        # Tryb rozmowy (domyślnie: analityk)
+        mode = (request.data or {}).get('mode') or 'analyst'
+        mode_map = {
+            'analyst': (
+                "Twoja obecna rola to 'Analityk'. Bądź rzeczowy, opieraj się na faktach i logice,"
+                " zadawaj precyzyjne pytania diagnostyczne i pomagaj doprecyzować problem."
+            ),
+            'mentor': (
+                "Twoja obecna rola to 'Mentor'. Bądź empatyczny i wspierający, normalizuj uczucia"
+                " użytkownika i stosuj ciepły, walidujący język."
+            ),
+            'pragmatist': (
+                "Twoja obecna rola to 'Pragmatyk'. Skup się na działaniu, proponuj małe, konkretne kroki,"
+                " używaj zwięzłego, motywującego języka."
+            ),
+        }
+        role_instruction = mode_map.get(str(mode).lower().strip(), mode_map['analyst'])
+
+        system_prompt = PATH_CHAT_SYSTEM_PROMPT
+        if role_instruction:
+            system_prompt += "\n\n" + role_instruction
+        if context_block:
+            system_prompt += "\n\nKontekst z pamięci użytkownika (ostatnie wpisy):\n" + context_block
         user_prompt = message
 
         # Wybór modelu AI

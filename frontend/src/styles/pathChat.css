@@ -14,7 +14,7 @@
 .pc-memory { margin-left: 6px; opacity: .7; font-size: .95rem; }
 .pc-text { white-space: pre-wrap; }
 
-.pc-input { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; width: 90%; margin: 0 auto; padding: 8px 0 12px; }
+.pc-input { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; width: 100%; margin: 0 auto; padding: 8px 0 12px; }
 .pc-textarea { width: 100%; resize: vertical; min-height: 64px; border-radius: 14px; padding: 12px; border: 2px solid rgba(17,24,39,.08); box-shadow: 0 8px 18px rgba(16,24,40,.06); transition: box-shadow .2s ease, border-color .2s ease; }
 .pc-textarea:focus { outline: none; border-color: rgba(37,99,235,.5); box-shadow: 0 0 0 4px rgba(37,99,235,.18); }
 .pc-send { padding: 12px 20px; border-radius: 14px; border: none; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-weight: 900; letter-spacing: .2px; box-shadow: 0 12px 26px rgba(37,99,235,.24); transition: filter .2s ease, box-shadow .2s ease, transform .06s ease; }
@@ -28,3 +28,11 @@
 .pc-typing span:nth-child(2) { animation-delay: .15s; }
 .pc-typing span:nth-child(3) { animation-delay: .3s; }
 @keyframes pcDot { 0% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-4px); opacity: 1; } 100% { transform: translateY(0); opacity: .5; } }
+
+/* Tryby rozmowy (segmented control) */
+.pc-modes { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px; margin: 0 auto 8px; background: rgba(17,24,39,.04); border: 1px solid rgba(17,24,39,.06); border-radius: 999px; font-size: .85rem; }
+.pc-mode { appearance: none; border: 0; background: transparent; color: #0f172a; padding: 4px 8px; border-radius: 999px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; opacity: .85; transition: background .15s ease, opacity .15s ease, box-shadow .15s ease; }
+.pc-mode:hover { opacity: 1; background: rgba(255,255,255,.9); box-shadow: 0 3px 8px rgba(16,24,40,.06); }
+.pc-mode.active { background: #fff; opacity: 1; box-shadow: 0 4px 10px rgba(16,24,40,.08); border: 1px solid rgba(17,24,39,.06); }
+.pc-mode:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(37,99,235,.2); }
+.pc-mode-icon { display: inline-flex; }

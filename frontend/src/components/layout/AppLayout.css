@@ -493,6 +493,27 @@
   align-items: center;
   gap: 6px;
 }
+.aj-drawer { position: fixed; top: 0; right: 0; height: 100vh; width: 380px; max-width: 92vw; background: #fff; border-left: 1px solid rgba(17,24,39,.08); box-shadow: -12px 0 28px rgba(16,24,40,.12); transform: translateX(100%); transition: transform .25s ease; z-index: 2000; display: grid; grid-template-rows: auto 1fr; }
+.aj-drawer.open { transform: translateX(0); }
+.aj-drawer-overlay { position: fixed; inset: 0; background: rgba(17,24,39,.42); backdrop-filter: blur(1px); z-index: 1900; }
+.aj-drawer-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid rgba(17,24,39,.08); }
+.aj-drawer-title { display: inline-flex; gap: 8px; align-items: center; font-weight: 900; color: #111827; }
+.aj-drawer-left { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.aj-drawer-hint { font-size: .85rem; color: #64748b; }
+.aj-drawer-close { border: 1px solid rgba(17,24,39,.08); background: #fff; padding: 6px; border-radius: 8px; }
+.aj-drawer-content { overflow: auto; padding: 12px; display: grid; gap: 14px; }
+.aj-drawer-action { border: 2px solid rgba(17,24,39,.2); background: #fff; padding: 6px 10px; border-radius: 999px; font-weight: 800; color: #374151; }
+.aj-drawer-action:hover { background: #f3f4f6; }
+.aj-mem-list { display: grid; gap: 10px; }
+.aj-mem-item-row { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
+.aj-mem-type-dot { width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; color: #fff; box-shadow: 0 6px 14px rgba(16,24,40,.12); }
+.aj-mem-type-dot.type-insight { background: linear-gradient(180deg, #fbbf24, #f59e0b); }
+.aj-mem-type-dot.type-worry { background: linear-gradient(180deg, #9ca3af, #6b7280); }
+.aj-mem-type-dot.type-mantra { background: linear-gradient(180deg, #10b981, #059669); }
+.aj-mem-item { text-align: left; border: 2px solid rgba(17,24,39,.08); padding: 10px 12px; border-radius: 14px; background: #fff; transition: border-color .2s ease, box-shadow .2s ease; }
+.aj-mem-item:hover { box-shadow: 0 8px 18px rgba(16,24,40,.08); border-color: rgba(17,24,39,.14); }
+.aj-mem-item .title { font-weight: 900; color: #111827; margin-bottom: 2px; letter-spacing: .1px; }
+.aj-mem-item .meta { font-size: .9rem; color: #475569; display: inline-flex; align-items: center; gap: 6px; }
 /* Delikatny akcent kolorystyczny dla rodzaju pamięci */
 .aj-mem-item.type-insight {
   border-color: rgba(245, 158, 11, 0.55);
