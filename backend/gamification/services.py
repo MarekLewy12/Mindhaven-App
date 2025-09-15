@@ -20,6 +20,20 @@ ACTION_REWARDS = {
         'min_length_for_bonus': 150,
         'reflection_field_name': 'situation_description',
     },
+    'ADD_GRATITUDE_JOURNAL': {
+        'base_xp': 15,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        # W dzienniku wdzięczności (Good Moments/Gratitude) używamy pola z treścią wpisu
+        'reflection_field_name': 'content',
+    },
+    'ADD_SUCCESS_JOURNAL': {
+        'base_xp': 15,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        # Dziennik sukcesów (Confidence Builder)
+        'reflection_field_name': 'success_description',
+    },
     'ADD_CONFIDENCE_BUILDER': {
         'base_xp': 15,
         'deep_reflection_bonus_xp': 5,
