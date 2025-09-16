@@ -1902,6 +1902,29 @@ a:hover {
   box-shadow: 0 8px 25px rgba(142, 49, 243, 0.1);
 }
 
+/* Style dla ikon narzędzi */
+.tool-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(var(--bs-primary-rgb), 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tool-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tool-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12) !important;
+}
+
 .highlighted-text {
   background-color: #f8ebf4;
   border-left: 5px solid #e91e63;
@@ -2475,6 +2498,186 @@ body {
   box-shadow: 0 0 0 0.25rem var(--ring);
 }
 
+/* ===== TOOLS SECTION STYLES ===== */
+.tools-section-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.tool-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 2px solid transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+}
+
+.tool-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--tool-accent-gradient);
+  border-radius: 20px 20px 0 0;
+}
+
+.tool-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  border-color: var(--tool-accent-color);
+}
+
+.tool-category-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--tool-accent-light);
+  color: var(--tool-accent-color);
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.tool-icon-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem 0 1rem 0;
+}
+
+.tool-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--tool-accent-color);
+  margin: 0 0 1rem 0;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.tool-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.tool-description {
+  color: #374151;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.tool-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: var(--tool-accent-gradient);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 8px 25px var(--tool-shadow);
+  letter-spacing: 0.3px;
+  margin-top: auto;
+}
+
+.tool-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px var(--tool-shadow-hover);
+  color: white;
+  text-decoration: none;
+}
+
+.tool-button:active {
+  transform: translateY(0);
+}
+
+/* Theme colors for different paths */
+.theme-oaza_spokoju {
+  --tool-accent-color: #0e7490;
+  --tool-accent-light: rgba(14, 116, 144, 0.1);
+  --tool-accent-gradient: linear-gradient(135deg, #1592b0, #0e7490);
+  --tool-icon-bg: rgba(14, 116, 144, 0.08);
+  --tool-shadow: rgba(14, 116, 144, 0.3);
+  --tool-shadow-hover: rgba(14, 116, 144, 0.4);
+}
+
+.theme-pewny_krok {
+  --tool-accent-color: #ea580c;
+  --tool-accent-light: rgba(234, 88, 12, 0.1);
+  --tool-accent-gradient: linear-gradient(135deg, #f97316, #ea580c);
+  --tool-icon-bg: rgba(234, 88, 12, 0.08);
+  --tool-shadow: rgba(234, 88, 12, 0.3);
+  --tool-shadow-hover: rgba(234, 88, 12, 0.4);
+}
+
+.theme-sztuka_optymizmu {
+  --tool-accent-color: #c026d3;
+  --tool-accent-light: rgba(192, 38, 211, 0.1);
+  --tool-accent-gradient: linear-gradient(135deg, #d946ef, #c026d3);
+  --tool-icon-bg: rgba(192, 38, 211, 0.08);
+  --tool-shadow: rgba(192, 38, 211, 0.3);
+  --tool-shadow-hover: rgba(192, 38, 211, 0.4);
+}
+
+/* Default theme for fallback */
+.theme-default {
+  --tool-accent-color: #6366f1;
+  --tool-accent-light: rgba(99, 102, 241, 0.1);
+  --tool-accent-gradient: linear-gradient(135deg, #8b5cf6, #6366f1);
+  --tool-icon-bg: rgba(99, 102, 241, 0.08);
+  --tool-shadow: rgba(99, 102, 241, 0.3);
+  --tool-shadow-hover: rgba(99, 102, 241, 0.4);
+}
+
+@media (max-width: 768px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .tool-card {
+    padding: 1.5rem;
+  }
+
+  .tool-header {
+    margin-bottom: 1rem;
+  }
+
+  .tool-icon {
+    width: 50px;
+    height: 50px;
+  }
+}
+
 .btn-outline-secondary:focus,
 .input-group .btn:focus {
   box-shadow: 0 0 0 0.25rem var(--ring);
@@ -2498,4 +2701,3 @@ body {
   border: 0;
   box-shadow: none;
 }
-
