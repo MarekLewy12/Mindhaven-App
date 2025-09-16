@@ -45,39 +45,80 @@ class DashboardSerializer(serializers.Serializer):
         if not assignment:
             return None
 
+        request = self.context.get("request")
+
+        def abs_url(u):
+            if not u or not request: 
+                return u
+            return request.build_absolute_uri(u) if u.startswith('/') else u
+
         variant_type = assignment.variant.variant_type
         data = {"variant_type": variant_type}
 
         if variant_type == VariantType.POINTS_AND_LEVELS:
             exp = obj.get('experience')
             if exp:
-                # poszukiwanie następnego poziomu w bazie danych
                 next_level = ExperienceLevel.objects.filter(
                     level_number=exp.current_level.level_number + 1
                 ).order_by('level_number').first()
+
+                xp_for_current = exp.current_level.required_xp
+                xp_for_next = next_level.required_xp if next_level else xp_for_current
 
                 data.update({
                     "level_name": exp.current_level.name,
                     "current_level": exp.current_level.level_number,
                     "xp_current": exp.total_xp,
-                    # Próg XP dla obecnego poziomu (jego start)
-                    "xp_for_current_level": exp.current_level.required_xp,
-                    # Próg XP dla następnego poziomu (jego koniec/cel)
-                    "xp_for_next_level": next_level.required_xp if next_level else exp.total_xp,
+                    "xp_for_current_level": xp_for_current,
+                    "xp_for_next_level": xp_for_next,
+                    "xp_needed": xp_for_next,
                 })
-                
+
         elif variant_type == VariantType.BADGES_AND_ACHIEVEMENTS:
             badges = UserBadge.objects.filter(user=obj['user']).order_by('-earned_at')[:5]
-            data['recent_badges'] = [{'name': b.badge.display_name, 'icon_url': b.badge.icon_url} for b in badges]
-        
+            data['recent_badges'] = [
+                {'name': b.badge.display_name, 'icon_url': b.badge.icon_url} for b in badges
+            ]
+
         elif variant_type == VariantType.NARRATIVE_JOURNEY:
             progress = obj.get('story_progress')
-            if progress:
-                data.update({
-                    "chapter_number": progress.current_chapter.chapter_number,
-                    "chapter_title": progress.current_chapter.title,
-                })
+            if progress and progress.current_chapter:
+                # Główny pakiet do sidebara
+                story_progress = {
+                    "current_chapter": {
+                        "chapter_number": progress.current_chapter.chapter_number,
+                        "title": progress.current_chapter.title,
+                    },
+                    "updated_at": getattr(progress, "updated_at", None),
+                }
+
+                # procent postępu
+                steps_total = getattr(progress, "steps_total", None)
+                steps_done = getattr(progress, "steps_done", None)
+                percent = getattr(progress, "percent", None)
+                if percent is not None and isinstance(percent, (int, float)):
+                    story_progress["progress_in_chapter"] = {
+                        "percent": round(percent)
+                    }
+                elif steps_total:
+                    done = steps_done or 0
+                    story_progress["progress_in_chapter"] = {
+                        "steps_completed": done,
+                        "total_steps": steps_total,
+                        "percent": round((done / max(1, steps_total)) * 100),
+                    }
+
+                data["story_progress"] = story_progress
+
+
+            # Mini-podgląd 3 ostatnich odznak
+            last_badges = UserBadge.objects.filter(user=obj['user']).order_by('-earned_at')[:3]
+            data["recent_badges"] = [
+                {'name': b.badge.display_name, 'icon_url': abs_url(b.badge.icon_url)} for b in last_badges
+            ]
+
         return data
+
 
     def get_stats(self, obj):
         # Pobiera szybkie statystyki

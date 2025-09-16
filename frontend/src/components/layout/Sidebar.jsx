@@ -35,6 +35,37 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat }) => {
   const { logoutUser } = useAuth();
   const navigate = useNavigate();
 
+  // --- dane gamifikacji do pasków i narracji ---
+  const gam = dashboardData?.gamification;
+
+  const xpForCurrent = Number(gam?.xp_for_current_level ?? 0);
+  const xpForNext = Number(gam?.xp_for_next_level ?? 1);
+  const xpNow = Number(gam?.xp_current ?? 0);
+  const xpRel = Math.max(0, xpNow - xpForCurrent);
+  const xpNeed = Math.max(1, xpForNext - xpForCurrent);
+  const capped = xpForNext <= xpForCurrent;
+  const xpPercent = capped
+    ? 100
+    : Math.min(100, Math.round((xpRel / xpNeed) * 100));
+
+  // Narracja
+  const story = gam?.story_progress;
+  const storyPercent = React.useMemo(() => {
+    const p = story?.progress_in_chapter;
+    if (!p) return null;
+    if (typeof p.percent === "number") {
+      return Math.max(0, Math.min(100, Math.round(p.percent)));
+    }
+    const done = Number(p.steps_completed ?? 0);
+    const total = Number(p.total_steps ?? 0);
+    return total > 0 ? Math.min(100, Math.round((done / total) * 100)) : null;
+  }, [story]);
+
+  // Mini-odznaki
+  const recentBadges = Array.isArray(gam?.recent_badges)
+    ? gam.recent_badges.slice(0, 3)
+    : [];
+
   const getGamificationNavItem = () => {
     const variantType = dashboardData?.gamification?.variant_type;
 
@@ -142,59 +173,109 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat }) => {
               </div>
 
               {dashboardData?.gamification && (
-                <div className="sidebar-xp-progress">
+                <>
+                  {/* XP Progress dla POINTS_AND_LEVELS */}
                   {dashboardData.gamification.variant_type ===
                     "POINTS_AND_LEVELS" && (
-                    <>
+                    <div className="sidebar-xp-progress">
                       <div className="d-flex justify-content-between align-items-center mb-2 xp-info">
                         <small className="level-name">
-                          {(dashboardData.gamification.level_name || "Poziom") +
+                          {(gam.level_name || "Poziom") +
                             " " +
-                            (dashboardData.gamification.current_level ?? 1)}
+                            (gam.current_level ?? 1)}
                         </small>
                         <small className="xp-numbers">
-                          {Math.max(
-                            0,
-                            Number(dashboardData.gamification.xp_current || 0)
-                          ).toLocaleString("pl-PL")}{" "}
-                          /{" "}
-                          {Math.max(
-                            1,
-                            Number(dashboardData.gamification.xp_needed || 1)
-                          ).toLocaleString("pl-PL")}{" "}
-                          XP
+                          {xpRel.toLocaleString("pl-PL")} /{" "}
+                          {xpNeed.toLocaleString("pl-PL")} XP
                         </small>
                       </div>
                       <div className="sidebar-progress-bar">
                         <motion.div
                           className="progress-fill"
                           initial={{ width: 0 }}
-                          animate={{
-                            width: `${Math.min(
-                              100,
-                              Math.round(
-                                (Math.max(
-                                  0,
-                                  Number(
-                                    dashboardData.gamification.xp_current || 0
-                                  )
-                                ) /
-                                  Math.max(
-                                    1,
-                                    Number(
-                                      dashboardData.gamification.xp_needed || 1
-                                    )
-                                  )) *
-                                  100
-                              )
-                            )}%`,
-                          }}
+                          animate={{ width: `${xpPercent}%` }}
                           transition={{ duration: 1, ease: "easeOut" }}
                         />
                       </div>
-                    </>
+                    </div>
                   )}
-                </div>
+
+                  {/* Narrative Progress - bezpośrednio bez dodatkowej karty */}
+                  {gam?.variant_type === "NARRATIVE_JOURNEY" && story && (
+                    <div
+                      className={`sidebar-narrative-progress theme-${dashboardData?.user?.path_code_name?.toLowerCase()}`}
+                    >
+                      <div className="narrative-header mb-2">
+                        <div className="d-flex align-items-center gap-2">
+                          <BookOpen size={14} className="narrative-icon" />
+                          <small className="level-name">Twoja Podróż</small>
+                        </div>
+                      </div>
+                      <div className="narrative-chapter mb-2">
+                        <div className="chapter-title">
+                          Rozdział {story?.current_chapter?.chapter_number}
+                        </div>
+                        <div className="chapter-name">
+                          {story?.current_chapter?.title}
+                        </div>
+                      </div>
+                      {storyPercent !== null && (
+                        <div className="narrative-progress-container mb-2">
+                          <div className="d-flex justify-content-between align-items-center mb-1">
+                            <small className="progress-label">Postęp</small>
+                            <small className="progress-percent">
+                              {storyPercent}%
+                            </small>
+                          </div>
+                          <div
+                            className="sidebar-progress-bar narrative-progress-bar"
+                            aria-label="Postęp w rozdziale"
+                          >
+                            <motion.div
+                              className="progress-fill narrative-progress-fill"
+                              initial={{ width: 0 }}
+                              animate={{ width: `${storyPercent}%` }}
+                              transition={{ duration: 1, ease: "easeOut" }}
+                            />
+                          </div>
+                        </div>
+                      )}
+                      <button
+                        className="narrative-continue-btn"
+                        onClick={() => navigate("/journey")}
+                      >
+                        <span>Kontynuuj fabułę</span>
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Badges Section - osobno */}
+                  {recentBadges.length > 0 && (
+                    <div className="sidebar-badges-section">
+                      <div className="d-flex justify-content-between align-items-center mb-2">
+                        <small className="level-name">Odznaki</small>
+                        <NavLink
+                          to="/achievements"
+                          className="text-decoration-none"
+                        >
+                          <small>Pokaż wszystkie</small>
+                        </NavLink>
+                      </div>
+                      <div className="d-flex gap-2">
+                        {recentBadges.map((b, i) => (
+                          <img
+                            key={i}
+                            src={b.icon_url}
+                            alt={b.name}
+                            title={b.name}
+                            className="sidebar-badge-icon"
+                            style={{ width: 28, height: 28, borderRadius: 6 }}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           )}
