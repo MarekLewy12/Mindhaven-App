@@ -4,6 +4,7 @@ Django settings for positive_backend project.
 
 from pathlib import Path
 import environ
+from celery.schedules import crontab
 
 # Initialize environment variables
 env = environ.Env(
@@ -164,3 +165,11 @@ SIMPLE_JWT = {
 }
 
 SALT_KEY = env('SALT_KEY')
+
+# Automatyczne zbieranie danych analitycznych
+CELERY_BEAT_SCHEDULE = {
+    'calculate-metrics-for-all-users-nightly': {
+        'task': 'analytics.tasks.calculate_metrics_for_all_active_users',
+        'schedule': crontab(minute=0, hour=3),  # Codziennie o 3:00 w nocy
+    },
+}

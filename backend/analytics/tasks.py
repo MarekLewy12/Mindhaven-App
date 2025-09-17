@@ -167,3 +167,18 @@ def calculate_weekly_metrics_for_user(self, user_id):
             'feature_usage': feature_usage
         }
     )
+
+@shared_task(name="analytics.tasks.calculate_metrics_for_all_active_users")
+def calculate_metrics_for_all_active_users():
+    """
+    Zadanie nadrzędne, które pobiera wszystkich aktywnych użytkowników
+    i zleca dla każdego z nich indywidualne zadanie obliczania metryk.
+    """
+    logger.info("Rozpoczynam cykliczne zadanie obliczania metryk dla wszystkich użytkowników.")
+    
+    user_ids = CustomUser.objects.filter(is_active=True).values_list('id', flat=True)
+    
+    for user_id in user_ids:
+        calculate_weekly_metrics_for_user.delay(user_id)
+        
+    logger.info(f"Zlecono zadania obliczenia metryk dla {len(user_ids)} użytkowników.")

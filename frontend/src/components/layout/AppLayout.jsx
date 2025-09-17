@@ -21,8 +21,7 @@ const AppLayout = () => {
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  // Usunięto starą trasę "/ai-chat"; wszystkie elementy layoutu renderujemy bez warunków
-  const [memoryOpen, setMemoryOpen] = useState(false);
+2  const [memoryOpen, setMemoryOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [memoryLoading, setMemoryLoading] = useState(false);
   const [fragments, setFragments] = useState([]);
@@ -175,10 +174,7 @@ const AppLayout = () => {
       </div>
 
       {sidebarOpen && (
-        <div
-          className="mobile-overlay d-lg-none"
-          onClick={closeSidebar}
-        />
+        <div className="mobile-overlay d-lg-none" onClick={closeSidebar} />
       )}
 
       <div
