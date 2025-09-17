@@ -58,6 +58,7 @@ class DashboardAPITestCase(APITestCase):
         )
 
         self.chapter1 = StoryChapter.objects.create(
+            path=self.path,
             chapter_number=1, 
             title="Początek",
             description="Opis rozdziału",
@@ -100,6 +101,11 @@ class DashboardAPITestCase(APITestCase):
         self.assertEqual(gamification_data["variant_type"], VariantType.POINTS_AND_LEVELS)
         self.assertEqual(gamification_data["current_level"], 1)
         self.assertEqual(gamification_data["xp_current"], 50)
+        self.assertEqual(gamification_data["total_xp"], 50)
+        self.assertEqual(gamification_data["xp_for_current_level"], 0)
+        self.assertEqual(gamification_data["xp_for_next_level"], 100)
+        self.assertEqual(gamification_data["xp_needed"], 50)
+        self.assertEqual(gamification_data["progress_percent"], 50)
 
     def test_dashboard_variant_badges_and_achievements(self):
         """Testuje dane dla użytkownika w wariancie 'Odznaki i Osiągnięcia'."""
@@ -119,7 +125,11 @@ class DashboardAPITestCase(APITestCase):
     def test_dashboard_variant_narrative_journey(self):
         """Testuje dane dla użytkownika w wariancie 'Narracyjna Podróż'."""
         GamificationUserAssignment.objects.create(user=self.user, variant=self.variant_narrative)
-        UserStoryProgress.objects.create(user=self.user, current_chapter=self.chapter1)
+        UserStoryProgress.objects.create(
+            user=self.user,
+            current_chapter=self.chapter1,
+            progress_in_chapter={"percent": 50},
+        )
 
         self.client.force_authenticate(user=self.user)
         response = self.client.get(self.url)
@@ -128,5 +138,8 @@ class DashboardAPITestCase(APITestCase):
         gamification_data = response.data["gamification"]
         
         self.assertEqual(gamification_data["variant_type"], VariantType.NARRATIVE_JOURNEY)
-        self.assertEqual(gamification_data["chapter_number"], 1)
-        self.assertEqual(gamification_data["chapter_title"], "Początek")
+        self.assertIn("story_progress", gamification_data)
+        story_progress = gamification_data["story_progress"]
+        self.assertEqual(story_progress["current_chapter"]["chapter_number"], 1)
+        self.assertEqual(story_progress["current_chapter"]["title"], "Początek")
+        self.assertEqual(story_progress["progress_in_chapter"]["percent"], 50)

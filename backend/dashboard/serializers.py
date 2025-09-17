@@ -2,7 +2,8 @@ from rest_framework import serializers
 from users.models import UserProfile
 from onboarding.models import UserPathSelection, VariantType
 from gamification.models import UserExperience, UserBadge, UserStoryProgress, ExperienceLevel
-from analytics.models import UserActivity
+from analytics.models import UserActivity, ActivityType
+from tools.models import AIJournalEntry
 
 class SimpleActivitySerializer(serializers.ModelSerializer):
     """Prosty serializer do wyświetlania ostatnich aktywności."""
@@ -62,17 +63,28 @@ class DashboardSerializer(serializers.Serializer):
                     level_number=exp.current_level.level_number + 1
                 ).order_by('level_number').first()
 
-                xp_for_current = exp.current_level.required_xp
-                xp_for_next = next_level.required_xp if next_level else xp_for_current
+                xp_for_current_level = exp.current_level.required_xp
+                xp_for_next_level = next_level.required_xp if next_level else None
+                xp_needed = exp.xp_to_next_level if next_level else 0
 
                 data.update({
                     "level_name": exp.current_level.name,
                     "current_level": exp.current_level.level_number,
                     "xp_current": exp.total_xp,
-                    "xp_for_current_level": xp_for_current,
-                    "xp_for_next_level": xp_for_next,
-                    "xp_needed": xp_for_next,
+                    "total_xp": exp.total_xp,
+                    "xp_for_current_level": xp_for_current_level,
+                    "xp_for_next_level": xp_for_next_level,
+                    "xp_needed": xp_needed,
                 })
+
+                if xp_for_next_level is not None and xp_for_next_level > xp_for_current_level:
+                    xp_range = xp_for_next_level - xp_for_current_level
+                    xp_progress = exp.total_xp - xp_for_current_level
+                    percent = max(0, min(100, round((xp_progress / max(1, xp_range)) * 100)))
+                else:
+                    percent = 100
+
+                data["progress_percent"] = percent
 
         elif variant_type == VariantType.BADGES_AND_ACHIEVEMENTS:
             badges = UserBadge.objects.filter(user=obj['user']).order_by('-earned_at')[:5]
@@ -83,35 +95,28 @@ class DashboardSerializer(serializers.Serializer):
         elif variant_type == VariantType.NARRATIVE_JOURNEY:
             progress = obj.get('story_progress')
             if progress and progress.current_chapter:
-                # Główny pakiet do sidebara
-                story_progress = {
+                progress_payload = progress.progress_in_chapter or {}
+                percent = progress_payload.get('percent')
+
+                if percent is None:
+                    steps_completed = progress_payload.get('steps_completed')
+                    total_steps = progress_payload.get('total_steps')
+                    if steps_completed is not None and total_steps:
+                        percent = round((steps_completed / max(1, total_steps)) * 100)
+
+                if percent is None:
+                    percent = 0
+
+                data["story_progress"] = {
                     "current_chapter": {
                         "chapter_number": progress.current_chapter.chapter_number,
                         "title": progress.current_chapter.title,
                     },
-                    "updated_at": getattr(progress, "updated_at", None),
+                    "progress_in_chapter": {
+                        "percent": round(percent)
+                    },
                 }
 
-                # procent postępu
-                steps_total = getattr(progress, "steps_total", None)
-                steps_done = getattr(progress, "steps_done", None)
-                percent = getattr(progress, "percent", None)
-                if percent is not None and isinstance(percent, (int, float)):
-                    story_progress["progress_in_chapter"] = {
-                        "percent": round(percent)
-                    }
-                elif steps_total:
-                    done = steps_done or 0
-                    story_progress["progress_in_chapter"] = {
-                        "steps_completed": done,
-                        "total_steps": steps_total,
-                        "percent": round((done / max(1, steps_total)) * 100),
-                    }
-
-                data["story_progress"] = story_progress
-
-
-            # Mini-podgląd 3 ostatnich odznak
             last_badges = UserBadge.objects.filter(user=obj['user']).order_by('-earned_at')[:3]
             data["recent_badges"] = [
                 {'name': b.badge.display_name, 'icon_url': abs_url(b.badge.icon_url)} for b in last_badges
@@ -121,11 +126,33 @@ class DashboardSerializer(serializers.Serializer):
 
 
     def get_stats(self, obj):
-        # Pobiera szybkie statystyki
+        user = obj['user']
+
+        daily_streak = obj.get('daily_streak')
+        if daily_streak is None:
+            last_dashboard_activity = obj.get('last_dashboard_activity')
+            if last_dashboard_activity is None:
+                last_dashboard_activity = UserActivity.objects.filter(
+                    user=user,
+                    activity_type=ActivityType.DASHBOARD_VISIT
+                ).first()
+            if last_dashboard_activity and isinstance(last_dashboard_activity.activity_data, dict):
+                daily_streak = last_dashboard_activity.activity_data.get('streak', 0) or 0
+            else:
+                daily_streak = 0
+
+        completed_exercises = obj.get('completed_exercises')
+        if completed_exercises is None:
+            completed_exercises = AIJournalEntry.objects.filter(user=user).count()
+
+        badges_earned = obj.get('badges_earned')
+        if badges_earned is None:
+            badges_earned = UserBadge.objects.filter(user=user).count()
+
         return {
-            "daily_streak": 0, # TODO: Implementacja logiki streak
-            "completed_exercises": 0, # TODO: Implementacja licznika
-            "badges_earned": UserBadge.objects.filter(user=obj['user']).count()
+            "daily_streak": daily_streak,
+            "completed_exercises": completed_exercises,
+            "badges_earned": badges_earned,
         }
 
 
