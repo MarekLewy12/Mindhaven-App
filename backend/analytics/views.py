@@ -4,8 +4,7 @@ from rest_framework.response import Response
 from rest_framework import status
 
 from .services import log_user_activity
-from gamification.services import compute_dashboard_streak_and_reward
-from gamification.services import process_activity
+from gamification.services import compute_dashboard_streak_and_reward, process_activity
 from .models import ActivityType
 
 
@@ -36,13 +35,28 @@ class LogActivityView(APIView):
         if activity_type == ActivityType.DASHBOARD_VISIT:
             streak, xp_earned = compute_dashboard_streak_and_reward(request.user)
             extra_data = {"streak": streak, "rewarded_xp": xp_earned}
-        elif activity_type == ActivityType.RELAXATION_COMPLETED:
-            # Nagroda za ukończoną sesję relaksacyjną (np. detoks w Oazie Spokoju)
-            # Przyznanie XP zgodnie z konfiguracją 'COMPLETE_RELAXATION'
-            try:
-                xp_earned = process_activity(user=request.user, action_type='COMPLETE_RELAXATION') or 0
-            except Exception:
-                xp_earned = 0
+        elif activity_type == ActivityType.AI_TOOL_SESSION_COMPLETED:
+            actual_seconds = 0
+            planned_seconds = None
+            if isinstance(activity_data, dict):
+                try:
+                    actual_seconds = max(0, int(activity_data.get('actual_seconds') or 0))
+                except (TypeError, ValueError):
+                    actual_seconds = 0
+                planned_seconds = activity_data.get('planned_seconds')
+
+            xp_earned = process_activity(
+                user=request.user,
+                action_type='COMPLETE_RELAXATION',
+                session_seconds=actual_seconds,
+            ) or 0
+
+            extra_data = {
+                "actual_seconds": actual_seconds,
+                "planned_seconds": planned_seconds,
+                "reward_threshold_met": actual_seconds >= 60,
+                "rewarded_xp": xp_earned,
+            }
 
         payload = {}
         if isinstance(activity_data, dict):

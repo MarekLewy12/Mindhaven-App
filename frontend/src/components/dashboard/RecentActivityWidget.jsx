@@ -39,9 +39,9 @@ const activityDetails = {
     icon: <Award size={18} className="text-warning" />,
     text: "Zdobyto nową odznakę!",
   },
-  RELAXATION_COMPLETED: {
+  AI_TOOL_SESSION_COMPLETED: {
     icon: <Wind size={18} className="text-info" />,
-    text: "Ukończono ćwiczenie relaksacyjne",
+    text: "Ukończono sesję detoksu",
   },
   default: {
     icon: <BarChart3 size={18} className="text-muted" />,

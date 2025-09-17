@@ -23,6 +23,7 @@ ACTION_REWARDS = {
     },
     'COMPLETE_RELAXATION': {
         'base_xp': 10,
+        'min_session_seconds': 60,
     },
 
     # NARZĘDZIA AI (AIJournalEntry)
@@ -142,6 +143,15 @@ def process_activity(user, action_type, **kwargs):
             config = ACTION_REWARDS.get(action_type)
             if config:
                 total_xp = config.get('base_xp', 0)
+                min_session_seconds = config.get('min_session_seconds')
+                if min_session_seconds is not None:
+                    session_seconds = kwargs.get('session_seconds')
+                    try:
+                        session_seconds_value = float(session_seconds)
+                    except (TypeError, ValueError):
+                        session_seconds_value = 0
+                    if session_seconds_value < float(min_session_seconds):
+                        return 0
                 instance = kwargs.get('instance')
                 reflection_field = config.get('reflection_field_name')
                 min_length = config.get('min_length_for_bonus')

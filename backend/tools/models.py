@@ -69,6 +69,11 @@ class AIJournalEntry(models.Model):
         choices=AIFeedback.choices,
         default=AIFeedback.NO_FEEDBACK,
     )
+    session_metadata = models.JSONField(
+        null=True,
+        blank=True,
+        help_text="Przechowuje dane kontekstowe sesji, np. ocenę przed/po.",
+    )
     # Historia konwersacji (lista komunikatów: {role, type, payload, ts})
     conversation_history = EncryptedJSONField(null=True, blank=True)
     

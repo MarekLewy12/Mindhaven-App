@@ -3,23 +3,22 @@ from django.conf import settings
 from onboarding.models import Path, GamificationVariant
 
 class ActivityType(models.TextChoices):
-    # Wpisy w narzędziach
-    STRESS_JOURNAL_ENTRY = 'STRESS_JOURNAL_ENTRY', 'Wpis w Dzienniku Stresu'
-    CONFIDENCE_BUILDER_ENTRY = 'CONFIDENCE_BUILDER_ENTRY', 'Wpis w Konstruktorze Pewności Siebie'
-    INNER_CRITIC_REFRAMER_ENTRY = 'INNER_CRITIC_REFRAMER_ENTRY', 'Wpis w Rozbrajaczu Wewnętrznego Krytyka'
-    POSITIVE_PERSPECTIVE_ENTRY = 'POSITIVE_PERSPECTIVE_ENTRY', 'Wpis w Pozytywnej Perspektywie'
-    GOOD_MOMENT_ADDED = 'GOOD_MOMENT_ADDED', 'Dodano Dobry Moment'
-    RELAXATION_COMPLETED = 'RELAXATION_COMPLETED', 'Ukończono Ćwiczenie Relaksacyjne'
-    
     # Aktywności systemowe
     USER_REGISTERED = 'USER_REGISTERED', 'Zarejestrowano użytkownika'
     FIRST_LOGIN_REWARDED = 'FIRST_LOGIN_REWARDED', 'Nagroda za pierwsze logowanie'
     DASHBOARD_VISIT = 'DASHBOARD_VISIT', 'Wizyta na dashboardzie'
-    
+
     # Aktywności związane z AI
     AI_RESPONSE_GENERATED = 'AI_RESPONSE_GENERATED', 'Wygenerowano odpowiedź AI'
     AI_FEEDBACK_GIVEN = 'AI_FEEDBACK_GIVEN', 'Oceniono odpowiedź AI'
-    
+
+    # Aktywności związane z narzędziami AI
+    AI_TOOL_SESSION_STARTED = 'AI_TOOL_SESSION_STARTED', 'Rozpoczęto sesję z narzędziem AI'
+    AI_TOOL_SESSION_COMPLETED = 'AI_TOOL_SESSION_COMPLETED', 'Ukończono sesję z narzędziem AI'
+    AI_TOOL_ONE_SHOT_USED = 'AI_TOOL_ONE_SHOT_USED', 'Użyto narzędzia jednostrzałowego AI'
+    MEMORY_FRAGMENT_CREATED = 'MEMORY_FRAGMENT_CREATED', 'Utworzono fragment pamięci AI'
+    PATH_CHAT_MESSAGE_SENT = 'PATH_CHAT_MESSAGE_SENT', 'Wysłano wiadomość na czacie ścieżki'
+
     # Aktywności grywalizacyjne
     LEVEL_UP = 'LEVEL_UP', 'Zdobyto Nowy Poziom'
     BADGE_EARNED = 'BADGE_EARNED', 'Zdobyto Odznakę'

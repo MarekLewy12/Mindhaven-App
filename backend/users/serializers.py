@@ -1,11 +1,11 @@
 from rest_framework import serializers
 from .models import CustomUser, UserProfile
 from onboarding.models import GamificationUserAssignment, UserPathSelection
-from gamification.services import process_activity, ACTION_REWARDS
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
-from analytics.services import log_user_activity
+from gamification.services import ACTION_REWARDS, process_activity
 from analytics.models import ActivityType
+from analytics.services import log_user_activity
 
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
@@ -36,7 +36,6 @@ class RegisterSerializer(serializers.ModelSerializer):
             profile.avatar_url = f'/static/avatars/avatar_{avatar_id}.png'
             profile.save()
 
-        # Nagroda za rejestrację
         xp_awarded = process_activity(
             user=user,
             action_type='USER_REGISTRATION'
@@ -50,19 +49,12 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
     def validate(self, attrs):
         data = super().validate(attrs)
 
-        # Sprawdź czy to pierwsze logowanie
         user = self.user
         if not user.first_login_rewarded:
-            # Przyznaj XP za pierwsze logowanie
             xp_awarded = process_activity(user, 'FIRST_LOGIN')
-
-            # Oznacz, że nagroda została przyznana
             user.first_login_rewarded = True
-            self.user.save(update_fields=['first_login_rewarded'])
-
+            user.save(update_fields=['first_login_rewarded'])
             log_user_activity(user, ActivityType.FIRST_LOGIN_REWARDED, xp_earned=xp_awarded)
-
-            # info dla frontendu
             data['first_login_reward_xp'] = ACTION_REWARDS['FIRST_LOGIN']['base_xp']
 
         return data

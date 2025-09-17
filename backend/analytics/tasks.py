@@ -1,11 +1,14 @@
 from datetime import timedelta
-from django.utils import timezone
-from celery import shared_task
 import logging
+
+from celery import shared_task
+from django.db.models import Count
+from django.utils import timezone
+
+from analytics.models import ResearchMetrics, UserActivity
+from onboarding.models import GamificationUserAssignment, UserPathSelection
+from tools.models import AIJournalEntry
 from users.models import CustomUser
-from analytics.models import UserActivity, ResearchMetrics, ActivityType
-from django.db.models import Avg, F, Count
-from onboarding.models import UserPathSelection, GamificationUserAssignment
 
 logger = logging.getLogger(__name__)
 
@@ -61,16 +64,12 @@ def calculate_weekly_metrics_for_user(self, user_id):
                 total_sessions += 1
     logger.info(f"Liczba sesji aktywności dla użytkownika {user.email}: {total_sessions}")
 
-    # total_entries (liczba wpisów w dziennikach)
-    entry_activity_types = [
-        ActivityType.STRESS_JOURNAL_ENTRY,
-        ActivityType.CONFIDENCE_BUILDER_ENTRY,
-        ActivityType.INNER_CRITIC_REFRAMER_ENTRY,
-        ActivityType.POSITIVE_PERSPECTIVE_ENTRY,
-        ActivityType.GOOD_MOMENT_ADDED,
-    ]
-    
-    total_entries = user_activities.filter(activity_type__in=entry_activity_types).count()
+    journal_entries = AIJournalEntry.objects.filter(
+        user=user,
+        created_at__date__gte=week_ago,
+    )
+
+    total_entries = journal_entries.count()
     logger.info(f"Liczba wpisów w dziennikach dla użytkownika {user.email}: {total_entries}")
 
     # regularity_index (wskaźnik regularności)
@@ -89,62 +88,70 @@ def calculate_weekly_metrics_for_user(self, user_id):
 
     logger.info(f"Głębokość zaangażowania dla użytkownika {user.email}: {engagement_depth}")
 
-    # avg_stress_reduction 
-    stress_reduction_data = RelaxationExerciseHistory.objects.filter(
-        user=user,
-        completed_at__date__gte=week_ago
-    ).aggregate(
-        avg_reduction=Avg(F('stress_before') - F('stress_after'))
-    )
+    def calculate_average(values):
+        return sum(values) / len(values) if values else None
 
-    avg_stress_reduction = stress_reduction_data['avg_reduction']
+    # avg_stress_reduction
+    navigator_entries = journal_entries.filter(
+        tool_type=AIJournalEntry.ToolType.NAVIGATOR_SPOKOJU
+    ).exclude(session_metadata__isnull=True)
 
+    stress_reductions = []
+    for entry in navigator_entries:
+        metadata = entry.session_metadata or {}
+        if not isinstance(metadata, dict):
+            continue
+        if 'stress_before' in metadata and 'stress_after' in metadata:
+            stress_before = metadata.get('stress_before')
+            stress_after = metadata.get('stress_after')
+            if isinstance(stress_before, (int, float)) and isinstance(stress_after, (int, float)):
+                stress_reductions.append(stress_before - stress_after)
+
+    avg_stress_reduction = calculate_average(stress_reductions)
     logger.info(f"Średni spadek stresu dla użytkownika {user.email}: {avg_stress_reduction}")
 
     # avg_confidence_boost
-    confidence_data = ConfidenceBuilder.objects.filter(
-        user=user,
-        created_at__date__gte=week_ago
-    ).aggregate(
-        avg_boost=Avg('confidence_boost')
-    )
+    confidence_entries = journal_entries.filter(
+        tool_type=AIJournalEntry.ToolType.TRENER_PEWNOSCI
+    ).exclude(session_metadata__isnull=True)
 
-    avg_confidence_boost = confidence_data['avg_boost']
+    confidence_values = []
+    for entry in confidence_entries:
+        metadata = entry.session_metadata or {}
+        if not isinstance(metadata, dict):
+            continue
+        confidence_boost = metadata.get('confidence_boost')
+        if isinstance(confidence_boost, (int, float)):
+            confidence_values.append(confidence_boost)
 
+    avg_confidence_boost = calculate_average(confidence_values)
     logger.info(f"Średni wzrost pewności siebie dla użytkownika {user.email}: {avg_confidence_boost}")
 
     # avg_optimism_increase
-    optimism_data = PositivePerspective.objects.filter(
-        user=user,
-        created_at__date__gte=week_ago
-    ).aggregate(
-        avg_increase=Avg('optimism_level')
-    )
+    optimism_entries = journal_entries.filter(
+        tool_type=AIJournalEntry.ToolType.KULTYWATOR_NADZIEI
+    ).exclude(session_metadata__isnull=True)
 
-    avg_optimism_increase = optimism_data['avg_increase']
+    optimism_values = []
+    for entry in optimism_entries:
+        metadata = entry.session_metadata or {}
+        if not isinstance(metadata, dict):
+            continue
+        optimism_level = metadata.get('optimism_level')
+        if isinstance(optimism_level, (int, float)):
+            optimism_values.append(optimism_level)
 
+    avg_optimism_increase = calculate_average(optimism_values)
     logger.info(f"Średni wzrost optymizmu dla użytkownika {user.email}: {avg_optimism_increase}")
 
     # feature_usage
-    feature_activity_types = [
-        ActivityType.STRESS_JOURNAL_ENTRY,
-        ActivityType.CONFIDENCE_BUILDER_ENTRY,
-        ActivityType.INNER_CRITIC_REFRAMER_ENTRY,
-        ActivityType.POSITIVE_PERSPECTIVE_ENTRY,
-        ActivityType.GOOD_MOMENT_ADDED,
-        ActivityType.RELAXATION_COMPLETED
-    ]
-
-    usage_data = user_activities.filter(
-        activity_type__in=feature_activity_types
-    ).values('activity_type').annotate(
+    usage_data = journal_entries.values('tool_type').annotate(
         count=Count('id')
     ).order_by()
 
-    feature_usage = {ft: 0 for ft in feature_activity_types}
-    usage_from_db = {activity['activity_type']: activity['count'] for activity in usage_data}
-
-    feature_usage.update(usage_from_db)
+    feature_usage = {choice[0]: 0 for choice in AIJournalEntry.ToolType.choices}
+    for entry_usage in usage_data:
+        feature_usage[entry_usage['tool_type']] = entry_usage['count']
 
     logger.info(f"Użycie funkcji dla użytkownika {user.email}: {feature_usage}")
 

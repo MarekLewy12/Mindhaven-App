@@ -255,7 +255,7 @@ export default function DetoxZonePage() {
       ),
     );
     try {
-      const resp = await logActivity("RELAXATION_COMPLETED", {
+      const resp = await logActivity("AI_TOOL_SESSION_COMPLETED", {
         source: "detox_zone",
         preset: session.code,
         planned_seconds: session.plannedSec,
