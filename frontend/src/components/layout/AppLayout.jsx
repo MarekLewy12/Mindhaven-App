@@ -231,14 +231,14 @@ const AppLayout = () => {
             <div className="loading-spinner"></div>
           </div>
         ) : (
-          <AnimatePresence initial={false} mode="wait">
+          <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
               className="content-wrapper"
-              initial={{ opacity: 0, y: 6, scale: 0.995 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -6, scale: 0.995 }}
-              transition={{ duration: 0.38, ease: [0.2, 0.0, 0.0, 1.0] }}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
             >
               <Outlet
                 context={{

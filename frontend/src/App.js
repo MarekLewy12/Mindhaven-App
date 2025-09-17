@@ -32,7 +32,6 @@ import Layout from "./components/layout/Layout";
 import AppLayout from "./components/layout/AppLayout";
 import NotificationContainer from "./components/notifications/NotificationContainer";
 import "./App.css";
-import { AnimatePresence } from "framer-motion";
 
 function AppContent() {
   const location = useLocation();
