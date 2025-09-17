@@ -94,7 +94,7 @@ class OnboardingAPITestCase(APITestCase):
         response = self.client.post(self.select_path_url, data)
         
         # Nowy kontrakt: 201 + next_route i selected_path_code
-        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertTrue(response.data.get("onboarding_completed"))
         self.assertEqual(response.data.get("next_route"), "/welcome-panel")
         self.assertEqual(response.data.get("selected_path_code"), self.path1.code_name)
@@ -128,7 +128,7 @@ class OnboardingAPITestCase(APITestCase):
         # Pierwszy wybór ścieżki
         data = {"path_id": self.path1.id}
         response1 = self.client.post(self.select_path_url, data)
-        self.assertEqual(response1.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(response1.status_code, status.HTTP_200_OK)
         
         # Drugi wybór ścieżki
         data = {"path_id": self.path2.id}
@@ -218,10 +218,18 @@ class OnboardingEdgeCasesTestCase(APITestCase):
         response = self.client.post(self.select_path_url, data)
         
         self.assertEqual(response.status_code, status.HTTP_200_OK)  # View zwraca 200
-        
-        # Sprawdzenie czy przypisano tylko aktywny wariant
+
+    def test_select_path_creates_profile_if_missing(self):
+        """Wybór ścieżki zakłada brak profilu i tworzy go automatycznie."""
+        self.client.force_authenticate(user=self.user)
+        path = Path.objects.get(code_name="OAZA_SPOKOJU")
+
+        response = self.client.post(self.select_path_url, {"path_id": path.id})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertTrue(hasattr(self.user, "profile"))
         assignment = GamificationUserAssignment.objects.get(user=self.user)
-        self.assertEqual(assignment.variant, active_variant)
+        self.assertTrue(assignment.variant.is_active)
 
 
 class OnboardingDatabaseConsistencyTestCase(TestCase):

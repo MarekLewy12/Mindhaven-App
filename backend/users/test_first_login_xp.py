@@ -4,6 +4,7 @@ from rest_framework.test import APIClient
 from rest_framework import status
 from django.contrib.auth import get_user_model
 from gamification.models import UserExperience, ExperienceLevel
+from analytics.models import ActivityType, UserActivity
 from onboarding.models import GamificationUserAssignment, Path, VariantType, GamificationVariant
 
 User = get_user_model()
@@ -27,7 +28,6 @@ class FirstLoginXPTestCase(TestCase):
             'username': 'testuser',
             'password': 'TestPassword123!',
             'display_name': 'Test User',
-            'birth_year': 1990,
             'study_consent': True
         }
         
@@ -47,13 +47,22 @@ class FirstLoginXPTestCase(TestCase):
             description='Drugi poziom'
         )
         
-        # wariant grywalizacji POINTS_AND_LEVELS – pobierz istniejący z fixtures
-        self.variant = GamificationVariant.objects.get(
-            variant_type=VariantType.POINTS_AND_LEVELS
+        # wariant grywalizacji POINTS_AND_LEVELS – pobierz lub utwórz
+        self.variant, _ = GamificationVariant.objects.get_or_create(
+            variant_type=VariantType.POINTS_AND_LEVELS,
+            defaults={
+                'display_name': 'Points',
+                'description': 'Variant Points',
+                'config': {},
+                'is_active': True,
+            }
         )
         
-        # ścieżka grywalizacji – użyj istniejącej z fixtures
-        self.path = Path.objects.get(code_name='OAZA_SPOKOJU')
+        # ścieżka grywalizacji – pobierz lub utwórz
+        self.path, _ = Path.objects.get_or_create(
+            code_name='OAZA_SPOKOJU',
+            defaults={'display_name': 'Oaza Spokoju', 'description': 'Opis'}
+        )
     
     def test_first_login_gives_xp(self):
         """Test sprawdzający czy pierwsze logowanie przyznaje XP"""
@@ -64,6 +73,12 @@ class FirstLoginXPTestCase(TestCase):
         
         # Pobierz utworzonego użytkownika
         user = User.objects.get(email=self.user_data['email'])
+        self.assertTrue(
+            UserActivity.objects.filter(
+                user=user,
+                activity_type=ActivityType.USER_REGISTERED,
+            ).exists()
+        )
         
         # 2. Sprawdź że first_login_rewarded = False
         self.assertFalse(user.first_login_rewarded)
@@ -100,6 +115,12 @@ class FirstLoginXPTestCase(TestCase):
         
         self.assertTrue(user.first_login_rewarded)
         self.assertEqual(user_experience.total_xp, initial_xp + 15)  # +15 XP za pierwsze logowanie
+        self.assertTrue(
+            UserActivity.objects.filter(
+                user=user,
+                activity_type=ActivityType.FIRST_LOGIN_REWARDED,
+            ).exists()
+        )
         
         # 5. Zaloguj ponownie i sprawdź że nie dostał więcej XP
         response = self.client.post(self.login_url, login_data, format='json')

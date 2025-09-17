@@ -1,9 +1,11 @@
+from rest_framework import status
 from rest_framework.generics import CreateAPIView, ListAPIView
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from .serializers import PathSelectSerializer, PathStatusSerializer, PathListSerializer
 from .models import Path
+from users.models import UserProfile
 
 class PathSelectView(CreateAPIView):
     serializer_class = PathSelectSerializer
@@ -15,7 +17,10 @@ class PathSelectView(CreateAPIView):
         selection = serializer.save()
 
         # panel powitalny zawsze widoczny po wybraniu ścieżki
-        profile = request.user.profile
+        profile, _ = UserProfile.objects.get_or_create(
+            user=request.user,
+            defaults={"display_name": request.user.username or request.user.email},
+        )
         if profile.has_seen_welcome_panel:
             profile.has_seen_welcome_panel = False
             profile.save(update_fields=["has_seen_welcome_panel"])
@@ -27,7 +32,7 @@ class PathSelectView(CreateAPIView):
                 "next_route": "/welcome-panel",
                 "selected_path_code": selection.path.code_name,
             },
-            status=201,
+            status=status.HTTP_200_OK,
             headers=headers,
         )
 

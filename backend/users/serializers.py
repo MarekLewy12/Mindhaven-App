@@ -11,15 +11,16 @@ class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
     study_consent = serializers.BooleanField(write_only=True)
     avatar_id = serializers.IntegerField(write_only=True, required=False, allow_null=True)
-
+    display_name = serializers.CharField(write_only=True, required=False, allow_blank=True)
 
     class Meta:
         model = CustomUser
-        fields = ('email', 'username', 'password', 'study_consent', 'avatar_id')
+        fields = ('email', 'username', 'password', 'study_consent', 'avatar_id', 'display_name')
 
     def create(self, validated_data):
         study_consent_data = validated_data.pop('study_consent', False)
         avatar_id = validated_data.pop('avatar_id', None)
+        display_name = validated_data.pop('display_name', '').strip()
 
         user = CustomUser.objects.create_user(
             email=validated_data['email'],
@@ -28,9 +29,10 @@ class RegisterSerializer(serializers.ModelSerializer):
         )
 
         profile = UserProfile.objects.create(
-            user=user, 
-            display_name=user.username, 
-            study_consent=study_consent_data) # Tworzenie profilu dla nowego użytkownika
+            user=user,
+            display_name=display_name or user.username,
+            study_consent=study_consent_data,
+        )  # Tworzenie profilu dla nowego użytkownika
 
         if avatar_id:
             profile.avatar_url = f'/static/avatars/avatar_{avatar_id}.png'
