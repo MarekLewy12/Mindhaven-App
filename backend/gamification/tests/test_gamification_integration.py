@@ -11,6 +11,7 @@ from gamification.models import (
     StoryChapter,
     UserStoryProgress,
 )
+from gamification.services import ACTION_REWARDS
 from onboarding.models import (
     GamificationVariant,
     GamificationUserAssignment,
@@ -54,6 +55,44 @@ class PointsAndLevelsVariantTest(APITestCase):
 
         # Autoryzacja API
         self.client.force_authenticate(user=self.user)
+
+    def test_xp_award_for_different_tools_and_reflection_bonus(self):
+        navigator_config = ACTION_REWARDS["AI_TOOL_NAVIGATOR_SPOKOJU"]
+        trener_config = ACTION_REWARDS["AI_TOOL_TRENER_PEWNOSCI"]
+
+        with patch("tools.views.get_ai_response", return_value={"pytanie": "..."}):
+            first_response = self.client.post(
+                API_URL,
+                {"tool_type": "NAVIGATOR_SPOKOJU", "user_input": "krotki wpis"},
+                format="json",
+            )
+            self.assertEqual(first_response.status_code, 201)
+
+            experience = UserExperience.objects.get(user=self.user)
+            xp_after_first = experience.total_xp
+            self.assertEqual(xp_after_first, navigator_config["base_xp"])
+
+            long_reflection = "d" * 160
+            second_response = self.client.post(
+                API_URL,
+                {"tool_type": "TRENER_PEWNOSCI", "user_input": long_reflection},
+                format="json",
+            )
+            self.assertEqual(second_response.status_code, 201)
+
+            experience.refresh_from_db()
+            xp_after_second = experience.total_xp
+
+        expected_total = (
+            navigator_config["base_xp"]
+            + trener_config["base_xp"]
+            + trener_config.get("deep_reflection_bonus_xp", 0)
+        )
+        self.assertEqual(xp_after_second, expected_total)
+        self.assertEqual(
+            xp_after_second - xp_after_first,
+            trener_config["base_xp"] + trener_config.get("deep_reflection_bonus_xp", 0),
+        )
 
     def test_xp_award_and_level_up(self):
         prev_xp = 0
@@ -107,14 +146,35 @@ class BadgesVariantTest(APITestCase):
         self.client.force_authenticate(user=self.user)
 
     def test_badge_is_awarded(self):
+        self.assertFalse(UserBadge.objects.filter(user=self.user).exists())
+        self.assertFalse(
+            UserActivity.objects.filter(
+                user=self.user, activity_type=ActivityType.BADGE_EARNED
+            ).exists()
+        )
+
         with patch("tools.views.get_ai_response", return_value={"pytanie": "..."}):
-            for _ in range(2):
-                resp = self.client.post(
-                    API_URL,
-                    {"tool_type": "TRENER_PEWNOSCI", "user_input": "krotki"},
-                    format="json",
-                )
-                self.assertEqual(resp.status_code, 201)
+            first_resp = self.client.post(
+                API_URL,
+                {"tool_type": "TRENER_PEWNOSCI", "user_input": "pierwszy wpis"},
+                format="json",
+            )
+            self.assertEqual(first_resp.status_code, 201)
+            self.assertFalse(
+                UserBadge.objects.filter(user=self.user, badge=self.badge).exists()
+            )
+            self.assertFalse(
+                UserActivity.objects.filter(
+                    user=self.user, activity_type=ActivityType.BADGE_EARNED
+                ).exists()
+            )
+
+            second_resp = self.client.post(
+                API_URL,
+                {"tool_type": "TRENER_PEWNOSCI", "user_input": "drugi wpis"},
+                format="json",
+            )
+            self.assertEqual(second_resp.status_code, 201)
 
         self.assertTrue(
             UserBadge.objects.filter(user=self.user, badge=self.badge).exists()
@@ -167,12 +227,22 @@ class NarrativeVariantTest(APITestCase):
         self.assertEqual(progress.current_chapter, self.chapter1)
 
         with patch("tools.views.get_ai_response", return_value={"pytanie": "..."}):
-            resp = self.client.post(
+            first_resp = self.client.post(
+                API_URL,
+                {"tool_type": "TRANSFORMATOR_ZMARTWIEN", "user_input": "krotki"},
+                format="json",
+            )
+            self.assertEqual(first_resp.status_code, 201)
+
+            progress.refresh_from_db()
+            self.assertEqual(progress.current_chapter, self.chapter1)
+
+            second_resp = self.client.post(
                 API_URL,
                 {"tool_type": "KULTYWATOR_NADZIEI", "user_input": "krotki"},
                 format="json",
             )
-            self.assertEqual(resp.status_code, 201)
+            self.assertEqual(second_resp.status_code, 201)
 
         progress.refresh_from_db()
         self.assertEqual(progress.current_chapter, self.chapter2)

@@ -1,4 +1,5 @@
 import json
+import logging
 
 from rest_framework import mixins, permissions, status, viewsets
 from rest_framework.decorators import action
@@ -10,7 +11,7 @@ from analytics.services import log_user_activity
 from gamification.services import process_activity
 
 from .ai_services import get_ai_response
-from .models import AIJournalEntry
+from .models import AIJournalEntry, AIFeedback
 from .serializers import (
     AIJournalEntryCreateSerializer,
     AIJournalEntryDetailSerializer,
@@ -19,6 +20,8 @@ from .serializers import (
 from .tasks import distill_and_save_memory
 
 # Narzędzia jednostrzałowe (bez inicjowania sesji)
+logger = logging.getLogger(__name__)
+
 ONE_SHOT_TOOLS = {
     AIJournalEntry.ToolType.TRANSFORMATOR_ZMARTWIEN,
     AIJournalEntry.ToolType.SKARBIEC_DOWODOW,
@@ -432,6 +435,11 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
             return Response({"detail": "Pole 'session_metadata_update' musi być obiektem JSON."}, status=status.HTTP_400_BAD_REQUEST)
 
         feedback = payload.get('session_feedback')
+        if feedback is not None and feedback not in AIFeedback.values:
+            return Response(
+                {"detail": "Pole 'session_feedback' zawiera nieobsługiwaną wartość."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
         fields_to_update = []
 
@@ -448,6 +456,14 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
         if feedback is not None and feedback != getattr(instance, 'session_feedback', None):
             instance.session_feedback = feedback
             fields_to_update.append('session_feedback')
+
+        logger.info(
+            "AIJournalEntry complete_session update: entry_id=%s user_id=%s metadata_update=%s session_feedback=%s",
+            instance.id,
+            getattr(request.user, 'id', None),
+            metadata_update,
+            feedback,
+        )
 
         if fields_to_update:
             instance.save(update_fields=fields_to_update)
