@@ -1,19 +1,21 @@
 import json
-from rest_framework import permissions, viewsets, status
+
+from rest_framework import mixins, permissions, status, viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from analytics.models import ActivityType
+from analytics.services import log_user_activity
+from gamification.services import process_activity
+
+from .ai_services import get_ai_response
 from .models import AIJournalEntry
 from .serializers import (
     AIJournalEntryCreateSerializer,
     AIJournalEntryDetailSerializer,
     AIMemoryFragmentSerializer,
 )
-from .ai_services import get_ai_response
-from gamification.services import process_activity
-from analytics.services import log_user_activity
-from analytics.models import ActivityType
-from rest_framework.response import Response
-from rest_framework.decorators import action
-from rest_framework.views import APIView
-from rest_framework import mixins, viewsets
 from .tasks import distill_and_save_memory
 
 # Narzędzia jednostrzałowe (bez inicjowania sesji)
