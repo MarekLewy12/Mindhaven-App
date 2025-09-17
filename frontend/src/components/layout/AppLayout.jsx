@@ -8,7 +8,13 @@ import Sidebar from "./Sidebar";
 import "./AppLayout.css";
 import FragmentsDrawer from "../memory/FragmentsDrawer";
 import ChatDrawer from "../chat/ChatDrawer";
-import { getMemoryFragments, pinMemoryFragment, unpinMemoryFragment, deleteMemoryFragment, clearAllMemoryFragments } from "../../api/aiJournalService";
+import {
+  getMemoryFragments,
+  pinMemoryFragment,
+  unpinMemoryFragment,
+  deleteMemoryFragment,
+  clearAllMemoryFragments,
+} from "../../api/aiJournalService";
 
 const AppLayout = () => {
   const location = useLocation();
@@ -42,7 +48,7 @@ const AppLayout = () => {
         setLoading(false);
       }
     },
-    [navigate],
+    [navigate]
   );
 
   // Ciche odświeżenie (bez globalnego spinnera i bez unmountu contentu)
@@ -88,7 +94,7 @@ const AppLayout = () => {
       const data = await getMemoryFragments({ path, limit: 50 });
       setFragments(Array.isArray(data) ? data : data?.results || data || []);
     } catch (e) {
-      console.error('getMemoryFragments error', e);
+      console.error("getMemoryFragments error", e);
     } finally {
       setMemoryLoading(false);
     }
@@ -112,42 +118,48 @@ const AppLayout = () => {
   useEffect(() => {
     const onKey = (e) => {
       const t = e.target;
-      const tag = (t?.tagName || '').toLowerCase();
-      const isEditing = tag === 'input' || tag === 'textarea' || t?.isContentEditable;
+      const tag = (t?.tagName || "").toLowerCase();
+      const isEditing =
+        tag === "input" || tag === "textarea" || t?.isContentEditable;
       if (isEditing) return;
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'k' || e.key === 'K')) {
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.shiftKey &&
+        (e.key === "k" || e.key === "K")
+      ) {
         e.preventDefault();
         setChatOpen(true);
       }
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   const handlePin = async (id) => {
-    try { await pinMemoryFragment(id); await refreshFragments(); } catch(e){}
+    try {
+      await pinMemoryFragment(id);
+      await refreshFragments();
+    } catch (e) {}
   };
   const handleUnpin = async (id) => {
-    try { await unpinMemoryFragment(id); await refreshFragments(); } catch(e){}
+    try {
+      await unpinMemoryFragment(id);
+      await refreshFragments();
+    } catch (e) {}
   };
   const handleDelete = async (id) => {
-    try { await deleteMemoryFragment(id); await refreshFragments(); } catch(e){}
+    try {
+      await deleteMemoryFragment(id);
+      await refreshFragments();
+    } catch (e) {}
   };
   const handleClearAll = async () => {
     try {
-      if (!window.confirm('Na pewno usunąć całą pamięć tej ścieżki?')) return;
+      if (!window.confirm("Na pewno usunąć całą pamięć tej ścieżki?")) return;
       await clearAllMemoryFragments();
       await refreshFragments();
-    } catch(e){}
+    } catch (e) {}
   };
-
-  if (loading) {
-    return (
-      <div className="app-layout-loading">
-        <div className="loading-spinner"></div>
-      </div>
-    );
-  }
 
   return (
     <div className={`app-layout ${themeClassName}`}>
@@ -164,105 +176,122 @@ const AppLayout = () => {
         </div>
       </div>
 
-        <AnimatePresence>
-          {sidebarOpen && (
+      <AnimatePresence>
+        {sidebarOpen && (
+          <motion.div
+            className="mobile-overlay d-lg-none"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeSidebar}
+          />
+        )}
+      </AnimatePresence>
+
+      <div
+        className={`sidebar-wrapper d-none d-lg-block ${sidebarOpen ? "mobile-open" : ""}`}
+      >
+        <Sidebar
+          dashboardData={dashboardData}
+          onOpenMemory={handleToggleMemory}
+          onOpenChat={openPathChat}
+        />
+      </div>
+
+      <AnimatePresence>
+        {sidebarOpen && (
+          <motion.div
+            className="mobile-sidebar d-lg-none"
+            initial={{ x: "-100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "-100%" }}
+            transition={{ type: "tween", duration: 0.3 }}
+          >
+            <div className="mobile-sidebar-header">
+              <button className="mobile-close-btn" onClick={closeSidebar}>
+                <X size={24} />
+              </button>
+            </div>
+            <Sidebar
+              dashboardData={dashboardData}
+              onOpenMemory={handleToggleMemory}
+              onOpenChat={openPathChat}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <main className="main-content">
+        {loading ? (
+          <div
+            className="content-wrapper"
+            style={{ display: "grid", placeItems: "center", height: "100%" }}
+          >
+            <div className="loading-spinner"></div>
+          </div>
+        ) : (
+          <AnimatePresence initial={false} mode="wait">
             <motion.div
-              className="mobile-overlay d-lg-none"
+              key={location.pathname}
+              className="content-wrapper"
+              initial={{ opacity: 0, y: 6, scale: 0.995 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -6, scale: 0.995 }}
+              transition={{ duration: 0.38, ease: [0.2, 0.0, 0.0, 1.0] }}
+            >
+              <Outlet
+                context={{
+                  dashboardData,
+                  refetchDashboardData: fetchDashboardData,
+                  refetchDashboardDataSilent,
+                  openPathChat,
+                }}
+              />
+            </motion.div>
+          </AnimatePresence>
+        )}
+      </main>
+      <>
+        <AnimatePresence>
+          {memoryOpen && (
+            <motion.div
+              className="aj-drawer-overlay"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={closeSidebar}
+              onClick={() => setMemoryOpen(false)}
             />
           )}
         </AnimatePresence>
+        <FragmentsDrawer
+          open={memoryOpen}
+          onClose={() => setMemoryOpen(false)}
+          fragments={fragments}
+          onPin={handlePin}
+          onUnpin={handleUnpin}
+          onDelete={handleDelete}
+          onClearAll={handleClearAll}
+          loading={memoryLoading}
+        />
 
-        <div
-          className={`sidebar-wrapper d-none d-lg-block ${sidebarOpen ? "mobile-open" : ""}`}
-        >
-        <Sidebar dashboardData={dashboardData} onOpenMemory={handleToggleMemory} onOpenChat={openPathChat} />
-        </div>
-
+        {/* Chat drawer */}
         <AnimatePresence>
-          {sidebarOpen && (
+          {chatOpen && (
             <motion.div
-              className="mobile-sidebar d-lg-none"
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ type: "tween", duration: 0.3 }}
-            >
-              <div className="mobile-sidebar-header">
-                <button className="mobile-close-btn" onClick={closeSidebar}>
-                  <X size={24} />
-                </button>
-              </div>
-            <Sidebar dashboardData={dashboardData} onOpenMemory={handleToggleMemory} onOpenChat={openPathChat} />
-            </motion.div>
+              className="aj-drawer-overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={closePathChat}
+            />
           )}
         </AnimatePresence>
-
-      <main className="main-content">
-        <AnimatePresence initial={false} mode="wait">
-          <motion.div
-            key={location.pathname}
-            className="content-wrapper"
-            initial={{ opacity: 0, y: 6, scale: 0.995 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.995 }}
-            transition={{ duration: 0.38, ease: [0.2, 0.0, 0.0, 1.0] }}
-          >
-            <Outlet
-              context={{
-                dashboardData,
-                refetchDashboardData: fetchDashboardData,
-                refetchDashboardDataSilent,
-                openPathChat,
-              }}
-            />
-          </motion.div>
-        </AnimatePresence>
-      </main>
-        <>
-      <AnimatePresence>
-        {memoryOpen && (
-          <motion.div
-            className="aj-drawer-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setMemoryOpen(false)}
-          />
-        )}
-      </AnimatePresence>
-      <FragmentsDrawer
-        open={memoryOpen}
-        onClose={() => setMemoryOpen(false)}
-        fragments={fragments}
-        onPin={handlePin}
-        onUnpin={handleUnpin}
-        onDelete={handleDelete}
-        onClearAll={handleClearAll}
-        loading={memoryLoading}
-      />
-
-      {/* Chat drawer */}
-      <AnimatePresence>
-        {chatOpen && (
-          <motion.div
-            className="aj-drawer-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closePathChat}
-          />
-        )}
-      </AnimatePresence>
-      <ChatDrawer
-        open={chatOpen}
-        onClose={closePathChat}
-        pathCode={dashboardData?.user?.path_code_name}
-      />
-        </>
+        <ChatDrawer
+          open={chatOpen}
+          onClose={closePathChat}
+          pathCode={dashboardData?.user?.path_code_name}
+        />
+      </>
     </div>
   );
 };
