@@ -344,6 +344,21 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
                 return Response({"detail": "AI zwróciło niepoprawną odpowiedź przy kompozycji pakietu interwencji."}, status=status.HTTP_502_BAD_GATEWAY)
             instance.intervention_toolkit = toolkit_result
             updated_fields.append('intervention_toolkit')
+
+            xp_awarded = process_activity(
+                user=request.user,
+                action_type='AI_TOOL_SESSION_COMPLETED',
+                instance=instance,
+            )
+            log_user_activity(
+                user=request.user,
+                activity_type=ActivityType.AI_TOOL_SESSION_COMPLETED,
+                activity_data={
+                    'tool_type': instance.tool_type,
+                    'entry_id': instance.id,
+                },
+                xp_earned=xp_awarded,
+            )
             # uruchom destylację pamięci asynchronicznie
             try:
                 distill_and_save_memory.delay(instance.id)
@@ -456,6 +471,20 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
         if feedback is not None and feedback != getattr(instance, 'session_feedback', None):
             instance.session_feedback = feedback
             fields_to_update.append('session_feedback')
+
+            xp_awarded = process_activity(
+                user=request.user,
+                action_type='AI_FEEDBACK_GIVEN',
+            )
+            log_user_activity(
+                user=request.user,
+                activity_type=ActivityType.AI_FEEDBACK_GIVEN,
+                activity_data={
+                    'entry_id': instance.id,
+                    'feedback': feedback,
+                },
+                xp_earned=xp_awarded,
+            )
 
         logger.info(
             "AIJournalEntry complete_session update: entry_id=%s user_id=%s metadata_update=%s session_feedback=%s",

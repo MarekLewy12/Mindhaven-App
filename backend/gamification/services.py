@@ -69,6 +69,12 @@ ACTION_REWARDS = {
         'min_length_for_bonus': 150,
         'reflection_field_name': 'user_input',
     },
+    'AI_FEEDBACK_GIVEN': {
+        'base_xp': 5,
+    },
+    'AI_TOOL_SESSION_COMPLETED': {
+        'base_xp': 25,
+    },
 }
 
 def compute_dashboard_streak_and_reward(user):
