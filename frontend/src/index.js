@@ -14,6 +14,6 @@ root.render(
         <App />
       </AuthProvider>
     </NotificationProvider>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
 reportWebVitals();

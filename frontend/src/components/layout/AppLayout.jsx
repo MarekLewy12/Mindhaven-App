@@ -223,7 +223,7 @@ const AppLayout = () => {
       </AnimatePresence>
 
       <main className="main-content">
-        {loading ? (
+        {!dashboardData ? (
           <div
             className="content-wrapper"
             style={{ display: "grid", placeItems: "center", height: "100%" }}
