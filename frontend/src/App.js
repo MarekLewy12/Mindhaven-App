@@ -30,6 +30,7 @@ import NavigatorSpokojuPage from "./pages/NavigatorSpokojuPage";
 import RequireOnboarding from "./components/auth/RequireOnboarding";
 import Layout from "./components/layout/Layout";
 import AppLayout from "./components/layout/AppLayout";
+import AnimatedOutlet from "./components/layout/AnimatedOutlet";
 import NotificationContainer from "./components/notifications/NotificationContainer";
 import "./App.css";
 
@@ -70,131 +71,131 @@ function AppContent() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/onboarding" element={<OnboardingPage />} />
           <Route path="/welcome-panel" element={<WelcomePanelPage />} />
-
-          {/* AI chat przeniesiony do AppLayout */}
         </Route>
 
         <Route element={<AppLayout />}>
-          <Route
-            path="/dashboard"
-            element={
-              <RequireOnboarding>
-                <DashboardPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/tools"
-            element={
-              <RequireOnboarding>
-                <ToolsPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/achievements"
-            element={
-              <RequireOnboarding>
-                <AchievementsPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/progress"
-            element={
-              <RequireOnboarding>
-                <ProgressPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/journey"
-            element={
-              <RequireOnboarding>
-                <JourneyPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/settings"
-            element={
-              <RequireOnboarding>
-                <SettingsPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/gratitude-journal"
-            element={
-              <RequireOnboarding>
-                <GratitudeJournalPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/detox"
-            element={
-              <RequireOnboarding>
-                <DetoxZonePage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/tools/ai-journal"
-            element={
-              <RequireOnboarding>
-                <AIJournalPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/tools/worry-transformer"
-            element={
-              <RequireOnboarding>
-                <WorryTransformerPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/tools/skarbiec-dowodow"
-            element={
-              <RequireOnboarding>
-                <EvidenceVaultPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/tools/generator-perspektyw"
-            element={
-              <RequireOnboarding>
-                <PerspectiveGeneratorPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/tools/navigator-spokoju"
-            element={
-              <RequireOnboarding>
-                <NavigatorSpokojuPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/tools/trener-pewnosci"
-            element={
-              <RequireOnboarding>
-                <TrenerPewnosciPage />
-              </RequireOnboarding>
-            }
-          />
-          <Route
-            path="/tools/kultywator-nadziei"
-            element={
-              <RequireOnboarding>
-                <KultywatorNadzieiPage />
-              </RequireOnboarding>
-            }
-          />
+          <Route element={<AnimatedOutlet />}>
+            <Route
+              path="/dashboard"
+              element={
+                <RequireOnboarding>
+                  <DashboardPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/tools"
+              element={
+                <RequireOnboarding>
+                  <ToolsPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/achievements"
+              element={
+                <RequireOnboarding>
+                  <AchievementsPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/progress"
+              element={
+                <RequireOnboarding>
+                  <ProgressPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/journey"
+              element={
+                <RequireOnboarding>
+                  <JourneyPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/settings"
+              element={
+                <RequireOnboarding>
+                  <SettingsPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/gratitude-journal"
+              element={
+                <RequireOnboarding>
+                  <GratitudeJournalPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/detox"
+              element={
+                <RequireOnboarding>
+                  <DetoxZonePage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/tools/ai-journal"
+              element={
+                <RequireOnboarding>
+                  <AIJournalPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/tools/worry-transformer"
+              element={
+                <RequireOnboarding>
+                  <WorryTransformerPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/tools/skarbiec-dowodow"
+              element={
+                <RequireOnboarding>
+                  <EvidenceVaultPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/tools/generator-perspektyw"
+              element={
+                <RequireOnboarding>
+                  <PerspectiveGeneratorPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/tools/navigator-spokoju"
+              element={
+                <RequireOnboarding>
+                  <NavigatorSpokojuPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/tools/trener-pewnosci"
+              element={
+                <RequireOnboarding>
+                  <TrenerPewnosciPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/tools/kultywator-nadziei"
+              element={
+                <RequireOnboarding>
+                  <KultywatorNadzieiPage />
+                </RequireOnboarding>
+              }
+            />
+          </Route>
         </Route>
       </Routes>
     </div>

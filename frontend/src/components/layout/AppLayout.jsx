@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Outlet, useNavigate, useLocation, useOutlet } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { Outlet, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import axiosInstance from "../../api/axiosInstance";
@@ -17,8 +16,6 @@ import {
 } from "../../api/aiJournalService";
 
 const AppLayout = () => {
-  const location = useLocation();
-  const outlet = useOutlet();
   const navigate = useNavigate();
   const { welcomePanelSeen } = useAuth();
   const [dashboardData, setDashboardData] = useState(null);
@@ -177,17 +174,12 @@ const AppLayout = () => {
         </div>
       </div>
 
-      <AnimatePresence>
-        {sidebarOpen && (
-          <motion.div
-            className="mobile-overlay d-lg-none"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeSidebar}
-          />
-        )}
-      </AnimatePresence>
+      {sidebarOpen && (
+        <div
+          className="mobile-overlay d-lg-none"
+          onClick={closeSidebar}
+        />
+      )}
 
       <div
         className={`sidebar-wrapper d-none d-lg-block ${sidebarOpen ? "mobile-open" : ""}`}
@@ -199,28 +191,20 @@ const AppLayout = () => {
         />
       </div>
 
-      <AnimatePresence>
-        {sidebarOpen && (
-          <motion.div
-            className="mobile-sidebar d-lg-none"
-            initial={{ x: "-100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "-100%" }}
-            transition={{ type: "tween", duration: 0.3 }}
-          >
-            <div className="mobile-sidebar-header">
-              <button className="mobile-close-btn" onClick={closeSidebar}>
-                <X size={24} />
-              </button>
-            </div>
-            <Sidebar
-              dashboardData={dashboardData}
-              onOpenMemory={handleToggleMemory}
-              onOpenChat={openPathChat}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {sidebarOpen && (
+        <div className="mobile-sidebar d-lg-none">
+          <div className="mobile-sidebar-header">
+            <button className="mobile-close-btn" onClick={closeSidebar}>
+              <X size={24} />
+            </button>
+          </div>
+          <Sidebar
+            dashboardData={dashboardData}
+            onOpenMemory={handleToggleMemory}
+            onOpenChat={openPathChat}
+          />
+        </div>
+      )}
 
       <main className="main-content">
         {!dashboardData ? (
@@ -231,39 +215,25 @@ const AppLayout = () => {
             <div className="loading-spinner"></div>
           </div>
         ) : (
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={location.pathname}
-              className="content-wrapper"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-            >
-              <Outlet
-                context={{
-                  dashboardData,
-                  refetchDashboardData: fetchDashboardData,
-                  refetchDashboardDataSilent,
-                  openPathChat,
-                }}
-              />
-            </motion.div>
-          </AnimatePresence>
+          <div className="content-wrapper">
+            <Outlet
+              context={{
+                dashboardData,
+                refetchDashboardData: fetchDashboardData,
+                refetchDashboardDataSilent,
+                openPathChat,
+              }}
+            />
+          </div>
         )}
       </main>
       <>
-        <AnimatePresence>
-          {memoryOpen && (
-            <motion.div
-              className="aj-drawer-overlay"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMemoryOpen(false)}
-            />
-          )}
-        </AnimatePresence>
+        {memoryOpen && (
+          <div
+            className="aj-drawer-overlay"
+            onClick={() => setMemoryOpen(false)}
+          />
+        )}
         <FragmentsDrawer
           open={memoryOpen}
           onClose={() => setMemoryOpen(false)}
@@ -276,17 +246,9 @@ const AppLayout = () => {
         />
 
         {/* Chat drawer */}
-        <AnimatePresence>
-          {chatOpen && (
-            <motion.div
-              className="aj-drawer-overlay"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={closePathChat}
-            />
-          )}
-        </AnimatePresence>
+        {chatOpen && (
+          <div className="aj-drawer-overlay" onClick={closePathChat} />
+        )}
         <ChatDrawer
           open={chatOpen}
           onClose={closePathChat}
