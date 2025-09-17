@@ -36,17 +36,6 @@ const DashboardPage = () => {
     ? `theme-${dashboardData.user.path_code_name.toLowerCase()}`
     : "theme-default";
 
-  if (!dashboardData) {
-    return (
-      <div
-        className="d-flex justify-content-center align-items-center"
-        style={{ minHeight: "60vh" }}
-      >
-        <Spinner animation="border" />
-      </div>
-    );
-  }
-
   if (error) {
     return (
       <div className="text-center py-5">

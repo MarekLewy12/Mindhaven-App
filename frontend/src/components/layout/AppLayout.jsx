@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Outlet, useNavigate, useLocation } from "react-router-dom";
+import { Outlet, useNavigate, useLocation, useOutlet } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
@@ -18,6 +18,7 @@ import {
 
 const AppLayout = () => {
   const location = useLocation();
+  const outlet = useOutlet();
   const navigate = useNavigate();
   const { welcomePanelSeen } = useAuth();
   const [dashboardData, setDashboardData] = useState(null);

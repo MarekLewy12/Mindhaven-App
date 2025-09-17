@@ -9,26 +9,10 @@ const ToolsPage = () => {
   const outlet = useOutletContext();
   const { dashboardData } = outlet || {};
 
-  if (!dashboardData) {
-    return (
-      <div
-        className="d-flex justify-content-center align-items-center"
-        style={{ minHeight: "60vh" }}
-      >
-        <Spinner animation="border" />
-      </div>
-    );
-  }
-
   const pathCodeName = dashboardData?.user?.path_code_name;
 
   return (
-    <motion.div
-      className="tools-page"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
+    <div className="tools-page">
       <section className="dashboard-hero-full">
         <div className="hero-full-inner">
           <h1 className="hero-full-title">
@@ -46,7 +30,7 @@ const ToolsPage = () => {
       <section style={{ padding: "0 16px", marginTop: "24px" }}>
         <ToolsSection pathCodeName={pathCodeName} />
       </section>
-    </motion.div>
+    </div>
   );
 };
 
