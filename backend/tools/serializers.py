@@ -4,9 +4,11 @@ from .models import AIMemoryFragment
 
 
 class AIJournalEntryCreateSerializer(serializers.ModelSerializer):
+    session_metadata = serializers.JSONField(required=False, allow_null=True)
+
     class Meta:
         model = AIJournalEntry
-        fields = ["tool_type", "user_input"]
+        fields = ["tool_type", "user_input", "session_metadata"]
 
 
 class AIJournalEntryDetailSerializer(serializers.ModelSerializer):

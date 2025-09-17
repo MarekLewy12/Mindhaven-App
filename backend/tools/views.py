@@ -53,6 +53,20 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
             if result is None:
                 return Response({"detail": "AI zwróciło niepoprawną lub pustą odpowiedź."}, status=status.HTTP_502_BAD_GATEWAY)
 
+            session_metadata = create_serializer.validated_data.get('session_metadata')
+            instance = AIJournalEntry.objects.create(
+                user=self.request.user,
+                tool_type=tool_type,
+                user_input=user_input,
+                session_metadata=session_metadata,
+                intervention_toolkit=result,
+                current_stage=AIJournalEntry.ConversationStage.TOOLKIT,
+            )
+            try:
+                distill_and_save_memory.delay(instance.id)
+            except Exception:
+                pass
+
             # Grywalizacja i analityka dla zakończonego użycia
             action_map = {
                 'NAVIGATOR_SPOKOJU': 'AI_TOOL_NAVIGATOR_SPOKOJU',
@@ -66,8 +80,7 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
             xp_awarded = process_activity(
                 user=self.request.user,
                 action_type=action_type,
-                # Przekazujemy tymczasową instancję tylko do obliczenia bonusu za długość user_input
-                instance=AIJournalEntry(user=self.request.user, tool_type=tool_type, user_input=user_input),
+                instance=instance,
             )
             log_user_activity(
                 user=self.request.user,
@@ -75,19 +88,21 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
                 activity_data={
                     'tool_type': tool_type,
                     'session_mode': 'one_shot',
+                    'entry_id': instance.id,
                     'stage': 'main',
                 },
                 xp_earned=xp_awarded,
             )
 
-            return Response({
-                'tool_type': tool_type,
-                'mode': 'one_shot',
-                'result': result,
-            }, status=status.HTTP_200_OK)
+            detail_serializer = AIJournalEntryDetailSerializer(instance)
+            headers = self.get_success_headers(detail_serializer.data)
+            return Response(detail_serializer.data, status=status.HTTP_201_CREATED, headers=headers)
 
         # b) utworzenie sesji (tylko user, tool_type, user_input)
-        instance = create_serializer.save(user=self.request.user)
+        instance = create_serializer.save(
+            user=self.request.user,
+            session_metadata=create_serializer.validated_data.get('session_metadata'),
+        )
 
         # c) pierwszy etap: pytanie diagnostyczne od AI
         stage1_input = {
@@ -407,6 +422,39 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
             data['open_chat_reply'] = open_chat_reply
         return Response(data, status=status.HTTP_200_OK)
 
+    @action(detail=True, methods=['post'])
+    def complete_session(self, request, *args, **kwargs):
+        instance = self.get_object()
+        payload = request.data or {}
+
+        metadata_update = payload.get('session_metadata_update')
+        if metadata_update is not None and not isinstance(metadata_update, dict):
+            return Response({"detail": "Pole 'session_metadata_update' musi być obiektem JSON."}, status=status.HTTP_400_BAD_REQUEST)
+
+        feedback = payload.get('session_feedback')
+
+        fields_to_update = []
+
+        if metadata_update:
+            current_metadata = instance.session_metadata or {}
+            if not isinstance(current_metadata, dict):
+                current_metadata = {}
+            merged_metadata = current_metadata.copy()
+            merged_metadata.update(metadata_update)
+            if merged_metadata != current_metadata:
+                instance.session_metadata = merged_metadata
+                fields_to_update.append('session_metadata')
+
+        if feedback is not None and feedback != getattr(instance, 'session_feedback', None):
+            instance.session_feedback = feedback
+            fields_to_update.append('session_feedback')
+
+        if fields_to_update:
+            instance.save(update_fields=fields_to_update)
+
+        detail_serializer = AIJournalEntryDetailSerializer(instance)
+        return Response(detail_serializer.data, status=status.HTTP_200_OK)
+
 
 class PathChatView(APIView):
     permission_classes = [permissions.IsAuthenticated]
@@ -534,80 +582,3 @@ class AIMemoryFragmentViewSet(mixins.ListModelMixin,
         qs = self.request.user.ai_memory_fragments.all()
         deleted, _ = qs.delete()
         return Response({'deleted': deleted})
-
-
-class WorryTransformerSaveMemoryView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
-
-    def post(self, request, *args, **kwargs):
-        """
-        Zapisuje 3 fragmenty pamięci po sesji Transformatora Zmartwień.
-        Oczekuje JSON: { user_input: str, mantra: str, pytanie: str }
-        Tworzy fragmenty typu: WORRY (user_input), MANTRA (mantra), INSIGHT (pytanie).
-        """
-        user_input = (request.data or {}).get('user_input')
-        mantra = (request.data or {}).get('mantra')
-        pytanie = (request.data or {}).get('pytanie')
-        # Opcjonalne źródło (dla wariantów one-shot, np. SKARBIEC_DOWODOW)
-        source_tool = (request.data or {}).get('source_tool') or 'TRANSFORMATOR_ZMARTWIEN'
-        if not user_input:
-            return Response({"detail": "Pole 'user_input' jest wymagane."}, status=status.HTTP_400_BAD_REQUEST)
-
-        # Ustal path_code z wyboru użytkownika
-        try:
-            from onboarding.models import UserPathSelection
-            sel = UserPathSelection.objects.filter(user=request.user).select_related('path').first()
-            path_code = sel.path.code_name if sel and sel.path else 'UNKNOWN_PATH'
-        except Exception:
-            path_code = 'UNKNOWN_PATH'
-
-        created = []
-        from .models import AIMemoryFragment
-        # WORRY
-        try:
-            summary_w = (user_input or '')
-            if len(summary_w) > 160:
-                summary_w = ' '.join(summary_w.split()[:20])
-                created.append(AIMemoryFragment.objects.create(
-                    user=request.user,
-                    path_code=path_code,
-                    source_tool=source_tool,
-                    memory_type=AIMemoryFragment.MemoryType.WORRY,
-                    summary=summary_w,
-                    payload={'raw': user_input},
-                    importance=0.6,
-                ))
-        except Exception:
-            pass
-        # MANTRA
-        if mantra:
-            try:
-                summary_m = mantra if len(mantra) <= 160 else ' '.join(mantra.split()[:20])
-                created.append(AIMemoryFragment.objects.create(
-                    user=request.user,
-                    path_code=path_code,
-                    source_tool=source_tool,
-                    memory_type=AIMemoryFragment.MemoryType.MANTRA,
-                    summary=summary_m,
-                    payload={'raw': mantra},
-                    importance=0.7,
-                ))
-            except Exception:
-                pass
-        # INSIGHT (pytanie)
-        if pytanie:
-            try:
-                summary_i = pytanie if len(pytanie) <= 160 else ' '.join(pytanie.split()[:20])
-                created.append(AIMemoryFragment.objects.create(
-                    user=request.user,
-                    path_code=path_code,
-                    source_tool=source_tool,
-                    memory_type=AIMemoryFragment.MemoryType.INSIGHT,
-                    summary=summary_i,
-                    payload={'raw': pytanie},
-                    importance=0.6,
-                ))
-            except Exception:
-                pass
-
-        return Response({'created': len(created), 'ids': [c.id for c in created]}, status=status.HTTP_201_CREATED)
