@@ -43,7 +43,8 @@ class ProcessActivityPointsVariantTest(TestCase):
         user = self.create_user("base")
         instance = SimpleNamespace(user_input="krótki tekst")
 
-        xp_awarded = process_activity(user, "AI_TOOL_NAVIGATOR_SPOKOJU", instance=instance)
+        result = process_activity(user, "AI_TOOL_NAVIGATOR_SPOKOJU", instance=instance)
+        xp_awarded = result.get('xp_awarded', 0)
 
         self.assertEqual(xp_awarded, ACTION_REWARDS["AI_TOOL_NAVIGATOR_SPOKOJU"]["base_xp"])
         experience = UserExperience.objects.get(user=user)
@@ -55,7 +56,8 @@ class ProcessActivityPointsVariantTest(TestCase):
         long_input = "*" * base_config["min_length_for_bonus"]
         instance = SimpleNamespace(user_input=long_input)
 
-        xp_awarded = process_activity(user, "AI_TOOL_TRENER_PEWNOSCI", instance=instance)
+        result = process_activity(user, "AI_TOOL_TRENER_PEWNOSCI", instance=instance)
+        xp_awarded = result.get('xp_awarded', 0)
 
         expected = base_config["base_xp"] + base_config["deep_reflection_bonus_xp"]
         self.assertEqual(xp_awarded, expected)
@@ -65,7 +67,8 @@ class ProcessActivityPointsVariantTest(TestCase):
     def test_feedback_action_awards_points(self):
         user = self.create_user("feedback")
 
-        xp_awarded = process_activity(user, "AI_FEEDBACK_GIVEN")
+        result = process_activity(user, "AI_FEEDBACK_GIVEN")
+        xp_awarded = result.get('xp_awarded', 0)
 
         self.assertEqual(xp_awarded, ACTION_REWARDS["AI_FEEDBACK_GIVEN"]["base_xp"])
         experience = UserExperience.objects.get(user=user)
@@ -78,9 +81,9 @@ class ProcessActivityPointsVariantTest(TestCase):
             password="pass1234",
         )
 
-        xp_awarded = process_activity(user, "AI_TOOL_NAVIGATOR_SPOKOJU")
+        result = process_activity(user, "AI_TOOL_NAVIGATOR_SPOKOJU")
 
-        self.assertEqual(xp_awarded, 0)
+        self.assertEqual(result.get('xp_awarded', 0), 0)
         self.assertFalse(UserExperience.objects.filter(user=user).exists())
 
     def test_add_experience_logs_level_up(self):
@@ -102,4 +105,3 @@ class ProcessActivityPointsVariantTest(TestCase):
                 activity_type=ActivityType.LEVEL_UP,
             ).exists()
         )
-

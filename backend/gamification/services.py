@@ -77,110 +77,97 @@ ACTION_REWARDS = {
     },
 }
 
-def compute_dashboard_streak_and_reward(user):
-    """
-    Oblicza streak dzienny dla wizyt na dashboardzie i przyznaje XP (jeśli dotyczy).
-    Zasady:
-    - Jedna nagroda dziennie.
-    - Jeśli poprzednia wizyta była wczoraj -> streak + 1, inaczej streak = 1.
-    - XP = min(5 * streak, 50)
-    - XP przyznawane tylko dla wariantu POINTS_AND_LEVELS.
-
-    Zwraca tuple (streak, xp_awarded).
-    """
-    today = timezone.localdate()
-
-    # Sprawdź, czy dzisiaj już logowano wizytę – nie przyznawaj ponownie XP
-    today_visit = (
-        UserActivity.objects
-        .filter(user=user, activity_type=ActivityType.DASHBOARD_VISIT, created_at__date=today)
-        .order_by('created_at')
-        .first()
-    )
-
-    if today_visit:
-        data = today_visit.activity_data or {}
-        streak = int(data.get('streak') or 1)
-        return streak, 0
-
-    # Odczytaj ostatnią wcześniejszą wizytę
-    last_visit = (
-        UserActivity.objects
-        .filter(user=user, activity_type=ActivityType.DASHBOARD_VISIT)
-        .order_by('-created_at')
-        .first()
-    )
-
-    yesterday = today - timedelta(days=1)
-    if last_visit and last_visit.created_at.date() == yesterday:
-        try:
-            last_streak = int((last_visit.activity_data or {}).get('streak') or 1)
-        except Exception:
-            last_streak = 1
-        streak = last_streak + 1
-    else:
-        streak = 1
-
-    xp_awarded = min(5 * streak, 50)
-
-    # Przyznaj XP tylko dla wariantu punktowego
-    try:
-        assignment = user.gamification_assignment
-        if assignment.variant.variant_type != VariantType.POINTS_AND_LEVELS:
-            xp_awarded = 0
-        else:
-            if xp_awarded > 0:
-                add_experience(user, xp_awarded)
-    except GamificationUserAssignment.DoesNotExist:
-        xp_awarded = 0
-
-    return streak, xp_awarded
-
 def process_activity(user, action_type, **kwargs):
     """
     Główna funkcja przetwarzająca aktywność użytkownika i przyznająca nagrody.
+    Zwraca słownik w formacie {'xp_awarded': int, 'extra_data': dict}.
     """
-    total_xp_earned = 0
+    result = {'xp_awarded': 0, 'extra_data': {}}
+
     try:
         assignment = user.gamification_assignment
-        variant_type = assignment.variant.variant_type
-
-        if variant_type == VariantType.POINTS_AND_LEVELS:
-            config = ACTION_REWARDS.get(action_type)
-            if config:
-                total_xp = config.get('base_xp', 0)
-                min_session_seconds = config.get('min_session_seconds')
-                if min_session_seconds is not None:
-                    session_seconds = kwargs.get('session_seconds')
-                    try:
-                        session_seconds_value = float(session_seconds)
-                    except (TypeError, ValueError):
-                        session_seconds_value = 0
-                    if session_seconds_value < float(min_session_seconds):
-                        return 0
-                instance = kwargs.get('instance')
-                reflection_field = config.get('reflection_field_name')
-                min_length = config.get('min_length_for_bonus')
-
-                if instance and reflection_field and min_length:
-                    content = getattr(instance, reflection_field, "") or ""
-                    if len(content) >= min_length:
-                        total_xp += config.get('deep_reflection_bonus_xp', 0)
-                
-                if total_xp > 0:
-                    add_experience(user, total_xp)
-                    total_xp_earned = total_xp
-
-        elif variant_type == VariantType.BADGES_AND_ACHIEVEMENTS:
-            check_and_award_badges(user)
-
-        elif variant_type == VariantType.NARRATIVE_JOURNEY:
-            check_and_update_narrative_progress(user)
-
     except GamificationUserAssignment.DoesNotExist:
-        pass
+        return result
 
-    return total_xp_earned
+    variant_type = assignment.variant.variant_type
+
+    if variant_type == VariantType.POINTS_AND_LEVELS:
+        if action_type == 'DASHBOARD_VISIT':
+            today = timezone.localdate()
+            today_visit = (
+                UserActivity.objects
+                .filter(user=user, activity_type=ActivityType.DASHBOARD_VISIT, created_at__date=today)
+                .order_by('created_at')
+                .first()
+            )
+
+            if today_visit:
+                data = today_visit.activity_data or {}
+                try:
+                    streak = int(data.get('streak') or 1)
+                except Exception:
+                    streak = 1
+                result['extra_data'] = {'streak': streak, 'rewarded_xp': 0}
+                return result
+
+            last_visit = (
+                UserActivity.objects
+                .filter(user=user, activity_type=ActivityType.DASHBOARD_VISIT)
+                .order_by('-created_at')
+                .first()
+            )
+
+            yesterday = today - timedelta(days=1)
+            if last_visit and last_visit.created_at.date() == yesterday:
+                try:
+                    last_streak = int((last_visit.activity_data or {}).get('streak') or 1)
+                except Exception:
+                    last_streak = 1
+                streak = last_streak + 1
+            else:
+                streak = 1
+
+            xp_awarded = min(5 * streak, 50)
+            if xp_awarded > 0:
+                add_experience(user, xp_awarded)
+
+            result['xp_awarded'] = xp_awarded
+            result['extra_data'] = {'streak': streak, 'rewarded_xp': xp_awarded}
+            return result
+
+        config = ACTION_REWARDS.get(action_type)
+        if config:
+            total_xp = config.get('base_xp', 0)
+            min_session_seconds = config.get('min_session_seconds')
+            if min_session_seconds is not None:
+                session_seconds = kwargs.get('session_seconds')
+                try:
+                    session_seconds_value = float(session_seconds)
+                except (TypeError, ValueError):
+                    session_seconds_value = 0
+                if session_seconds_value < float(min_session_seconds):
+                    return result
+
+            instance = kwargs.get('instance')
+            reflection_field = config.get('reflection_field_name')
+            min_length = config.get('min_length_for_bonus')
+
+            if instance and reflection_field and min_length:
+                content = getattr(instance, reflection_field, "") or ""
+                if len(content) >= min_length:
+                    total_xp += config.get('deep_reflection_bonus_xp', 0)
+
+            if total_xp > 0:
+                add_experience(user, total_xp)
+                result['xp_awarded'] = total_xp
+
+    elif variant_type == VariantType.BADGES_AND_ACHIEVEMENTS:
+        check_and_award_badges(user)
+
+    elif variant_type == VariantType.NARRATIVE_JOURNEY:
+        check_and_update_narrative_progress(user)
+
+    return result
 
 
 def add_experience(user, xp_to_add):

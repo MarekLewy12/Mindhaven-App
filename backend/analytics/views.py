@@ -4,7 +4,7 @@ from rest_framework.response import Response
 from rest_framework import status
 
 from .services import log_user_activity
-from gamification.services import compute_dashboard_streak_and_reward, process_activity
+from gamification.services import process_activity
 from .models import ActivityType
 
 
@@ -33,7 +33,9 @@ class LogActivityView(APIView):
         extra_data = {}
 
         if activity_type == ActivityType.DASHBOARD_VISIT:
-            streak, xp_earned = compute_dashboard_streak_and_reward(request.user)
+            result = process_activity(user=request.user, action_type='DASHBOARD_VISIT')
+            xp_earned = result.get('xp_awarded', 0)
+            streak = result.get('extra_data', {}).get('streak', 0)
             extra_data = {"streak": streak, "rewarded_xp": xp_earned}
         elif activity_type == ActivityType.AI_TOOL_SESSION_COMPLETED:
             actual_seconds = 0
@@ -45,11 +47,12 @@ class LogActivityView(APIView):
                     actual_seconds = 0
                 planned_seconds = activity_data.get('planned_seconds')
 
-            xp_earned = process_activity(
+            result = process_activity(
                 user=request.user,
                 action_type='COMPLETE_RELAXATION',
                 session_seconds=actual_seconds,
-            ) or 0
+            )
+            xp_earned = result.get('xp_awarded', 0)
 
             extra_data = {
                 "actual_seconds": actual_seconds,
@@ -57,6 +60,7 @@ class LogActivityView(APIView):
                 "reward_threshold_met": actual_seconds >= 60,
                 "rewarded_xp": xp_earned,
             }
+            extra_data.update(result.get('extra_data', {}))
 
         payload = {}
         if isinstance(activity_data, dict):

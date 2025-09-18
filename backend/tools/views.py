@@ -11,6 +11,7 @@ from analytics.services import log_user_activity
 from gamification.services import process_activity
 
 from .ai_services import get_ai_response
+from .conversation_services import AIConversationManager
 from .models import AIJournalEntry, AIFeedback
 from .serializers import (
     AIJournalEntryCreateSerializer,
@@ -80,11 +81,12 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
                 'GENERATOR_PERSPEKTYW': 'AI_TOOL_GENERATOR_PERSPEKTYW',
             }
             action_type = action_map.get(tool_type, 'AI_TOOL_GENERIC_ENTRY')
-            xp_awarded = process_activity(
+            xp_result = process_activity(
                 user=self.request.user,
                 action_type=action_type,
                 instance=instance,
             )
+            xp_awarded = xp_result.get('xp_awarded', 0)
             log_user_activity(
                 user=self.request.user,
                 activity_type=ActivityType.AI_RESPONSE_GENERATED,
@@ -156,9 +158,10 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
             'GENERATOR_PERSPEKTYW': 'AI_TOOL_GENERATOR_PERSPEKTYW',
         }
         action_type = action_map.get(tool_type, 'AI_TOOL_GENERIC_ENTRY')
-        xp_awarded = process_activity(
+        xp_result = process_activity(
             user=self.request.user, action_type=action_type, instance=instance
         )
+        xp_awarded = xp_result.get('xp_awarded', 0)
         log_user_activity(
             user=self.request.user,
             activity_type=ActivityType.AI_RESPONSE_GENERATED,
@@ -186,278 +189,16 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
         if not user_reply:
             return Response({"detail": "Pole 'response' jest wymagane."}, status=status.HTTP_400_BAD_REQUEST)
 
-        updated_fields = []
-        previous_perspective = getattr(instance, 'selected_perspective', None)
-        user_reply = self._parse_perspective(user_reply, instance)
-        if getattr(instance, 'selected_perspective', None) != previous_perspective:
-            updated_fields.append('selected_perspective')
+        manager = AIConversationManager(entry=instance, user=request.user)
+        entry, stage_output = manager.advance_session(user_reply)
+        if isinstance(stage_output, Response):
+            return stage_output
 
-        from django.utils import timezone
-
-        history = instance.conversation_history or []
-        if not isinstance(history, list):
-            history = []
-        now_iso = timezone.now().isoformat()
-        history.append({"role": "user", "type": "text", "payload": user_reply, "ts": now_iso})
-
-        open_chat_reply = None
-
-        if not instance.cognitive_distortion_identified:
-            stage_result = self._handle_identification_stage(instance, user_reply, history, now_iso)
-            if isinstance(stage_result, Response):
-                return stage_result
-            updated_fields.extend(stage_result)
-        elif not instance.intervention_toolkit:
-            stage_result = self._handle_toolkit_composition_stage(instance, user_reply, history, now_iso)
-            if isinstance(stage_result, Response):
-                return stage_result
-            updated_fields.extend(stage_result)
-        else:
-            stage_result = self._handle_open_chat_stage(instance, user_reply, history, now_iso)
-            if isinstance(stage_result, Response):
-                return stage_result
-            open_chat_reply = stage_result
-
-        instance.conversation_history = history
-        if 'conversation_history' not in updated_fields:
-            updated_fields.append('conversation_history')
-        if updated_fields:
-            instance.save(update_fields=updated_fields)
-
-        serializer = AIJournalEntryDetailSerializer(instance)
+        serializer = AIJournalEntryDetailSerializer(entry)
         data = serializer.data
-        if open_chat_reply is not None:
-            data['open_chat_reply'] = open_chat_reply
+        if stage_output is not None:
+            data['open_chat_reply'] = stage_output
         return Response(data, status=status.HTTP_200_OK)
-
-    def _parse_perspective(self, user_reply, instance):
-        perspective = None
-        if isinstance(user_reply, str) and user_reply.startswith('[PERSPEKTYWA:'):
-            try:
-                prefix, remainder = user_reply.split(']', 1)
-                candidate = prefix.split(':', 1)[1].strip().lower()
-                if candidate in {'mentor', 'analityk', 'pragmatyk'}:
-                    perspective = candidate
-                    user_reply = remainder.strip()
-            except Exception:
-                pass
-        if perspective and getattr(instance, 'selected_perspective', None) != perspective:
-            instance.selected_perspective = perspective
-        return user_reply
-
-    def _call_ai_service(self, tool_type, user_input_context, stage, error_message):
-        try:
-            result = get_ai_response(
-                tool_type,
-                user_input_context,
-                self.request.user,
-                stage=stage,
-            )
-        except Exception as e:
-            return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
-        if result is None:
-            return Response({"detail": error_message}, status=status.HTTP_502_BAD_GATEWAY)
-        return result
-
-    def _handle_identification_stage(self, instance, user_reply, history, now_iso):
-        diag_json = instance.diagnostic_summary or {}
-        try:
-            diag_str = json.dumps(diag_json, ensure_ascii=False)
-        except Exception:
-            diag_str = str(diag_json)
-
-        stage2_ident_input = (
-            f"Kontekst diagnostyczny: {diag_str}\n"
-            f"Odpowiedź użytkownika: {user_reply}"
-        )
-        ident_result = self._call_ai_service(
-            instance.tool_type,
-            stage2_ident_input,
-            'stage_2_identification',
-            "AI zwróciło niepoprawną odpowiedź podczas identyfikacji zniekształcenia.",
-        )
-        if isinstance(ident_result, Response):
-            return ident_result
-
-        code = None
-        if isinstance(ident_result, dict):
-            code = (
-                ident_result.get('code')
-                or ident_result.get('id')
-                or ident_result.get('name')
-                or ident_result.get('label')
-            )
-            if code is None and len(ident_result.values()) > 0:
-                code = next(iter(ident_result.values()))
-        elif isinstance(ident_result, list) and ident_result:
-            code = ident_result[0]
-        elif isinstance(ident_result, str):
-            code = ident_result
-        else:
-            code = str(ident_result)
-
-        if not isinstance(code, str):
-            code = str(code)
-        instance.cognitive_distortion_identified = code[:100]
-
-        context_for_challenge = {
-            'diagnostic_summary': instance.diagnostic_summary,
-            'user_reply': user_reply,
-            'cognitive_distortion_identified': instance.cognitive_distortion_identified,
-        }
-        try:
-            ctx_str = json.dumps(context_for_challenge, ensure_ascii=False)
-        except Exception:
-            ctx_str = str(context_for_challenge)
-
-        challenge_result = self._call_ai_service(
-            instance.tool_type,
-            ctx_str,
-            'stage_2_assistance_generation',
-            "AI zwróciło niepoprawną odpowiedź przy generowaniu wyzwania.",
-        )
-        if isinstance(challenge_result, Response):
-            return challenge_result
-
-        instance.reframing_challenge_data = challenge_result
-        history.append({"role": "ai", "type": "assistance", "payload": challenge_result, "ts": now_iso})
-        instance.current_stage = AIJournalEntry.ConversationStage.ASSISTANCE
-
-        fields_to_update = [
-            'cognitive_distortion_identified',
-            'reframing_challenge_data',
-        ]
-        fields_to_update.append('current_stage')
-
-        return fields_to_update
-
-    def _handle_toolkit_composition_stage(self, instance, user_reply, history, now_iso):
-        if not instance.reframing_challenge_data:
-            context_for_challenge = {
-                'diagnostic_summary': instance.diagnostic_summary,
-                'user_reply': user_reply,
-                'cognitive_distortion_identified': instance.cognitive_distortion_identified,
-            }
-            try:
-                ctx_str = json.dumps(context_for_challenge, ensure_ascii=False)
-            except Exception:
-                ctx_str = str(context_for_challenge)
-
-            challenge_result = self._call_ai_service(
-                instance.tool_type,
-                ctx_str,
-                'stage_2_assistance_generation',
-                "AI zwróciło niepoprawną odpowiedź przy generowaniu wyzwania.",
-            )
-            if isinstance(challenge_result, Response):
-                return challenge_result
-
-            instance.reframing_challenge_data = challenge_result
-            history.append({"role": "ai", "type": "assistance", "payload": challenge_result, "ts": now_iso})
-            return ['reframing_challenge_data']
-
-        full_context = {
-            'user_input': instance.user_input,
-            'diagnostic_summary': instance.diagnostic_summary,
-            'cognitive_distortion_identified': instance.cognitive_distortion_identified,
-            'reframing_challenge_data': instance.reframing_challenge_data,
-            'user_reply': user_reply,
-        }
-        try:
-            full_ctx_str = json.dumps(full_context, ensure_ascii=False)
-        except Exception:
-            full_ctx_str = str(full_context)
-
-        toolkit_result = self._call_ai_service(
-            instance.tool_type,
-            full_ctx_str,
-            'stage_3_toolkit_composition',
-            "AI zwróciło niepoprawną odpowiedź przy kompozycji pakietu interwencji.",
-        )
-        if isinstance(toolkit_result, Response):
-            return toolkit_result
-
-        instance.intervention_toolkit = toolkit_result
-
-        xp_awarded = process_activity(
-            user=self.request.user,
-            action_type='AI_TOOL_SESSION_COMPLETED',
-            instance=instance,
-        )
-        log_user_activity(
-            user=self.request.user,
-            activity_type=ActivityType.AI_TOOL_SESSION_COMPLETED,
-            activity_data={
-                'tool_type': instance.tool_type,
-                'entry_id': instance.id,
-            },
-            xp_earned=xp_awarded,
-        )
-        try:
-            distill_and_save_memory.delay(instance.id)
-        except Exception:
-            pass
-        history.append({"role": "ai", "type": "toolkit", "payload": toolkit_result, "ts": now_iso})
-
-        action_map = {
-            'NAVIGATOR_SPOKOJU': 'AI_TOOL_NAVIGATOR_SPOKOJU',
-            'TRANSFORMATOR_ZMARTWIEN': 'AI_TOOL_TRANSFORMATOR_ZMARTWIEN',
-            'TRENER_PEWNOSCI': 'AI_TOOL_TRENER_PEWNOSCI',
-            'SKARBIEC_DOWODOW': 'AI_TOOL_SKARBIEC_DOWODOW',
-            'KULTYWATOR_NADZIEI': 'AI_TOOL_KULTYWATOR_NADZIEI',
-            'GENERATOR_PERSPEKTYW': 'AI_TOOL_GENERATOR_PERSPEKTYW',
-        }
-        action_type = action_map.get(instance.tool_type, 'AI_TOOL_GENERIC_ENTRY')
-        xp_awarded = process_activity(
-            user=self.request.user,
-            action_type=action_type,
-            instance=instance,
-        )
-        log_user_activity(
-            user=self.request.user,
-            activity_type=ActivityType.AI_RESPONSE_GENERATED,
-            activity_data={
-                'tool_type': instance.tool_type,
-                'entry_id': instance.id,
-                'session_id': str(instance.session_id),
-                'stage': 'stage_3_toolkit_composition',
-                'completed': True,
-            },
-            xp_earned=xp_awarded,
-        )
-        instance.current_stage = AIJournalEntry.ConversationStage.OPEN_CHAT
-
-        return ['intervention_toolkit', 'current_stage']
-
-    def _handle_open_chat_stage(self, instance, user_reply, history, now_iso):
-        full_context = {
-            'user_input': instance.user_input,
-            'diagnostic_summary': instance.diagnostic_summary,
-            'cognitive_distortion_identified': instance.cognitive_distortion_identified,
-            'reframing_challenge_data': instance.reframing_challenge_data,
-            'intervention_toolkit': instance.intervention_toolkit,
-            'user_reply': user_reply,
-        }
-        try:
-            full_ctx_str = json.dumps(full_context, ensure_ascii=False)
-        except Exception:
-            full_ctx_str = str(full_context)
-
-        oc_result = self._call_ai_service(
-            instance.tool_type,
-            full_ctx_str,
-            'stage_4_open_chat',
-            "AI zwróciło niepoprawną odpowiedź w otwartym dialogu.",
-        )
-        if isinstance(oc_result, Response):
-            return oc_result
-
-        reply_text = oc_result if isinstance(oc_result, str) else (
-            oc_result.get('reply') if isinstance(oc_result, dict) else str(oc_result)
-        )
-        history.append({"role": "ai", "type": "text", "payload": reply_text, "ts": now_iso})
-
-        return oc_result
 
     @action(detail=True, methods=['post'])
     def complete_session(self, request, *args, **kwargs):
@@ -491,10 +232,11 @@ class AIJournalEntryViewSet(viewsets.ModelViewSet):
             instance.session_feedback = feedback
             fields_to_update.append('session_feedback')
 
-            xp_awarded = process_activity(
+            xp_result = process_activity(
                 user=request.user,
                 action_type='AI_FEEDBACK_GIVEN',
             )
+            xp_awarded = xp_result.get('xp_awarded', 0)
             log_user_activity(
                 user=request.user,
                 activity_type=ActivityType.AI_FEEDBACK_GIVEN,

@@ -38,10 +38,11 @@ class RegisterSerializer(serializers.ModelSerializer):
             profile.avatar_url = f'/static/avatars/avatar_{avatar_id}.png'
             profile.save()
 
-        xp_awarded = process_activity(
+        xp_result = process_activity(
             user=user,
             action_type='USER_REGISTRATION'
         )
+        xp_awarded = xp_result.get('xp_awarded', 0)
 
         log_user_activity(user, ActivityType.USER_REGISTERED, xp_earned=xp_awarded)
 
@@ -53,7 +54,8 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
 
         user = self.user
         if not user.first_login_rewarded:
-            xp_awarded = process_activity(user, 'FIRST_LOGIN')
+            xp_result = process_activity(user, 'FIRST_LOGIN')
+            xp_awarded = xp_result.get('xp_awarded', 0)
             user.first_login_rewarded = True
             user.save(update_fields=['first_login_rewarded'])
             log_user_activity(user, ActivityType.FIRST_LOGIN_REWARDED, xp_earned=xp_awarded)
