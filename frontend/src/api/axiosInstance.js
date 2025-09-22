@@ -85,7 +85,6 @@ axiosInstance.interceptors.response.use(
         } catch (_error) {
           processQueue(_error, null);
 
-          console.error("Błąd odświeżania tokenu, wylogowywanie...", _error);
           localStorage.removeItem('authTokens');
           window.location.href = '/login';
           return Promise.reject(_error);

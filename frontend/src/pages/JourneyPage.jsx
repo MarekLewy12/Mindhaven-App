@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from "react";
 import axiosInstance from "../api/axiosInstance";
 import { BookOpen } from "lucide-react";
+import { useNotification } from "../context/NotificationContext";
 
 const JourneyPage = () => {
   const [progress, setProgress] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { addNotification } = useNotification();
 
   useEffect(() => {
     const fetchNarrativeStatus = async () => {
@@ -15,14 +17,15 @@ const JourneyPage = () => {
         );
         setProgress(response.data);
       } catch (err) {
-        setError("Nie udało się pobrać statusu Twojej podróży.");
-        console.error(err);
+        const message = "Nie udało się pobrać statusu Twojej podróży. Spróbuj ponownie później.";
+        setError(message);
+        addNotification(message, "error");
       } finally {
         setLoading(false);
       }
     };
     fetchNarrativeStatus();
-  }, []);
+  }, [addNotification]);
 
   if (loading) return <div>Ładowanie Twojej podróży...</div>;
   if (error) return <div className="alert alert-danger">{error}</div>;

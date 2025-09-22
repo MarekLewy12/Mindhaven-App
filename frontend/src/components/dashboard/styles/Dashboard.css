@@ -180,6 +180,44 @@
   width: 100%;
 }
 
+/* ===== Skeleton Loaders ===== */
+.dashboard-skeleton .card {
+  background: var(--theme-card-bg, #ffffff);
+}
+
+.dashboard-skeleton .placeholder {
+  display: inline-block;
+  border-radius: 999px;
+  min-height: 12px;
+}
+
+.dashboard-skeleton .placeholder.mb-2 {
+  min-height: 16px;
+}
+
+.chat-hero-skeleton .card-body {
+  background: linear-gradient(
+    135deg,
+    rgba(19, 65, 117, 0.06),
+    rgba(19, 65, 117, 0.12)
+  );
+}
+
+.recent-activity-skeleton .list-group-item {
+  border: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.recent-activity-skeleton-icon {
+  background-color: rgba(15, 53, 87, 0.08);
+}
+
+.recent-activity-skeleton-badge.placeholder.btn {
+  width: 64px;
+  height: 26px;
+}
+
 /* ===== Chat Hero Card ===== */
 .chat-hero-card {
   position: relative;

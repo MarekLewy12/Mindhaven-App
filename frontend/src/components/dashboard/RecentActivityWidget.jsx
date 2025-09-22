@@ -1,5 +1,5 @@
 import React from "react";
-import { Card, ListGroup, Badge } from "react-bootstrap";
+import { Card, ListGroup, Badge, Placeholder } from "react-bootstrap";
 import {
   PenSquare,
   Award,
@@ -81,13 +81,45 @@ const formatTimeAgo = (dateString) => {
   return "przed chwilą";
 };
 
-const RecentActivityWidget = ({ activities }) => {
+const RecentActivityWidget = ({ activities, loading = false }) => {
+  const isEmpty = !loading && (!activities || activities.length === 0);
+
   return (
     <Card className="shadow-sm card-variant-activity">
       <Card.Body className="p-4">
         <SectionHeader title="Ostatnia aktywność" Icon={Activity} />
 
-        {!activities || activities.length === 0 ? (
+        {loading ? (
+          <ListGroup variant="flush" className="recent-activity-skeleton">
+            {[...Array(4)].map((_, index) => (
+              <ListGroup.Item
+                key={`skeleton-${index}`}
+                className="d-flex justify-content-between align-items-center px-0"
+              >
+                <div className="d-flex align-items-center w-100">
+                  <Placeholder
+                    animation="glow"
+                    className="me-3 rounded-circle recent-activity-skeleton-icon"
+                    style={{ width: 36, height: 36 }}
+                  />
+                  <div className="flex-grow-1">
+                    <Placeholder as="p" animation="glow" className="mb-1">
+                      <Placeholder xs={8} />
+                    </Placeholder>
+                    <Placeholder as="div" animation="glow">
+                      <Placeholder xs={4} />
+                    </Placeholder>
+                  </div>
+                  <Placeholder.Button
+                    variant="light"
+                    size="sm"
+                    className="ms-3 recent-activity-skeleton-badge"
+                  />
+                </div>
+              </ListGroup.Item>
+            ))}
+          </ListGroup>
+        ) : isEmpty ? (
           <Card.Text className="text-muted">
             Twoje ostatnie działania pojawią się tutaj, gdy zaczniesz korzystać
             z narzędzi.

@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Spinner, Alert } from "react-bootstrap";
+import React from "react";
+import { Alert } from "react-bootstrap";
 import { useOutletContext, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
@@ -9,6 +9,7 @@ import RecentActivityWidget from "../components/dashboard/RecentActivityWidget";
 import ChatHeroCard from "../components/dashboard/ChatHeroCard";
 import GratitudePromo from "../components/gratitude/GratitudePromo";
 import DetoxPromoCard from "../components/detox/DetoxPromoCard";
+import DashboardSkeleton from "../components/dashboard/DashboardSkeleton";
 import "../components/dashboard/styles/Dashboard.css";
 
 const DashboardPage = () => {
@@ -16,9 +17,13 @@ const DashboardPage = () => {
   const { welcomePanelSeen } = useAuth();
 
   const outlet = useOutletContext();
-  const { dashboardData, openPathChat } = outlet || {};
-
-  const [error, setError] = useState(null);
+  const {
+    dashboardData,
+    openPathChat,
+    isDashboardLoading,
+    dashboardError,
+    refetchDashboardData,
+  } = outlet || {};
 
   React.useEffect(() => {
     if (welcomePanelSeen === false) {
@@ -36,17 +41,30 @@ const DashboardPage = () => {
     ? `theme-${dashboardData.user.path_code_name.toLowerCase()}`
     : "theme-default";
 
-  if (error) {
-    return (
-      <div className="text-center py-5">
-        <Alert variant="danger">{error}</Alert>
-      </div>
-    );
+  const isInitialLoading = isDashboardLoading && !dashboardData;
+
+  if (isInitialLoading) {
+    return <DashboardSkeleton />;
   }
 
   return (
     <div className={`${themeClassName} dashboard-page-new`}>
       <div className="dashboard-page-wrapper">
+        {dashboardError && !dashboardData && (
+          <Alert variant="danger" className="mb-3">
+            {dashboardError}
+            {typeof refetchDashboardData === "function" && (
+              <button
+                type="button"
+                className="btn btn-link p-0 ms-2 align-baseline"
+                onClick={() => refetchDashboardData()}
+              >
+                Spróbuj ponownie
+              </button>
+            )}
+          </Alert>
+        )}
+
         <DashboardHeader
           userName={dashboardData?.user?.display_name}
           gamificationData={dashboardData?.gamification}
@@ -76,7 +94,14 @@ const DashboardPage = () => {
         </div>
 
         <div className="mb-4">
-          <RecentActivityWidget activities={dashboardData?.recent_activities} />
+          <RecentActivityWidget
+            activities={dashboardData?.recent_activities}
+            loading={
+              isDashboardLoading &&
+              (!Array.isArray(dashboardData?.recent_activities) ||
+                dashboardData.recent_activities.length === 0)
+            }
+          />
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
@@ -14,24 +14,33 @@ import {
   deleteMemoryFragment,
   clearAllMemoryFragments,
 } from "../../api/aiJournalService";
+import { useNotification } from "../../context/NotificationContext";
 
 const AppLayout = () => {
   const navigate = useNavigate();
   const { welcomePanelSeen } = useAuth();
+  const { addNotification } = useNotification();
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [memoryOpen, setMemoryOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [memoryLoading, setMemoryLoading] = useState(false);
   const [fragments, setFragments] = useState([]);
+  const hasDashboardDataRef = useRef(false);
 
   const fetchDashboardData = useCallback(
-    async (signal) => {
+    async ({ signal, silent = false } = {}) => {
+      if (!silent) {
+        setLoadError(null);
+      }
+      setLoading(true);
       try {
-        setLoading(true);
         const response = await axiosInstance.get("/dashboard/", { signal });
         setDashboardData(response.data);
+        hasDashboardDataRef.current = true;
+        setLoadError(null);
       } catch (err) {
         if (err.name === "CanceledError" || err.code === "ERR_CANCELED") {
           return;
@@ -40,32 +49,34 @@ const AppLayout = () => {
           navigate("/login", { replace: true });
           return;
         }
-        console.error("Błąd pobierania danych AppLayout:", err);
+        const message =
+          "Nie udało się pobrać danych panelu. Spróbuj ponownie później.";
+        setLoadError(message);
+        if (!silent || !hasDashboardDataRef.current) {
+          addNotification(message, "error");
+        }
       } finally {
         setLoading(false);
       }
     },
-    [navigate]
+    [navigate, addNotification]
+  );
+
+  const refetchDashboardData = useCallback(
+    () => fetchDashboardData(),
+    [fetchDashboardData]
   );
 
   // Ciche odświeżenie (bez globalnego spinnera i bez unmountu contentu)
-  const refetchDashboardDataSilent = useCallback(async () => {
-    try {
-      const response = await axiosInstance.get("/dashboard/");
-      setDashboardData(response.data);
-    } catch (err) {
-      if (err.response?.status === 401) {
-        navigate("/login", { replace: true });
-        return;
-      }
-      console.error("Błąd cichego odświeżenia AppLayout:", err);
-    }
-  }, [navigate]);
+  const refetchDashboardDataSilent = useCallback(
+    () => fetchDashboardData({ silent: true }),
+    [fetchDashboardData]
+  );
 
   useEffect(() => {
     if (welcomePanelSeen !== null) {
       const controller = new AbortController();
-      fetchDashboardData(controller.signal);
+      fetchDashboardData({ signal: controller.signal });
       return () => {
         controller.abort();
       };
@@ -91,11 +102,14 @@ const AppLayout = () => {
       const data = await getMemoryFragments({ path, limit: 50 });
       setFragments(Array.isArray(data) ? data : data?.results || data || []);
     } catch (e) {
-      console.error("getMemoryFragments error", e);
+      addNotification(
+        "Nie udało się załadować pamięci ścieżki. Spróbuj ponownie później.",
+        "error",
+      );
     } finally {
       setMemoryLoading(false);
     }
-  }, [dashboardData]);
+  }, [dashboardData, addNotification]);
 
   const handleToggleMemory = async () => {
     if (memoryOpen) {
@@ -136,26 +150,46 @@ const AppLayout = () => {
     try {
       await pinMemoryFragment(id);
       await refreshFragments();
-    } catch (e) {}
+    } catch (e) {
+      addNotification(
+        "Nie udało się przypiąć wpisu w pamięci. Spróbuj ponownie.",
+        "error",
+      );
+    }
   };
   const handleUnpin = async (id) => {
     try {
       await unpinMemoryFragment(id);
       await refreshFragments();
-    } catch (e) {}
+    } catch (e) {
+      addNotification(
+        "Nie udało się odpiąć wpisu w pamięci. Spróbuj ponownie.",
+        "error",
+      );
+    }
   };
   const handleDelete = async (id) => {
     try {
       await deleteMemoryFragment(id);
       await refreshFragments();
-    } catch (e) {}
+    } catch (e) {
+      addNotification(
+        "Nie udało się usunąć wpisu w pamięci. Spróbuj ponownie.",
+        "error",
+      );
+    }
   };
   const handleClearAll = async () => {
     try {
       if (!window.confirm("Na pewno usunąć całą pamięć tej ścieżki?")) return;
       await clearAllMemoryFragments();
       await refreshFragments();
-    } catch (e) {}
+    } catch (e) {
+      addNotification(
+        "Nie udało się wyczyścić pamięci ścieżki. Spróbuj ponownie.",
+        "error",
+      );
+    }
   };
 
   return (
@@ -203,25 +237,18 @@ const AppLayout = () => {
       )}
 
       <main className="main-content">
-        {!dashboardData ? (
-          <div
-            className="content-wrapper"
-            style={{ display: "grid", placeItems: "center", height: "100%" }}
-          >
-            <div className="loading-spinner"></div>
-          </div>
-        ) : (
-          <div className="content-wrapper">
-            <Outlet
-              context={{
-                dashboardData,
-                refetchDashboardData: fetchDashboardData,
-                refetchDashboardDataSilent,
-                openPathChat,
-              }}
-            />
-          </div>
-        )}
+        <div className="content-wrapper">
+          <Outlet
+            context={{
+              dashboardData,
+              refetchDashboardData,
+              refetchDashboardDataSilent,
+              openPathChat,
+              isDashboardLoading: loading,
+              dashboardError: loadError,
+            }}
+          />
+        </div>
       </main>
       <>
         {memoryOpen && (

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axiosInstance from "../api/axiosInstance";
 import { BarChart2 } from "lucide-react";
+import { useNotification } from "../context/NotificationContext";
 
 const LevelCard = ({ level, isCurrent, isUnlocked }) => (
   <div
@@ -26,6 +27,7 @@ const ProgressPage = () => {
   const [userExperience, setUserExperience] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { addNotification } = useNotification();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -41,14 +43,15 @@ const ProgressPage = () => {
             : null
         );
       } catch (err) {
-        setError("Nie udało się pobrać danych o postępach.");
-        console.error(err);
+        const message = "Nie udało się pobrać danych o postępach. Spróbuj ponownie później.";
+        setError(message);
+        addNotification(message, "error");
       } finally {
         setLoading(false);
       }
     };
     fetchData();
-  }, []);
+  }, [addNotification]);
 
   if (loading) return <div>Ładowanie postępów...</div>;
   if (error) return <div className="alert alert-danger">{error}</div>;

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { createAiJournalEntry, saveWorryTransformerMemory } from '../../api/aiJournalService';
 import { Heart, CheckCircle2, HelpCircle, Sparkles } from 'lucide-react';
 import './styles/WorryTransformer.css';
+import { useNotification } from '../../context/NotificationContext';
 
 const EvidenceVault = ({ onSuccess }) => {
   const navigate = useNavigate();
@@ -10,6 +11,7 @@ const EvidenceVault = ({ onSuccess }) => {
   const [aiResponse, setAiResponse] = useState(null);
   const [stage, setStage] = useState('input'); // input | transforming | result
   const [error, setError] = useState('');
+  const { addNotification } = useNotification();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -27,8 +29,9 @@ const EvidenceVault = ({ onSuccess }) => {
       }
       setStage('result');
     } catch (err) {
-      console.error('EvidenceVault submit error:', err);
-      setError('Nie udało się przetworzyć. Spróbuj ponownie.');
+      const message = 'Nie udało się przetworzyć. Spróbuj ponownie.';
+      setError(message);
+      addNotification(message, 'error');
       setStage('input');
     }
   };
@@ -44,7 +47,9 @@ const EvidenceVault = ({ onSuccess }) => {
       });
       navigate('/tools');
     } catch (e) {
-      setError('Nie udało się zapisać do Pamięci. Spróbuj ponownie.');
+      const message = 'Nie udało się zapisać do Pamięci. Spróbuj ponownie.';
+      setError(message);
+      addNotification(message, 'error');
     }
   };
 
@@ -135,4 +140,3 @@ const EvidenceVault = ({ onSuccess }) => {
 };
 
 export default EvidenceVault;
-

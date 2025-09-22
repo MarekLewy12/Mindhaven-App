@@ -2,12 +2,14 @@ import React, { useState, useEffect } from "react";
 import { Modal, Button, Spinner, Alert } from "react-bootstrap";
 import PathCard from "./PathCard";
 import { getPaths } from "../api/onboarding";
+import { useNotification } from "../context/NotificationContext";
 
 const PathSelection = () => {
   const [paths, setPaths] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [modalPath, setModalPath] = useState(null); // dane modala
+  const { addNotification } = useNotification();
 
   useEffect(() => {
     const fetchPaths = async () => {
@@ -15,16 +17,16 @@ const PathSelection = () => {
         const { data } = await getPaths();
         setPaths(Array.isArray(data) ? data : []);
       } catch (e) {
-        setError(
-          "Nie udało się załadować dostępnych ścieżek. Spróbuj odświeżyć stronę."
-        );
-        console.error(e);
+        const message =
+          "Nie udało się załadować dostępnych ścieżek. Spróbuj odświeżyć stronę.";
+        setError(message);
+        addNotification(message, "error");
       } finally {
         setLoading(false);
       }
     };
     fetchPaths();
-  }, []);
+  }, [addNotification]);
 
   const openModal = (path) => setModalPath(path);
   const closeModal = () => setModalPath(null);

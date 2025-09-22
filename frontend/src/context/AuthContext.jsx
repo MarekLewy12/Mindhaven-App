@@ -63,14 +63,14 @@ export const AuthProvider = ({ children }) => {
 
       return { profile: profileData, onboardingCompleted: completed };
     } catch (e) {
-      console.error(
-        "Nie udało się pobrać danych użytkownika, wylogowywanie.",
-        e,
+      addNotification(
+        "Nie udało się pobrać danych użytkownika. Zaloguj się ponownie.",
+        "error",
       );
       logoutUser();
       return null;
     }
-  }, [authTokens, logoutUser]);
+  }, [addNotification, authTokens, logoutUser]);
 
   useEffect(() => {
     fetchProfileAndStatus();
@@ -158,7 +158,10 @@ export const AuthProvider = ({ children }) => {
           );
           return true;
         } catch (e) {
-          console.error("Nie udało się zapisać preferencji AI", e);
+          addNotification(
+            "Nie udało się zapisać preferencji AI. Spróbuj ponownie później.",
+            "error",
+          );
           return false;
         }
       },
@@ -179,6 +182,7 @@ export const AuthProvider = ({ children }) => {
       welcomePanelSeen,
       markWelcomeAsSeen,
       fetchProfileAndStatus,
+      addNotification,
     ],
   );
 

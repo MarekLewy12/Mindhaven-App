@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { createAiJournalEntry, saveWorryTransformerMemory } from '../../api/aiJournalService';
 import { Compass, Sun, Landmark, CheckCircle2, Sparkles } from 'lucide-react';
 import './styles/WorryTransformer.css';
+import { useNotification } from '../../context/NotificationContext';
 
 const PerspectiveGenerator = ({ onSuccess }) => {
   const navigate = useNavigate();
@@ -10,6 +11,7 @@ const PerspectiveGenerator = ({ onSuccess }) => {
   const [aiResponse, setAiResponse] = useState(null);
   const [stage, setStage] = useState('input');
   const [error, setError] = useState('');
+  const { addNotification } = useNotification();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -27,8 +29,9 @@ const PerspectiveGenerator = ({ onSuccess }) => {
       }
       setStage('result');
     } catch (err) {
-      console.error('PerspectiveGenerator submit error:', err);
-      setError('Nie udało się przetworzyć. Spróbuj ponownie.');
+      const message = 'Nie udało się przetworzyć. Spróbuj ponownie.';
+      setError(message);
+      addNotification(message, 'error');
       setStage('input');
     }
   };
@@ -46,7 +49,9 @@ const PerspectiveGenerator = ({ onSuccess }) => {
       });
       navigate('/tools');
     } catch (e) {
-      setError('Nie udało się zapisać do Pamięci. Spróbuj ponownie.');
+      const message = 'Nie udało się zapisać do Pamięci. Spróbuj ponownie.';
+      setError(message);
+      addNotification(message, 'error');
     }
   };
 
@@ -137,4 +142,3 @@ const PerspectiveGenerator = ({ onSuccess }) => {
 };
 
 export default PerspectiveGenerator;
-
