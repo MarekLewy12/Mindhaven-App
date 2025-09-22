@@ -2,6 +2,12 @@ import React, { useState, useEffect } from "react";
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
+const NAV_ITEMS = [
+  { label: "Strona główna", to: "/", type: "navlink" },
+  { label: "O badaniu", to: "/#about", type: "link" },
+  { label: "Ścieżki do wyboru", to: "/#path-selection", type: "link" },
+];
+
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -14,13 +20,52 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const openMenu = () => {
-    setIsMenuOpen(true);
-    document.body.style.overflow = "hidden";
-  };
+  useEffect(() => {
+    const scrollLockClass = "scroll-lock";
+
+    const toggleScrollLock = (shouldLock) => {
+      const { body, documentElement } = document;
+      if (shouldLock) {
+        body.classList.add(scrollLockClass);
+        documentElement.classList.add(scrollLockClass);
+      } else {
+        body.classList.remove(scrollLockClass);
+        documentElement.classList.remove(scrollLockClass);
+      }
+    };
+
+    toggleScrollLock(isMenuOpen);
+
+    return () => toggleScrollLock(false);
+  }, [isMenuOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+      }
+    };
+
+    if (isMenuOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMenuOpen]);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 992) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   const closeMenu = () => {
     setIsMenuOpen(false);
-    document.body.style.overflow = "auto";
   };
 
   const handleLogout = () => {
@@ -29,107 +74,179 @@ const Navbar = () => {
     navigate("/");
   };
 
-  return (
-    <header
-      id="header"
-      className={scrolled ? "fixed-top header-scrolled" : "fixed-top"}
-    >
-      <div className="container d-flex align-items-center justify-content-between">
-        <h1 className="logo m-0">
-          <Link to="/" className="brand-link text-decoration-none">
-            <img
-              src="positive_new_logo.png"
-              alt="MindHaven logo"
-              className="brand-logo"
-            />
-            <span>MindHaven by Marek Lewandowski</span>
+  const renderNavItem = (item, variant) => {
+    if (item.type === "navlink") {
+      return (
+        <NavLink
+          end
+          to={item.to}
+          className={({ isActive }) =>
+            [
+              "nav-link",
+              variant === "mobile" && "mobile-drawer__link",
+              isActive && "active",
+            ]
+              .filter(Boolean)
+              .join(" ")
+          }
+          onClick={variant === "mobile" ? closeMenu : undefined}
+        >
+          {item.label}
+        </NavLink>
+      );
+    }
+
+    return (
+      <Link
+        to={item.to}
+        className={`nav-link${
+          variant === "mobile" ? " mobile-drawer__link" : ""
+        }`}
+        onClick={variant === "mobile" ? closeMenu : undefined}
+      >
+        {item.label}
+      </Link>
+    );
+  };
+
+  const renderAuthActions = (variant) => {
+    const onboardingClasses = [
+      "nav-cta-onboarding",
+      "btn",
+      "btn-sm",
+      "rounded-pill",
+    ];
+
+    if (variant !== "mobile") {
+      onboardingClasses.push("ms-3");
+    }
+
+    return (
+      <div
+        className={`login-button-container${
+          variant === "mobile" ? " mobile-drawer__actions" : ""
+        }`}
+      >
+        {profile ? (
+          <button
+            className="nav-cta btn btn-sm rounded-pill"
+            onClick={handleLogout}
+          >
+            Wyloguj się
+          </button>
+        ) : (
+          <Link
+            to="/login"
+            className="nav-cta btn btn-sm rounded-pill"
+            onClick={variant === "mobile" ? closeMenu : undefined}
+          >
+            Zaloguj się
           </Link>
-        </h1>
-
-        <button
-          className="mobile-nav-toggle bg-transparent border-0"
-          aria-label="Otwórz menu"
-          onClick={openMenu}
-        >
-          <i className="bi bi-list"></i>
-        </button>
-
-        {isMenuOpen && (
-          <div className="mobile-nav-overlay" onClick={closeMenu} />
         )}
-
-        <nav
-          id="navbar"
-          className={`navbar ${isMenuOpen ? "mobile-nav-active" : ""}`}
-        >
-          {isMenuOpen && (
-            <button
-              className="close-mobile-menu"
-              onClick={closeMenu}
-              aria-label="Zamknij menu"
-            >
-              <i className="bi bi-x"></i>
-            </button>
-          )}
-
-          <ul className="menu-items d-flex align-items-center">
-            <li>
-              <NavLink end to="/" className="nav-link" onClick={closeMenu}>
-                Strona główna
-              </NavLink>
-            </li>
-            <li>
-              <Link to="/#about" className="nav-link" onClick={closeMenu}>
-                O badaniu
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/#path-selection"
-                className="nav-link"
-                onClick={closeMenu}
-              >
-                Ścieżki do wyboru
-              </Link>
-            </li>
-            
-
-            <li>
-              <div className="login-button-container">
-                {profile ? (
-                  // Jeżeli użytkownik ma profil - przycisk wylogowania
-                  <button
-                    className="nav-cta btn btn-sm rounded-pill"
-                    onClick={handleLogout}
-                  >
-                    Wyloguj się
-                  </button>
-                ) : (
-                  // Jeżeli użytkownik nie ma profilu - przycisk logowania
-                  <Link
-                    to="/login"
-                    className="nav-cta btn btn-sm rounded-pill"
-                    onClick={closeMenu}
-                  >
-                    Zaloguj się
-                  </Link>
-                )}
-                {authTokens && onboardingCompleted === false && (
-                  // Jeżeli użytkownik nie przeszedł onboardingu - przycisk wyboru ścieżki
-                  <Link
-                    to="/onboarding"
-                    className="nav-cta-onboarding btn btn-sm rounded-pill ms-3"
-                    onClick={closeMenu}
-                  >
-                    Wybierz swoją ścieżkę
-                  </Link>
-                )}
-              </div>
-            </li>
-          </ul>
-        </nav>
+        {authTokens && onboardingCompleted === false && (
+          <Link
+            to="/onboarding"
+            className={onboardingClasses.join(" ")}
+            onClick={variant === "mobile" ? closeMenu : undefined}
+          >
+            Wybierz swoją ścieżkę
+          </Link>
+        )}
       </div>
-    </header>
+    );
+  };
+
+  return (
+    <>
+      <header
+        id="header"
+        className={scrolled ? "fixed-top header-scrolled" : "fixed-top"}
+      >
+        <div className="container site-header__inner">
+          <h1 className="logo m-0">
+            <Link to="/" className="brand-link text-decoration-none">
+              <img
+                src="positive_new_logo.png"
+                alt="MindHaven logo"
+                className="brand-logo"
+              />
+              <span>MindHaven by Marek Lewandowski</span>
+            </Link>
+          </h1>
+
+          <nav id="navbar" className="navbar desktop-nav">
+            <ul className="menu-items d-flex align-items-center">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.label}>{renderNavItem(item)}</li>
+              ))}
+              <li>{renderAuthActions()}</li>
+            </ul>
+          </nav>
+
+          <button
+            type="button"
+            className="drawer-toggle"
+            aria-label="Otwórz menu"
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsMenuOpen(true)}
+          >
+            <i className="bi bi-list"></i>
+          </button>
+        </div>
+      </header>
+
+      <div
+        id="mobile-navigation"
+        className={`mobile-drawer${isMenuOpen ? " open" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu nawigacyjne"
+      >
+        <div className="mobile-drawer__content">
+          <div className="mobile-drawer__header">
+            <Link
+              to="/"
+              className="mobile-drawer__brand"
+              onClick={closeMenu}
+            >
+              <img
+                src="/mindhaven_no_text.png"
+                alt="Logo MindHaven"
+                className="mobile-drawer__logo"
+              />
+              <span className="mobile-drawer__brand-text">
+                MindHaven by Marek Lewandowski
+              </span>
+            </Link>
+            <button
+              type="button"
+              className="mobile-drawer__close"
+              aria-label="Zamknij menu"
+              onClick={closeMenu}
+            >
+              <i className="bi bi-x-lg"></i>
+            </button>
+          </div>
+
+          <nav className="mobile-drawer__nav">
+            <ul>
+              {NAV_ITEMS.map((item) => (
+                <li key={`${item.label}-mobile`}>
+                  {renderNavItem(item, "mobile")}
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {renderAuthActions("mobile")}
+        </div>
+      </div>
+
+      {isMenuOpen && (
+        <div className="mobile-drawer__overlay" onClick={closeMenu} />
+      )}
+    </>
   );
 };
 
