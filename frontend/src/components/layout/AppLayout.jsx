@@ -29,6 +29,80 @@ const AppLayout = () => {
   const [memoryLoading, setMemoryLoading] = useState(false);
   const [fragments, setFragments] = useState([]);
   const hasDashboardDataRef = useRef(false);
+  const dashboardDataRef = useRef(null);
+
+  const notifyGamificationChanges = useCallback(
+    (prevGamification, nextGamification) => {
+      if (!prevGamification || !nextGamification) {
+        return;
+      }
+
+      const prevXp = Number(prevGamification.xp_current ?? 0);
+      const nextXp = Number(nextGamification.xp_current ?? 0);
+      if (!Number.isNaN(prevXp) && !Number.isNaN(nextXp) && nextXp > prevXp) {
+        const gainedXp = nextXp - prevXp;
+        addNotification(`Zdobyto ${gainedXp} XP!`, "success");
+      }
+
+      const prevLevel = Number(
+        prevGamification.current_level ?? prevGamification.level ?? 0,
+      );
+      const nextLevel = Number(
+        nextGamification.current_level ?? nextGamification.level ?? 0,
+      );
+      if (
+        !Number.isNaN(prevLevel) &&
+        !Number.isNaN(nextLevel) &&
+        nextLevel > prevLevel
+      ) {
+        addNotification(`Awans na poziom ${nextLevel}!`, "success");
+      }
+
+      const prevBadges = Array.isArray(prevGamification.recent_badges)
+        ? prevGamification.recent_badges
+        : [];
+      const nextBadges = Array.isArray(nextGamification.recent_badges)
+        ? nextGamification.recent_badges
+        : [];
+
+      if (nextBadges.length) {
+        const prevKeys = new Set(
+          prevBadges
+            .map((badge) => badge?.id ?? badge?.slug ?? badge?.code ?? badge?.name)
+            .filter(Boolean),
+        );
+
+        nextBadges.forEach((badge) => {
+          const key = badge?.id ?? badge?.slug ?? badge?.code ?? badge?.name;
+          if (key && !prevKeys.has(key)) {
+            addNotification(
+              `Nowa odznaka: ${badge.name || "zdobyto osiągnięcie"}!`,
+              "success",
+            );
+          }
+        });
+      }
+
+      const prevChapterNumber =
+        prevGamification.story_progress?.current_chapter?.chapter_number;
+      const nextChapter =
+        nextGamification.story_progress?.current_chapter?.chapter_number;
+
+      if (
+        typeof nextChapter === "number" &&
+        (typeof prevChapterNumber !== "number" || nextChapter > prevChapterNumber)
+      ) {
+        const chapterTitle =
+          nextGamification.story_progress?.current_chapter?.title;
+        const titleSuffix = chapterTitle ? `: ${chapterTitle}` : "";
+        addNotification(
+          `Nowy rozdział odblokowany - ${nextChapter}${titleSuffix}!`,
+          "info",
+        );
+      }
+    },
+    [addNotification],
+  );
 
   const fetchDashboardData = useCallback(
     async ({ signal, silent = false } = {}) => {
@@ -38,7 +112,17 @@ const AppLayout = () => {
       setLoading(true);
       try {
         const response = await axiosInstance.get("/dashboard/", { signal });
-        setDashboardData(response.data);
+        const previousGamification = hasDashboardDataRef.current
+          ? dashboardDataRef.current?.gamification
+          : null;
+        const nextData = response.data;
+
+        if (previousGamification && nextData?.gamification) {
+          notifyGamificationChanges(previousGamification, nextData.gamification);
+        }
+
+        setDashboardData(nextData);
+        dashboardDataRef.current = nextData;
         hasDashboardDataRef.current = true;
         setLoadError(null);
       } catch (err) {
@@ -59,7 +143,7 @@ const AppLayout = () => {
         setLoading(false);
       }
     },
-    [navigate, addNotification]
+    [navigate, addNotification, notifyGamificationChanges]
   );
 
   const refetchDashboardData = useCallback(
