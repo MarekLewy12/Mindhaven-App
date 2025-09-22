@@ -1228,6 +1228,26 @@
   inset: 0;
   pointer-events: none;
 }
+
+@media (max-width: 576px) {
+  .dashboard-hero-full .hero-full-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .hero-full-title {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-full-title h1 {
+    margin: 0;
+  }
+}
 .bg-oasis-icon {
   position: absolute;
   opacity: 0.12;
