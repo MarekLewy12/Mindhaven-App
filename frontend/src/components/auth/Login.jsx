@@ -2,11 +2,13 @@ import React, { useState } from "react";
 import { Form, Button, Spinner, Alert, InputGroup } from "react-bootstrap";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { Eye, EyeOff, KeyRound, Mail } from "lucide-react";
+import { Eye, EyeOff, KeyRound, Mail, Sparkles } from "lucide-react";
+import AuthBenefitsDrawer from "./AuthBenefitsDrawer";
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
+  const [isBenefitsDrawerOpen, setBenefitsDrawerOpen] = useState(false);
   const { loginUser, error, loading, refreshOnboardingStatus } = useAuth();
   const navigate = useNavigate();
 
@@ -38,6 +40,20 @@ const Login = () => {
         />
         <h2 className="mt-4 mb-2">Witaj z powrotem!</h2>
         <p className="text-muted">Zaloguj się, aby kontynuować swoją podróż.</p>
+        <div className="d-md-none">
+          <Button
+            type="button"
+            variant="outline-primary"
+            size="sm"
+            className="auth-benefits-toggle d-inline-flex align-items-center gap-2"
+            onClick={() => setBenefitsDrawerOpen(true)}
+            aria-controls="auth-benefits-drawer"
+            aria-expanded={isBenefitsDrawerOpen}
+          >
+            <Sparkles size={16} />
+            Zobacz korzyści MindHaven
+          </Button>
+        </div>
       </div>
 
       {error && <Alert variant="danger">{error}</Alert>}
@@ -105,6 +121,11 @@ const Login = () => {
           </Button>
         </div>
       </Form>
+      <AuthBenefitsDrawer
+        open={isBenefitsDrawerOpen}
+        onClose={() => setBenefitsDrawerOpen(false)}
+        variant="login"
+      />
     </div>
   );
 };

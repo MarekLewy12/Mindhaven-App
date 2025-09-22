@@ -2,7 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Form, Button, Spinner, Alert, InputGroup } from "react-bootstrap";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { Eye, EyeOff, KeyRound, Mail, User } from "lucide-react";
+import { Eye, EyeOff, KeyRound, Mail, User, Sparkles } from "lucide-react";
+import AuthBenefitsDrawer from "./AuthBenefitsDrawer";
 import axiosInstance from "../../api/axiosInstance";
 
 const PasswordStrengthMeter = ({ password }) => {
@@ -61,6 +62,7 @@ const Register = () => {
   const [avatars, setAvatars] = useState([]);
   const [avatarsLoading, setAvatarsLoading] = useState(false);
   const [avatarsError, setAvatarsError] = useState(null);
+  const [isBenefitsDrawerOpen, setBenefitsDrawerOpen] = useState(false);
   const [selectedAvatarId, setSelectedAvatarId] = useState(null);
   const selectedAvatarLabel = selectedAvatarId
     ? avatars.find((a) => a.id === selectedAvatarId)?.label ||
@@ -139,6 +141,20 @@ const Register = () => {
           Dołącz już dziś i zacznij budować swoją odporność psychiczną.{" "}
           <strong>To nic nie kosztuje!</strong>
         </p>
+        <div className="d-md-none">
+          <Button
+            type="button"
+            variant="outline-primary"
+            size="sm"
+            className="auth-benefits-toggle d-inline-flex align-items-center gap-2"
+            onClick={() => setBenefitsDrawerOpen(true)}
+            aria-controls="auth-benefits-drawer"
+            aria-expanded={isBenefitsDrawerOpen}
+          >
+            <Sparkles size={16} />
+            Zobacz korzyści MindHaven
+          </Button>
+        </div>
       </div>
 
       {apiError && <Alert variant="danger">{apiError}</Alert>}
@@ -316,6 +332,11 @@ const Register = () => {
           </Button>
         </div>
       </Form>
+      <AuthBenefitsDrawer
+        open={isBenefitsDrawerOpen}
+        onClose={() => setBenefitsDrawerOpen(false)}
+        variant="register"
+      />
     </div>
   );
 };
