@@ -67,13 +67,14 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 280px;
+  width: 100%;
+  max-width: 100%;
   height: 100vh;
   background: linear-gradient(180deg, #f0f8ff 0%, #ffffff 100%);
   backdrop-filter: blur(10px);
   z-index: 1050;
   border-right: 1px solid rgba(17, 24, 39, 0.1);
-  transform: translateX(-108%);
+  transform: translateX(-100%);
   transition: transform 0.26s ease;
   will-change: transform;
   display: flex;

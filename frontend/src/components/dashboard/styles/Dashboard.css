@@ -708,16 +708,11 @@
 }
 .detox-visual {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
   gap: 10px;
   height: 100%;
   margin-bottom: 16px; /* większy odstęp od dołu karty */
-}
-@media (min-width: 576px) {
-  .detox-visual {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
 }
 .detox-preview {
   position: relative;
@@ -729,7 +724,7 @@
   background: #ffffff;
   border: 2px solid var(--theme-card-border, #e1eaf6);
   border-radius: 12px;
-  height: 136px; /* stała, umiarkowana wysokość z miejscem na 2 linie opisu */
+  max-height: 150px;
   overflow: hidden;
   transition:
     transform 160ms ease,
@@ -766,8 +761,19 @@
   overflow: hidden;
 }
 @media (max-width: 576px) {
+  .detox-tags {
+    justify-content: center;
+  }
+
+  .detox-visual {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
   .detox-preview {
-    height: 144px;
+    width: 92%;
+    max-width: 360px;
+    max-height: 148px;
   }
 }
 .detox-preview:hover,
@@ -862,6 +868,13 @@
 .detox-sub {
   color: #4c6e7f;
 }
+.detox-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
 .detox-tags .tag {
   display: inline-flex;
   align-items: center;
@@ -872,7 +885,6 @@
   border: 1px solid rgba(72, 202, 228, 0.4);
   border-radius: 999px;
   padding: 4px 10px;
-  margin-right: 8px;
 }
 .detox-enter-btn {
   display: inline-flex;
