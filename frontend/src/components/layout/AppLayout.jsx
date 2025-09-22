@@ -30,8 +30,6 @@ const AppLayout = () => {
   const [fragments, setFragments] = useState([]);
   const hasDashboardDataRef = useRef(false);
   const dashboardDataRef = useRef(null);
-  const [sidebarMounted, setSidebarMounted] = useState(false);
-  const [isSidebarVisible, setIsSidebarVisible] = useState(false);
 
   const notifyGamificationChanges = useCallback(
     (prevGamification, nextGamification) => {
@@ -177,31 +175,6 @@ const AppLayout = () => {
     setSidebarOpen(false);
   };
 
-  useEffect(() => {
-    let showTimeoutId;
-    let hideTimeoutId;
-
-    if (sidebarOpen) {
-      setSidebarMounted(true);
-      showTimeoutId = setTimeout(() => {
-        setIsSidebarVisible(true);
-      }, 10);
-    } else {
-      setIsSidebarVisible(false);
-      hideTimeoutId = setTimeout(() => {
-        setSidebarMounted(false);
-      }, 260);
-    }
-
-    return () => {
-      if (showTimeoutId) {
-        clearTimeout(showTimeoutId);
-      }
-      if (hideTimeoutId) {
-        clearTimeout(hideTimeoutId);
-      }
-    };
-  }, [sidebarOpen]);
 
   const themeClassName = dashboardData?.user?.path_code_name
     ? `theme-${dashboardData.user.path_code_name.toLowerCase()}`
@@ -333,23 +306,23 @@ const AppLayout = () => {
         />
       </div>
 
-      {sidebarMounted && (
-        <div
-          className={`mobile-sidebar d-lg-none ${isSidebarVisible ? "open" : ""}`}
-        >
-          <div className="mobile-sidebar-header">
-            <button className="mobile-close-btn" onClick={closeSidebar}>
-              <X size={24} />
-            </button>
-          </div>
-          <Sidebar
-            dashboardData={dashboardData}
-            onOpenMemory={handleToggleMemory}
-            onOpenChat={openPathChat}
-            onNavigate={closeSidebar}
-          />
+      <div
+        className={`mobile-sidebar d-lg-none ${sidebarOpen ? "open" : ""}`}
+        aria-hidden={sidebarOpen ? "false" : "true"}
+        inert={sidebarOpen ? undefined : ""}
+      >
+        <div className="mobile-sidebar-header">
+          <button className="mobile-close-btn" onClick={closeSidebar}>
+            <X size={24} />
+          </button>
         </div>
-      )}
+        <Sidebar
+          dashboardData={dashboardData}
+          onOpenMemory={handleToggleMemory}
+          onOpenChat={openPathChat}
+          onNavigate={closeSidebar}
+        />
+      </div>
 
       <main className="main-content">
         <div className="content-wrapper">

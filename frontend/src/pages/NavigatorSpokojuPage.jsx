@@ -24,8 +24,8 @@ export default function NavigatorSpokojuPage() {
       </section>
 
       {/* Globalny stepper pod nagłówkiem */}
-      <div className="navigator-global-stepper" style={{ padding: '10px 16px 0' }}>
-        <div className="nw-stepper" style={{ display: 'flex', justifyContent: 'center' }}>
+      <div className="navigator-global-stepper">
+        <div className="nw-stepper">
           {steps.map((label, idx) => {
             const i = idx; const active = currentStep - 1 === i; const done = currentStep - 1 > i;
             return (
@@ -38,14 +38,14 @@ export default function NavigatorSpokojuPage() {
       </div>
 
       {/* Szeroki kontener z kartą jak „Szybki start” */}
-      <section className="navigator-section" style={{ marginTop: 16, padding: '0 16px 16px' }}>
+      <section className="navigator-section">
         <div className="card shadow-sm card-variant-activity mb-4 navigator-stage-card">
           <div className="card-body">
             {/* Wizard bez wewnętrznych stepperów; scena aktualnego kroku */}
             <NavigatorWizard onStepChange={setCurrentStep} />
           </div>
         </div>
-        <div className="text-secondary" style={{ padding: '0 4px' }}>
+        <div className="navigator-note text-secondary">
           Po wygenerowaniu toolkitu najważniejsze wnioski trafią automatycznie do Twojej Pamięci (otwórz z paska bocznego).
         </div>
       </section>

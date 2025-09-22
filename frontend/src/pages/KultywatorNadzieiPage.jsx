@@ -19,8 +19,8 @@ export default function KultywatorNadzieiPage() {
         </div>
       </section>
 
-      <div className="navigator-global-stepper" style={{ padding: '10px 16px 0' }}>
-        <div className="nw-stepper" style={{ display: 'flex', justifyContent: 'center' }}>
+      <div className="navigator-global-stepper">
+        <div className="nw-stepper">
           {steps.map((label, idx) => {
             const i = idx; const active = currentStep - 1 === i; const done = currentStep - 1 > i;
             return (
@@ -32,17 +32,16 @@ export default function KultywatorNadzieiPage() {
         </div>
       </div>
 
-      <section className="navigator-section" style={{ marginTop: 16, padding: '0 16px 16px' }}>
+      <section className="navigator-section">
         <div className="card shadow-sm card-variant-activity mb-4 navigator-stage-card">
           <div className="card-body">
             <HopeWizard onStepChange={setCurrentStep} />
           </div>
         </div>
-        <div className="text-secondary" style={{ padding: '0 4px' }}>
+        <div className="navigator-note text-secondary">
           Najważniejsze wnioski zapisują się w Pamięci (ikona w pasku bocznym).
         </div>
       </section>
     </div>
   );
 }
-
