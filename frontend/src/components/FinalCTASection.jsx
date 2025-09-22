@@ -10,9 +10,9 @@ const FinalCTASection = () => {
             <div className="mb-2">
               <span className="badge bg-light text-dark px-3 py-2 rounded-pill">✨ Ostatni krok</span>
             </div>
-            <h2 className="display-5 fw-bold mb-3 text-white">Czas zacząć – dołącz do MindHaven!</h2>
+            <h2 className="display-5 fw-bold mb-3 text-white">Rozpocznij podróż z AI, które Cię wspiera</h2>
             <p className="lead text-white-50 mb-3">
-              Utwórz konto w mniej niż minutę - wybierz ścieżkę - zacznij od krótkich ćwiczeń.
+              Załóż darmowe konto, wybierz swoją ścieżkę i odkryj, jak spersonalizowane narzędzia AI i motywująca grywalizacja mogą zmienić Twoje codzienne nawyki.
             </p>
             <ul className="list-unstyled text-white-75 mb-4">
               <li className="mb-1"><i className="bi bi-check2-circle me-2"></i>Krótko i skutecznie - 2–5 minut dziennie</li>
@@ -20,7 +20,7 @@ const FinalCTASection = () => {
               <li className="mb-1"><i className="bi bi-check2-circle me-2"></i>Wybór ścieżki dopasowanej do Ciebie</li>
             </ul>
             <div className="d-flex flex-column flex-sm-row gap-3">
-              <Link to="/tools" className="btn btn-light btn-lg rounded-pill px-5 fw-bold">
+              <Link to="/register" className="btn btn-light btn-lg rounded-pill px-5 fw-bold">
                 <i className="bi bi-person-plus me-2"></i>
                 Załóż konto
               </Link>

@@ -38,11 +38,12 @@ const AdditionalInfo = () => {
             🎮 Grywalizacja
           </div>
           <h2 className="display-4 fw-bold mb-4 text-gradient">
-            Wzmacniaj <span className="text-primary">odporność psychiczną</span> przez grywalizację!
+            Grywalizacja, która napędza <span className="text-primary">Twój rozwój</span>
           </h2>
           <p className="lead text-muted fs-5 mx-auto" style={{maxWidth: "700px"}}>
-            Aplikacja łączy mechanizmy gier z potwierdzonymi metodami budowania odporności psychicznej. 
-            Zacznij budować odporność psychiczną już dziś.
+            W MindHaven grywalizacja to nie tylko punkty i odznaki. To inteligentny
+            system, który motywuje Cię do głębszej pracy z narzędziami AI i
+            nagradza za każdy krok w stronę lepszego samopoczucia.
           </p>
         </div>
 

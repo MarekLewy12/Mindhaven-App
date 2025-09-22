@@ -11,16 +11,16 @@ const StepsSection = () => {
     },
     {
       icon: "bi-signpost-2",
-      title: "Krok 2: Wybierz swoją ścieżkę rozwoju",
+      title: "Krok 2: Wybierz ścieżkę i narzędzia AI",
       text:
-        "Wybierasz obszar, który teraz jest dla Ciebie najważniejszy - aplikacja dopasuje narzędzia i wskazówki do Twojego celu.",
+        "Zdecyduj, nad czym chcesz pracować – spokojem, pewnością siebie czy optymizmem. Otrzymasz dedykowany zestaw narzędzi AI, które pomogą Ci osiągnąć cel.",
       color: "success",
     },
     {
       icon: "bi-calendar-check",
-      title: "Krok 3: Buduj nawyki przez codzienne ćwiczenia",
+      title: "Krok 3: Pracuj z AI i buduj Pamięć",
       text:
-        "Krótko i regularnie - 2–5 minut dziennie. Aplikacja nagradza postępy i przypomina w dobrym momencie.",
+        "Korzystaj z interaktywnych dzienników i kreatorów AI. Każda sesja tworzy Fragmenty Pamięci, dzięki którym Twoje wsparcie staje się coraz bardziej osobiste.",
       color: "warning",
     },
   ];

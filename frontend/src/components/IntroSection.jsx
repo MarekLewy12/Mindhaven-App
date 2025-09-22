@@ -17,25 +17,22 @@ const IntroSection = () => {
               </div>
 
               <h1 className="display-3 fw-bold mb-4 text-gradient">
-                Witaj w <span className="text-primary">MindHaven</span>
+                Twoje AI, Twoje tempo,{" "}
+                <span className="text-primary">Twoje odkrycia</span>
               </h1>
 
               <p className="lead fs-4 mb-4 text-dark-75">
-                Ta aplikacja powstała z pasji i troski o dobrostan psychiczny.
-                <strong className="text-primary">
-                  {" "}
-                  Dla Ciebie, na Twoich zasadach.
-                </strong>
+                MindHaven to coś więcej niż aplikacja. To Twój osobisty partner w
+                rozwoju, który szanuje Twoją prywatność i dostosowuje się do
+                Twoich potrzeb. Został stworzony, by wspierać Cię w sposób, który
+                jest dla Ciebie najbardziej pomocny.
               </p>
 
               <div className="highlight-box p-4 mb-4 rounded-3">
                 <p className="mb-0 fw-medium text-dark">
-                  💚 Zdaję sobie sprawę z tego jak istotne jest zdrowie
-                  psychiczne. <br /> <br /> Dlatego otrzymujesz w 100%
-                  <span className="text-primary fw-bold">
-                    {" "}
-                    treści pozytywne i inspirujące.
-                  </span>
+                  Moja filozofia jest prosta: AI ma Cię wspierać, a nie oceniać.
+                  Zadaje pytania, pomaga znaleźć perspektywę i zapamiętuje Twoje
+                  sukcesy, ale to Ty zawsze jesteś w centrum.
                 </p>
               </div>
 

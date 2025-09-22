@@ -29,34 +29,40 @@ const HeroSection = () => {
 
   const features = [
     {
-      emoji: "💪",
-      title: "Zdobywanie odznak",
-      description: "Odbierz nagrody za ciężką pracę i osiągnięcia",
+      emoji: "🧠",
+      title: "AI, które Cię rozumie i jest po Twojej stronie",
+      description:
+        "Inteligentny asystent uczy się Ciebie, by oferować trafniejsze wsparcie.",
     },
     {
-      emoji: "📈",
-      title: "Śledzenie postępów",
-      description: "Monitoruj swój rozwój dzień po dniu",
+      emoji: "💾",
+      title: "Prywatna Pamięć odkryć",
+      description:
+        "Twoje najważniejsze refleksje są zapisywane, by AI mogło Ci o nich przypominać.",
+    },
+    {
+      emoji: "🎮",
+      title: "Grywalizacja, która motywuje",
+      description:
+        "Zdobywaj nagrody i śledź postępy na swojej unikalnej ścieżce rozwoju.",
     },
     {
       emoji: "🎯",
-      title: "Personalne cele",
-      description: "Wyznaczaj i osiągaj swoje własne cele",
-    },
-    {
-      emoji: "🌟",
-      title: "Pozytywne nawyki",
-      description: "Buduj rutyny, które poprawią Twoje życie",
-    },
-    {
-      emoji: "🧠",
-      title: "Wsparcie AI",
-      description: "Inteligentne porady dostosowane do Twoich potrzeb",
+      title: "Spersonalizowane ścieżki",
+      description:
+        "Wybierz cel: spokój, pewność siebie lub optymizm i podążaj wybraną drogą.",
     },
     {
       emoji: "📝",
-      title: "Wdzięczny feed",
-      description: "Zapisuj chwile, za które jesteś wdzięczny",
+      title: "Interaktywne narzędzia",
+      description:
+        "Korzystaj z dzienników i kreatorów AI, które pomagają w codziennej refleksji.",
+    },
+    {
+      emoji: "🛡️",
+      title: "Budowanie odporności",
+      description:
+        "Ucz się praktycznych metod radzenia sobie ze stresem i trudnymi emocjami.",
     },
   ];
 
@@ -76,20 +82,21 @@ const HeroSection = () => {
                   text="dark"
                   className="mb-3 px-3 py-2 rounded-pill animated-badge"
                 >
-                  <i className="bi bi-stars me-1"></i> Wzbogacone AI
+                  <i className="bi bi-stars me-1"></i> Inteligentne AI z funkcją
+                  Pamięci
                 </Badge>
               </motion.div>
 
               <motion.h1 className="hero-heading" variants={itemVariants}>
-                Buduj i dbaj o <br />
-                odporność psychiczną z <br />
+                Twoja osobista przestrzeń do <br />
+                budowania odporności psychicznej z <br />
                 <span className="brand">MindHaven</span>
               </motion.h1>
 
               <motion.p className="hero-subtext" variants={itemVariants}>
-                Odkryj aplikację, która wykorzystuje grywalizację, aby motywować
-                Cię do codziennych, małych kroków ku lepszemu samopoczuciu i
-                budowaniu pozytywnych nawyków.
+                Odkryj aplikację, która łączy grywalizację, spersonalizowane
+                ścieżki i inteligentne AI z Pamięcią, by wspierać Cię w
+                codziennych krokach ku lepszemu samopoczuciu.
               </motion.p>
 
               <motion.div

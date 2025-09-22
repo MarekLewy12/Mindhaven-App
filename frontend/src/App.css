@@ -643,6 +643,18 @@ a:hover {
   }
 }
 
+@media (max-width: 576px) {
+  .hero-section .hero-logo-anim {
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-section .site_logo {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-logo-anim,
   .hero-logo-anim::before,
@@ -772,7 +784,7 @@ a:hover {
 
 @media (max-width: 991px) {
   .hero-section {
-    padding: 7rem 0 3rem;
+    padding: 8.5rem 0 3.25rem;
   }
   .hero-heading {
     font-size: 2.4rem;
@@ -821,7 +833,7 @@ a:hover {
 
 @media (max-width: 575px) {
   .hero-section {
-    padding: 6rem 0 2.25rem;
+    padding: 7.25rem 0 2.5rem;
   }
   .hero-heading {
     font-size: 2.05rem;

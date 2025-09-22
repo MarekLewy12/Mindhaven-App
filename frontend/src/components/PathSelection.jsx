@@ -71,9 +71,9 @@ const PathSelection = () => {
               Każda ścieżka to inna droga – wybierz tę, która Cię przyciąga.
             </p>
             <p className="text-muted mx-auto" style={{ maxWidth: "800px" }}>
-              Po utworzeniu konta wybierzesz jedną z trzech ścieżek
-              tematycznych. Każda oferuje inne podejście do wzmacniania
-              odporności psychicznej.
+              Twój wybór ścieżki aktywuje unikalny zestaw narzędzi AI i
+              mechanizmów grywalizacji. To fundament Twojego spersonalizowanego
+              doświadczenia w MindHaven.
             </p>
           </div>
 
