@@ -14,41 +14,25 @@ export default function GratitudePromo({ variant = "default" }) {
   const navigate = useNavigate();
 
   return (
-    <section className={variant === "dashboard" ? "" : "mt-3"}>
+    <section className={variant === "dashboard" ? "gratitude-promo-section" : "gratitude-promo-section mt-3"}>
       <div className="card shadow-sm card-variant-activity">
-        <div className="card-body">
+        <div className="card-body gratitude-promo-body">
           <SectionHeader title="Dziennik wdzięczności" Icon={Sparkles} />
-          <div
-            className="mt-2"
-            style={{
-              display: "flex",
-              gap: 16,
-              alignItems: "center",
-              flexWrap: "wrap",
-            }}
-          >
-            <div className="text-secondary" style={{ flex: 1, minWidth: 260 }}>
+          <div className="gratitude-promo-row mt-2">
+            <div className="text-secondary gratitude-promo-description">
               Zapisuj chwile, za które jesteś wdzięczny/a. Już 2 minuty dziennie
               może znacząco poprawić Twój nastrój i dobrostan.
             </div>
             <button
               type="button"
-              className="gratitude-journal-btn"
+              className="gratitude-journal-btn gratitude-promo-cta"
               onClick={() => navigate("/gratitude-journal")}
             >
               <NotebookPen size={16} className="me-1" /> Przejdź do dziennika
             </button>
           </div>
 
-          <div
-            className="mt-3"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: 8,
-            }}
-          >
+          <div className="gratitude-promo-badges mt-3">
             <span className="promo-badge">
               <Lock size={14} className="me-1" /> prywatne
             </span>
@@ -60,49 +44,48 @@ export default function GratitudePromo({ variant = "default" }) {
             </span>
           </div>
 
-          <div
-            className="mt-3"
-            style={{ display: "flex", gap: 16, flexWrap: "wrap" }}
-          >
-            <div style={{ flex: 1, minWidth: 220 }}>
-              <div className="d-flex align-items-start">
+          <div className="gratitude-benefits mt-3">
+            <div className="gratitude-benefit">
+              <div className="gratitude-benefit-icon" aria-hidden>
                 <span className="me-2" aria-hidden>
                   <Heart size={18} />
                 </span>
-                <div>
-                  <div className="fw-bold">Lepsze samopoczucie</div>
-                  <div className="text-secondary">
-                    Badania pokazują, że praktyka wdzięczności zmniejsza stres i
-                    zwiększa poczucie szczęścia.
-                  </div>
+              </div>
+              <div>
+                <div className="fw-bold">Lepsze samopoczucie</div>
+                <div className="text-secondary">
+                  Badania pokazują, że praktyka wdzięczności zmniejsza stres i
+                  zwiększa poczucie szczęścia.
                 </div>
               </div>
             </div>
-            <div style={{ flex: 1, minWidth: 220 }}>
-              <div className="d-flex align-items-start">
+
+            <div className="gratitude-benefit">
+              <div className="gratitude-benefit-icon" aria-hidden>
                 <span className="me-2" aria-hidden>
                   <NotebookPen size={18} />
                 </span>
-                <div>
-                  <div className="fw-bold">Łatwy start</div>
-                  <div className="text-secondary">
-                    Wystarczą 3 rzeczy dziennie - może to być uśmiech
-                    przyjaciela czy dobra kawa.
-                  </div>
+              </div>
+              <div>
+                <div className="fw-bold">Łatwy start</div>
+                <div className="text-secondary">
+                  Wystarczą 3 rzeczy dziennie - może to być uśmiech
+                  przyjaciela czy dobra kawa.
                 </div>
               </div>
             </div>
-            <div style={{ flex: 1, minWidth: 220 }}>
-              <div className="d-flex align-items-start">
+
+            <div className="gratitude-benefit">
+              <div className="gratitude-benefit-icon" aria-hidden>
                 <span className="me-2" aria-hidden>
                   <Calendar size={18} />
                 </span>
-                <div>
-                  <div className="fw-bold">Pozytywny nawyk</div>
-                  <div className="text-secondary">
-                    Kilka minut wieczorem wykształci nawyk dostrzegania dobra w
-                    codzienności.
-                  </div>
+              </div>
+              <div>
+                <div className="fw-bold">Pozytywny nawyk</div>
+                <div className="text-secondary">
+                  Kilka minut wieczorem wykształci nawyk dostrzegania dobra w
+                  codzienności.
                 </div>
               </div>
             </div>

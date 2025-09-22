@@ -73,6 +73,16 @@
   backdrop-filter: blur(10px);
   z-index: 1050;
   border-right: 1px solid rgba(17, 24, 39, 0.1);
+  transform: translateX(-108%);
+  transition: transform 0.26s ease;
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.mobile-sidebar.open {
+  transform: translateX(0);
 }
 
 .mobile-sidebar-header {
@@ -96,6 +106,10 @@
 .mobile-close-btn:hover {
   background-color: rgba(107, 120, 255, 0.1);
   transform: scale(1.05);
+}
+
+.mobile-sidebar .sidebar-content {
+  padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 16px));
 }
 
 .sidebar {
@@ -915,6 +929,31 @@
   padding: 10px 12px;
   background: rgba(255, 255, 255, 0.65);
   backdrop-filter: blur(2px);
+}
+
+@media (max-width: 767.98px) {
+  .aj-drawer {
+    width: 100%;
+    max-width: 100%;
+    left: 0;
+    border-left: 0;
+    border-radius: 0;
+  }
+
+  .chat-drawer {
+    width: 100%;
+    max-width: 100%;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  .chat-drawer .aj-drawer-content {
+    padding: 18px 14px;
+  }
+
+  .chat-input-footer {
+    padding: 12px;
+  }
 }
 
 /* Akcenty wizarda per ścieżka */

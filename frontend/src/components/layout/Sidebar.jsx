@@ -31,7 +31,7 @@ const navigationItems = [
   },
 ];
 
-const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat }) => {
+const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat, onNavigate }) => {
   const { logoutUser } = useAuth();
   const navigate = useNavigate();
 
@@ -89,8 +89,15 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat }) => {
     },
   ];
 
+  const runNavigateCallback = () => {
+    if (typeof onNavigate === "function") {
+      onNavigate();
+    }
+  };
+
   const handleLogout = () => {
     logoutUser();
+    runNavigateCallback();
     navigate("/", { replace: true });
   };
 
@@ -105,6 +112,7 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat }) => {
               isActive ? "active" : ""
             }`
           }
+          onClick={runNavigateCallback}
         >
           <Icon size={20} />
           <span>{item.label}</span>
@@ -153,7 +161,12 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat }) => {
                   <button
                     type="button"
                     className="sidebar-memory-btn"
-                    onClick={onOpenMemory}
+                    onClick={() => {
+                      if (typeof onOpenMemory === "function") {
+                        onOpenMemory();
+                      }
+                      runNavigateCallback();
+                    }}
                     aria-label="Pamięć ścieżki"
                   >
                     <Brain size={16} />
@@ -162,7 +175,12 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat }) => {
                   <button
                     type="button"
                     className="sidebar-memory-btn"
-                    onClick={onOpenChat}
+                    onClick={() => {
+                      if (typeof onOpenChat === "function") {
+                        onOpenChat();
+                      }
+                      runNavigateCallback();
+                    }}
                     aria-label="Twoja Przestrzeń Rozmowy (Ctrl+Shift+K)"
                     title="Otwórz rozmowę (Ctrl+Shift+K)"
                   >

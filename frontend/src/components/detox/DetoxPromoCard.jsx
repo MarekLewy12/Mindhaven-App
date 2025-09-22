@@ -58,7 +58,7 @@ export default function DetoxPromoCard() {
                   <Maximize2 size={14} /> pełny ekran
                 </span>
               </div>
-              <div className="d-flex gap-2 flex-wrap align-items-center">
+              <div className="detox-actions d-flex gap-2 flex-wrap align-items-center">
                 <Button
                   variant="light"
                   className="detox-enter-btn"

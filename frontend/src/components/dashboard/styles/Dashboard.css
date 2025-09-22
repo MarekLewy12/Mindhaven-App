@@ -373,6 +373,42 @@
   border-color: rgba(251, 146, 60, 0.35);
 }
 
+@media (max-width: 767.98px) {
+  .chat-hero-card {
+    text-align: center;
+  }
+
+  .chat-hero-layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 14px;
+  }
+
+  .chat-hero-icon .icon-wrap {
+    margin: 0 auto;
+  }
+
+  .chat-hero-content {
+    max-width: 100%;
+  }
+
+  .chat-hero-sub {
+    margin-top: 8px;
+  }
+
+  .chat-hero-action {
+    width: 100%;
+  }
+
+  .chat-hero-btn {
+    width: 100%;
+  }
+
+  .chat-hero-meta {
+    justify-content: center;
+  }
+}
+
 /* Siatka dla sekcji dashboardu (2 kolumny na desktopie) */
 .dashboard-grid-2 {
   display: grid;
@@ -387,6 +423,50 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 20px;
     row-gap: 16px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .detox-layout {
+    gap: 16px;
+  }
+
+  .detox-right {
+    margin-left: 0;
+  }
+
+  .detox-visual {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .detox-affirmation {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+    width: 100%;
+  }
+  .detox-actions {
+    justify-content: center;
+  }
+
+  .detox-actions .detox-enter-btn {
+    width: 100%;
+    max-width: 240px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .detox-visual {
+    grid-template-columns: 1fr;
+  }
+
+  .detox-preview {
+    height: auto;
+    min-height: 140px;
+  }
+
+  .detox-affirmation {
+    text-align: center;
   }
 }
 
@@ -447,6 +527,83 @@
 }
 .dashboard-page-wrapper .mh-common-tools .dh-section-title {
   font-size: 1.35rem; /* ciut mniejszy tytuł dla długiego nagłówka */
+}
+
+.gratitude-promo-body {
+  padding: 1.5rem;
+}
+
+.gratitude-promo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gratitude-promo-description {
+  flex: 1;
+  min-width: 240px;
+}
+
+.gratitude-promo-cta {
+  flex-shrink: 0;
+}
+
+.gratitude-promo-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gratitude-benefits {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gratitude-benefit {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.gratitude-benefit-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 767.98px) {
+  .gratitude-promo-row {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .gratitude-promo-description {
+    text-align: center;
+    min-width: 0;
+  }
+
+  .gratitude-promo-cta,
+  .gratitude-journal-btn {
+    width: 100%;
+  }
+
+  .gratitude-promo-badges {
+    justify-content: center;
+  }
+
+  .gratitude-benefits {
+    flex-direction: column;
+  }
+
+  .gratitude-benefit {
+    min-width: 0;
+  }
 }
 
 /* ===== Dashboard – Hero pełnej szerokości z gradientem i dolnym borderem ===== */

@@ -30,6 +30,7 @@ const AppLayout = () => {
   const [fragments, setFragments] = useState([]);
   const hasDashboardDataRef = useRef(false);
   const dashboardDataRef = useRef(null);
+  const [sidebarMounted, setSidebarMounted] = useState(false);
 
   const notifyGamificationChanges = useCallback(
     (prevGamification, nextGamification) => {
@@ -168,12 +169,22 @@ const AppLayout = () => {
   }, [welcomePanelSeen, fetchDashboardData]);
 
   const toggleSidebar = () => {
-    setSidebarOpen(!sidebarOpen);
+    setSidebarOpen((prev) => !prev);
   };
 
   const closeSidebar = () => {
     setSidebarOpen(false);
   };
+
+  useEffect(() => {
+    if (sidebarOpen) {
+      setSidebarMounted(true);
+      return undefined;
+    }
+
+    const timeout = setTimeout(() => setSidebarMounted(false), 260);
+    return () => clearTimeout(timeout);
+  }, [sidebarOpen]);
 
   const themeClassName = dashboardData?.user?.path_code_name
     ? `theme-${dashboardData.user.path_code_name.toLowerCase()}`
@@ -305,8 +316,8 @@ const AppLayout = () => {
         />
       </div>
 
-      {sidebarOpen && (
-        <div className="mobile-sidebar d-lg-none">
+      {sidebarMounted && (
+        <div className={`mobile-sidebar d-lg-none ${sidebarOpen ? "open" : ""}`}>
           <div className="mobile-sidebar-header">
             <button className="mobile-close-btn" onClick={closeSidebar}>
               <X size={24} />
@@ -316,6 +327,7 @@ const AppLayout = () => {
             dashboardData={dashboardData}
             onOpenMemory={handleToggleMemory}
             onOpenChat={openPathChat}
+            onNavigate={closeSidebar}
           />
         </div>
       )}
