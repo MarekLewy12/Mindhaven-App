@@ -3,13 +3,13 @@ import { Alert } from "react-bootstrap";
 import { useOutletContext, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
-import GamificationWidget from "../components/dashboard/GamificationWidget";
 import ToolsShortcutWidget from "../components/dashboard/ToolsShortcutWidget";
 import RecentActivityWidget from "../components/dashboard/RecentActivityWidget";
 import ChatHeroCard from "../components/dashboard/ChatHeroCard";
-import GratitudePromo from "../components/gratitude/GratitudePromo";
-import DetoxPromoCard from "../components/detox/DetoxPromoCard";
 import DashboardSkeleton from "../components/dashboard/DashboardSkeleton";
+import MVPToolsPlaceholders from "../components/dashboard/MVPToolsPlaceholders";
+import DailyRitualsSection from "../components/dashboard/DailyRitualsSection";
+import SimpleMoodCompass from "../components/dashboard/SimpleMoodCompass";
 import "../components/dashboard/styles/Dashboard.css";
 
 const DashboardPage = () => {
@@ -71,37 +71,37 @@ const DashboardPage = () => {
           pathCodeName={dashboardData?.user?.path_code_name}
         />
 
-        {/* Chat hero as primary, inviting entry point */}
-        <div className="mb-3">
-          <ChatHeroCard onOpen={openPathChat} />
-        </div>
+        {/* Układ dwóch kolumn */}
+        <div className="dashboard-two-column-layout">
+          {/* Lewa kolumna - główne centrum działania */}
+          <div className="dashboard-left-column">
+            {/* Chat jako główne i zachęcające wejście */}
+            <ChatHeroCard onOpen={openPathChat} />
 
-        <div className="dashboard-grid-2 mb-4">
-          <div>
-            <GamificationWidget gamification={dashboardData?.gamification} />
+            {/* Narzędzia MVP+ - placeholdery */}
+            <MVPToolsPlaceholders />
+
+            {/* Rytuały Codzienne - zgrupowane DetoxPromo + GratitudePromo */}
+            <DailyRitualsSection />
           </div>
 
-          <div>
+          {/* Prawa kolumna - informacje w pigułce */}
+          <div className="dashboard-right-column">
+            <SimpleMoodCompass userName={dashboardData?.user?.display_name} />
+
             <ToolsShortcutWidget tools={dashboardData?.tools} />
-          </div>
-        </div>
 
-        <div className="mb-4">
-          <div className="mb-3">
-            <DetoxPromoCard />
+            <div className="recent-activity-sticky">
+              <RecentActivityWidget
+                activities={dashboardData?.recent_activities}
+                loading={
+                  isDashboardLoading &&
+                  (!Array.isArray(dashboardData?.recent_activities) ||
+                    dashboardData.recent_activities.length === 0)
+                }
+              />
+            </div>
           </div>
-          <GratitudePromo variant="dashboard" />
-        </div>
-
-        <div className="mb-4">
-          <RecentActivityWidget
-            activities={dashboardData?.recent_activities}
-            loading={
-              isDashboardLoading &&
-              (!Array.isArray(dashboardData?.recent_activities) ||
-                dashboardData.recent_activities.length === 0)
-            }
-          />
         </div>
       </div>
     </div>

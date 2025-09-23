@@ -1,7 +1,16 @@
 import React from "react";
 import { Card } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { PenSquare, Wind, Wrench, Sparkles, Compass, ShieldCheck, Trophy, Sunrise } from "lucide-react";
+import {
+  PenSquare,
+  Wind,
+  Wrench,
+  Sparkles,
+  Compass,
+  ShieldCheck,
+  Trophy,
+  Sunrise,
+} from "lucide-react";
 import "./styles/Dashboard.css";
 import SectionHeader from "./SectionHeader";
 
@@ -22,7 +31,7 @@ const ToolsShortcutWidget = ({ tools }) => {
   return (
     <Card className="shadow-sm card-variant-tools h-100">
       <Card.Body className="p-4">
-        <SectionHeader title="Twoje narzędzia" Icon={Wrench} />
+        <SectionHeader title="Narzędzia Twojej Ścieżki" Icon={Wrench} />
         {safeTools.length === 0 ? (
           <p className="text-muted mb-0">
             Dostępne narzędzia pojawią się tutaj, gdy zostaną przypisane do
@@ -35,7 +44,10 @@ const ToolsShortcutWidget = ({ tools }) => {
               const badgeText =
                 (typeof tool.xp_reward === "number" && tool.xp_reward > 0
                   ? `+${tool.xp_reward} XP`
-                  : null) || (tool.is_new ? "Nowe" : null) || tool.badge || null;
+                  : null) ||
+                (tool.is_new ? "Nowe" : null) ||
+                tool.badge ||
+                null;
 
               return (
                 <Link

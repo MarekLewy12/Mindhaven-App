@@ -36,8 +36,8 @@ export default function DetoxPromoCard() {
           </div>
 
           <div className="detox-layout">
-            {/* Lewa kolumna */}
-            <div className="detox-left">
+            {/* Główna sekcja na pełną szerokość - nagłówek, opis, tagi, przycisk */}
+            <div className="detox-main-content">
               <div className="d-flex align-items-center gap-2 mb-2" aria-hidden>
                 <span className="detox-icon">
                   <CloudRain size={22} />
@@ -58,7 +58,7 @@ export default function DetoxPromoCard() {
                   <Maximize2 size={14} /> pełny ekran
                 </span>
               </div>
-              <div className="detox-actions d-flex gap-2 flex-wrap align-items-center">
+              <div className="detox-actions d-flex gap-2 flex-wrap align-items-center mb-3">
                 <Button
                   variant="light"
                   className="detox-enter-btn"
@@ -73,8 +73,8 @@ export default function DetoxPromoCard() {
               </div>
             </div>
 
-            {/* Prawa kolumna – mozaika presetów */}
-            <div className="detox-right">
+            {/* Sekcja presetów poniżej głównej zawartości */}
+            <div className="detox-presets-section">
               <div className="detox-presets-label">Presety do wyboru</div>
               <div className="detox-visual" aria-label="Podgląd presetów">
                 <button

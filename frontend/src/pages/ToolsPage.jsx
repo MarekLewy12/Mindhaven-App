@@ -135,10 +135,10 @@ const ToolsPage = () => {
 
           {/* Benefits integrated in hero */}
           {pathInfo.benefits.length > 0 && (
-            <div className="tools-benefits-integrated">
-              <h3 className="tools-benefits-title">
+            <>
+              {/* <h3 className="tools-benefits-title">
                 Kluczowe korzyści dla Twojego rozwoju
-              </h3>
+              </h3> */}
               <div className="tools-benefits-grid">
                 {pathInfo.benefits.map((benefit, index) => (
                   <div key={index} className="tools-benefit-item">
@@ -152,7 +152,7 @@ const ToolsPage = () => {
                   </div>
                 ))}
               </div>
-            </div>
+            </>
           )}
         </div>
       </section>
@@ -168,11 +168,11 @@ const ToolsPage = () => {
             />
             Profesjonalne narzędzia
           </h2>
-          <p className="tools-section-description">
+          {/* <p className="tools-section-description">
             Każde rozwiązanie zostało opracowane z myślą o maksymalnej
             skuteczności na Twojej ścieżce. Rozpocznij od narzędzia, które
             rezonuje z Twoimi aktualnymi celami.
-          </p>
+          </p> */}
         </div>
         <ToolsSection pathCodeName={pathCodeName} />
       </section>

@@ -8,16 +8,27 @@ import {
   Clock,
   Calendar,
 } from "lucide-react";
-import SectionHeader from "../dashboard/SectionHeader";
 
 export default function GratitudePromo({ variant = "default" }) {
   const navigate = useNavigate();
 
   return (
-    <section className={variant === "dashboard" ? "gratitude-promo-section" : "gratitude-promo-section mt-3"}>
+    <section
+      className={
+        variant === "dashboard"
+          ? "gratitude-promo-section"
+          : "gratitude-promo-section mt-3"
+      }
+    >
       <div className="card shadow-sm card-variant-activity">
         <div className="card-body gratitude-promo-body">
-          <SectionHeader title="Dziennik wdzięczności" Icon={Sparkles} />
+          {/* Nagłówek w stylu DetoxPromoCard - bez pionowej linii, większa ikona */}
+          <div className="d-flex align-items-center gap-2 mb-2" aria-hidden>
+            <span className="detox-icon">
+              <Sparkles size={22} />
+            </span>
+            <h3 className="detox-title mb-0">Dziennik wdzięczności</h3>
+          </div>
           <div className="gratitude-promo-row mt-2">
             <div className="text-secondary gratitude-promo-description">
               Zapisuj chwile, za które jesteś wdzięczny/a. Już 2 minuty dziennie
@@ -69,8 +80,8 @@ export default function GratitudePromo({ variant = "default" }) {
               <div>
                 <div className="fw-bold">Łatwy start</div>
                 <div className="text-secondary">
-                  Wystarczą 3 rzeczy dziennie - może to być uśmiech
-                  przyjaciela czy dobra kawa.
+                  Wystarczą 3 rzeczy dziennie - może to być uśmiech przyjaciela
+                  czy dobra kawa.
                 </div>
               </div>
             </div>
