@@ -19,7 +19,7 @@ from .serializers import (
     AIMemoryFragmentSerializer,
     GratitudeJournalEntrySerializer,
 )
-from .tasks import distill_and_save_memory
+from .tasks import distill_and_save_memory, create_mood_memory_fragment
 
 # Narzędzia jednostrzałowe (bez inicjowania sesji)
 logger = logging.getLogger(__name__)
@@ -512,8 +512,7 @@ class MoodCheckinView(APIView):
             xp_earned=xp_awarded
         )
 
-        # (na razie placeholder)
-        # create_mood_memory_fragment.delay(entry.id)
+        create_mood_memory_fragment.delay(entry.id)
 
        # mikro-interwencję
         if mood in [MoodChoices.LOW, MoodChoices.BAD]:
