@@ -30,6 +30,8 @@ class ActivityType(models.TextChoices):
     WELCOME_PANEL_VIEW = 'WELCOME_PANEL_VIEW', 'Wyświetlono panel powitalny'
     WELCOME_TOOL_CLICK = 'WELCOME_TOOL_CLICK', 'Kliknięto narzędzie w panelu'
 
+    MOOD_CHECKIN_RECORDED = 'MOOD_CHECKIN_RECORDED', 'Zapisano nastrój'
+
 
 
 class UserActivity(models.Model):

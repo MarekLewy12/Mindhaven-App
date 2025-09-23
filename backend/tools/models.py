@@ -3,6 +3,12 @@ from django.db import models
 from users.models import CustomUser
 from encrypted_fields.fields import EncryptedTextField, EncryptedCharField, EncryptedJSONField
 
+class MoodChoices(models.TextChoices):
+    GREAT = 'GREAT', 'Świetnie'
+    GOOD = 'GOOD', 'Dobrze'
+    OK = 'OK', 'Średnio'
+    LOW = 'LOW', 'Kiepsko'
+    BAD = 'BAD', 'Źle'
 
 class StressLevel(models.TextChoices):
     VERY_LOW = 'VERY_LOW', 'Bardzo niski'
@@ -25,6 +31,7 @@ class AIJournalEntry(models.Model):
         SKARBIEC_DOWODOW = 'SKARBIEC_DOWODOW', 'Skarbiec Dowodów'
         KULTYWATOR_NADZIEI = 'KULTYWATOR_NADZIEI', 'Kultywator Nadziei'
         GENERATOR_PERSPEKTYW = 'GENERATOR_PERSPEKTYW', 'Generator Perspektyw'
+        MOOD_COMPASS = 'MOOD_COMPASS', 'Kompas Nastroju'
 
     user = models.ForeignKey(
         CustomUser,
@@ -112,6 +119,7 @@ class AIMemoryFragment(models.Model):
         INSIGHT = 'INSIGHT', 'Insight'
         WORRY = 'WORRY', 'Zmartwienie'
         MANTRA = 'MANTRA', 'Mantra'
+        MOOD_LOG = 'MOOD_LOG', 'Zapis nastroju'
 
     user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='ai_memory_fragments')
     path_code = models.CharField(max_length=50, help_text="Kod ścieżki, np. OAZA_SPOKOJU")

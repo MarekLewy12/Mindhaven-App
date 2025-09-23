@@ -87,6 +87,9 @@ ACTION_REWARDS = {
         'min_length_for_bonus': 150,
         'reflection_field_name': 'user_response_to_ai',
     },
+    'MOOD_CHECKIN_RECORDED': {
+        'base_xp': 5,
+    },
 }
 
 def process_activity(user, action_type, **kwargs):

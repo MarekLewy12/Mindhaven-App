@@ -12,7 +12,7 @@ from gamification.services import process_activity
 
 from .ai_services import get_ai_response
 from .conversation_services import AIConversationManager
-from .models import AIJournalEntry, AIFeedback, GratitudeJournalEntry
+from .models import AIJournalEntry, AIFeedback, GratitudeJournalEntry, MoodChoices
 from .serializers import (
     AIJournalEntryCreateSerializer,
     AIJournalEntryDetailSerializer,
@@ -473,3 +473,59 @@ class GratitudeJournalEntryViewSet(viewsets.ModelViewSet):
         serializer = self.get_serializer(instance)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
+
+class MoodCheckinView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request, *args, **kwargs):
+        mood = request.data.get('mood')
+        note = request.data.get('note', '')
+        source = request.data.get('source', 'unknown')
+
+        if not mood:
+            return Response({"detail": "Pole 'mood' jest wymagane."}, status=status.HTTP_400_BAD_REQUEST)
+
+        if mood not in MoodChoices.values:
+            return Response(
+                {"detail": f"Nieprawidłowa wartość nastroju. Dostępne opcje to: {', '.join(MoodChoices.values)}"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        entry = AIJournalEntry.objects.create(
+            user=request.user,
+            tool_type=AIJournalEntry.ToolType.MOOD_COMPASS,
+            user_input=note,
+            session_metadata={'mood': mood, 'source': source}
+        )
+
+        xp_result = process_activity(
+            user=request.user, 
+            action_type='MOOD_CHECKIN_RECORDED'
+        )
+        xp_awarded = xp_result.get('xp_awarded', 0)
+
+        # aktywność
+        log_user_activity(
+            user=request.user,
+            activity_type=ActivityType.MOOD_CHECKIN_RECORDED,
+            activity_data={'mood': mood, 'entry_id': entry.id},
+            xp_earned=xp_awarded
+        )
+
+        # (na razie placeholder)
+        # create_mood_memory_fragment.delay(entry.id)
+
+       # mikro-interwencję
+        if mood in [MoodChoices.LOW, MoodChoices.BAD]:
+            intervention = {"type": "breath_60s", "text": "Widzę, że to trudniejszy moment. Zróbmy razem 60 sekund spokojnego oddechu. Jesteś gotów/a?"}
+        elif mood == MoodChoices.OK:
+            intervention = {"type": "question", "text": "Dziękuję, że się meldujesz. Co sprawia, że jest 'OK', a nie lepiej lub gorzej?"}
+        else: # GOOD, GREAT
+            intervention = {"type": "suggestion", "text": "Wspaniale! Cieszę się razem z Tobą. To świetny moment, by zapisać ten sukces w Sejfie Sukcesów."}
+
+        return Response({
+            "entry_id": entry.id,
+            "xp_awarded": xp_awarded,
+            "streak_days": 1,
+            "micro_intervention": intervention
+        }, status=status.HTTP_201_CREATED)

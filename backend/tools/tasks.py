@@ -3,6 +3,8 @@ from django.apps import apps
 from gamification.services import AIServiceFactory
 import logging
 import json
+from .models import AIJournalEntry, AIMemoryFragment
+from analytics.utils import get_user_path_code
 
 logger = logging.getLogger(__name__)
 
@@ -62,16 +64,10 @@ def distill_and_save_memory(self, entry_id: int):
             logger.info("Brak fragmentów do zapisania po destylacji (entry_id=%s)", entry_id)
             return
 
-        # path_code użytkownika
-        path_code = None
-        try:
-            UserPathSelection = apps.get_model('onboarding', 'UserPathSelection')
-            selection = UserPathSelection.objects.filter(user=user).select_related('path').first()
-            if selection and selection.path:
-                path_code = selection.path.code_name
+        try: 
+            path_code = get_user_path_code(user)
         except Exception:
-            path_code = None
-        path_code = path_code or 'UNKNOWN_PATH'
+            path_code = 'UNKNOWN_PATH'
 
         # Zapis fragmentów
         for f in fragments:
@@ -105,3 +101,31 @@ def distill_and_save_memory(self, entry_id: int):
     except Exception as e:
         logger.error("Błąd destylacji pamięci dla entry_id=%s: %s", entry_id, e)
         self.retry(exc=e)
+
+
+@shared_task
+def create_mood_memory_fragment(entry_id: int):
+    try:
+        entry = AIJournalEntry.objects.get(pk=entry_id)
+        mood = entry.session_metadata.get('mood', 'unknown')
+        user = entry.user
+        summary = f"Nastrój: {mood}"
+        if entry.user_input:
+            summary += f" - {entry.user_input[:50]}"
+
+        try:
+            path_code = get_user_path_code(user)
+        except Exception:
+            path_code = 'UNKNOWN_PATH'
+
+        AIMemoryFragment.objects.create(
+            user=entry.user,
+            path_code=path_code,
+            source_tool=AIJournalEntry.ToolType.MOOD_COMPASS,
+            memory_type='MOOD_LOG',
+            summary=summary,
+            payload={'mood': mood, 'note': entry.user_input}
+        )
+        logger.info(f"Stworzono fragment pamięci MOOD_LOG dla wpisu {entry_id}")
+    except AIJournalEntry.DoesNotExist:
+        logger.warning(f"Nie znaleziono AIJournalEntry o ID {entry_id} do stworzenia pamięci.")
