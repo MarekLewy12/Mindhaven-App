@@ -2629,18 +2629,167 @@ body {
   box-shadow: 0 0 0 0.25rem var(--ring);
 }
 
+/* ===== ENHANCED TOOLS PAGE STYLES ===== */
+
+/* Tools Hero integrated with dashboard-hero-full */
+.tools-hero-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.tools-hero-icon {
+  margin-bottom: 1rem;
+}
+
+.tools-hero-icon-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--theme-card-border, rgba(59, 130, 246, 0.2));
+  color: var(--theme-accent-color, #3b82f6);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.tools-hero-description {
+  font-size: 1.1rem;
+  color: var(--theme-secondary-text, #6b7280);
+  line-height: 1.6;
+  margin-bottom: 0;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Benefits integrated in hero */
+.tools-benefits-integrated {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  border: 2px solid var(--theme-card-border, rgba(59, 130, 246, 0.25));
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.tools-benefits-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--theme-primary-text, #1f2937);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.tools-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.tools-benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  border: 1px solid var(--theme-card-border, rgba(59, 130, 246, 0.15));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.tools-benefit-item:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-color: var(--theme-accent-color, #3b82f6);
+}
+
+.tools-benefit-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tools-benefit-text {
+  font-weight: 600;
+  color: var(--theme-primary-text, #374151);
+  font-size: 0.95rem;
+}
+
+/* Tools Main Section */
+.tools-main-section {
+  padding: 2rem 1rem 3rem 1rem;
+}
+
+.tools-section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.tools-section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--theme-primary-text, #1f2937);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.tools-section-description {
+  font-size: 1.1rem;
+  color: var(--theme-secondary-text, #6b7280);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
 /* ===== TOOLS SECTION STYLES ===== */
 .tools-section-content {
-  max-width: 1200px;
+  max-width: 1400px; /* Zwiększone z 1200px */
   margin: 0 auto;
   padding: 0 1rem;
 }
 
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
   margin-top: 2rem;
+}
+
+@media (max-width: 1200px) {
+  .tools-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .tool-card {
@@ -2790,6 +2939,16 @@ body {
 }
 
 @media (max-width: 768px) {
+  .tools-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tools-section-title {
+    font-size: 1.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
   .tools-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;

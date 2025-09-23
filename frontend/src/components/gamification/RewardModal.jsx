@@ -4,7 +4,11 @@ import { Trophy, Star, BookOpen } from "lucide-react";
 import axiosInstance from "../../api/axiosInstance";
 import { useAuth } from "../../context/AuthContext";
 
-const RewardModal = ({ show, onClose, xpBreakdown = { base: 10, bonus: 0 } }) => {
+const RewardModal = ({
+  show,
+  onClose,
+  xpBreakdown = { base: 10, bonus: 0 },
+}) => {
   const { variantType } = useAuth();
   const [loading, setLoading] = useState(false);
   const [gamification, setGamification] = useState(null);
@@ -46,7 +50,10 @@ const RewardModal = ({ show, onClose, xpBreakdown = { base: 10, bonus: 0 } }) =>
     };
   }, [show]);
 
-  const xpTotal = useMemo(() => xpBreakdown.base + (xpBreakdown.bonus || 0), [xpBreakdown]);
+  const xpTotal = useMemo(
+    () => xpBreakdown.base + (xpBreakdown.bonus || 0),
+    [xpBreakdown]
+  );
 
   const renderPointsVariant = () => {
     const levelName = gamification?.level_name;
@@ -54,7 +61,10 @@ const RewardModal = ({ show, onClose, xpBreakdown = { base: 10, bonus: 0 } }) =>
     const xpForCurrent = gamification?.xp_for_current_level ?? 0;
     const xpForNext = gamification?.xp_for_next_level ?? Math.max(xpCurrent, 1);
     const span = Math.max(xpForNext - xpForCurrent, 1);
-    const progress = Math.min(100, Math.max(0, Math.round(((xpCurrent - xpForCurrent) / span) * 100)));
+    const progress = Math.min(
+      100,
+      Math.max(0, Math.round(((xpCurrent - xpForCurrent) / span) * 100))
+    );
 
     return (
       <>
@@ -63,13 +73,23 @@ const RewardModal = ({ show, onClose, xpBreakdown = { base: 10, bonus: 0 } }) =>
           <h5 className="mb-0">Świetna robota! Zdobywasz</h5>
         </div>
         <div className="mb-2">
-          <Badge bg="success" className="fs-6">+{xpCount} XP</Badge>
+          <Badge bg="success" className="fs-6">
+            +{xpCount} XP
+          </Badge>
           <span className="ms-2 text-muted small">
-            ({xpBreakdown.base} bazowe{xpBreakdown?.bonus ? ` + ${xpBreakdown.bonus} bonus` : ""})
+            ({xpBreakdown.base} bazowe
+            {xpBreakdown?.bonus ? ` + ${xpBreakdown.bonus} bonus` : ""})
           </span>
         </div>
-        <div className="mb-1 small text-muted">{levelName ? `Obecny poziom: ${levelName}` : "Postęp"}</div>
-        <ProgressBar now={progress} label={`${progress}%`} animated style={{ height: 12 }} />
+        <div className="mb-1 small text-muted">
+          {levelName ? `Obecny poziom: ${levelName}` : "Postęp"}
+        </div>
+        <ProgressBar
+          now={progress}
+          label={`${progress}%`}
+          animated
+          style={{ height: 12 }}
+        />
       </>
     );
   };
@@ -85,15 +105,28 @@ const RewardModal = ({ show, onClose, xpBreakdown = { base: 10, bonus: 0 } }) =>
         {latestBadge ? (
           <div className="d-flex align-items-center">
             {latestBadge.icon_url && (
-              <img src={latestBadge.icon_url} alt={latestBadge.name} width={40} height={40} className="me-2" />
+              <img
+                src={latestBadge.icon_url}
+                alt={latestBadge.name}
+                width={40}
+                height={40}
+                className="me-2"
+              />
             )}
             <div>
-              <div className="fw-semibold">Najnowsza odznaka: {latestBadge.name}</div>
-              <div className="text-muted small">Jesteś coraz bliżej kolejnych osiągnięć!</div>
+              <div className="fw-semibold">
+                Najnowsza odznaka: {latestBadge.name}
+              </div>
+              <div className="text-muted small">
+                Jesteś coraz bliżej kolejnych osiągnięć!
+              </div>
             </div>
           </div>
         ) : (
-          <p className="mb-0 text-muted">Jesteś o krok bliżej do kolejnej odznaki. Kontynuuj serię wpisów, a wkrótce ją zdobędziesz!</p>
+          <p className="mb-0 text-muted">
+            Jesteś o krok bliżej do kolejnej odznaki. Kontynuuj serię wpisów, a
+            wkrótce ją zdobędziesz!
+          </p>
         )}
       </>
     );
@@ -106,9 +139,10 @@ const RewardModal = ({ show, onClose, xpBreakdown = { base: 10, bonus: 0 } }) =>
         <h5 className="mb-0">Twoja historia się rozwija…</h5>
       </div>
       <p className="mb-0 text-muted">
-        Każdy wpis to kolejny krok w Twojej podróży.
-        {" "}
-        {gamification?.chapter_title ? `Obecny rozdział: ${gamification.chapter_title}` : "Dziękujemy."}
+        Każdy wpis to kolejny krok w Twojej podróży.{" "}
+        {gamification?.story_progress?.current_chapter?.title
+          ? `Obecny rozdział: ${gamification.story_progress.current_chapter.title}`
+          : "Dziękujemy."}
       </p>
     </>
   );
@@ -141,8 +175,18 @@ const RewardModal = ({ show, onClose, xpBreakdown = { base: 10, bonus: 0 } }) =>
         )}
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="outline-secondary" onClick={onClose}>Wróć do wpisu</Button>
-        <Button variant="primary" onClick={() => { onClose?.(); window.location.href = "/dashboard"; }}>Przejdź do panelu</Button>
+        <Button variant="outline-secondary" onClick={onClose}>
+          Wróć do wpisu
+        </Button>
+        <Button
+          variant="primary"
+          onClick={() => {
+            onClose?.();
+            window.location.href = "/dashboard";
+          }}
+        >
+          Przejdź do panelu
+        </Button>
       </Modal.Footer>
     </Modal>
   );

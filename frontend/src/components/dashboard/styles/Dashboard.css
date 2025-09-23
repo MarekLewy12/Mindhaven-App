@@ -413,7 +413,7 @@
 .dashboard-grid-2 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 20px;
   align-items: stretch;
   justify-items: stretch;
   width: 100%;
@@ -421,8 +421,8 @@
 @media (min-width: 992px) {
   .dashboard-grid-2 {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 20px;
-    row-gap: 16px;
+    column-gap: 32px;
+    row-gap: 20px;
   }
 }
 
@@ -690,8 +690,6 @@
     align-items: stretch;
   }
 }
-.detox-left {
-}
 .detox-right {
   padding-bottom: 18px;
 }
@@ -757,6 +755,7 @@
 .detox-preview .pi.hint {
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -1157,8 +1156,21 @@
 
 /* szerokość sekcji pod Hero (nie dotyczy samego Hero) */
 .dashboard-page-wrapper > :not(.dashboard-welcome-section) {
-  max-width: 1320px;
+  max-width: 1500px;
   margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-page-wrapper > :not(.dashboard-welcome-section) {
+    padding: 0 16px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .dashboard-page-wrapper > :not(.dashboard-welcome-section) {
+    padding: 0 32px;
+  }
 }
 
 /* Karta sceny Nawigatora – więcej oddechu */
@@ -1698,7 +1710,7 @@
   --theme-primary-text: #1e293b; /* neutralny slate */
   --theme-secondary-text: #64748b; /* neutralny slate */
   --theme-card-bg: #ffffff; /* więcej bieli */
-  --theme-card-border: rgba(16, 185, 129, 0.20); /* subtelniejszy akcent */
+  --theme-card-border: rgba(16, 185, 129, 0.2); /* subtelniejszy akcent */
   --theme-card-shadow: rgba(16, 185, 129, 0.08);
   --theme-accent-color: #10b981;
   --theme-progress-bar-bg: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
@@ -1722,7 +1734,7 @@
   --theme-primary-text: #1e293b; /* neutralny slate */
   --theme-secondary-text: #64748b; /* neutralny slate */
   --theme-card-bg: #ffffff; /* czysta biel */
-  --theme-card-border: rgba(255, 122, 89, 0.20); /* subtelny akcent */
+  --theme-card-border: rgba(255, 122, 89, 0.2); /* subtelny akcent */
   --theme-card-shadow: rgba(255, 122, 89, 0.08);
   --theme-accent-color: #ff7a59;
   --theme-progress-bar-bg: linear-gradient(90deg, #ff7a59 0%, #ffb703 100%);

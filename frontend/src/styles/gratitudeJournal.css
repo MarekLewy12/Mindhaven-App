@@ -1,0 +1,909 @@
+/* Gratitude Journal Page Styles */
+
+/* Główny kontener jak w navigator */
+.gratitude-journal-page {
+  min-height: 100vh;
+}
+
+.gratitude-main-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Kompaktowy row z kartami info i statystykami */
+.gratitude-summary-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 768px) {
+  .gratitude-summary-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* Kompaktowe karty informacyjne */
+.gratitude-info-cards.compact {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--theme-border-color, #e2e8f0);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.compact-info-row {
+  display: flex;
+  gap: 20px;
+}
+
+.compact-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.compact-card svg {
+  color: var(--theme-accent-color, #6366f1);
+  flex-shrink: 0;
+}
+
+.compact-card h6 {
+  margin: 0 0 4px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--theme-primary-text, #1e293b);
+}
+
+.compact-card small {
+  color: var(--theme-secondary-text, #64748b);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+/* Kompaktowe statystyki */
+.gratitude-stats.compact {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--theme-border-color, #e2e8f0);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.compact-stats-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.compact-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.compact-stat svg {
+  color: var(--theme-accent-color, #6366f1);
+  flex-shrink: 0;
+}
+
+.compact-stat span {
+  color: var(--theme-primary-text, #1e293b);
+  font-size: 0.9rem;
+}
+
+/* Sekcja formularza */
+.gratitude-form-section {
+  margin-bottom: 40px;
+}
+
+/* Responsive design dla summary row */
+@media (max-width: 768px) {
+  .compact-info-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .compact-card {
+    padding: 12px;
+    background: var(--theme-background-secondary, #f8fafc);
+    border-radius: 8px;
+  }
+}
+
+/* Page layout */
+.gratitude-journal-page {
+  min-height: calc(100vh - var(--header-offset, 64px));
+  padding-bottom: 40px;
+}
+
+.gratitude-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+/* Hero section */
+.gratitude-hero {
+  text-align: center;
+  padding: 40px 20px;
+  margin-bottom: 32px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.8),
+    rgba(248, 250, 252, 0.6)
+  );
+  border-radius: 20px;
+  border: 2px solid var(--theme-card-border, rgba(226, 232, 240, 0.8));
+}
+
+.gratitude-hero-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  background: var(
+    --theme-title-gradient,
+    linear-gradient(135deg, #1e293b, #475569)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gratitude-hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--theme-secondary-text, #64748b);
+  margin-bottom: 0;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Info cards styling (podobnie jak w detox) */
+.gratitude-info-section {
+  margin-bottom: 40px;
+}
+
+.gratitude-info-card {
+  border: 2px solid var(--theme-card-border, rgba(226, 232, 240, 0.8));
+  border-radius: 16px;
+  transition: all 0.2s ease;
+}
+
+.gratitude-info-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Stats card */
+.gratitude-stats-card {
+  border: 2px solid var(--theme-card-border, rgba(226, 232, 240, 0.8));
+  border-radius: 16px;
+}
+
+.gratitude-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 576px) {
+  .gratitude-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: rgba(248, 250, 252, 0.5);
+  border-radius: 10px;
+  border: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--theme-primary-text, #1e293b);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--theme-secondary-text, #64748b);
+  margin-top: 2px;
+}
+
+.stats-motivation {
+  text-align: center;
+  padding-top: 12px;
+  border-top: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+/* Benefits grid */
+.gratitude-benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+  .gratitude-benefits-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.benefit-card {
+  background: #fff;
+  border: 2px solid var(--theme-card-border, #e6edf7);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.2s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+.benefit-card .b-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  margin-bottom: 12px;
+}
+
+.benefit-card .b-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--theme-primary-text, #1e293b);
+}
+
+.benefit-card .b-text {
+  color: var(--theme-secondary-text, #64748b);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Steps styling */
+.gratitude-steps {
+  margin-top: 20px;
+}
+
+.gratitude-steps .step {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: rgba(248, 250, 252, 0.5);
+  border-radius: 12px;
+  border: 1px solid var(--theme-card-border, rgba(226, 232, 240, 0.6));
+}
+
+.gratitude-steps .s-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+
+.gratitude-steps .s-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--theme-primary-text, #1e293b);
+}
+
+.gratitude-steps .s-text {
+  color: var(--theme-secondary-text, #64748b);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Tips grid */
+.gratitude-tips-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+  .gratitude-tips-grid {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+
+.gratitude-tips-grid .tips {
+  background: #fff;
+  border: 2px solid var(--theme-card-border, #e6edf7);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.gratitude-tips-grid .tips ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gratitude-tips-grid .tips li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  color: var(--theme-secondary-text, #64748b);
+  line-height: 1.5;
+}
+
+.gratitude-tips-grid .tips li:last-child {
+  margin-bottom: 0;
+}
+
+.gamification-motivation {
+  background: #fff;
+  border: 2px solid var(--theme-card-border, #e6edf7);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.motivation-card {
+  text-align: center;
+}
+
+.motivation-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.motivation-text {
+  font-weight: 600;
+  color: var(--theme-primary-text, #1e293b);
+  line-height: 1.4;
+}
+
+/* Form styling */
+.gratitude-form-card {
+  border: 2px solid var(--theme-card-border, rgba(226, 232, 240, 0.8));
+  border-radius: 16px;
+  margin-bottom: 32px;
+}
+
+.gratitude-form {
+  margin-top: 20px;
+}
+
+.gratitude-textarea-wrapper {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.gratitude-textarea {
+  width: 100%;
+  padding: 20px 24px 20px 56px;
+  border: 2px solid rgba(226, 232, 240, 0.8);
+  border-radius: 16px;
+  font-size: 1rem;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 120px;
+  background: #fff;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.gratitude-textarea:focus {
+  outline: none;
+  border-color: var(--theme-accent-color, #6366f1);
+  box-shadow: 0 0 0 3px var(--theme-accent-color-alpha, rgba(99, 102, 241, 0.1));
+}
+
+.gratitude-textarea::placeholder {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.textarea-icon {
+  position: absolute;
+  left: 18px;
+  top: 20px;
+  color: var(--theme-accent-color, #6366f1);
+  pointer-events: none;
+}
+
+.form-help-text {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--theme-secondary-text, #64748b);
+  margin-bottom: 8px;
+}
+
+.char-counter {
+  text-align: right;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+
+.form-actions {
+  text-align: center;
+}
+
+.gratitude-submit-btn {
+  padding: 16px 32px;
+  background: linear-gradient(
+    135deg,
+    var(--theme-accent-color, #6366f1),
+    var(--theme-accent-secondary, #8b5cf6)
+  );
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 200px;
+  box-shadow: 0 4px 12px
+    var(--theme-accent-color-alpha, rgba(99, 102, 241, 0.25));
+}
+
+.gratitude-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px
+    var(--theme-accent-color-alpha, rgba(99, 102, 241, 0.35));
+}
+
+.gratitude-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Entries list */
+.gratitude-entries-section {
+  margin-top: 40px;
+}
+
+.gratitude-entries-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+/* Individual entry card */
+.gratitude-entry-card {
+  border: 2px solid var(--theme-card-border, rgba(226, 232, 240, 0.8));
+  border-radius: 16px;
+  transition: all 0.2s ease;
+}
+
+.gratitude-entry-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.entry-date {
+  display: flex;
+  align-items: center;
+  color: var(--theme-secondary-text, #64748b);
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.btn-delete {
+  padding: 8px;
+  background: none;
+  border: none;
+  color: #ef4444;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-delete:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.1);
+  transform: scale(1.1);
+}
+
+.btn-delete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.entry-content {
+  margin-bottom: 20px;
+}
+
+.entry-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--theme-primary-text, #1e293b);
+  margin: 0;
+}
+
+/* AI section */
+.ai-section {
+  padding-top: 20px;
+  border-top: 2px solid rgba(226, 232, 240, 0.6);
+}
+
+.ai-question {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.05),
+    rgba(139, 92, 246, 0.05)
+  );
+  border: 2px solid rgba(99, 102, 241, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.ai-question-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.ai-label {
+  font-weight: 600;
+  color: var(--theme-accent-color, #6366f1);
+  font-size: 0.9rem;
+}
+
+.ai-question-text {
+  margin: 0;
+  color: var(--theme-primary-text, #1e293b);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* User response */
+.user-response {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.05),
+    rgba(6, 182, 212, 0.05)
+  );
+  border: 2px solid rgba(16, 185, 129, 0.15);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.user-response-label {
+  font-weight: 600;
+  color: #059669;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.user-response-text {
+  margin: 0;
+  color: var(--theme-primary-text, #1e293b);
+  line-height: 1.5;
+}
+
+/* Answer form */
+.answer-section {
+  margin-top: 12px;
+}
+
+.expand-answer-btn {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  background: var(--theme-accent-color-alpha, rgba(99, 102, 241, 0.1));
+  color: var(--theme-accent-color, #6366f1);
+  border: 2px solid var(--theme-accent-color, #6366f1);
+  border-radius: 25px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 16px;
+}
+
+.expand-answer-btn:hover {
+  background: var(--theme-accent-color, #6366f1);
+  color: white;
+  transform: scale(1.02);
+}
+
+.answer-form-container {
+  overflow: hidden;
+}
+
+.answer-form {
+  padding: 16px;
+  background: rgba(248, 250, 252, 0.5);
+  border-radius: 12px;
+  border: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.answer-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid rgba(226, 232, 240, 0.8);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  resize: vertical;
+  background: #fff;
+  transition: all 0.2s ease;
+  margin-bottom: 12px;
+}
+
+.answer-textarea:focus {
+  outline: none;
+  border-color: var(--theme-accent-color, #6366f1);
+  box-shadow: 0 0 0 3px var(--theme-accent-color-alpha, rgba(99, 102, 241, 0.1));
+}
+
+.answer-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.char-counter-small {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.answer-submit-btn {
+  padding: 10px 20px;
+  background: linear-gradient(
+    135deg,
+    var(--theme-accent-color, #6366f1),
+    var(--theme-accent-secondary, #8b5cf6)
+  );
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.answer-submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px
+    var(--theme-accent-color-alpha, rgba(99, 102, 241, 0.25));
+}
+
+.answer-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Empty state */
+.gratitude-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--theme-secondary-text, #64748b);
+}
+
+.gratitude-empty-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.1),
+    rgba(139, 92, 246, 0.1)
+  );
+  color: var(--theme-accent-color, #6366f1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+/* Loading states */
+.loading-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: var(--theme-secondary-text, #64748b);
+}
+
+.gratitude-loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 40px 20px;
+}
+
+.gratitude-loading-content {
+  text-align: center;
+  max-width: 400px;
+}
+
+.loading-icon-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+.loading-heart {
+  color: var(--theme-accent-color, #6366f1);
+}
+
+.loading-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: spin 1s linear infinite;
+  color: var(--theme-accent-color, #6366f1);
+  padding: 0;
+}
+
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.loading-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--theme-primary-text, #1e293b);
+  margin-bottom: 8px;
+}
+
+.loading-subtitle {
+  color: var(--theme-secondary-text, #64748b);
+  margin: 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .gratitude-hero-title {
+    font-size: 2rem;
+  }
+
+  .gratitude-content {
+    padding: 16px;
+  }
+
+  .gratitude-hero {
+    padding: 32px 16px;
+  }
+
+  .gratitude-textarea {
+    padding: 16px 20px 16px 48px;
+  }
+
+  .gratitude-submit-btn {
+    min-width: auto;
+    width: 100%;
+  }
+}
+
+/* Theme variants */
+
+/* Oaza Spokoju - blue theme */
+.theme-oaza_spokoju .benefit-card .b-icon,
+.theme-oaza_spokoju .gratitude-steps .s-num,
+.theme-oaza_spokoju .motivation-icon,
+.theme-oaza_spokoju .stat-icon {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+}
+
+.theme-oaza_spokoju .gratitude-submit-btn,
+.theme-oaza_spokoju .answer-submit-btn {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+.theme-oaza_spokoju .gratitude-submit-btn:hover:not(:disabled),
+.theme-oaza_spokoju .answer-submit-btn:hover:not(:disabled) {
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35);
+}
+
+/* Pewny Krok - green/teal theme */
+.theme-pewny_krok .benefit-card .b-icon,
+.theme-pewny_krok .gratitude-steps .s-num,
+.theme-pewny_krok .motivation-icon,
+.theme-pewny_krok .stat-icon {
+  background: linear-gradient(135deg, #10b981, #2dd4bf);
+}
+
+.theme-pewny_krok .gratitude-submit-btn,
+.theme-pewny_krok .answer-submit-btn {
+  background: linear-gradient(135deg, #10b981, #2dd4bf);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+
+.theme-pewny_krok .gratitude-submit-btn:hover:not(:disabled),
+.theme-pewny_krok .answer-submit-btn:hover:not(:disabled) {
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+}
+
+/* Sztuka Optymizmu - orange theme */
+.theme-sztuka_optymizmu .benefit-card .b-icon,
+.theme-sztuka_optymizmu .gratitude-steps .s-num,
+.theme-sztuka_optymizmu .motivation-icon,
+.theme-sztuka_optymizmu .stat-icon {
+  background: linear-gradient(135deg, #fb923c, #f59e0b);
+}
+
+.theme-sztuka_optymizmu .gratitude-submit-btn,
+.theme-sztuka_optymizmu .answer-submit-btn {
+  background: linear-gradient(135deg, #fb923c, #f59e0b);
+  box-shadow: 0 4px 12px rgba(251, 146, 60, 0.25);
+}
+
+.theme-sztuka_optymizmu .gratitude-submit-btn:hover:not(:disabled),
+.theme-sztuka_optymizmu .answer-submit-btn:hover:not(:disabled) {
+  box-shadow: 0 8px 20px rgba(251, 146, 60, 0.35);
+}

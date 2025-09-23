@@ -61,10 +61,17 @@ const UserProfileWidget = ({ user, gamification }) => {
           <div className="mt-3 text-center text-muted">
             <BookOpen size={24} className="mb-1 text-success" />
             <p className="mb-0">
-              <strong>Rozdział {gamification.chapter_number || 1}</strong>
+              <strong>
+                Rozdział{" "}
+                {gamification.story_progress?.current_chapter?.chapter_number ||
+                  1}
+              </strong>
             </p>
             <p className="small fst-italic mb-0">
-              "{gamification.chapter_title || "Początek podróży"}"
+              "
+              {gamification.story_progress?.current_chapter?.title ||
+                "Początek podróży"}
+              "
             </p>
           </div>
         );

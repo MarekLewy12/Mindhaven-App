@@ -1,6 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Brain, Shield, Heart, Waves, ArrowRight } from "lucide-react";
+import {
+  Brain,
+  Shield,
+  Heart,
+  Waves,
+  ArrowRight,
+  BookHeart,
+} from "lucide-react";
 
 const ToolsSection = ({ pathCodeName }) => {
   // Definicje narzędzi dla każdej ścieżki
@@ -35,6 +42,14 @@ const ToolsSection = ({ pathCodeName }) => {
             icon: Shield,
             category: "Narzędzie AI",
           },
+          {
+            title: "Dziennik Wdzięczności",
+            description:
+              "Codzienna praktyka zapisywania momentów wdzięczności. Pomaga budować spokój przez docenianie pozytywów i wzmacnia poczucie równowagi.",
+            link: "/tools/dziennik-wdziecznosci?path=oaza_spokoju",
+            icon: BookHeart,
+            category: "Praktyka",
+          },
           ...commonTools,
         ];
 
@@ -56,6 +71,14 @@ const ToolsSection = ({ pathCodeName }) => {
             icon: Shield,
             category: "Narzędzie AI",
           },
+          {
+            title: "Dziennik Wdzięczności",
+            description:
+              "Codzienne zapisywanie swoich osiągnięć i sukcesów za które jesteś wdzięczny. Wzmacnia pewność siebie przez uświadamianie własnej wartości.",
+            link: "/tools/dziennik-wdziecznosci?path=pewny_krok",
+            icon: BookHeart,
+            category: "Praktyka",
+          },
           ...commonTools,
         ];
 
@@ -76,6 +99,14 @@ const ToolsSection = ({ pathCodeName }) => {
             link: "/tools/generator-perspektyw",
             icon: Heart,
             category: "Narzędzie AI",
+          },
+          {
+            title: "Dziennik Wdzięczności",
+            description:
+              "Zbieraj codzienne promyki radości i powody do wdzięczności. Trenuj optymistyczne myślenie przez świadome docenianie dobrych chwil.",
+            link: "/tools/dziennik-wdziecznosci?path=sztuka_optymizmu",
+            icon: BookHeart,
+            category: "Praktyka",
           },
           ...commonTools,
         ];

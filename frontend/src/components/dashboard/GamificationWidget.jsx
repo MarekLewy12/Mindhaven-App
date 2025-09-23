@@ -104,12 +104,16 @@ const GamificationWidget = ({ gamification }) => {
             </div>
             <h5 className="mb-1">Twoja Podróż</h5>
             <p className="fw-bold mb-0">
-              Rozdział {gamification.chapter_number || 1}:{" "}
-              {gamification.chapter_title || "Początek podróży"}
+              Rozdział{" "}
+              {gamification.story_progress?.current_chapter?.chapter_number ||
+                1}
+              :{" "}
+              {gamification.story_progress?.current_chapter?.title ||
+                "Początek podróży"}
             </p>
-            {gamification.chapter_description && (
+            {gamification.story_progress?.current_chapter?.description && (
               <p className="text-muted small fst-italic mt-1">
-                "{gamification.chapter_description}"
+                "{gamification.story_progress.current_chapter.description}"
               </p>
             )}
           </div>
