@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from tools.models import AIJournalEntry
-from .models import AIMemoryFragment
+from .models import AIMemoryFragment, GratitudeJournalEntry
 
 
 class AIJournalEntryCreateSerializer(serializers.ModelSerializer):
@@ -37,3 +37,10 @@ class AIMemoryFragmentSerializer(serializers.ModelSerializer):
             'payload', 'importance', 'is_pinned', 'created_at'
         ]
         read_only_fields = ['id', 'created_at']
+
+
+class GratitudeJournalEntrySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = GratitudeJournalEntry
+        fields = '__all__'
+        read_only_fields = ['id', 'user', 'ai_question', 'created_at', 'updated_at']

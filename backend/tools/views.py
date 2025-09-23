@@ -12,11 +12,12 @@ from gamification.services import process_activity
 
 from .ai_services import get_ai_response
 from .conversation_services import AIConversationManager
-from .models import AIJournalEntry, AIFeedback
+from .models import AIJournalEntry, AIFeedback, GratitudeJournalEntry
 from .serializers import (
     AIJournalEntryCreateSerializer,
     AIJournalEntryDetailSerializer,
     AIMemoryFragmentSerializer,
+    GratitudeJournalEntrySerializer,
 )
 from .tasks import distill_and_save_memory
 
@@ -388,3 +389,87 @@ class AIMemoryFragmentViewSet(mixins.ListModelMixin,
         qs = self.request.user.ai_memory_fragments.all()
         deleted, _ = qs.delete()
         return Response({'deleted': deleted})
+
+class GratitudeJournalEntryViewSet(viewsets.ModelViewSet):
+    serializer_class = GratitudeJournalEntrySerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return GratitudeJournalEntry.objects.filter(user=self.request.user).order_by('-created_at')
+
+    def perform_create(self, serializer):
+        instance = serializer.save(user=self.request.user)
+
+        try:
+            ai_response = get_ai_response(
+                tool_type='GRATITUDE_JOURNAL_HELPER',
+                user_input=instance.content,
+                user=self.request.user,
+                stage='main',
+            )
+            response_payload = None
+            if isinstance(ai_response, dict):
+                response_payload = ai_response
+            elif isinstance(ai_response, str):
+                try:
+                    response_payload = json.loads(ai_response)
+                except json.JSONDecodeError:
+                    response_payload = None
+            if isinstance(response_payload, dict):
+                question = response_payload.get('question')
+                if question:
+                    instance.ai_question = question
+                    instance.save(update_fields=['ai_question'])
+        except Exception:
+            logger.exception('Nie udało się pobrać pytania AI dla wpisu wdzięczności %s', instance.id)
+
+        xp_result = process_activity(
+            user=self.request.user,
+            action_type='GRATITUDE_JOURNAL_ENTRY_CREATED',
+            instance=instance,
+        )
+        xp_awarded = xp_result.get('xp_awarded', 0) if isinstance(xp_result, dict) else 0
+
+        log_user_activity(
+            user=self.request.user,
+            activity_type=ActivityType.GRATITUDE_JOURNAL_ENTRY_CREATED,
+            activity_data={
+                'entry_id': instance.id,
+                'ai_question_generated': bool(instance.ai_question),
+            },
+            xp_earned=xp_awarded,
+        )
+
+    @action(detail=True, methods=['post'])
+    def answer_question(self, request, *args, **kwargs):
+        instance = self.get_object()
+        user_response = (request.data or {}).get('response')
+        if not user_response:
+            return Response({"detail": "Pole 'response' jest wymagane."}, status=status.HTTP_400_BAD_REQUEST)
+
+        had_response = bool(instance.user_response_to_ai)
+        instance.user_response_to_ai = user_response
+        instance.save(update_fields=['user_response_to_ai'])
+
+        xp_awarded = 0
+        if not had_response:
+            xp_result = process_activity(
+                user=request.user,
+                action_type='GRATITUDE_JOURNAL_ANSWER_RECORDED',
+                instance=instance,
+            )
+            xp_awarded = xp_result.get('xp_awarded', 0) if isinstance(xp_result, dict) else 0
+
+        log_user_activity(
+            user=request.user,
+            activity_type=ActivityType.GRATITUDE_JOURNAL_ANSWER_RECORDED,
+            activity_data={
+                'entry_id': instance.id,
+                'is_update': had_response,
+            },
+            xp_earned=xp_awarded,
+        )
+
+        serializer = self.get_serializer(instance)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+

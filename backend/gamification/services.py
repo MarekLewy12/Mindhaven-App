@@ -75,6 +75,18 @@ ACTION_REWARDS = {
     'AI_TOOL_SESSION_COMPLETED': {
         'base_xp': 25,
     },
+    'GRATITUDE_JOURNAL_ENTRY_CREATED': {
+        'base_xp': 10,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'content',
+    },
+    'GRATITUDE_JOURNAL_ANSWER_RECORDED': {
+        'base_xp': 6,
+        'deep_reflection_bonus_xp': 4,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_response_to_ai',
+    },
 }
 
 def process_activity(user, action_type, **kwargs):

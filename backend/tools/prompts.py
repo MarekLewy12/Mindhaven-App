@@ -185,6 +185,14 @@ SYSTEM_PROMPTS = {
             " }"
         ),
     },
+    'GRATITUDE_JOURNAL_HELPER': {
+        'main': (
+            "Jesteś empatycznym, ciekawym świata coachem. Twoim zadaniem jest przeczytać wpis użytkownika w dzienniku wdzięczności i zadać JEDNO, krótkie, otwarte pytanie, które pogłębi jego refleksję. Pytanie powinno być ciepłe i zachęcające. Odpowiadasz po polsku. ZAWSZE zwracaj czysty JSON (używaj podwójnych cudzysłowów) o strukturze:\n"
+            "{\n"
+            " \"question\": \"Twoje wygenerowane pytanie tutaj.\"\n"
+            "}"
+        ),
+    },
 }
 
 # destylator pamięci

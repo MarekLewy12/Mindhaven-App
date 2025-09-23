@@ -1,7 +1,7 @@
 import uuid
 from django.db import models
 from users.models import CustomUser
-from encrypted_fields.fields import EncryptedTextField, EncryptedJSONField
+from encrypted_fields.fields import EncryptedTextField, EncryptedCharField, EncryptedJSONField
 
 
 class StressLevel(models.TextChoices):
@@ -128,3 +128,36 @@ class AIMemoryFragment(models.Model):
 
     def __str__(self):
         return f"{self.user_id}@{self.path_code}:{self.memory_type} — {self.summary[:30]}"
+
+
+
+class GratitudeJournalEntry(models.Model):
+    user = models.ForeignKey(
+        CustomUser,
+        on_delete=models.CASCADE,
+        related_name='gratitude_entries',
+    )
+    content = EncryptedTextField(
+        help_text="Treść wpisu dodanego przez użytkownika.",
+    )
+    ai_question = EncryptedCharField(
+        max_length=512,
+        null=True,
+        blank=True,
+        help_text="Pytanie od AI towarzyszące wpisowi.",
+    )
+    user_response_to_ai = EncryptedTextField(
+        null=True,
+        blank=True,
+        help_text="Opcjonalna odpowiedź użytkownika na pytanie AI.",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'Wpis dziennika wdzięczności'
+        verbose_name_plural = 'Wpisy dziennika wdzięczności'
+
+    def __str__(self):
+        return f"{self.user_id}: Gratitude entry #{self.id}"

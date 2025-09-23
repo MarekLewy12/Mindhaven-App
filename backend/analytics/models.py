@@ -19,6 +19,9 @@ class ActivityType(models.TextChoices):
     MEMORY_FRAGMENT_CREATED = 'MEMORY_FRAGMENT_CREATED', 'Utworzono fragment pamięci AI'
     PATH_CHAT_MESSAGE_SENT = 'PATH_CHAT_MESSAGE_SENT', 'Wysłano wiadomość na czacie ścieżki'
 
+    GRATITUDE_JOURNAL_ENTRY_CREATED = 'GRATITUDE_JOURNAL_ENTRY_CREATED', 'Dodano wpis dziennika wdzięczności'
+    GRATITUDE_JOURNAL_ANSWER_RECORDED = 'GRATITUDE_JOURNAL_ANSWER_RECORDED', 'Dodano odpowiedź w dzienniku wdzięczności'
+
     # Aktywności grywalizacyjne
     LEVEL_UP = 'LEVEL_UP', 'Zdobyto Nowy Poziom'
     BADGE_EARNED = 'BADGE_EARNED', 'Zdobyto Odznakę'
