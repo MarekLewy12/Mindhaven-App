@@ -21,6 +21,10 @@ from .serializers import (
 )
 from .tasks import distill_and_save_memory, create_mood_memory_fragment
 
+from django.conf import settings
+from django.utils.timezone import now
+from datetime import timedelta
+
 # Narzędzia jednostrzałowe (bez inicjowania sesji)
 logger = logging.getLogger(__name__)
 
@@ -484,47 +488,72 @@ class MoodCheckinView(APIView):
 
         if not mood:
             return Response({"detail": "Pole 'mood' jest wymagane."}, status=status.HTTP_400_BAD_REQUEST)
-
         if mood not in MoodChoices.values:
-            return Response(
-                {"detail": f"Nieprawidłowa wartość nastroju. Dostępne opcje to: {', '.join(MoodChoices.values)}"},
-                status=status.HTTP_400_BAD_REQUEST
-            )
+            return Response({"detail": f"Nieprawidłowa wartość nastroju. Dostępne: {', '.join(MoodChoices.values)}"},
+                            status=status.HTTP_400_BAD_REQUEST)
+
+        cooldown_minutes = getattr(settings, 'MOOD_CHECKIN_COOLDOWN_MINUTES', 60)
+        window_start = now() - timedelta(minutes=cooldown_minutes)
+
+        last_entry_in_window = AIJournalEntry.objects.filter(
+            user=request.user,
+            tool_type=AIJournalEntry.ToolType.MOOD_COMPASS,
+            created_at__gte=window_start
+        ).order_by("-created_at").first()
+
+        award_xp = last_entry_in_window is None
 
         entry = AIJournalEntry.objects.create(
             user=request.user,
             tool_type=AIJournalEntry.ToolType.MOOD_COMPASS,
             user_input=note,
-            session_metadata={'mood': mood, 'source': source}
+            session_metadata={
+                "mood": mood,
+                "source": source,
+                "cooldown_minutes": cooldown_minutes,
+                "cooldown_active": not award_xp,
+            },
         )
 
-        xp_result = process_activity(
-            user=request.user, 
-            action_type='MOOD_CHECKIN_RECORDED'
-        )
-        xp_awarded = xp_result.get('xp_awarded', 0)
+        xp_awarded = 0
+        if award_xp:
+            xp_result = process_activity(user=request.user, action_type='MOOD_CHECKIN_RECORDED')
+            xp_awarded = xp_result.get('xp_awarded', 0)
 
-        # aktywność
         log_user_activity(
             user=request.user,
             activity_type=ActivityType.MOOD_CHECKIN_RECORDED,
-            activity_data={'mood': mood, 'entry_id': entry.id},
-            xp_earned=xp_awarded
+            activity_data={"mood": mood, "entry_id": entry.id, "is_update": not award_xp},
+            xp_earned=xp_awarded,
         )
 
         create_mood_memory_fragment.delay(entry.id)
 
-       # mikro-interwencję
+        # mikro-interwencja
         if mood in [MoodChoices.LOW, MoodChoices.BAD]:
-            intervention = {"type": "breath_60s", "text": "Widzę, że to trudniejszy moment. Zróbmy razem 60 sekund spokojnego oddechu. Jesteś gotów/a?"}
+            intervention = {"type": "breath_60s", "text": "Widzę, że to trudniejszy moment. Zróbmy 60 s oddechu?"}
         elif mood == MoodChoices.OK:
-            intervention = {"type": "question", "text": "Dziękuję, że się meldujesz. Co sprawia, że jest 'OK', a nie lepiej lub gorzej?"}
-        else: # GOOD, GREAT
-            intervention = {"type": "suggestion", "text": "Wspaniale! Cieszę się razem z Tobą. To świetny moment, by zapisać ten sukces w Sejfie Sukcesów."}
+            intervention = {"type": "question", "text": "Co sprawia, że jest 'OK', a nie lepiej/gorzej?"}
+        else:
+            intervention = {"type": "suggestion", "text": "Super! Warto zapisać to w Sejfie Sukcesów."}
 
-        return Response({
+        seconds_left = 0
+        next_award_at = None
+        if not award_xp and last_entry_in_window:
+            next_award_at_dt = last_entry_in_window.created_at + timedelta(minutes=cooldown_minutes)
+            seconds_left = max(0, int((next_award_at_dt - now()).total_seconds()))
+            next_award_at = next_award_at_dt.isoformat()
+
+        data = {
             "entry_id": entry.id,
             "xp_awarded": xp_awarded,
-            "streak_days": 1,
-            "micro_intervention": intervention
-        }, status=status.HTTP_201_CREATED)
+            "streak_days": 1,  # TODO: realny streak
+            "micro_intervention": intervention,
+            "cooldown": {
+                "active": not award_xp,
+                "minutes": cooldown_minutes,
+                "seconds_left": seconds_left,
+                "next_award_at": next_award_at,
+            },
+        }
+        return Response(data, status=status.HTTP_201_CREATED)

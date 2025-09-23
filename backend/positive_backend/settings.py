@@ -5,6 +5,7 @@ Django settings for positive_backend project.
 from pathlib import Path
 import environ
 from celery.schedules import crontab
+import os
 
 # Initialize environment variables
 env = environ.Env(
@@ -173,3 +174,5 @@ CELERY_BEAT_SCHEDULE = {
         'schedule': crontab(minute=0, hour=3),  # Codziennie o 3:00 w nocy
     },
 }
+
+MOOD_CHECKIN_COOLDOWN_MINUTES = int(os.getenv("MOOD_CHECKIN_COOLDOWN_MINUTES", 60))
