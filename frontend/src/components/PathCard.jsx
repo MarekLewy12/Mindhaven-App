@@ -5,6 +5,14 @@ import {
   ListChecks,
   Compass,
   Sparkles,
+  BrainCircuit,
+  Shield,
+  Wind,
+  Award,
+  Gem,
+  Sun,
+  GitBranchPlus,
+  Anchor,
 } from "lucide-react";
 
 const tonePalette = {
@@ -20,8 +28,16 @@ const tonePalette = {
 const pickFeatureIcon = (text = "") => {
   const value = text.toLowerCase();
 
-  if (value.match(/spokój|relaks|oddech|wyciszenie|uspokoj/)) {
-    return Waves;
+  if (value.match(/świadomość|reakcj/)) {
+    return BrainCircuit;
+  }
+
+  if (value.match(/strateg/)) {
+    return Shield;
+  }
+
+  if (value.match(/uważn|oddech|relaks|wyciszen/)) {
+    return Wind;
   }
 
   if (value.match(/emocj|uczuc|serce|wdzięcz|rado/)) {
@@ -34,6 +50,30 @@ const pickFeatureIcon = (text = "") => {
 
   if (value.match(/cel|kierunek|prowad|wska|przewod/)) {
     return Compass;
+  }
+
+  if (value.match(/docenian|osiąg/)) {
+    return Award;
+  }
+
+  if (value.match(/talent/)) {
+    return Gem;
+  }
+
+  if (value.match(/pozytyw/)) {
+    return Sun;
+  }
+
+  if (value.match(/perspektyw|reinterpret/)) {
+    return GitBranchPlus;
+  }
+
+  if (value.match(/negatyw|odporno/)) {
+    return Anchor;
+  }
+
+  if (value.match(/spokój|relaks|uspokoj/)) {
+    return Waves;
   }
 
   return Sparkles;
@@ -111,7 +151,7 @@ const PathCard = ({
       {(buttonText || typeof onButtonClick === "function") && (
         <div className="card-footer bg-transparent border-0 p-4 pt-0">
           <button
-            className={`btn btn-${color} w-100 rounded-pill fw-bold`}
+            className="btn btn-secondary w-100 fw-semibold"
             onClick={onButtonClick}
             disabled={buttonDisabled}
           >

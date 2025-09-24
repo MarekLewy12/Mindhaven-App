@@ -109,8 +109,8 @@ const HeroSection = () => {
                         whileTap={{ scale: 0.98 }}
                         transition={{ duration: 0.3, ease: "easeOut" }}
                       >
-                        <div className="feature-icon" aria-hidden="true">
-                          <feature.icon size={44} />
+                        <div className="hero-feature-icon" aria-hidden="true">
+                          <feature.icon size={26} />
                         </div>
                         <h5 className="feature-title">{feature.title}</h5>
                         <p className="feature-description">
