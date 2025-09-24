@@ -4,7 +4,17 @@
 
 :root {
   --header-offset: 60px;
-  --bg-page: linear-gradient(135deg, #fff3e8 0%, #ffe9f3 52%, #f1ecff 100%);
+  --bg-page: radial-gradient(
+      circle at 15% -10%,
+      rgba(123, 150, 255, 0.28),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 85% 0%,
+      rgba(116, 226, 255, 0.25),
+      transparent 60%
+    ),
+    linear-gradient(135deg, #eef2ff 0%, #f6f7ff 55%, #f1fbff 100%);
   --bg-input: #fff7f5;
   --bg-addon: #fff2f0;
   --ring: rgba(247, 120, 171, 0.25);

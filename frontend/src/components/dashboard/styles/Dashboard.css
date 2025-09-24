@@ -1353,79 +1353,223 @@
 
 /* Style dla emoji w MoodCompass */
 .mood-emoji-container {
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   align-items: center;
-  padding: 10px 8px; /* Zwiększony padding dla lepszego kliknięcia */
-  cursor: pointer;
-  border-radius: 16px;
-  transition: all 0.3s ease;
-  min-width: 60px; /* Nieco szerszy kontener */
-  border: 2px solid rgba(0, 0, 0, 0.08); /* Subtelny border dla "klikalności" */
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.75rem 0.85rem;
+  min-width: 64px;
+  border-radius: 18px;
+  border: 2px solid rgba(59, 130, 246, 0.18);
   background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.9),
-    rgba(248, 250, 252, 0.8)
+    140deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(242, 247, 255, 0.88)
   );
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+  color: #1f2547;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+  outline: none;
 }
 
 .mood-emoji-container:hover {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 1),
-    rgba(240, 245, 251, 0.95)
-  );
-  transform: translateY(-3px) scale(1.05); /* Piękny efekt podniesienia i powiększenia */
+  transform: translateY(-2px);
   border-color: rgba(59, 130, 246, 0.4);
-  box-shadow:
-    0 8px 20px rgba(59, 130, 246, 0.15),
-    0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 12px 24px rgba(59, 130, 246, 0.16);
 }
 
 .mood-emoji-container.selected {
-  background: linear-gradient(
-    135deg,
-    rgba(59, 130, 246, 0.1),
-    rgba(96, 165, 250, 0.05)
-  );
-  border: 2px solid rgba(59, 130, 246, 0.6);
-  box-shadow:
-    0 0 0 3px rgba(59, 130, 246, 0.1),
-    0 4px 12px rgba(59, 130, 246, 0.15);
-  transform: scale(1.02);
+  border-color: rgba(59, 130, 246, 0.68);
+}
+
+.mood-emoji-container:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.35);
+  outline-offset: 3px;
+}
+
+.mood-emoji-container:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
 }
 
 .mood-emoji {
-  font-size: 1.6rem; /* Zwiększone z 1.4rem - złoty środek */
-  margin-bottom: 6px; /* Przywrócony odstęp */
-  transition: transform 0.3s ease;
+  font-size: 1.6rem;
+  transition: transform 0.25s ease;
 }
 
 .mood-emoji-container:hover .mood-emoji {
-  transform: scale(1.1); /* Emotka rośnie przy hover */
+  transform: translateY(-1px);
 }
 
 .mood-label {
-  font-size: 0.75rem; /* Lekko zwiększony tekst */
+  font-size: 0.75rem;
   font-weight: 700;
-  color: #374151;
+  color: #3c4a75;
   text-align: center;
   line-height: 1.1;
-  transition: color 0.3s ease;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
 }
 
 .mood-emoji-container:hover .mood-label {
-  color: #1e40af; /* Zmiana koloru przy hover */
+  color: #1d4ed8;
 }
 
-.mood-emoji-container.selected .mood-label {
-  color: #1e40af; /* Kolor dla wybranej opcji */
+.mood-note-wrapper {
+  background: linear-gradient(
+    140deg,
+    rgba(246, 249, 255, 0.95),
+    rgba(255, 255, 255, 0.92)
+  );
+  border: 1.5px solid rgba(99, 102, 241, 0.18);
+  border-radius: 20px;
+  box-shadow: 0 18px 36px rgba(79, 70, 229, 0.12);
+  padding: 1.25rem 1.5rem;
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.mood-note-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5b6397;
+  margin-bottom: 0.6rem;
+}
+
+.mood-note-input {
+  width: 100%;
+  min-height: 96px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(99, 102, 241, 0.22);
+  background: rgba(249, 250, 255, 0.85);
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+  color: #1f2a5c;
+  resize: vertical;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.mood-note-input::placeholder {
+  color: #9098c4;
+}
+
+.mood-note-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+  background: rgba(255, 255, 255, 0.98);
+  outline: none;
+}
+
+.mood-note-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mood-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.mood-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.mood-action-btn:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.28);
+  outline-offset: 3px;
+}
+
+.mood-action-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.mood-action-btn--save {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #ffffff;
+  box-shadow: 0 14px 34px rgba(99, 102, 241, 0.28);
+}
+
+.mood-action-btn--save:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 38px rgba(99, 102, 241, 0.32);
+}
+
+.mood-action-btn--cancel {
+  background: rgba(255, 255, 255, 0.9);
+  color: #384169;
+  border: 1.5px solid rgba(99, 102, 241, 0.28);
+  box-shadow: 0 8px 18px rgba(148, 163, 235, 0.18);
+}
+
+.mood-action-btn--cancel:hover:not(:disabled) {
+  background: rgba(232, 237, 255, 0.95);
+  color: #1e2a59;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(148, 163, 235, 0.24);
+}
+
+.mood-error-message {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #dc2626;
 }
 
 @media (min-width: 1200px) {
   .dashboard-page-wrapper > :not(.dashboard-welcome-section) {
     padding: 0 32px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .mood-note-wrapper {
+    padding: 1.05rem 1rem;
+    border-radius: 18px;
+  }
+
+  .mood-action-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mood-action-btn {
+    width: 100%;
   }
 }
 

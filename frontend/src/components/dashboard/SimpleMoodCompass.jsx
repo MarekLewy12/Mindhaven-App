@@ -74,11 +74,10 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
                 <button
                   key={m.value}
                   type="button"
-                  className={`mood-emoji-container btn ${isSelected ? "btn-primary" : "btn-light"}`}
+                  className={`mood-emoji-container${isSelected ? " selected" : ""}`}
                   onClick={() => setSelected(m)}
                   aria-pressed={isSelected}
                   aria-label={m.label}
-                  style={{ minWidth: 64 }}
                   disabled={submitting}
                 >
                   <span className="mood-emoji" style={{ fontSize: 24 }}>
@@ -93,10 +92,7 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
           </div>
 
           {selected && (
-            <div
-              className="mt-3 p-3 bg-light rounded-3 text-start"
-              style={{ maxWidth: 520, margin: "0 auto" }}
-            >
+            <div className="mt-3 mood-note-wrapper">
               <div className="d-flex align-items-center mb-2">
                 <span style={{ fontSize: "1.5rem", marginRight: 8 }}>
                   {selected.emoji}
@@ -106,34 +102,36 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
 
               <label
                 htmlFor="mood-note"
-                className="form-label mb-1"
-                style={{ fontSize: 12 }}
+                className="mood-note-label"
               >
                 Krótka notatka (opcjonalnie)
               </label>
-              <input
+              <textarea
                 id="mood-note"
-                className="form-control form-control-sm"
+                className="mood-note-input"
                 placeholder="np. niewyspany, ale dzień lepszy niż wczoraj"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 disabled={submitting}
+                rows={3}
               />
 
-              <div className="d-flex gap-2 mt-3">
+              <div className="mood-action-buttons">
                 <button
-                  className="btn btn-sm btn-primary"
+                  type="button"
+                  className="mood-action-btn mood-action-btn--save"
                   onClick={submitMood}
                   disabled={submitting}
                 >
                   {submitting ? (
-                    <Spinner as="span" size="sm" />
+                    <Spinner as="span" size="sm" variant="light" />
                   ) : (
                     "Zapisz nastrój"
                   )}
                 </button>
                 <button
-                  className="btn btn-sm btn-outline-secondary"
+                  type="button"
+                  className="mood-action-btn mood-action-btn--cancel"
                   onClick={() => {
                     setSelected(null);
                     setNote("");
@@ -147,9 +145,7 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
               </div>
 
               {error && (
-                <div className="text-danger mt-2" style={{ fontSize: 12 }}>
-                  {error}
-                </div>
+                <div className="mood-error-message">{error}</div>
               )}
             </div>
           )}
