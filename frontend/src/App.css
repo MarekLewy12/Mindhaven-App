@@ -3,14 +3,22 @@
 --------------------------------------------------------------*/
 
 :root {
-  --header-offset: 104px;
+  --header-offset: 50px;
   --bg-page: linear-gradient(135deg, #fff3e8 0%, #ffe9f3 52%, #f1ecff 100%);
   --bg-input: #fff7f5;
   --bg-addon: #fff2f0;
   --ring: rgba(247, 120, 171, 0.25);
-  --nav-bg: rgba(255, 255, 255, 0.65);
-  --nav-bg-scrolled: rgba(255, 255, 255, 0.92);
-  --nav-border: rgba(17, 24, 39, 0.08);
+  --nav-bg: linear-gradient(
+    135deg,
+    rgba(235, 243, 255, 0.85),
+    rgba(225, 244, 255, 0.85)
+  );
+  --nav-bg-scrolled: linear-gradient(
+    135deg,
+    rgba(241, 247, 255, 0.95),
+    rgba(229, 246, 255, 0.95)
+  );
+  --nav-border: rgba(107, 120, 255, 0.22);
   --nav-text: #111827;
   --nav-accent: #6b78ff;
   --peach-50: #fff1e6;
@@ -76,12 +84,10 @@ a:hover {
 }
 
 #header {
-  padding: 8px 0;
+  padding: 12px 0;
   background: var(--nav-bg);
-  backdrop-filter: saturate(180%) blur(12px);
-  -webkit-backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--nav-border);
-  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  box-shadow: 0 18px 36px rgba(107, 120, 255, 0.15);
   transition:
     background 0.25s ease,
     box-shadow 0.25s ease,
@@ -90,7 +96,7 @@ a:hover {
 
 #header.header-scrolled {
   background: var(--nav-bg-scrolled);
-  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+  box-shadow: 0 16px 36px rgba(107, 120, 255, 0.18);
 }
 
 #header .logo {
@@ -203,7 +209,7 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .desktop-nav {
@@ -408,7 +414,7 @@ a:hover {
 
 @media (max-width: 991px) {
   :root {
-    --header-offset: 88px;
+    --header-offset: 76px;
   }
 
   .desktop-nav {
@@ -575,7 +581,6 @@ a:hover {
   overflow: hidden;
   display: flex;
   align-items: center;
-  padding: 9rem 0 4rem 0;
 
   background: linear-gradient(
     135deg,
@@ -681,25 +686,47 @@ a:hover {
 # Sections Styling
 --------------------------------------------------------------*/
 .section-intro {
-  background:
-    radial-gradient(circle at 12% 18%, rgba(103, 198, 255, 0.35) 0%, transparent 60%),
-    radial-gradient(circle at 85% 12%, rgba(255, 210, 255, 0.4) 0%, transparent 65%),
+  background: radial-gradient(
+      circle at 12% 18%,
+      rgba(103, 198, 255, 0.35) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 85% 12%,
+      rgba(255, 210, 255, 0.4) 0%,
+      transparent 65%
+    ),
     linear-gradient(135deg, #f6f9ff 0%, #f4edff 52%, #fff5f8 100%);
   border-top: 4px solid transparent;
   border-bottom: 0;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, rgba(93, 169, 255, 0.95), rgba(141, 107, 255, 0.95));
+  border-image-source: linear-gradient(
+    90deg,
+    rgba(93, 169, 255, 0.95),
+    rgba(141, 107, 255, 0.95)
+  );
 }
 
 .section-features {
-  background:
-    radial-gradient(circle at 16% 22%, rgba(163, 213, 255, 0.45) 0%, transparent 60%),
-    radial-gradient(circle at 80% 8%, rgba(198, 164, 255, 0.42) 0%, transparent 65%),
+  background: radial-gradient(
+      circle at 16% 22%,
+      rgba(163, 213, 255, 0.45) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 80% 8%,
+      rgba(198, 164, 255, 0.42) 0%,
+      transparent 65%
+    ),
     linear-gradient(135deg, #f1f7ff 0%, #f3f2ff 45%, #f0f9ff 100%);
   border-top: 4px solid transparent;
   border-bottom: 0;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, rgba(111, 169, 255, 0.95), rgba(181, 147, 255, 0.95));
+  border-image-source: linear-gradient(
+    90deg,
+    rgba(111, 169, 255, 0.95),
+    rgba(181, 147, 255, 0.95)
+  );
 }
 
 .memory-section {
@@ -707,7 +734,11 @@ a:hover {
   border-top: 4px solid transparent;
   border-bottom: 0;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, rgba(106, 147, 248, 0.95), rgba(184, 143, 253, 0.95));
+  border-image-source: linear-gradient(
+    90deg,
+    rgba(106, 147, 248, 0.95),
+    rgba(184, 143, 253, 0.95)
+  );
   position: relative;
 }
 
@@ -716,7 +747,11 @@ a:hover {
   border-top: 4px solid transparent;
   border-bottom: 0;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, rgba(76, 182, 191, 0.95), rgba(127, 122, 245, 0.95));
+  border-image-source: linear-gradient(
+    90deg,
+    rgba(76, 182, 191, 0.95),
+    rgba(127, 122, 245, 0.95)
+  );
   position: relative;
 }
 
@@ -815,7 +850,11 @@ a:hover {
   left: -18%;
   width: 480px;
   height: 480px;
-  background: radial-gradient(circle, rgba(79, 115, 255, 0.28), transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(79, 115, 255, 0.28),
+    transparent 70%
+  );
   filter: blur(14px);
   z-index: 0;
 }
@@ -862,7 +901,9 @@ a:hover {
   box-shadow:
     0 22px 48px rgba(25, 40, 102, 0.14),
     0 4px 16px rgba(25, 40, 102, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .memory-card:hover {
@@ -877,7 +918,11 @@ a:hover {
   width: 56px;
   height: 56px;
   border-radius: 18px;
-  background: linear-gradient(135deg, rgba(22, 34, 83, 0.92), rgba(82, 200, 204, 0.85));
+  background: linear-gradient(
+    135deg,
+    rgba(22, 34, 83, 0.92),
+    rgba(82, 200, 204, 0.85)
+  );
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -904,7 +949,11 @@ a:hover {
   right: -15%;
   width: 420px;
   height: 420px;
-  background: radial-gradient(circle, rgba(135, 166, 255, 0.35), transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(135, 166, 255, 0.35),
+    transparent 70%
+  );
   filter: blur(6px);
   z-index: 0;
 }
@@ -916,26 +965,48 @@ a:hover {
 }
 
 .section-paths {
-  background:
-    radial-gradient(circle at 15% 15%, rgba(149, 231, 217, 0.32) 0%, transparent 58%),
-    radial-gradient(circle at 82% 18%, rgba(139, 190, 255, 0.32) 0%, transparent 60%),
+  background: radial-gradient(
+      circle at 15% 15%,
+      rgba(149, 231, 217, 0.32) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at 82% 18%,
+      rgba(139, 190, 255, 0.32) 0%,
+      transparent 60%
+    ),
     linear-gradient(140deg, #f3fff8 0%, #eff7ff 45%, #f7edff 100%);
   border-top: 4px solid transparent;
   border-bottom: 0;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, rgba(83, 216, 197, 0.95), rgba(122, 139, 255, 0.95));
+  border-image-source: linear-gradient(
+    90deg,
+    rgba(83, 216, 197, 0.95),
+    rgba(122, 139, 255, 0.95)
+  );
 }
 
 /* Steps section */
 .section-steps {
-  background:
-    radial-gradient(circle at 25% 20%, rgba(255, 197, 139, 0.3) 0%, transparent 60%),
-    radial-gradient(circle at 78% 28%, rgba(147, 196, 255, 0.32) 0%, transparent 62%),
+  background: radial-gradient(
+      circle at 25% 20%,
+      rgba(255, 197, 139, 0.3) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 78% 28%,
+      rgba(147, 196, 255, 0.32) 0%,
+      transparent 62%
+    ),
     linear-gradient(135deg, #fff4e6 0%, #f4efff 60%, #fff7f2 100%);
   border-top: 4px solid transparent;
   border-bottom: 0;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, rgba(255, 159, 110, 0.95), rgba(121, 167, 255, 0.95));
+  border-image-source: linear-gradient(
+    90deg,
+    rgba(255, 159, 110, 0.95),
+    rgba(121, 167, 255, 0.95)
+  );
 }
 
 .section-steps .steps-card {
@@ -967,15 +1038,30 @@ a:hover {
 }
 
 .section-final-cta {
-  background:
-    radial-gradient(circle at 18% 10%, rgba(123, 150, 255, 0.45), transparent 60%),
-    radial-gradient(circle at 82% 20%, rgba(86, 219, 255, 0.35), transparent 58%),
-    radial-gradient(circle at 50% 110%, rgba(90, 64, 200, 0.65), transparent 70%),
+  background: radial-gradient(
+      circle at 18% 10%,
+      rgba(123, 150, 255, 0.45),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 82% 20%,
+      rgba(86, 219, 255, 0.35),
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at 50% 110%,
+      rgba(90, 64, 200, 0.65),
+      transparent 70%
+    ),
     linear-gradient(140deg, #1a2454 0%, #2c3a8a 45%, #4852c5 70%, #63b4ff 100%);
   border-top: 4px solid transparent;
   border-bottom: 0;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, rgba(107, 120, 255, 0.95), rgba(105, 208, 255, 0.95));
+  border-image-source: linear-gradient(
+    90deg,
+    rgba(107, 120, 255, 0.95),
+    rgba(105, 208, 255, 0.95)
+  );
 }
 
 .section-final-cta .btn-light {
@@ -1127,32 +1213,33 @@ a:hover {
   }
 }
 
-/* Auth pages responsive */
+/* Auth forms */
 .auth-form-wrapper {
-  max-width: 560px;
+  max-width: 540px;
   margin: 0 auto;
-  padding: 1.25rem;
+  padding: 0;
 }
+
 .auth-logo {
-  width: 140px;
+  width: 160px;
   height: auto;
 }
 
 @media (max-width: 767px) {
   .auth-form-wrapper {
-    padding: 1.25rem;
+    padding: 1.75rem 1.5rem;
   }
   .auth-logo {
-    width: 110px;
+    width: 120px;
   }
 }
 
 @media (max-width: 575px) {
   .auth-form-wrapper {
-    padding: 1rem 1rem 1.5rem;
+    padding: 1.35rem 1rem 1.75rem;
   }
   .auth-logo {
-    width: 96px;
+    width: 102px;
   }
   .input-group .btn {
     padding: 0.375rem 0.5rem;
@@ -1172,7 +1259,13 @@ a:hover {
 }
 
 .brand-name-gradient {
-  background: linear-gradient(120deg, #fdfdfd 0%, #a7efff 35%, #7da9ff 65%, #f7c4ff 100%);
+  background: linear-gradient(
+    120deg,
+    #fdfdfd 0%,
+    #a7efff 35%,
+    #7da9ff 65%,
+    #f7c4ff 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1312,7 +1405,10 @@ a:hover {
   box-shadow:
     0 18px 42px rgba(18, 36, 83, 0.45),
     0 4px 18px rgba(47, 154, 165, 0.35);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1381,7 +1477,11 @@ a:hover {
   border: none;
   border-radius: 999px;
   padding: 0.9rem 2.3rem;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.94), rgba(249, 249, 255, 0.94));
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.94),
+    rgba(249, 249, 255, 0.94)
+  );
   box-shadow: 0 18px 48px rgba(56, 92, 158, 0.18);
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -1390,7 +1490,9 @@ a:hover {
   justify-content: center;
   gap: 0.55rem;
   line-height: 1.2;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
   background-clip: padding-box;
 }
 
@@ -1434,14 +1536,21 @@ a:hover {
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #5058a6;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.58), rgba(245, 247, 255, 0.68));
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.58),
+    rgba(245, 247, 255, 0.68)
+  );
   border: 1px solid rgba(102, 115, 200, 0.35);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
   line-height: 1.2;
-  transition: color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .btn-secondary:hover {
@@ -1512,7 +1621,9 @@ a:hover {
   z-index: 1000;
   padding: 0.75rem 1.6rem;
   border-radius: 999px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
   background: linear-gradient(135deg, #6b78ff, #64d0ff);
   color: #ffffff !important;
   border: none;
@@ -1594,25 +1705,47 @@ a:hover {
 
 #header .site-header__inner {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: flex-start;
-  text-align: center;
-  gap: 1.25rem;
+  justify-content: space-between;
+  text-align: left;
+  gap: 0.75rem;
+  width: 100%;
 }
 
 #header .desktop-nav {
-  margin-left: 0;
-  width: 100%;
+  margin-left: auto;
+  width: auto;
 }
 
 #header .menu-items {
-  justify-content: center;
+  justify-content: flex-end;
 }
 
 #header .navbar ul {
-  justify-content: center;
-  width: 100%;
+  justify-content: flex-end;
+  width: auto;
+}
+
+@media (max-width: 991px) {
+  #header .site-header__inner {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    gap: 1.25rem;
+  }
+
+  #header .desktop-nav {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  #header .menu-items,
+  #header .navbar ul {
+    justify-content: center;
+    width: 100%;
+  }
 }
 
 .text-centered {
@@ -1796,7 +1929,11 @@ a:hover {
 }
 
 .path-card-btn {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(240, 244, 255, 0.95));
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(240, 244, 255, 0.95)
+  );
   border: 1px solid rgba(105, 118, 200, 0.35);
   color: #4a56b0;
   padding: 0.85rem 1.5rem;
@@ -2686,16 +2823,26 @@ body {
 .page-layout.auth-page {
   padding-top: var(--header-offset);
   min-height: 100vh;
-  background: var(--bg-page);
+  background: radial-gradient(
+      circle at 15% -10%,
+      rgba(123, 150, 255, 0.28),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 85% 0%,
+      rgba(116, 226, 255, 0.25),
+      transparent 60%
+    ),
+    linear-gradient(135deg, #eef2ff 0%, #f6f7ff 55%, #f1fbff 100%);
   overflow-y: auto;
 }
 
 .auth-container-shell {
   height: calc(100vh - var(--header-offset));
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  border-radius: 0;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(107, 120, 255, 0.15);
+  box-shadow: 0 26px 48px rgba(73, 97, 199, 0.14);
+  border-radius: 32px;
 }
 
 .auth-container-shell > .row {
@@ -2703,23 +2850,43 @@ body {
 }
 
 .auth-form-column {
-  padding: 1.25rem 3.25rem 3rem;
-  background: var(--bg-page);
+  padding: 2.75rem 3.25rem 3.5rem;
+  background: radial-gradient(
+      circle at 18% -10%,
+      rgba(129, 183, 255, 0.28),
+      transparent 60%
+    ),
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.95),
+      rgba(241, 246, 255, 0.95)
+    );
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: flex-start;
+  flex-direction: column;
 }
 
 .auth-form-wrapper .text-muted {
-  font-size: 1.2rem;
-  color: #6b7280;
+  font-size: 1.1rem;
+  color: #5f678f;
 }
 
 .auth-benefits-column {
   padding: 3rem 3.25rem;
-  background: linear-gradient(160deg, #e0e7ff 0%, #f3e8ff 100%);
+  background: radial-gradient(
+      circle at 12% 8%,
+      rgba(129, 193, 255, 0.35),
+      transparent 55%
+    ),
+    radial-gradient(circle at 75% 0%, rgba(255, 189, 236, 0.3), transparent 60%),
+    linear-gradient(
+      150deg,
+      rgba(240, 245, 255, 0.95),
+      rgba(244, 232, 255, 0.95)
+    );
   border-radius: 0;
-  color: #374151 !important;
+  color: #2b2f48 !important;
   display: flex;
   /* Top-align content to keep heading start consistent */
   align-items: flex-start;
@@ -2733,15 +2900,18 @@ body {
 
 .auth-form-wrapper {
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
   margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
 }
 
 .auth-logo {
-  width: 250px;
+  width: 160px;
   height: auto;
-  /* margin-bottom: -2rem; */
-  /* margin-top: 1rem; */
 }
 
 @media (max-width: 991.98px) {
@@ -2761,7 +2931,7 @@ body {
   }
 
   .auth-logo {
-    width: 112px;
+    width: 120px;
   }
 }
 
@@ -2979,7 +3149,7 @@ body {
 }
 
 .auth-button {
-  background: linear-gradient(90deg, #a37ff0 0%, #f778ab 100%);
+  background: linear-gradient(135deg, #6b78ff 0%, #64d0ff 100%);
   border: none;
   padding: 0.9rem;
   border-radius: 0.65rem;
@@ -2987,11 +3157,18 @@ body {
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
+  color: #ffffff;
 }
 
 .auth-button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(184, 127, 240, 0.28);
+  box-shadow: 0 16px 32px rgba(102, 120, 255, 0.28);
+  color: #ffffff;
+}
+
+.auth-button:active,
+.auth-button:focus-visible {
+  color: #ffffff;
 }
 
 .form-control,

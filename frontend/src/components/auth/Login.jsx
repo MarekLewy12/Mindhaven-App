@@ -34,8 +34,8 @@ const Login = () => {
     <div className="auth-form-wrapper">
       <div className="text-center mb-5">
         <img
-          src="/positive_new_logo.png"
-          alt="MindHaven Logo"
+          src="/mindhaven_no_text.png"
+          alt="Logo MindHaven"
           className="auth-logo"
         />
         <h2 className="mt-4 mb-2">Witaj z powrotem!</h2>
