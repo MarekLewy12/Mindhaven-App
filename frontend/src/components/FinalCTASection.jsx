@@ -20,18 +20,23 @@ const FinalCTASection = () => {
               <li className="mb-1"><i className="bi bi-check2-circle me-2"></i>Wybór ścieżki dopasowanej do Ciebie</li>
             </ul>
             <div className="d-flex flex-column flex-sm-row gap-3">
-              <Link to="/register" className="btn btn-light btn-lg rounded-pill px-5 fw-bold">
+              <Link to="/register" className="btn btn-primary btn-lg px-5 fw-bold">
                 <i className="bi bi-person-plus me-2"></i>
-                Załóż konto
+                Załóż konto i zacznij podróż
               </Link>
-              <Link to="/login" className="btn btn-outline-light btn-lg rounded-pill px-5">
+              <Link to="/login" className="btn btn-secondary btn-lg px-5">
                 <i className="bi bi-box-arrow-in-right me-2"></i>
                 Zaloguj się
               </Link>
-            </div>
+          </div>
           </div>
           <div className="col-lg-5 text-center">
-            <img src="/positive_new_logo.png" alt="MindHaven logo" className="img-fluid" style={{ maxWidth: 240 }} />
+            <img
+              src="/logos/mindhaven_no_text.png"
+              alt="MindHaven logo"
+              className="img-fluid"
+              style={{ maxWidth: 240 }}
+            />
           </div>
         </div>
       </div>

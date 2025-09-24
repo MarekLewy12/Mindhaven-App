@@ -166,7 +166,7 @@ const Navbar = () => {
           <h1 className="logo m-0">
             <Link to="/" className="brand-link text-decoration-none">
               <img
-                src="positive_new_logo.png"
+                src="/logos/mindhaven_no_text.png"
                 alt="MindHaven logo"
                 className="brand-logo"
               />
@@ -211,7 +211,7 @@ const Navbar = () => {
               onClick={closeMenu}
             >
               <img
-                src="/mindhaven_no_text.png"
+                src="/logos/mindhaven_no_text.png"
                 alt="Logo MindHaven"
                 className="mobile-drawer__logo"
               />

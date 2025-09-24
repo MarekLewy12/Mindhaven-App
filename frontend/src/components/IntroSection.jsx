@@ -43,13 +43,14 @@ const IntroSection = () => {
               <div className="d-flex flex-column flex-sm-row gap-3 align-items-center intro-cta-row">
                 <Link
                   to="/tools"
-                  className="btn btn-primary btn-lg rounded-pill shadow-sm hover-lift"
+                  className="btn btn-primary btn-lg intro-primary-btn"
                 >
                   <i className="bi bi-tools me-2"></i>
                   Załóż swoje konto
                 </Link>
                 <button
-                  className="btn btn-outline-success btn-lg rounded-pill shadow-sm hover-lift"
+                  type="button"
+                  className="btn btn-secondary btn-lg intro-secondary-btn"
                   data-bs-toggle="modal"
                   data-bs-target="#wellnessModal"
                 >

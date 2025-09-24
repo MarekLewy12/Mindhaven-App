@@ -1,4 +1,10 @@
 import React from "react";
+import {
+  Hammer,
+  ShieldCheck,
+  BrainCircuit,
+  Anchor
+} from "lucide-react";
 import { Container, Row, Col, Button, Badge } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -29,40 +35,28 @@ const HeroSection = () => {
 
   const features = [
     {
-      emoji: "🧠",
-      title: "AI, które Cię rozumie i jest po Twojej stronie",
+      icon: Hammer,
+      title: "Praktyczne narzędzia, realne efekty",
       description:
-        "Inteligentny asystent uczy się Ciebie, by oferować trafniejsze wsparcie.",
+        "Stworzyłem dla Ciebie zestaw połączonych narzędzi, które pomagają odzyskać spokój i budować wewnętrzną siłę krok po kroku.",
     },
     {
-      emoji: "💾",
-      title: "Prywatna Pamięć odkryć",
+      icon: ShieldCheck,
+      title: "Prywatność przede wszystkim",
       description:
-        "Twoje najważniejsze refleksje są zapisywane, by AI mogło Ci o nich przypominać.",
+        "Twoje dane należą do Ciebie i służą tylko Twojemu wsparciu. Nigdy nie sprzedam ich ani nie użyję do wyświetlania reklam. To moja obietnica.",
     },
     {
-      emoji: "🎮",
-      title: "Grywalizacja, która motywuje",
+      icon: BrainCircuit,
+      title: "AI, które pamięta i wspiera",
       description:
-        "Zdobywaj nagrody i śledź postępy na swojej unikalnej ścieżce rozwoju.",
+        "Asystent uczy się Twoich potrzeb i podsuwa trafne, mądre kroki. Twoja osobista Pamięć sprawia, że każda interakcja ma głębszy sens.",
     },
     {
-      emoji: "🎯",
-      title: "Spersonalizowane ścieżki",
+      icon: Anchor,
+      title: "Przystań dla wszystkich",
       description:
-        "Wybierz cel: spokój, pewność siebie lub optymizm i podążaj wybraną drogą.",
-    },
-    {
-      emoji: "📝",
-      title: "Interaktywne narzędzia",
-      description:
-        "Korzystaj z dzienników i kreatorów AI, które pomagają w codziennej refleksji.",
-    },
-    {
-      emoji: "🛡️",
-      title: "Budowanie odporności",
-      description:
-        "Ucz się praktycznych metod radzenia sobie ze stresem i trudnymi emocjami.",
+        "Bez ocen i presji. To bezpieczne miejsce dla Twojego umysłu, które stworzyłem, by każdy mógł znaleźć wsparcie.",
     },
   ];
 
@@ -82,21 +76,19 @@ const HeroSection = () => {
                   text="dark"
                   className="mb-3 px-3 py-2 rounded-pill animated-badge"
                 >
-                  <i className="bi bi-stars me-1"></i> Inteligentne AI z funkcją
-                  Pamięci
+                  100% Prywatne • Bez reklam • AI z Pamięcią
                 </Badge>
               </motion.div>
 
               <motion.h1 className="hero-heading" variants={itemVariants}>
-                Twoja osobista przestrzeń do <br />
-                budowania odporności psychicznej z <br />
-                <span className="brand">MindHaven</span>
+                <span className="brand-name-gradient">MindHaven</span> -
+                prywatna przystań z AI, która pamięta o Tobie
               </motion.h1>
 
               <motion.p className="hero-subtext" variants={itemVariants}>
-                Odkryj aplikację, która łączy grywalizację, spersonalizowane
-                ścieżki i inteligentne AI z Pamięcią, by wspierać Cię w
-                codziennych krokach ku lepszemu samopoczuciu.
+                Jedyna w swoim rodzaju aplikacja z AI i Pamięcią. Stworzyłem ją,
+                aby dać Ci w pełni prywatne miejsce do pracy nad sobą — bez
+                reklam i lęku o Twoje dane.
               </motion.p>
 
               <motion.div
@@ -105,7 +97,7 @@ const HeroSection = () => {
               >
                 <Row>
                   {features.map((feature, index) => (
-                    <Col xs={6} md={6} lg={4} key={index} className="mb-3">
+                    <Col xs={6} md={6} lg={6} key={index} className="mb-3">
                       <motion.div
                         className="feature-card"
                         variants={itemVariants}
@@ -117,7 +109,9 @@ const HeroSection = () => {
                         whileTap={{ scale: 0.98 }}
                         transition={{ duration: 0.3, ease: "easeOut" }}
                       >
-                        <div className="feature-emoji">{feature.emoji}</div>
+                        <div className="feature-icon" aria-hidden="true">
+                          <feature.icon size={44} />
+                        </div>
                         <h5 className="feature-title">{feature.title}</h5>
                         <p className="feature-description">
                           {feature.description}
@@ -137,17 +131,16 @@ const HeroSection = () => {
                   as={Link}
                   to="/register"
                   size="lg"
-                  className="cta-gradient"
+                  className="btn btn-primary hero-cta"
                 >
                   <i className="bi bi-rocket"></i>
-                  Utwórz darmowe konto
+                  Załóż konto i zacznij podróż
                 </Button>
                 <Button
                   as="a"
                   href="#intro"
                   size="lg"
-                  variant="outline-light"
-                  className="cta-outline"
+                  className="btn btn-secondary hero-cta"
                 >
                   <i className="bi bi-info-circle me-2"></i>
                   Dowiedz się więcej

@@ -99,13 +99,14 @@ const AdditionalInfo = () => {
           <div className="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
             <Link
               to="/tools"
-              className="btn btn-primary btn-lg rounded-pill shadow-sm hover-lift px-5"
+              className="btn btn-primary btn-lg px-5"
             >
               <i className="bi bi-person-plus me-2"></i>
               Utwórz konto
             </Link>
             <button
-              className="btn btn-outline-success btn-lg rounded-pill shadow-sm hover-lift px-5"
+              type="button"
+              className="btn btn-secondary btn-lg px-5"
               data-bs-toggle="modal"
               data-bs-target="#gamificationModal"
             >

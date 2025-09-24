@@ -1,4 +1,43 @@
 import React from "react";
+import {
+  Waves,
+  HeartPulse,
+  ListChecks,
+  Compass,
+  Sparkles,
+} from "lucide-react";
+
+const tonePalette = {
+  primary: "#5ea8ff",
+  success: "#4dd4a9",
+  warning: "#ffb44d",
+  danger: "#ff7e8a",
+  info: "#63d0ff",
+  dark: "#4b5dff",
+  default: "#7b8bff",
+};
+
+const pickFeatureIcon = (text = "") => {
+  const value = text.toLowerCase();
+
+  if (value.match(/spokój|relaks|oddech|wyciszenie|uspokoj/)) {
+    return Waves;
+  }
+
+  if (value.match(/emocj|uczuc|serce|wdzięcz|rado/)) {
+    return HeartPulse;
+  }
+
+  if (value.match(/nawyk|codzien|prakty|ćwicze|plan/)) {
+    return ListChecks;
+  }
+
+  if (value.match(/cel|kierunek|prowad|wska|przewod/)) {
+    return Compass;
+  }
+
+  return Sparkles;
+};
 
 const PathCard = ({
   icon = "🎯",
@@ -38,12 +77,19 @@ const PathCard = ({
           {features.length > 0 && (
             <div className="features-list mb-4">
               <h6 className="fw-bold mb-3 text-dark">{featuresHeader}</h6>
-              {features.map((feature, idx) => (
-                <div key={idx} className="d-flex align-items-start mb-2">
-                  <i className={`bi bi-check-circle-fill text-${color} me-2 mt-1`}></i>
-                  <small className="text-muted">{feature}</small>
-                </div>
-              ))}
+              {features.map((feature, idx) => {
+                const Icon = pickFeatureIcon(feature);
+                const tone = tonePalette[color] || tonePalette.default;
+
+                return (
+                  <div key={idx} className="d-flex align-items-start mb-2">
+                    <span className="path-feature-icon me-2 mt-1" aria-hidden="true">
+                      <Icon size={24} style={{ color: tone }} />
+                    </span>
+                    <small className="text-muted">{feature}</small>
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
@@ -79,4 +125,3 @@ const PathCard = ({
 };
 
 export default PathCard;
-
