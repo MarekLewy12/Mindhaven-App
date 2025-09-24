@@ -2,6 +2,8 @@ import uuid
 from django.db import models
 from users.models import CustomUser
 from encrypted_fields.fields import EncryptedTextField, EncryptedCharField, EncryptedJSONField
+from django.conf import settings
+from django.utils import timezone
 
 class MoodChoices(models.TextChoices):
     GREAT = 'GREAT', 'Świetnie'
@@ -169,3 +171,37 @@ class GratitudeJournalEntry(models.Model):
 
     def __str__(self):
         return f"{self.user_id}: Gratitude entry #{self.id}"
+
+class PathChatSession(models.Model):
+    class Status(models.TextChoices):
+        ACTIVE = 'ACTIVE', 'Aktywna'
+        CLOSED_BY_USER = 'CLOSED_BY_USER', 'Zamknięta przez użytkownika'
+        CLOSED_FOR_DISTILLATION = 'CLOSED_FOR_DISTILLATION', 'Zamknięta do destylacji'
+        DISTILLED = 'DISTILLED', 'Wydestylowana'
+        CLOSED_INACTIVE = 'CLOSED_INACTIVE', 'Zamknięta z powodu braku aktywności'
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='path_chat_sessions')
+    path_code = models.CharField(max_length=64, db_index=True)
+
+    messages = EncryptedJSONField(default=list)
+    status = models.CharField(max_length=32, choices=Status.choices, default=Status.ACTIVE)
+    created_at = models.DateTimeField(auto_now_add=True)
+    last_updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['user', 'path_code', 'status']),
+            models.Index(fields=['created_at']),
+        ]
+        verbose_name = 'Sesja czatu ścieżki'
+        verbose_name_plural = 'Sesje czatu ścieżki'
+
+    def add_message(self, role: str, text: str, ts=None, max_len=200):
+        ts = ts or timezone.now().isoformat()
+        msgs = self.messages or []
+        msgs.append({'role': role, 'text': text, 'ts': ts})
+        if len(msgs) > max_len:
+            msgs = msgs[-max_len:]
+        self.messages = msgs

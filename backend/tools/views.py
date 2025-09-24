@@ -8,6 +8,7 @@ from rest_framework.views import APIView
 
 from analytics.models import ActivityType
 from analytics.services import log_user_activity
+from analytics.utils import get_user_path_code
 from gamification.services import process_activity
 
 from .ai_services import get_ai_response
@@ -271,44 +272,42 @@ class PathChatView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request, *args, **kwargs):
-        """
-        Główny czat dla ścieżki – wstrzykuje 5–10 najnowszych fragmentów pamięci jako kontekst.
-        """
-        message = (request.data or {}).get('message')
-        path_code = (request.data or {}).get('path_code')
-        if not message:
+        user = request.user
+        data = request.data or {}
+        message_text = data.get("message")
+        
+        if not message_text:
             return Response({"detail": "Pole 'message' jest wymagane."}, status=status.HTTP_400_BAD_REQUEST)
 
-        # Ustal path_code z wyboru użytkownika jeśli nie podano
-        if not path_code:
-            try:
-                from onboarding.models import UserPathSelection
-                sel = UserPathSelection.objects.filter(user=request.user).select_related('path').first()
-                path_code = sel.path.code_name if sel and sel.path else None
-            except Exception:
-                path_code = None
-        path_code = path_code or 'UNKNOWN_PATH'
+        path_code = data.get("path_code") or get_user_path_code(user) or "UNKNOWN_PATH"
 
-        # Pobierz fragmenty pamięci
-        from .models import AIMemoryFragment
+        session = (
+            PathChatSession.objects
+            .filter(user=user, path_code=path_code, status=PathChatSession.Status.ACTIVE)
+            .order_by("-created_at")
+            .first()
+        ) or PathChatSession.objects.create(user=user, path_code=path_code)
+
+        session.add_message(role='user', text=message_text)
+
+        # Budujemy kontekst dla AI
+        
+        # Pamięć Długoterminowa (Fragmenty)
         fragments = list(
-            AIMemoryFragment.objects.filter(user=request.user, path_code=path_code)
-            .order_by('-created_at')[:10]
+            AIMemoryFragment.objects.filter(user=user, path_code=path_code)
+            .order_by("-created_at")[:10]
         )
-        used_ids = [f.id for f in fragments]
-        context_lines = []
-        for f in fragments:
-            try:
-                label = f.memory_type.lower()
-                context_lines.append(f"- [{label}] {f.summary}")
-            except Exception:
-                continue
-        context_block = "\n".join(context_lines)
+        memory_context_block = "\n".join([f"- [{f.memory_type.lower()}] {f.summary}" for f in fragments])
+        
+        # Pamięć Krótkoterminowa (Historia bieżącej sesji)
+        session_history_text = "\n".join(
+            [f"{msg.get('role', 'unknown')}: {msg.get('text', '')}" for msg in (session.messages or [])]
+        )
 
-        # Przygotuj prompty
-        from .prompts import PATH_CHAT_SYSTEM_PROMPT
-        # Tryb rozmowy (domyślnie: analityk)
-        mode = (request.data or {}).get('mode') or 'analyst'
+        system_prompt = PATH_CHAT_SYSTEM_PROMPT
+
+        # Tryb Rozmowy
+        mode = data.get('mode', 'analyst') # Domyślnie 'analyst'
         mode_map = {
             'analyst': (
                 "Twoja obecna rola to 'Analityk'. Bądź rzeczowy, opieraj się na faktach i logice,"
@@ -324,27 +323,30 @@ class PathChatView(APIView):
             ),
         }
         role_instruction = mode_map.get(str(mode).lower().strip(), mode_map['analyst'])
+        system_prompt += "\n\n" + role_instruction
+        
+        # konteksty do promptu
+        if memory_context_block:
+            system_prompt += "\n\nKontekst z Pamięci (wglądy długoterminowe):\n" + memory_context_block
+        if session_history_text:
+            system_prompt += "\n\nHistoria bieżącej rozmowy (pamięć krótkoterminowa):\n" + session_history_text
 
-        system_prompt = PATH_CHAT_SYSTEM_PROMPT
-        if role_instruction:
-            system_prompt += "\n\n" + role_instruction
-        if context_block:
-            system_prompt += "\n\nKontekst z pamięci użytkownika (ostatnie wpisy):\n" + context_block
-        user_prompt = message
+        user_prompt = message_text
 
-        # Wybór modelu AI
-        from gamification.services import AIServiceFactory
-        preference = getattr(getattr(request.user, "profile", None), "ai_model_preference", None)
-        alias = {"gpt-4o": "gpt", "deepseek": "deepseek", "claude-3-sonnet": "claude"}.get(preference, "gpt")
-        ai_service = AIServiceFactory.create_service(alias)
         try:
-            reply = ai_service.generate_response(system_prompt, user_prompt)
+            ai_service = AIServiceFactory.create_service("gpt") 
+            ai_reply = ai_service.generate_response(system_prompt, user_prompt)
         except Exception as e:
-            return Response({"detail": str(e)}, status=status.HTTP_502_BAD_GATEWAY)
+            session.save()
+            return Response({"detail": f"Błąd komunikacji z AI: {e}"}, status=status.HTTP_502_BAD_GATEWAY)
+
+        session.add_message("assistant", ai_reply)
+        session.save()
 
         return Response({
-            'reply': reply,
-            'used_fragment_ids': used_ids,
+            'reply': ai_reply,
+            'session_id': str(session.id), # ID sesji
+            'used_fragment_ids': [f.id for f in fragments],
             'path_code': path_code,
         }, status=status.HTTP_200_OK)
 
