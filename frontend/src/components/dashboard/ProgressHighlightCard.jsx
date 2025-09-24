@@ -1,4 +1,4 @@
-import React, { useMemo, useEffect, useState } from "react";
+import React from "react";
 import { Card, ProgressBar } from "react-bootstrap";
 import {
   Flame,
@@ -9,7 +9,6 @@ import {
   BookOpen,
   Bookmark,
 } from "lucide-react";
-import { getMemoryFragments } from "../../api/aiJournalService";
 
 const StatPill = ({ icon, label, value }) => (
   <div className="progress-pill" role="listitem">
@@ -35,76 +34,11 @@ const formatDays = (value) => {
 const ProgressHighlightCard = ({
   stats = {},
   gamification = {},
-  recentActivities = [],
-  pathCodeName,
 }) => {
   const variant = gamification?.variant_type || "POINTS_AND_LEVELS";
   const streak = stats?.daily_streak ?? 0;
   const completed = stats?.completed_exercises ?? 0;
   const badges = stats?.badges_earned ?? 0;
-
-  const insightFromActivities = useMemo(() => {
-    if (!Array.isArray(recentActivities)) return null;
-    for (const activity of recentActivities) {
-      if (!activity || activity.activity_type !== "MEMORY_FRAGMENT_CREATED") continue;
-      const data = activity.activity_data || {};
-      const memoryType = (data.memory_type || data.type || "").toUpperCase();
-      if (memoryType !== "INSIGHT") continue;
-      const text = data.summary || data.content || data.text || "";
-      if (!text) continue;
-      return {
-        text,
-        createdAt: activity.created_at,
-      };
-    }
-    return null;
-  }, [recentActivities]);
-
-  const [fetchedInsight, setFetchedInsight] = useState(null);
-  const [hasFetchedInsight, setHasFetchedInsight] = useState(false);
-
-  useEffect(() => {
-    setFetchedInsight(null);
-    setHasFetchedInsight(false);
-  }, [pathCodeName, variant]);
-
-  useEffect(() => {
-    if (variant !== "NARRATIVE_JOURNEY") return;
-    if (insightFromActivities) return;
-    if (hasFetchedInsight) return;
-    if (!pathCodeName) return;
-    let cancelled = false;
-    (async () => {
-      try {
-        const data = await getMemoryFragments({ path: pathCodeName, limit: 10 });
-        const fragments = Array.isArray(data) ? data : data?.results || [];
-        const insightFragment = fragments.find((fragment) =>
-          String(fragment.memory_type || fragment.type || "").toUpperCase() === "INSIGHT"
-        );
-        if (!cancelled && insightFragment) {
-          setFetchedInsight({
-            text:
-              insightFragment.summary ||
-              insightFragment.content ||
-              insightFragment.text ||
-              "",
-            createdAt: insightFragment.created_at,
-          });
-        }
-      } catch (e) {
-        // cicho ignorujemy – fallback zostanie zastosowany niżej
-      } finally {
-        if (!cancelled) {
-          setHasFetchedInsight(true);
-        }
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [variant, insightFromActivities, pathCodeName, hasFetchedInsight]);
-
-  const narrativeInsight = insightFromActivities || fetchedInsight;
 
   const renderPointsCard = () => {
     const level = gamification?.current_level ?? 1;
@@ -271,9 +205,7 @@ const ProgressHighlightCard = ({
     const chapterTitle = chapter?.title || "Nieznany rozdział";
     const chapterNumber = chapter?.chapter_number;
 
-    const insightText =
-      narrativeInsight?.text ||
-      "Brak zapisanych wglądów — złap nowy fragment w narzędziu.";
+    const insightText = "Wkrótce w tym miejscu pojawi się spersonalizowany przewodnik po Twojej pamięci.";
 
     const streakNarration =
       streak > 0

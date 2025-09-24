@@ -77,8 +77,6 @@ const DashboardPage = () => {
             <ProgressHighlightCard
               stats={dashboardData?.stats}
               gamification={dashboardData?.gamification}
-              pathCodeName={dashboardData?.user?.path_code_name}
-              recentActivities={dashboardData?.recent_activities}
             />
 
             {/* Narzędzia MVP+ - placeholdery */}
