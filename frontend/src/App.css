@@ -3,7 +3,7 @@
 --------------------------------------------------------------*/
 
 :root {
-  --header-offset: 50px;
+  --header-offset: 60px;
   --bg-page: linear-gradient(135deg, #fff3e8 0%, #ffe9f3 52%, #f1ecff 100%);
   --bg-input: #fff7f5;
   --bg-addon: #fff2f0;
@@ -414,7 +414,7 @@ a:hover {
 
 @media (max-width: 991px) {
   :root {
-    --header-offset: 76px;
+    --header-offset: 45px;
   }
 
   .desktop-nav {
@@ -427,6 +427,31 @@ a:hover {
 
   .site-header__inner {
     gap: 0.35rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  #header {
+    padding: 8px 0;
+  }
+
+  #header .logo span {
+    font-size: clamp(0.9rem, 4.2vw, 1rem);
+    line-height: 1.1;
+  }
+
+  .brand-logo {
+    width: 22px;
+    height: 22px;
+  }
+
+  .drawer-toggle {
+    font-size: 1.6rem;
+    padding: 0.15rem;
+  }
+
+  .site-header__inner {
+    gap: 0.25rem;
   }
 }
 
@@ -1265,7 +1290,9 @@ a:hover {
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.95);
   box-shadow: 0 12px 28px rgba(73, 97, 199, 0.12);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
   overflow: hidden;
 }
 
@@ -1309,7 +1336,9 @@ a:hover {
   align-items: center;
   padding: 0.85rem 0.95rem;
   box-shadow: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .auth-form-wrapper .input-group .btn:hover,
@@ -1804,22 +1833,16 @@ a:hover {
 
 @media (max-width: 991px) {
   #header .site-header__inner {
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    justify-content: flex-start;
-    text-align: center;
-    gap: 1.25rem;
+    justify-content: space-between;
+    text-align: left;
+    gap: 0.5rem;
   }
 
   #header .desktop-nav {
     margin-left: 0;
-    width: 100%;
-  }
-
-  #header .menu-items,
-  #header .navbar ul {
-    justify-content: center;
-    width: 100%;
+    width: auto;
   }
 }
 
@@ -3020,6 +3043,15 @@ body {
 
   .auth-container-shell > .row {
     height: auto;
+  }
+
+  .auth-form-column {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .auth-form-wrapper {
+    max-width: 420px;
   }
 }
 
