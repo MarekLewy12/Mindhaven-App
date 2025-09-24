@@ -1648,6 +1648,21 @@
   }
 }
 
+@media (min-width: 992px) {
+  .mood-emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.9rem;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .mood-emoji-container {
+    width: 100%;
+    max-width: none;
+  }
+}
+
 /* Karta sceny Nawigatora – więcej oddechu */
 .navigator-stage-card .card-body {
   padding: 22px 28px 20px;

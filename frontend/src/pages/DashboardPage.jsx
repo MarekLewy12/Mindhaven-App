@@ -5,7 +5,6 @@ import { useAuth } from "../context/AuthContext";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import ToolsShortcutWidget from "../components/dashboard/ToolsShortcutWidget";
 import RecentActivityWidget from "../components/dashboard/RecentActivityWidget";
-import ChatHeroCard from "../components/dashboard/ChatHeroCard";
 import DashboardSkeleton from "../components/dashboard/DashboardSkeleton";
 import MVPToolsPlaceholders from "../components/dashboard/MVPToolsPlaceholders";
 import DailyRitualsSection from "../components/dashboard/DailyRitualsSection";
@@ -19,7 +18,6 @@ const DashboardPage = () => {
   const outlet = useOutletContext();
   const {
     dashboardData,
-    openPathChat,
     isDashboardLoading,
     dashboardError,
     refetchDashboardData,
@@ -75,9 +73,6 @@ const DashboardPage = () => {
         <div className="dashboard-two-column-layout">
           {/* Lewa kolumna - główne centrum działania */}
           <div className="dashboard-left-column">
-            {/* Chat jako główne i zachęcające wejście */}
-            <ChatHeroCard onOpen={openPathChat} />
-
             {/* Narzędzia MVP+ - placeholdery */}
             <MVPToolsPlaceholders />
 
