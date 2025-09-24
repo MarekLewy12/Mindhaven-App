@@ -144,12 +144,12 @@ a:hover {
 }
 
 .nav-cta {
-  background: var(--peach-50) !important;
-  border: 1px solid var(--peach-700) !important;
-  color: var(--peach-text) !important;
+  background: linear-gradient(135deg, #6b78ff 0%, #64d0ff 100%) !important;
+  border: 1px solid rgba(107, 120, 255, 0.6) !important;
+  color: #ffffff !important;
   padding: 0.375rem 0.875rem !important;
   font-weight: 700;
-  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  box-shadow: 0 12px 26px rgba(94, 124, 255, 0.25);
   transition:
     background 0.2s ease,
     color 0.2s ease,
@@ -157,13 +157,14 @@ a:hover {
 }
 
 .nav-cta:hover {
-  background: var(--peach-400) !important;
-  border-color: var(--peach-700) !important;
-  color: var(--peach-text-hover) !important;
+  background: linear-gradient(135deg, #7c88ff 0%, #7bd8ff 100%) !important;
+  border-color: rgba(123, 136, 255, 0.75) !important;
+  color: #ffffff !important;
   transform: translateY(-1px);
 }
 .nav-cta:active {
   transform: translateY(0);
+  background: linear-gradient(135deg, #6270ff 0%, #5ec7ff 100%) !important;
 }
 
 .nav-cta-onboarding {
@@ -684,10 +685,10 @@ a:hover {
     radial-gradient(circle at 12% 18%, rgba(103, 198, 255, 0.35) 0%, transparent 60%),
     radial-gradient(circle at 85% 12%, rgba(255, 210, 255, 0.4) 0%, transparent 65%),
     linear-gradient(135deg, #f6f9ff 0%, #f4edff 52%, #fff5f8 100%);
-  border-top: 3px solid transparent;
-  border-bottom: 3px solid transparent;
+  border-top: 4px solid transparent;
+  border-bottom: 0;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, #5da9ff, #8d6bff);
+  border-image-source: linear-gradient(90deg, rgba(93, 169, 255, 0.95), rgba(141, 107, 255, 0.95));
 }
 
 .section-features {
@@ -695,27 +696,27 @@ a:hover {
     radial-gradient(circle at 16% 22%, rgba(163, 213, 255, 0.45) 0%, transparent 60%),
     radial-gradient(circle at 80% 8%, rgba(198, 164, 255, 0.42) 0%, transparent 65%),
     linear-gradient(135deg, #f1f7ff 0%, #f3f2ff 45%, #f0f9ff 100%);
-  border-top: 3px solid transparent;
-  border-bottom: 3px solid transparent;
+  border-top: 4px solid transparent;
+  border-bottom: 0;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, #6fa9ff, #b593ff);
+  border-image-source: linear-gradient(90deg, rgba(111, 169, 255, 0.95), rgba(181, 147, 255, 0.95));
 }
 
 .memory-section {
   background: linear-gradient(135deg, #f6f9ff 0%, #f1ecff 45%, #ffeaf7 100%);
-  border-top: 3px solid transparent;
-  border-bottom: 3px solid transparent;
+  border-top: 4px solid transparent;
+  border-bottom: 0;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, #6a93f8, #b88ffd);
+  border-image-source: linear-gradient(90deg, rgba(106, 147, 248, 0.95), rgba(184, 143, 253, 0.95));
   position: relative;
 }
 
 .mission-section {
   background: linear-gradient(135deg, #eef9ff 0%, #f5f0ff 45%, #fff4f6 100%);
-  border-top: 3px solid transparent;
-  border-bottom: 3px solid transparent;
+  border-top: 4px solid transparent;
+  border-bottom: 0;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, #4cb6bf, #7f7af5);
+  border-image-source: linear-gradient(90deg, rgba(76, 182, 191, 0.95), rgba(127, 122, 245, 0.95));
   position: relative;
 }
 
@@ -919,10 +920,10 @@ a:hover {
     radial-gradient(circle at 15% 15%, rgba(149, 231, 217, 0.32) 0%, transparent 58%),
     radial-gradient(circle at 82% 18%, rgba(139, 190, 255, 0.32) 0%, transparent 60%),
     linear-gradient(140deg, #f3fff8 0%, #eff7ff 45%, #f7edff 100%);
-  border-top: 3px solid transparent;
-  border-bottom: 3px solid transparent;
+  border-top: 4px solid transparent;
+  border-bottom: 0;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, #53d8c5, #7a8bff);
+  border-image-source: linear-gradient(90deg, rgba(83, 216, 197, 0.95), rgba(122, 139, 255, 0.95));
 }
 
 /* Steps section */
@@ -931,10 +932,10 @@ a:hover {
     radial-gradient(circle at 25% 20%, rgba(255, 197, 139, 0.3) 0%, transparent 60%),
     radial-gradient(circle at 78% 28%, rgba(147, 196, 255, 0.32) 0%, transparent 62%),
     linear-gradient(135deg, #fff4e6 0%, #f4efff 60%, #fff7f2 100%);
-  border-top: 3px solid transparent;
-  border-bottom: 3px solid transparent;
+  border-top: 4px solid transparent;
+  border-bottom: 0;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, #ff9f6e, #79a7ff);
+  border-image-source: linear-gradient(90deg, rgba(255, 159, 110, 0.95), rgba(121, 167, 255, 0.95));
 }
 
 .section-steps .steps-card {
@@ -971,9 +972,10 @@ a:hover {
     radial-gradient(circle at 82% 20%, rgba(86, 219, 255, 0.35), transparent 58%),
     radial-gradient(circle at 50% 110%, rgba(90, 64, 200, 0.65), transparent 70%),
     linear-gradient(140deg, #1a2454 0%, #2c3a8a 45%, #4852c5 70%, #63b4ff 100%);
-  border-top: 3px solid transparent;
+  border-top: 4px solid transparent;
+  border-bottom: 0;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, #6b78ff, #69d0ff);
+  border-image-source: linear-gradient(90deg, rgba(107, 120, 255, 0.95), rgba(105, 208, 255, 0.95));
 }
 
 .section-final-cta .btn-light {
@@ -1249,6 +1251,7 @@ a:hover {
   align-items: center;
   margin-bottom: 0.85rem;
   transition: transform 0.3s ease;
+  transform: translateY(0);
 }
 
 .feature-icon svg {
@@ -1267,6 +1270,8 @@ a:hover {
   background: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(10px);
   box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.35);
+  transition: transform 0.3s ease;
+  transform: translateY(0);
 }
 
 .hero-feature-icon svg {
@@ -1786,8 +1791,8 @@ a:hover {
 }
 
 .path-feature-icon svg {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
 }
 
 .path-card-btn {

@@ -12,8 +12,8 @@ const MainPage = () => {
   return (
     <React.Fragment>
       <HeroSection />
-      <MemorySection />
       <IntroSection />
+      <MemorySection />
       <AdditionalInfo />
       <MissionSection />
       <PathSelection />

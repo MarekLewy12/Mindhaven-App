@@ -35,10 +35,6 @@ const IntroSection = () => {
                 </p>
               </div>
 
-              <p className="text-muted mb-5 fs-5">
-                🚀 Stwórz swoje konto aby rozpocząć swoję przygodę już dziś!
-              </p>
-
               <div className="d-flex flex-column flex-sm-row gap-3 align-items-center intro-cta-row">
                 <button
                   type="button"
