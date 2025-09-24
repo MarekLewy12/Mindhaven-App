@@ -1393,14 +1393,18 @@ a:hover {
   color: #2f3a80;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
   transform: translateY(-4px);
   box-shadow: 0 24px 52px rgba(56, 92, 158, 0.25);
+  color: #2f3a80;
 }
 
 .btn-primary:active {
   transform: translateY(-1px);
   box-shadow: 0 12px 28px rgba(56, 92, 158, 0.22);
+  color: #2f3a80;
 }
 
 .btn-primary:focus-visible {
@@ -1410,6 +1414,12 @@ a:hover {
 
 .btn-primary i {
   color: #6b7bff;
+}
+
+.btn-primary:hover i,
+.btn-primary:active i,
+.btn-primary:focus i {
+  color: #5b6be5;
 }
 
 .btn-secondary {
@@ -1429,29 +1439,10 @@ a:hover {
   transition: color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.btn-secondary::after {
-  content: "";
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 11px;
-  height: 2px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(96, 109, 214, 0), rgba(96, 109, 214, 0.55), rgba(96, 109, 214, 0));
-  transform: scaleX(0.5);
-  opacity: 0;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
 .btn-secondary:hover {
-  color: #4f66ff;
+  color: #3f49b5;
   box-shadow: 0 18px 34px rgba(96, 109, 214, 0.18);
   border-color: rgba(96, 109, 214, 0.45);
-}
-
-.btn-secondary:hover::after {
-  opacity: 1;
-  transform: scaleX(1);
 }
 
 .btn-secondary:active {
