@@ -63,11 +63,7 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
             Wybierz nastrój:
           </p>
 
-          <div
-            className="d-flex justify-content-center gap-2 flex-wrap"
-            role="radiogroup"
-            aria-label="Wybór nastroju"
-          >
+          <div className="mood-emoji-grid" role="radiogroup" aria-label="Wybór nastroju">
             {moods.map((m) => {
               const isSelected = selected?.value === m.value;
               return (
