@@ -1,5 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import WellnessModal from "./WellnessModal";
 
 const IntroSection = () => {
@@ -41,16 +40,9 @@ const IntroSection = () => {
               </p>
 
               <div className="d-flex flex-column flex-sm-row gap-3 align-items-center intro-cta-row">
-                <Link
-                  to="/tools"
-                  className="btn btn-primary btn-lg intro-primary-btn"
-                >
-                  <i className="bi bi-tools me-2"></i>
-                  Załóż swoje konto
-                </Link>
                 <button
                   type="button"
-                  className="btn btn-secondary btn-lg intro-secondary-btn"
+                  className="btn btn-primary btn-lg intro-secondary-btn w-100"
                   data-bs-toggle="modal"
                   data-bs-target="#wellnessModal"
                 >

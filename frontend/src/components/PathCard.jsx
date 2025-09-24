@@ -151,7 +151,7 @@ const PathCard = ({
       {(buttonText || typeof onButtonClick === "function") && (
         <div className="card-footer bg-transparent border-0 p-4 pt-0">
           <button
-            className="btn btn-secondary w-100 fw-semibold"
+            className="btn btn-secondary w-100 fw-semibold path-card-btn"
             onClick={onButtonClick}
             disabled={buttonDisabled}
           >

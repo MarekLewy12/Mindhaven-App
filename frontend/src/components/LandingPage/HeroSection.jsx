@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  Hammer,
-  ShieldCheck,
-  BrainCircuit,
-  Anchor
-} from "lucide-react";
+import { Hammer, ShieldCheck, BrainCircuit, Anchor } from "lucide-react";
 import { Container, Row, Col, Button, Badge } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";

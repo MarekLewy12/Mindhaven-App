@@ -106,7 +106,7 @@ const AdditionalInfo = () => {
             </Link>
             <button
               type="button"
-              className="btn btn-secondary btn-lg px-5"
+              className="btn btn-primary btn-lg px-5"
               data-bs-toggle="modal"
               data-bs-target="#gamificationModal"
             >
