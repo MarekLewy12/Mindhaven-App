@@ -5,6 +5,7 @@ from .views import (
     AIMemoryFragmentViewSet,
     GratitudeJournalEntryViewSet,
     PathChatView,
+    EndChatSessionView,
     MoodCheckinView,
 )
 
@@ -16,5 +17,6 @@ router.register(r'gratitude-journal', GratitudeJournalEntryViewSet, basename='gr
 urlpatterns = [
     path('', include(router.urls)),
     path('path-chat/', PathChatView.as_view(), name='path-chat'),
+    path('path-chat/end/', EndChatSessionView.as_view(), name='path-chat-end'),
     path("mood-checkin/", MoodCheckinView.as_view(), name="mood-checkin"),
 ]

@@ -204,6 +204,16 @@ MEMORY_DISTILLER_PROMPT = (
     " (używaj podwójnych cudzysłowów), bez komentarzy i opisu."
 )
 
+CHAT_MEMORY_DISTILLER_PROMPT = (
+    "Jesteś redaktorem pamięci wellbeing. Otrzymasz zapis rozmowy użytkownika z asystentem AI"
+    " w formacie JSON (lista wiadomości z polami role/text/ts)." 
+    " Zidentyfikuj maksymalnie trzy kluczowe wnioski, które są emocjonalnie lub praktycznie wartościowe."
+    " Dla każdego wniosku przygotuj obiekt JSON z polami: \"type\" (insight, worry lub mantra),"
+    " \"summary\" (krótkie zdanie do 20 słów), \"details\" (opcjonalny zwięzły opis)",
+    " oraz \"tags\" (opcjonalna lista 1–3 krótkich etykiet)."
+    " Zwróć WYŁĄCZNIE tablicę JSON obiektów (używaj podwójnych cudzysłowów)."
+)
+
 # Prompt bazowy dla czatu ścieżki
 PATH_CHAT_SYSTEM_PROMPT = (
     "Jesteś empatycznym asystentem dobrostanu. Odpowiadasz krótko, konkretnie i po polsku."

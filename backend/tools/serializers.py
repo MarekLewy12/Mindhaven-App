@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from tools.models import AIJournalEntry
+from tools.models import AIJournalEntry, PathChatSession
 from .models import AIMemoryFragment, GratitudeJournalEntry
 
 
@@ -44,3 +44,24 @@ class GratitudeJournalEntrySerializer(serializers.ModelSerializer):
         model = GratitudeJournalEntry
         fields = '__all__'
         read_only_fields = ['id', 'user', 'ai_question', 'created_at', 'updated_at']
+
+
+class PathChatSessionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PathChatSession
+        fields = [
+            'id',
+            'path_code',
+            'status',
+            'created_at',
+            'last_updated_at',
+            'closed_at',
+            'distillation_requested_at',
+            'distilled_at',
+        ]
+        read_only_fields = fields
+
+
+class EndChatSessionSerializer(serializers.Serializer):
+    session_id = serializers.UUIDField()
+    should_distill = serializers.BooleanField()

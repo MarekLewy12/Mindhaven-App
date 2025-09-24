@@ -18,6 +18,11 @@ class ActivityType(models.TextChoices):
     AI_TOOL_ONE_SHOT_USED = 'AI_TOOL_ONE_SHOT_USED', 'Użyto narzędzia jednostrzałowego AI'
     MEMORY_FRAGMENT_CREATED = 'MEMORY_FRAGMENT_CREATED', 'Utworzono fragment pamięci AI'
     PATH_CHAT_MESSAGE_SENT = 'PATH_CHAT_MESSAGE_SENT', 'Wysłano wiadomość na czacie ścieżki'
+    PATH_CHAT_SESSION_STARTED = 'PATH_CHAT_SESSION_STARTED', 'Rozpoczęto sesję czatu ścieżki'
+    PATH_CHAT_SESSION_ENDED = 'PATH_CHAT_SESSION_ENDED', 'Zamknięto sesję czatu ścieżki'
+    PATH_CHAT_SESSION_MARKED_FOR_DISTILLATION = 'PATH_CHAT_SESSION_MARKED_FOR_DISTILLATION', 'Sesję oznaczono do destylacji'
+    PATH_CHAT_SESSION_DISTILLED = 'PATH_CHAT_SESSION_DISTILLED', 'Wydestylowano sesję czatu ścieżki'
+    PATH_CHAT_SESSION_AUTO_CLOSED = 'PATH_CHAT_SESSION_AUTO_CLOSED', 'Automatycznie zamknięto nieaktywną sesję czatu'
 
     GRATITUDE_JOURNAL_ENTRY_CREATED = 'GRATITUDE_JOURNAL_ENTRY_CREATED', 'Dodano wpis dziennika wdzięczności'
     GRATITUDE_JOURNAL_ANSWER_RECORDED = 'GRATITUDE_JOURNAL_ANSWER_RECORDED', 'Dodano odpowiedź w dzienniku wdzięczności'

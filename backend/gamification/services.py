@@ -90,6 +90,9 @@ ACTION_REWARDS = {
     'MOOD_CHECKIN_RECORDED': {
         'base_xp': 5,
     },
+    'PATH_CHAT_SESSION_DISTILLED': {
+        'base_xp': 25,
+    },
 }
 
 def process_activity(user, action_type, **kwargs):

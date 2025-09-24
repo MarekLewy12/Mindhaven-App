@@ -180,6 +180,8 @@ class PathChatSession(models.Model):
         DISTILLED = 'DISTILLED', 'Wydestylowana'
         CLOSED_INACTIVE = 'CLOSED_INACTIVE', 'Zamknięta z powodu braku aktywności'
 
+    MAX_MESSAGE_HISTORY = 200
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='path_chat_sessions')
     path_code = models.CharField(max_length=64, db_index=True)
@@ -188,6 +190,9 @@ class PathChatSession(models.Model):
     status = models.CharField(max_length=32, choices=Status.choices, default=Status.ACTIVE)
     created_at = models.DateTimeField(auto_now_add=True)
     last_updated_at = models.DateTimeField(auto_now=True)
+    closed_at = models.DateTimeField(null=True, blank=True)
+    distillation_requested_at = models.DateTimeField(null=True, blank=True)
+    distilled_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ['-created_at']
@@ -198,10 +203,47 @@ class PathChatSession(models.Model):
         verbose_name = 'Sesja czatu ścieżki'
         verbose_name_plural = 'Sesje czatu ścieżki'
 
-    def add_message(self, role: str, text: str, ts=None, max_len=200):
+    def add_message(self, role: str, text: str, ts=None, max_len=None):
         ts = ts or timezone.now().isoformat()
-        msgs = self.messages or []
-        msgs.append({'role': role, 'text': text, 'ts': ts})
-        if len(msgs) > max_len:
-            msgs = msgs[-max_len:]
-        self.messages = msgs
+        if max_len is None:
+            max_len = self.MAX_MESSAGE_HISTORY
+
+        existing = self.messages or []
+        if not isinstance(existing, list):
+            existing = list(existing)
+
+        entry = {
+            'role': role,
+            'text': text,
+            'ts': ts,
+        }
+        existing.append(entry)
+
+        if max_len is not None and len(existing) > max_len:
+            existing = existing[-max_len:]
+
+        self.messages = existing
+
+    def mark_closed(self, status: str):
+        if status not in {
+            self.Status.CLOSED_BY_USER,
+            self.Status.CLOSED_FOR_DISTILLATION,
+            self.Status.CLOSED_INACTIVE,
+        }:
+            raise ValueError(f"Unsupported close status: {status}")
+
+        if self.status != status and not self.is_active():
+            raise ValueError(f"Cannot change session status from {self.status} to {status}")
+
+        self.status = status
+        now_ts = timezone.now()
+        self.closed_at = self.closed_at or now_ts
+        if status == self.Status.CLOSED_FOR_DISTILLATION:
+            self.distillation_requested_at = self.distillation_requested_at or now_ts
+
+    def mark_distilled(self):
+        self.status = self.Status.DISTILLED
+        self.distilled_at = self.distilled_at or timezone.now()
+
+    def is_active(self) -> bool:
+        return self.status == self.Status.ACTIVE

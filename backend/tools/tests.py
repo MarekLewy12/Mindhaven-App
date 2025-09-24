@@ -1,9 +1,12 @@
-from unittest.mock import patch
+import json
+from unittest.mock import patch, MagicMock
+from datetime import timedelta
 
 from django.urls import reverse
 from django.contrib.auth import get_user_model
 from rest_framework import status
 from rest_framework.test import APITestCase
+from django.utils import timezone
 
 from onboarding.models import (
     GamificationVariant,
@@ -12,7 +15,8 @@ from onboarding.models import (
 )
 from gamification.models import ExperienceLevel, UserExperience
 from analytics.models import ActivityType, UserActivity
-from tools.models import AIJournalEntry, GratitudeJournalEntry
+from tools.models import AIJournalEntry, GratitudeJournalEntry, PathChatSession, AIMemoryFragment
+from tools.tasks import distill_chat_session_memory, close_inactive_chat_sessions
 
 
 class AIJournalEntryViewSetTestCase(APITestCase):
@@ -46,7 +50,7 @@ class AIJournalEntryViewSetTestCase(APITestCase):
 
         self.client.force_authenticate(self.user)
 
-    @patch("tools.views.get_ai_response", return_value={"toolkit": "result"})
+    @patch("tools.conversation_services.get_ai_response", return_value={"toolkit": "result"})
     def test_respond_awards_xp_when_session_completed(self, mocked_ai):
         entry = AIJournalEntry.objects.create(
             user=self.user,
@@ -229,3 +233,160 @@ class GratitudeJournalViewSetTestCase(APITestCase):
         experience = UserExperience.objects.get(user=self.user)
         self.assertEqual(experience.total_xp, 0)
 
+
+class PathChatSessionTests(APITestCase):
+    def setUp(self):
+        User = get_user_model()
+        self.user = User.objects.create_user(
+            email="chat@example.com",
+            username="chatuser",
+            password="secret123",
+        )
+
+        self.variant, _ = GamificationVariant.objects.get_or_create(
+            variant_type=VariantType.POINTS_AND_LEVELS,
+            defaults={
+                "display_name": "Points",
+                "description": "",
+                "config": {},
+                "is_active": True,
+            },
+        )
+        GamificationUserAssignment.objects.get_or_create(user=self.user, variant=self.variant)
+
+        self.level1, _ = ExperienceLevel.objects.get_or_create(
+            level_number=1,
+            defaults={"required_xp": 0, "name": "Start"},
+        )
+        ExperienceLevel.objects.get_or_create(
+            level_number=2,
+            defaults={"required_xp": 50, "name": "Level 2"},
+        )
+
+        UserExperience.objects.get_or_create(
+            user=self.user,
+            defaults={'current_level': self.level1, 'total_xp': 0, 'xp_to_next_level': 50},
+        )
+
+        self.client.force_authenticate(self.user)
+
+    @patch('tools.views.AIServiceFactory.create_service')
+    def test_path_chat_creates_session_and_returns_reply(self, mock_factory):
+        mock_service = MagicMock()
+        mock_service.generate_response.return_value = 'Odpowiedź AI'
+        mock_factory.return_value = mock_service
+
+        url = reverse('path-chat')
+        response = self.client.post(url, {'message': 'Cześć', 'path_code': 'TEST_PATH'}, format='json')
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        payload = response.json()
+        self.assertIn('session_id', payload)
+        self.assertIn('reply', payload)
+
+        session = PathChatSession.objects.get(id=payload['session_id'])
+        self.assertEqual(session.status, PathChatSession.Status.ACTIVE)
+        self.assertEqual(len(session.messages), 2)
+
+        self.assertTrue(
+            UserActivity.objects.filter(
+                user=self.user,
+                activity_type=ActivityType.PATH_CHAT_MESSAGE_SENT,
+                activity_data__role='user',
+            ).exists()
+        )
+        mock_factory.assert_called_once()
+
+    @patch('tools.views.distill_chat_session_memory.delay')
+    def test_end_session_with_distillation_marks_session(self, mock_delay):
+        session = PathChatSession.objects.create(user=self.user, path_code='TEST_PATH')
+
+        url = reverse('path-chat-end')
+        response = self.client.post(
+            url,
+            {'session_id': str(session.id), 'should_distill': True},
+            format='json',
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        session.refresh_from_db()
+        self.assertEqual(session.status, PathChatSession.Status.CLOSED_FOR_DISTILLATION)
+        self.assertIsNotNone(session.distillation_requested_at)
+        mock_delay.assert_called_once_with(str(session.id))
+        self.assertTrue(
+            UserActivity.objects.filter(
+                user=self.user,
+                activity_type=ActivityType.PATH_CHAT_SESSION_MARKED_FOR_DISTILLATION,
+            ).exists()
+        )
+
+    def test_end_session_without_distillation(self):
+        session = PathChatSession.objects.create(user=self.user, path_code='TEST_PATH')
+
+        url = reverse('path-chat-end')
+        response = self.client.post(
+            url,
+            {'session_id': str(session.id), 'should_distill': False},
+            format='json',
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        session.refresh_from_db()
+        self.assertEqual(session.status, PathChatSession.Status.CLOSED_BY_USER)
+        self.assertIsNotNone(session.closed_at)
+        self.assertTrue(
+            UserActivity.objects.filter(
+                user=self.user,
+                activity_type=ActivityType.PATH_CHAT_SESSION_ENDED,
+            ).exists()
+        )
+
+    @patch('tools.tasks.AIServiceFactory.create_service')
+    def test_distill_chat_session_memory_creates_fragments_and_awards_xp(self, mock_factory):
+        session = PathChatSession.objects.create(
+            user=self.user,
+            path_code='TEST_PATH',
+            status=PathChatSession.Status.CLOSED_FOR_DISTILLATION,
+            messages=[
+                {'role': 'user', 'text': 'Czuję stres', 'ts': timezone.now().isoformat()},
+                {'role': 'assistant', 'text': 'Spróbuj oddychać', 'ts': timezone.now().isoformat()},
+            ],
+        )
+        session.closed_at = timezone.now()
+        session.save()
+
+        mock_service = MagicMock()
+        mock_service.generate_response.return_value = json.dumps([
+            {'type': 'insight', 'summary': 'Użytkownik dostrzega stres', 'details': 'Zauważa źródło stresu'}
+        ])
+        mock_factory.return_value = mock_service
+
+        distill_chat_session_memory.run(str(session.id))
+
+        session.refresh_from_db()
+        self.assertEqual(session.status, PathChatSession.Status.DISTILLED)
+        self.assertEqual(AIMemoryFragment.objects.filter(user=self.user).count(), 1)
+
+        activity = UserActivity.objects.filter(
+            user=self.user,
+            activity_type=ActivityType.PATH_CHAT_SESSION_DISTILLED,
+        ).first()
+        self.assertIsNotNone(activity)
+        experience = UserExperience.objects.get(user=self.user)
+        self.assertEqual(experience.total_xp, 25)
+
+    def test_close_inactive_chat_sessions_marks_old_sessions(self):
+        session = PathChatSession.objects.create(user=self.user, path_code='TEST_PATH')
+        outdated = timezone.now() - timedelta(minutes=120)
+        PathChatSession.objects.filter(id=session.id).update(last_updated_at=outdated)
+
+        close_inactive_chat_sessions()
+
+        session.refresh_from_db()
+        self.assertEqual(session.status, PathChatSession.Status.CLOSED_INACTIVE)
+        self.assertTrue(
+            UserActivity.objects.filter(
+                user=self.user,
+                activity_type=ActivityType.PATH_CHAT_SESSION_AUTO_CLOSED,
+            ).exists()
+        )
