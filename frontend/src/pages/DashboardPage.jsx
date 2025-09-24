@@ -9,6 +9,7 @@ import DashboardSkeleton from "../components/dashboard/DashboardSkeleton";
 import MVPToolsPlaceholders from "../components/dashboard/MVPToolsPlaceholders";
 import DailyRitualsSection from "../components/dashboard/DailyRitualsSection";
 import SimpleMoodCompass from "../components/dashboard/SimpleMoodCompass";
+import ProgressHighlightCard from "../components/dashboard/ProgressHighlightCard";
 import "../components/dashboard/styles/Dashboard.css";
 
 const DashboardPage = () => {
@@ -73,6 +74,13 @@ const DashboardPage = () => {
         <div className="dashboard-two-column-layout">
           {/* Lewa kolumna - główne centrum działania */}
           <div className="dashboard-left-column">
+            <ProgressHighlightCard
+              stats={dashboardData?.stats}
+              gamification={dashboardData?.gamification}
+              pathCodeName={dashboardData?.user?.path_code_name}
+              recentActivities={dashboardData?.recent_activities}
+            />
+
             {/* Narzędzia MVP+ - placeholdery */}
             <MVPToolsPlaceholders />
 
