@@ -122,6 +122,9 @@ class AIMemoryFragment(models.Model):
         WORRY = 'WORRY', 'Zmartwienie'
         MANTRA = 'MANTRA', 'Mantra'
         MOOD_LOG = 'MOOD_LOG', 'Zapis nastroju'
+        # --- Sejf sukcesów ---
+        SUCCESS = 'SUCCESS', 'Sukces'
+        ACHIEVEMENT = 'ACHIEVEMENT', 'Osiągnięcie (automatyczne)'
 
     user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='ai_memory_fragments')
     path_code = models.CharField(max_length=50, help_text="Kod ścieżki, np. OAZA_SPOKOJU")

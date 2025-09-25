@@ -30,6 +30,7 @@ from .serializers import (
     GratitudeJournalEntrySerializer,
     PathChatSessionSerializer,
     EndChatSessionSerializer,
+    SuccessVaultFragmentSerializer,
 )
 from .tasks import (
     distill_and_save_memory,
@@ -746,3 +747,63 @@ class MoodCheckinView(APIView):
             },
         }
         return Response(data, status=status.HTTP_201_CREATED)
+
+
+class SuccessVaultViewSet(
+    mixins.CreateModelMixin,
+    mixins.ListModelMixin,
+    mixins.DestroyModelMixin,
+    viewsets.GenericViewSet
+):
+    """
+    API dla Sejfu Sukcesów.
+    Pozwala na listowanie, dodawanie, usuwanie i oznaczanie sukcesów.
+    """
+    permission_classes = [permissions.IsAuthenticated]
+    serializer_class = SuccessVaultFragmentSerializer
+
+    pagination_class = None  # brak paginacji
+
+    queryset = AIMemoryFragment.objects.none()  # nadpisane w get_queryset
+
+    def get_queryset(self):
+        """
+        Zwraca tylko fragmenty typu SUCCESS i ACHIEVEMENT dla zalogowanego użytkownika.
+        """
+        user = self.request.user
+        return AIMemoryFragment.objects.filter(
+            user=user,
+            memory_type__in=[
+                AIMemoryFragment.MemoryType.SUCCESS,
+                AIMemoryFragment.MemoryType.ACHIEVEMENT
+            ]
+        ).order_by('-created_at')
+
+    def perform_create(self, serializer):
+        """
+        Przy ręcznym tworzeniu ustawiamy odpowiednie wartości domyślne.
+        """
+        path_code = get_user_path_code(self.request.user)
+        serializer.save(
+            user=self.request.user,
+            path_code=path_code,
+            memory_type=AIMemoryFragment.MemoryType.SUCCESS, # Ręczne dodanie to zawsze 'SUCCESS'
+            source_tool='MANUAL'
+        )
+        # TODO: logika przyznawania XP za ręczne dodanie sukcesu
+
+    @action(detail=True, methods=['post'])
+    def favorite(self, request, pk=None):
+        """Oznacza wpis jako ulubiony."""
+        fragment = self.get_object()
+        fragment.is_pinned = True
+        fragment.save(update_fields=['is_pinned'])
+        return Response(self.get_serializer(fragment).data)
+
+    @action(detail=True, methods=['post'])
+    def unfavorite(self, request, pk=None):
+        """Odznacza wpis jako ulubiony."""
+        fragment = self.get_object()
+        fragment.is_pinned = False
+        fragment.save(update_fields=['is_pinned'])
+        return Response(self.get_serializer(fragment).data)

@@ -522,3 +522,115 @@ class PathChatSessionTests(APITestCase):
                 activity_type=ActivityType.PATH_CHAT_SESSION_AUTO_CLOSED,
             ).exists()
         )
+
+class SuccessVaultViewSetTestCase(APITestCase):
+    def setUp(self):
+        """Przygotowujemy środowisko dla każdego testu."""
+        User = get_user_model()
+
+        self.user = User.objects.create_user(
+            email="vault_user@example.com", username="vault_user", password="secret123"
+        )
+
+        self.path = Path.objects.create(code_name="TEST_PATH_FOR_VAULT", display_name="Ścieżka Testowa")
+        
+        UserPathSelection.objects.create(user=self.user, path=self.path)
+
+        self.other_user = User.objects.create_user(
+            email="other_user@example.com", username="other_user", password="secret123"
+        )
+
+        # kilka przykładowych fragmentów pamięci dla naszego użytkownika
+        self.success_fragment = AIMemoryFragment.objects.create(
+            user=self.user,
+            path_code="PEWNY_KROK",
+            memory_type=AIMemoryFragment.MemoryType.SUCCESS,
+            summary="Ręcznie dodany sukces."
+        )
+        self.achievement_fragment = AIMemoryFragment.objects.create(
+            user=self.user,
+            path_code="PEWNY_KROK",
+            memory_type=AIMemoryFragment.MemoryType.ACHIEVEMENT,
+            summary="Automatyczne osiągnięcie."
+        )
+        # Ten fragment nie powinien pojawić się w Sejfie
+        self.insight_fragment = AIMemoryFragment.objects.create(
+            user=self.user,
+            path_code="PEWNY_KROK",
+            memory_type=AIMemoryFragment.MemoryType.INSIGHT,
+            summary="Ważny wgląd, ale nie sukces."
+        )
+
+        # Fragment dla drugiego użytkownika - nie powinien być widoczny
+        AIMemoryFragment.objects.create(
+            user=self.other_user,
+            path_code="OAZA_SPOKOJU",
+            memory_type=AIMemoryFragment.MemoryType.SUCCESS,
+            summary="Sukces innego użytkownika."
+        )
+
+        self.client.force_authenticate(user=self.user)
+        self.url = reverse('success-vault-list')
+
+    def test_list_success_vault_fragments(self):
+        """Test: Czy GET zwraca tylko sukcesy i osiągnięcia zalogowanego użytkownika?"""
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        
+        # (SUCCESS i ACHIEVEMENT)
+        self.assertEqual(len(response.data), 2)
+        
+        # czy typy się zgadzają?
+        memory_types = {item['memory_type'] for item in response.data}
+        self.assertIn('SUCCESS', memory_types)
+        self.assertIn('ACHIEVEMENT', memory_types)
+        self.assertNotIn('INSIGHT', memory_types)
+
+    def test_create_manual_success(self):
+        """Test: Czy POST poprawnie tworzy nowy, ręczny sukces?"""
+        payload = {"summary": "Udało mi się dzisiaj skończyć ważny raport."}
+        response = self.client.post(self.url, payload, format='json')
+        
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(response.data['summary'], payload['summary'])
+        self.assertEqual(response.data['memory_type'], 'SUCCESS')
+        self.assertEqual(response.data['source_tool'], 'MANUAL')
+        
+        # Czy w bazie są 3 nowe sukcesy/osiągnięcia?
+        self.assertEqual(AIMemoryFragment.objects.filter(
+            user=self.user, memory_type__in=['SUCCESS', 'ACHIEVEMENT']
+        ).count(), 3)
+
+    def test_favorite_and_unfavorite_actions(self):
+        """Test: Czy akcje 'favorite' i 'unfavorite' działają poprawnie?"""
+        fragment_id = self.success_fragment.id
+        
+        # Oznacz jako ulubiony
+        favorite_url = reverse('success-vault-favorite', args=[fragment_id])
+        response = self.client.post(favorite_url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertTrue(response.data['is_favorite'])
+        
+        # sprawdzenie bazy
+        self.success_fragment.refresh_from_db()
+        self.assertTrue(self.success_fragment.is_pinned)
+        
+        # Odznacz jako ulubiony
+        unfavorite_url = reverse('success-vault-unfavorite', args=[fragment_id])
+        response = self.client.post(unfavorite_url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertFalse(response.data['is_favorite'])
+
+        # sprawdzenie bazy ponownie
+        self.success_fragment.refresh_from_db()
+        self.assertFalse(self.success_fragment.is_pinned)
+
+    def test_delete_success_fragment(self):
+        """Test: Czy DELETE usuwa fragment?"""
+        initial_count = AIMemoryFragment.objects.filter(user=self.user).count()
+        
+        delete_url = reverse('success-vault-detail', args=[self.success_fragment.id])
+        response = self.client.delete(delete_url)
+        
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertEqual(AIMemoryFragment.objects.filter(user=self.user).count(), initial_count - 1)

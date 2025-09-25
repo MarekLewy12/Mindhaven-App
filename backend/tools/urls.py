@@ -7,12 +7,14 @@ from .views import (
     PathChatView,
     EndChatSessionView,
     MoodCheckinView,
+    SuccessVaultViewSet,
 )
 
 router = DefaultRouter()
 router.register(r'ai-journal', AIJournalEntryViewSet, basename='ai-journal')
 router.register(r'memory/fragments', AIMemoryFragmentViewSet, basename='memory-fragments')
 router.register(r'gratitude-journal', GratitudeJournalEntryViewSet, basename='gratitude-journal')
+router.register(r'success-vault', SuccessVaultViewSet, basename='success-vault')
 
 urlpatterns = [
     path('', include(router.urls)),

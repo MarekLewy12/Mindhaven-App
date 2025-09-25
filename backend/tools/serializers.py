@@ -65,3 +65,24 @@ class PathChatSessionSerializer(serializers.ModelSerializer):
 class EndChatSessionSerializer(serializers.Serializer):
     session_id = serializers.UUIDField()
     should_distill = serializers.BooleanField(default=False)
+
+class SuccessVaultFragmentSerializer(serializers.ModelSerializer):
+    is_favorite = serializers.BooleanField(source='is_pinned', read_only=True)
+    
+    source_tool = serializers.CharField(read_only=True)
+    memory_type = serializers.CharField(read_only=True)
+    created_at = serializers.DateTimeField(read_only=True)
+
+    summary = serializers.CharField()
+
+    class Meta:
+        model = AIMemoryFragment
+        fields = [
+            'id', 
+            'summary',        
+            'source_tool', 
+            'memory_type', 
+            'is_favorite', 
+            'created_at'
+        ]
+        read_only_fields = ['id', 'source_tool', 'memory_type', 'created_at', 'is_favorite']

@@ -7,7 +7,7 @@ const MVPToolsPlaceholders = () => {
   const tools = [
     {
       icon: Trophy,
-      title: "Sejf Sukcesów",
+      title: "Sejf Twoich Sukcesów",
       description:
         "Twoje osobiste repozytorium osiągnięć i sukcesów. Dostęp do dowodów swojej siły w trudnych momentach.",
       color: "#10b981",
