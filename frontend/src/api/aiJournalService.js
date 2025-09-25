@@ -35,9 +35,9 @@ export async function clearAllAiJournalMemory() {
   return response.data;
 }
 
-export async function getMemoryFragments({ path, limit, pinned } = {}) {
+export async function getMemoryFragments({ pathCode, limit, pinned } = {}) {
   const params = {};
-  if (path) params.path = path;
+  if (pathCode) params.path_code = pathCode;
   if (limit) params.limit = limit;
   if (typeof pinned !== "undefined") params.pinned = pinned;
 
@@ -88,6 +88,15 @@ export async function postPathChat({ message, pathCode, mode }) {
   if (mode) payload.mode = mode;
 
   const { data } = await axiosInstance.post("/tools/path-chat/", payload);
+  return data;
+}
+
+export async function endPathChatSession({ sessionId, shouldDistill }) {
+  const payload = {
+    session_id: sessionId,
+    should_distill: shouldDistill,
+  };
+  const { data } = await axiosInstance.post("/tools/path-chat/end/", payload);
   return data;
 }
 

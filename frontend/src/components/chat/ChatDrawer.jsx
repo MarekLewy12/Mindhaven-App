@@ -6,9 +6,62 @@ import {
   Brain,
   Heart,
   Target,
+  Sparkles,
 } from "lucide-react";
-import { postPathChat, getMemoryFragments } from "../../api/aiJournalService";
+import {
+  postPathChat,
+  getMemoryFragments,
+  endPathChatSession,
+} from "../../api/aiJournalService";
+import { useNotification } from "../../context/NotificationContext";
+import ConfirmationModal from "../shared/ConfirmationModal";
 import "../../styles/pathChat.css";
+
+const SESSION_STATUS_CONFIG = {
+  ACTIVE: {
+    label: "Sesja aktywna",
+    tone: "active",
+    description: "Rozmowa jest otwarta. Możesz zakończyć ją, gdy uznasz to za potrzebne.",
+  },
+  CLOSED_FOR_DISTILLATION: {
+    label: "Sesja w kolejce do podsumowania",
+    tone: "info",
+    description: "AI przygotowuje destylat Twojej rozmowy. To może potrwać kilkanaście sekund.",
+  },
+  DISTILLED: {
+    label: "Sesja podsumowana",
+    tone: "success",
+    description: "Wnioski z tej rozmowy trafiły do Twojej Pamięci MindHaven.",
+  },
+  CLOSED_BY_USER: {
+    label: "Sesja zakończona",
+    tone: "neutral",
+    description: "Rozmowa została zamknięta bez tworzenia nowych fragmentów pamięci.",
+  },
+  CLOSED_INACTIVE: {
+    label: "Sesja zamknięta z powodu braku aktywności",
+    tone: "warning",
+    description: "Brak aktywności przez dłuższy czas spowodował zamknięcie tej sesji.",
+  },
+};
+
+const normalizeSessionPayload = (payload, fallbackId = null) => {
+  if (!payload) return null;
+
+  const rawSession = payload.session ? payload.session : payload;
+  const sessionId =
+    payload.session_id ?? rawSession.id ?? payload.id ?? fallbackId ?? null;
+
+  return {
+    ...rawSession,
+    id: sessionId,
+    path_code: rawSession.path_code ?? payload.path_code ?? null,
+    distillation_queued:
+      typeof rawSession.distillation_queued !== "undefined"
+        ? rawSession.distillation_queued
+        : payload.distillation_queued ?? false,
+  };
+};
 
 function TypingDots() {
   return (
@@ -20,22 +73,91 @@ function TypingDots() {
   );
 }
 
-export default function ChatDrawer({ open, onClose, pathCode }) {
+export default function ChatDrawer({
+  open,
+  onClose,
+  pathCode,
+  session,
+  onSessionChange,
+  onSessionClear,
+}) {
+  const { addNotification } = useNotification();
   const [messages, setMessages] = React.useState([]);
   const [input, setInput] = React.useState("");
   const [typing, setTyping] = React.useState(false);
   const [mode, setMode] = React.useState("analyst"); // 'analyst' | 'mentor' | 'pragmatist'
+  const [sessionState, setSessionState] = React.useState(session || null);
+  const [showEndModal, setShowEndModal] = React.useState(false);
+  const [endingSession, setEndingSession] = React.useState(false);
+  const [cooldownRemaining, setCooldownRemaining] = React.useState(null);
   const scrollRef = React.useRef(null);
+
+  const normalizedPathCode = React.useMemo(() => {
+    return pathCode ? String(pathCode).toUpperCase() : null;
+  }, [pathCode]);
+
+  React.useEffect(() => {
+    setSessionState(session || null);
+  }, [session]);
+
+  React.useEffect(() => {
+    if (!open) {
+      setShowEndModal(false);
+    }
+  }, [open]);
+
+  React.useEffect(() => {
+    if (cooldownRemaining === null) {
+      return;
+    }
+    if (cooldownRemaining <= 0) {
+      setCooldownRemaining(null);
+      return;
+    }
+    const timer = setInterval(() => {
+      setCooldownRemaining((prev) => {
+        if (prev === null) return prev;
+        return prev > 1 ? prev - 1 : null;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [cooldownRemaining]);
+
+  const propagateSession = React.useCallback(
+    (nextSession) => {
+      setSessionState(nextSession);
+      if (nextSession) {
+        onSessionChange?.(nextSession);
+      } else {
+        onSessionClear?.();
+      }
+    },
+    [onSessionChange, onSessionClear],
+  );
 
   React.useEffect(() => {
     if (!open) return;
     if (messages.length > 0) return;
+    if (!normalizedPathCode) {
+      setMessages([
+        {
+          id: "welcome",
+          role: "ai",
+          text: "Witaj w Twojej przestrzeni rozmowy. Z czym dziś przychodzisz?",
+          usedMemory: false,
+        },
+      ]);
+      return;
+    }
+
     const init = async () => {
       try {
-        const mem = await getMemoryFragments({ path: pathCode, limit: 1 });
-        const hasMem = Array.isArray(mem)
-          ? mem.length > 0
-          : (mem?.results || []).length > 0;
+        const mem = await getMemoryFragments({
+          pathCode: normalizedPathCode,
+          limit: 1,
+        });
+        const results = Array.isArray(mem) ? mem : mem?.results || [];
+        const hasMem = Array.isArray(results) && results.length > 0;
         const welcome = hasMem
           ? "Witaj z powrotem w Twojej przestrzeni rozmowy. Pamiętam Twoje ostatnie wglądy i mantry. O czym chcesz dziś porozmawiać?"
           : "Witaj w Twojej przestrzeni rozmowy. Z czasem będę uczyć się Ciebie, korzystając z narzędzi takich jak Nawigator Spokoju. Z czym dziś przychodzisz?";
@@ -53,8 +175,9 @@ export default function ChatDrawer({ open, onClose, pathCode }) {
         ]);
       }
     };
+
     init();
-  }, [open, pathCode, messages.length]);
+  }, [open, normalizedPathCode, messages.length]);
 
   React.useEffect(() => {
     const el = scrollRef.current;
@@ -63,31 +186,59 @@ export default function ChatDrawer({ open, onClose, pathCode }) {
 
   const send = async () => {
     if (!input.trim()) return;
+    if (!normalizedPathCode) {
+      return;
+    }
+
     const text = input.trim();
-    setMessages((m) => [...m, { id: Date.now() + "-me", role: "me", text }]);
+    setMessages((m) => [...m, { id: `${Date.now()}-me`, role: "me", text }]);
     setInput("");
     setTyping(true);
+    setCooldownRemaining(null);
+
     try {
-      const data = await postPathChat({ message: text, pathCode, mode });
+      const data = await postPathChat({
+        message: text,
+        pathCode: normalizedPathCode,
+        mode,
+      });
+
       const used =
         Array.isArray(data?.used_fragment_ids) &&
         data.used_fragment_ids.length > 0;
+      const replyText = data?.reply || "";
+
       setMessages((m) => [
         ...m,
         {
-          id: Date.now() + "-ai",
+          id: `${Date.now()}-ai`,
           role: "ai",
-          text: data?.reply || "",
+          text: replyText,
           usedMemory: used,
         },
       ]);
-    } catch (e) {
+
+      const nextSession = normalizeSessionPayload(data, sessionState?.id);
+      propagateSession(nextSession);
+    } catch (error) {
+      const detail = error?.response?.data?.detail;
+      if (detail) {
+        addNotification(detail, "error");
+      } else {
+        addNotification(
+          "Przepraszam, mam trudność z odpowiedzią. Spróbuj ponownie za chwilę.",
+          "error",
+        );
+      }
+
       setMessages((m) => [
         ...m,
         {
-          id: Date.now() + "-err",
+          id: `${Date.now()}-err`,
           role: "ai",
-          text: "Przepraszam, mam trudność z odpowiedzią. Spróbuj proszę ponownie.",
+          text:
+            detail ||
+            "Przepraszam, mam trudność z odpowiedzią. Spróbuj proszę ponownie.",
           usedMemory: false,
         },
       ]);
@@ -105,6 +256,114 @@ export default function ChatDrawer({ open, onClose, pathCode }) {
     }
   };
 
+  const handleEndSession = async (shouldDistill) => {
+    if (!sessionState?.id) {
+      setShowEndModal(false);
+      return;
+    }
+    setEndingSession(true);
+    setCooldownRemaining(null);
+    try {
+      const data = await endPathChatSession({
+        sessionId: sessionState.id,
+        shouldDistill,
+      });
+      const nextSession = normalizeSessionPayload(data, sessionState.id);
+      propagateSession(nextSession);
+
+      if (shouldDistill) {
+        if (nextSession?.distillation_queued) {
+          addNotification(
+            "Sesja została wysłana do podsumowania. Daj mi chwilkę!",
+            "success",
+          );
+        } else {
+          addNotification(
+            "Sesja została zamknięta do podsumowania.",
+            "info",
+          );
+        }
+      } else {
+        addNotification("Sesja została zakończona.", "success");
+      }
+    } catch (error) {
+      const { response } = error || {};
+      const data = response?.data;
+      const status = response?.status;
+
+      if (status === 429) {
+        if (data?.cooldown_seconds) {
+          setCooldownRemaining(data.cooldown_seconds);
+        }
+        addNotification(
+          data?.detail ||
+            "Destylacja niedostępna w tej chwili. Spróbuj ponownie za kilka chwil.",
+          "warning",
+        );
+        if (data?.session) {
+          const nextSession = normalizeSessionPayload(data, sessionState.id);
+          propagateSession(nextSession);
+        }
+      } else if (status === 503) {
+        addNotification(
+          data?.detail ||
+            "Kolejka destylacji jest chwilowo zajęta. Spróbuj ponownie za moment.",
+          "error",
+        );
+        if (data?.session) {
+          const nextSession = normalizeSessionPayload(data, sessionState.id);
+          propagateSession(nextSession);
+        }
+      } else {
+        addNotification(
+          "Nie udało się zakończyć sesji. Spróbuj ponownie za chwilę.",
+          "error",
+        );
+      }
+    } finally {
+      setEndingSession(false);
+      setShowEndModal(false);
+    }
+  };
+
+  const sessionStatusMeta = React.useMemo(() => {
+    if (!sessionState) {
+      return {
+        label: "Nowa sesja",
+        tone: "neutral",
+        description:
+          "Wyślij pierwszą wiadomość, aby rozpocząć nową sesję rozmowy.",
+      };
+    }
+
+    return (
+      SESSION_STATUS_CONFIG[sessionState.status] || {
+        label: `Sesja (${sessionState.status})`,
+        tone: "neutral",
+      }
+    );
+  }, [sessionState]);
+
+  const sessionToneClass = sessionStatusMeta?.tone || "neutral";
+
+  const extraStatusNotes = React.useMemo(() => {
+    const notes = [];
+    if (sessionState?.distillation_queued) {
+      notes.push(
+        "Twoja rozmowa jest podsumowywana. Otrzymasz fragment pamięci, gdy będzie gotowy.",
+      );
+    }
+    if (cooldownRemaining !== null) {
+      notes.push(`Spróbuj ponownie za ${cooldownRemaining}s.`);
+    }
+    if (sessionState && sessionState.status !== "ACTIVE") {
+      notes.push("Wyślij nową wiadomość, aby rozpocząć kolejną sesję.");
+    }
+    return notes;
+  }, [sessionState, cooldownRemaining]);
+
+  const canEndSession = sessionState?.status === "ACTIVE";
+
   return (
     <div
       className={`aj-drawer chat-drawer ${open ? "open" : ""}`}
@@ -117,7 +376,7 @@ export default function ChatDrawer({ open, onClose, pathCode }) {
             <MessageSquareHeart size={16} /> Twoja Przestrzeń Rozmowy
           </div>
           <div className="aj-drawer-hint" aria-live="polite">
-            🧠 oznacza odpowiedź opartą na Twojej Pamięci (z innych narzędzi)
+            🧠 oznacza odpowiedź bazującą na Twoich zapisanych wglądach
           </div>
         </div>
         <button
@@ -155,6 +414,35 @@ export default function ChatDrawer({ open, onClose, pathCode }) {
         </div>
       </div>
       <div className="chat-input-footer">
+        <div className="pc-session-meta" role="status">
+          <div className="pc-session-head">
+            <span className={`pc-session-pill ${sessionToneClass}`}>
+              <span>{sessionStatusMeta?.label}</span>
+            </span>
+            {sessionStatusMeta?.description && (
+              <span className="pc-session-description-inline">
+                {sessionStatusMeta.description}
+              </span>
+            )}
+            {canEndSession && (
+              <button
+                type="button"
+                className="pc-end-session"
+                onClick={() => setShowEndModal(true)}
+                disabled={endingSession}
+              >
+                <Sparkles size={14} aria-hidden />
+                <span>Zakończ i podsumuj</span>
+              </button>
+            )}
+          </div>
+          {extraStatusNotes.map((note, idx) => (
+            <p className="pc-session-note" key={`session-note-${idx}`}>
+              {note}
+            </p>
+          ))}
+        </div>
+
         <div className="pc-modes" role="tablist" aria-label="Tryb rozmowy">
           <button
             type="button"
@@ -202,11 +490,32 @@ export default function ChatDrawer({ open, onClose, pathCode }) {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
           />
-          <button className="pc-send" onClick={send} disabled={!input.trim()}>
+          <button
+            className="pc-send"
+            onClick={send}
+            disabled={!input.trim() || typing}
+          >
             Wyślij
           </button>
         </div>
       </div>
+      <ConfirmationModal
+        open={showEndModal}
+        title="Zakończyć obecną sesję?"
+        message="Czy chcesz zapisać kluczowe wnioski z tej rozmowy w swojej Pamięci MindHaven?"
+        primaryLabel="Tak, zapisz wnioski"
+        primaryIcon={<Sparkles size={16} aria-hidden />}
+        onPrimary={() => handleEndSession(true)}
+        secondaryLabel="Nie, tylko zakończ"
+        onSecondary={() => handleEndSession(false)}
+        cancelLabel="Anuluj"
+        onCancel={() => {
+          if (!endingSession) {
+            setShowEndModal(false);
+          }
+        }}
+        loading={endingSession}
+      />
     </div>
   );
 }

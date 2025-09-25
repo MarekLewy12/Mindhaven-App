@@ -26,6 +26,7 @@ const AppLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [memoryOpen, setMemoryOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
+  const [chatSession, setChatSession] = useState(null);
   const [memoryLoading, setMemoryLoading] = useState(false);
   const [fragments, setFragments] = useState([]);
   const hasDashboardDataRef = useRef(false);
@@ -183,8 +184,11 @@ const AppLayout = () => {
   const refreshFragments = useCallback(async () => {
     setMemoryLoading(true);
     try {
-      const path = dashboardData?.user?.path_code_name;
-      const data = await getMemoryFragments({ path, limit: 50 });
+      const pathCode = dashboardData?.user?.path_code_name;
+      const data = await getMemoryFragments({
+        pathCode: pathCode ? pathCode.toUpperCase() : undefined,
+        limit: 50,
+      });
       setFragments(Array.isArray(data) ? data : data?.results || data || []);
     } catch (e) {
       addNotification(
@@ -206,9 +210,39 @@ const AppLayout = () => {
   };
 
   const openPathChat = useCallback(() => {
+    const pathCode = dashboardData?.user?.path_code_name;
+    if (!pathCode) {
+      addNotification(
+        "Najpierw wybierz ścieżkę, aby rozpocząć rozmowę z Asystentem.",
+        "warning",
+      );
+      return;
+    }
     setChatOpen(true);
-  }, []);
+  }, [dashboardData, addNotification]);
   const closePathChat = useCallback(() => setChatOpen(false), []);
+
+  useEffect(() => {
+    if (!dashboardData?.user?.path_code_name && chatSession) {
+      setChatSession(null);
+    }
+    if (
+      chatSession &&
+      dashboardData?.user?.path_code_name &&
+      chatSession.path_code &&
+      chatSession.path_code !== dashboardData.user.path_code_name.toUpperCase()
+    ) {
+      setChatSession(null);
+    }
+  }, [dashboardData?.user?.path_code_name, chatSession]);
+
+  const handleChatSessionChange = useCallback((sessionPayload) => {
+    setChatSession(sessionPayload);
+  }, []);
+
+  const handleChatSessionClear = useCallback(() => {
+    setChatSession(null);
+  }, []);
 
   // Globalny skrót: Ctrl+Shift+K (lub Cmd+Shift+K) – otwórz rozmowę
   useEffect(() => {
@@ -224,12 +258,12 @@ const AppLayout = () => {
         (e.key === "k" || e.key === "K")
       ) {
         e.preventDefault();
-        setChatOpen(true);
+        openPathChat();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [openPathChat]);
 
   const handlePin = async (id) => {
     try {
@@ -364,6 +398,9 @@ const AppLayout = () => {
           open={chatOpen}
           onClose={closePathChat}
           pathCode={dashboardData?.user?.path_code_name}
+          session={chatSession}
+          onSessionChange={handleChatSessionChange}
+          onSessionClear={handleChatSessionClear}
         />
       </>
     </div>

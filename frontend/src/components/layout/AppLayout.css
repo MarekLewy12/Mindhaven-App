@@ -902,13 +902,11 @@
   border-color: rgba(59, 130, 246, 0.2);
 }
 
-/* Szerszy drawer dla czatu (~+50%) */
+/* Szerszy drawer dla czatu (~50%) */
 .chat-drawer {
-  width: min(50vw, 900px);
-  max-width: 96vw;
+  width: 50vw;
+  max-width: 50vw;
   background: #f7f9fc;
-  border-top-left-radius: 16px;
-  border-bottom-left-radius: 16px;
 }
 .chat-drawer .aj-drawer-header {
   background: transparent;
