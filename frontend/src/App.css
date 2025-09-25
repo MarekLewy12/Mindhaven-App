@@ -1373,19 +1373,16 @@ a:hover {
 }
 
 .brand-name-gradient {
-  background: linear-gradient(
-    120deg,
-    #fdfdfd 0%,
-    #a7efff 35%,
-    #7da9ff 65%,
-    #f7c4ff 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #e9d5ff;
+  font-weight: 800;
   text-shadow:
-    0 3px 12px rgba(10, 26, 64, 0.24),
-    0 0 18px rgba(145, 225, 255, 0.35);
+    0 0 5px #6366f1,
+    0 0 10px #8b5cf6,
+    0 0 20px #a855f7,
+    0 0 40px rgba(139, 92, 246, 0.5),
+    2px 2px 0px #4338ca,
+    0 4px 12px rgba(0, 0, 0, 0.4);
+  filter: brightness(1.1);
 }
 
 @keyframes pulse-border {
