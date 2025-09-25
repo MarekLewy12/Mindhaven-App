@@ -64,4 +64,4 @@ class PathChatSessionSerializer(serializers.ModelSerializer):
 
 class EndChatSessionSerializer(serializers.Serializer):
     session_id = serializers.UUIDField()
-    should_distill = serializers.BooleanField()
+    should_distill = serializers.BooleanField(default=False)

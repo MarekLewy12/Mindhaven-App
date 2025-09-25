@@ -1,6 +1,6 @@
 from celery import shared_task
-from django.apps import apps
 from django.conf import settings
+from django.db import transaction
 from django.utils import timezone
 from gamification.services import AIServiceFactory, process_activity
 from analytics.models import ActivityType
@@ -21,8 +21,6 @@ def distill_and_save_memory(self, entry_id: int):
     Destyluje pamięć po zakończonej sesji AIJournalEntry (toolkit gotowy) i zapisuje 1–3 fragmenty do AIMemoryFragment.
     """
     try:
-        AIJournalEntry = apps.get_model('tools', 'AIJournalEntry')
-        AIMemoryFragment = apps.get_model('tools', 'AIMemoryFragment')
         entry = AIJournalEntry.objects.get(pk=entry_id)
         user = entry.user
 
@@ -124,48 +122,68 @@ def _parse_fragment_response(response_text):
     if not response_text:
         return fragments
 
-    parsed = None
+    parsed = []
     if isinstance(response_text, list):
         parsed = response_text
-    elif isinstance(response_text, (dict, tuple)):
+    elif isinstance(response_text, dict):
+        parsed = [response_text]
+    elif isinstance(response_text, tuple):
         parsed = list(response_text)
     elif isinstance(response_text, str):
+        loaded = None
         try:
-            parsed = json.loads(response_text)
+            loaded = json.loads(response_text)
         except Exception:
             s = response_text.find('[')
             e = response_text.rfind(']')
             if s != -1 and e != -1 and e > s:
                 try:
-                    parsed = json.loads(response_text[s:e + 1])
+                    loaded = json.loads(response_text[s:e + 1])
                 except Exception:
-                    parsed = None
+                    loaded = None
+            else:
+                loaded = None
 
-    if isinstance(parsed, list):
-        fragments = [f for f in parsed if isinstance(f, dict)]
+        if isinstance(loaded, dict):
+            parsed = [loaded]
+        elif isinstance(loaded, list):
+            parsed = loaded
+
+    fragments = [f for f in parsed if isinstance(f, dict)]
+    fragments = [
+        f for f in fragments
+        if isinstance(f.get('summary'), str) and f.get('summary').strip()
+    ]
     return fragments[:3]
 
 
 @shared_task(bind=True, max_retries=3, default_retry_delay=300)
 def distill_chat_session_memory(self, session_id: str):
     try:
-        session = PathChatSession.objects.select_related('user').get(pk=session_id)
+        with transaction.atomic():
+            session = (
+                PathChatSession.objects
+                .select_for_update()
+                .select_related('user')
+                .get(pk=session_id)
+            )
+            if session.status != PathChatSession.Status.CLOSED_FOR_DISTILLATION:
+                logger.info(
+                    "Sesja %s ma status %s – pomijam destylację",
+                    session_id,
+                    session.status,
+                )
+                return
     except PathChatSession.DoesNotExist:
         logger.warning("Nie znaleziono PathChatSession o ID=%s", session_id)
         return
 
-    if session.status != PathChatSession.Status.CLOSED_FOR_DISTILLATION:
-        logger.info(
-            "Sesja %s ma status %s – pomijam destylację",
-            session_id,
-            session.status,
-        )
-        return
-
     user = session.user
+    history_limit = getattr(settings, 'PATH_CHAT_CONTEXT_HISTORY_LIMIT', 12)
+    messages_tail = (session.messages or [])[-history_limit:]
     history_payload = {
         'path_code': session.path_code,
-        'messages': session.messages or [],
+        'messages': messages_tail,
     }
 
     try:

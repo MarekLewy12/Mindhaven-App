@@ -38,6 +38,8 @@ from .tasks import (
 )
 
 from django.conf import settings
+from django.db import IntegrityError, transaction
+from django.utils import timezone
 from django.utils.timezone import now
 from datetime import timedelta
 
@@ -294,7 +296,23 @@ class PathChatView(APIView):
         if not message_text:
             return Response({"detail": "Pole 'message' jest wymagane."}, status=status.HTTP_400_BAD_REQUEST)
 
-        path_code = data.get("path_code") or get_user_path_code(user) or "UNKNOWN_PATH"
+        assigned_path_code = (get_user_path_code(user) or "UNKNOWN_PATH").upper()
+        if assigned_path_code == "UNKNOWN_PATH":
+            return Response(
+                {"detail": "Brak przypisanej ścieżki. Wybierz ścieżkę przed rozmową."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        raw_path_code = data.get("path_code")
+        if raw_path_code:
+            candidate = str(raw_path_code).strip().upper()
+            if assigned_path_code != "UNKNOWN_PATH" and candidate != assigned_path_code:
+                return Response(
+                    {"detail": "Nie masz dostępu do tej ścieżki."},
+                    status=status.HTTP_403_FORBIDDEN,
+                )
+            path_code = candidate
+        else:
+            path_code = assigned_path_code
 
         session = (
             PathChatSession.objects
@@ -302,9 +320,21 @@ class PathChatView(APIView):
             .order_by("-created_at")
             .first()
         )
+
         is_new_session = session is None
         if session is None:
-            session = PathChatSession.objects.create(user=user, path_code=path_code)
+            try:
+                with transaction.atomic():
+                    session = PathChatSession.objects.create(user=user, path_code=path_code)
+                    is_new_session = True
+            except IntegrityError:
+                session = (
+                    PathChatSession.objects
+                    .filter(user=user, path_code=path_code, status=PathChatSession.Status.ACTIVE)
+                    .order_by("-created_at")
+                    .first()
+                )
+                is_new_session = False
 
         if is_new_session:
             log_user_activity(
@@ -330,14 +360,17 @@ class PathChatView(APIView):
 
         # Budujemy kontekst dla AI
 
+        fragment_limit = getattr(settings, 'PATH_CHAT_CONTEXT_FRAGMENT_LIMIT', 10)
         fragments = list(
             AIMemoryFragment.objects.filter(user=user, path_code=path_code)
-            .order_by("-created_at")[:10]
+            .order_by('-is_pinned', '-importance', '-created_at')[:fragment_limit]
         )
         memory_context_block = "\n".join([f"- [{f.memory_type.lower()}] {f.summary}" for f in fragments])
 
+        history_limit = getattr(settings, 'PATH_CHAT_CONTEXT_HISTORY_LIMIT', 12)
+        history_messages = (session.messages or [])[-history_limit:]
         session_history_text = "\n".join(
-            [f"{msg.get('role', 'unknown')}: {msg.get('text', '')}" for msg in (session.messages or [])]
+            [f"{msg.get('role', 'unknown')}: {msg.get('text', '')}" for msg in history_messages]
         )
 
         system_prompt = PATH_CHAT_SYSTEM_PROMPT
@@ -358,14 +391,19 @@ class PathChatView(APIView):
             ),
         }
         role_instruction = mode_map.get(str(mode).lower().strip(), mode_map['analyst'])
-        system_prompt += "\n\n" + role_instruction
+        system_prompt = f"{system_prompt}\n\n{role_instruction}"
 
+        context_sections = []
         if memory_context_block:
-            system_prompt += "\n\nKontekst z Pamięci (wglądy długoterminowe):\n" + memory_context_block
+            context_sections.append("### Pamięć użytkownika\n" + memory_context_block)
         if session_history_text:
-            system_prompt += "\n\nHistoria bieżącej rozmowy (pamięć krótkoterminowa):\n" + session_history_text
+            context_sections.append("### Historia rozmowy\n" + session_history_text)
 
-        user_prompt = message_text
+        user_prompt = "\n\n".join(context_sections + [
+            "### Nowa wiadomość użytkownika",
+            message_text,
+            "Odpowiadaj krótko i po polsku. Na końcu dodaj jedno otwarte pytanie.",
+        ])
 
         try:
             ai_service = AIServiceFactory.create_service("gpt")
@@ -425,62 +463,84 @@ class EndChatSessionView(APIView):
         )
 
         response_status = status.HTTP_200_OK
-        queued = False
+        queued_for_distillation = False
 
         if should_distill:
-            if session.status == PathChatSession.Status.DISTILLED:
-                queued = False
-            elif session.status == PathChatSession.Status.CLOSED_FOR_DISTILLATION:
-                queued = True
-            else:
-                try:
-                    session.mark_closed(PathChatSession.Status.CLOSED_FOR_DISTILLATION)
-                except ValueError as exc:
-                    return Response({'detail': str(exc)}, status=status.HTTP_400_BAD_REQUEST)
-                session.save()
-                queued = True
-                log_user_activity(
-                    user=request.user,
-                    activity_type=ActivityType.PATH_CHAT_SESSION_MARKED_FOR_DISTILLATION,
-                    activity_data={
-                        'session_id': str(session.id),
-                        'path_code': session.path_code,
-                    },
+            cooldown_seconds = getattr(settings, 'PATH_CHAT_DISTILLATION_COOLDOWN_SECONDS', 300)
+            cooldown = timedelta(seconds=cooldown_seconds)
+
+            with transaction.atomic():
+                session = (
+                    PathChatSession.objects
+                    .select_for_update()
+                    .select_related('user')
+                    .get(pk=session_id, user=request.user)
                 )
-            if queued:
-                try:
-                    distill_chat_session_memory.delay(str(session.id))
-                except Exception as exc:
-                    logger.exception("Nie udało się zlecić destylacji sesji %s: %s", session.id, exc)
-                    response_status = status.HTTP_202_ACCEPTED
-                    queued = False
-        else:
-            if session.status in {
-                PathChatSession.Status.CLOSED_BY_USER,
-                PathChatSession.Status.CLOSED_INACTIVE,
-                PathChatSession.Status.DISTILLED,
-            }:
-                pass
-            else:
-                try:
-                    session.mark_closed(PathChatSession.Status.CLOSED_BY_USER)
-                except ValueError as exc:
-                    return Response({'detail': str(exc)}, status=status.HTTP_400_BAD_REQUEST)
-                session.save()
+
+                if session.status == PathChatSession.Status.DISTILLED:
+                    payload = PathChatSessionSerializer(session).data
+                    payload['distillation_queued'] = False
+                    return Response({'session': payload}, status=status.HTTP_200_OK)
+
+                now_ts = timezone.now()
+
+                if session.status == PathChatSession.Status.CLOSED_FOR_DISTILLATION:
+                    if session.distillation_requested_at:
+                        elapsed = now_ts - session.distillation_requested_at
+                        if elapsed < cooldown:
+                            seconds_left = max(int((cooldown - elapsed).total_seconds()), 0)
+                            payload = PathChatSessionSerializer(session).data
+                            payload['distillation_queued'] = False
+                            return Response(
+                                {
+                                    'session': payload,
+                                    'detail': 'Destylacja niedostępna – spróbuj po upływie limitu.',
+                                    'cooldown_seconds': seconds_left,
+                                },
+                                status=status.HTTP_429_TOO_MANY_REQUESTS,
+                            )
+
+                    session.distillation_requested_at = now_ts
+                    session.save(update_fields=['distillation_requested_at'])
+                    queued_for_distillation = True
+
+                elif session.is_active():
+                    session.mark_closed(PathChatSession.Status.CLOSED_FOR_DISTILLATION)
+                    session.distillation_requested_at = now_ts
+                    session.save(update_fields=['status', 'closed_at', 'distillation_requested_at'])
+                    log_user_activity(
+                        user=request.user,
+                        activity_type=ActivityType.PATH_CHAT_SESSION_MARKED_FOR_DISTILLATION,
+                        activity_data={'session_id': str(session.id), 'path_code': session.path_code},
+                    )
+                    queued_for_distillation = True
+
+        else:  # should_distill is False
+            if session.is_active():
+                session.mark_closed(PathChatSession.Status.CLOSED_BY_USER)
+                session.save(update_fields=['status', 'closed_at'])
                 log_user_activity(
                     user=request.user,
                     activity_type=ActivityType.PATH_CHAT_SESSION_ENDED,
-                    activity_data={
-                        'session_id': str(session.id),
-                        'path_code': session.path_code,
-                        'should_distill': False,
-                    },
+                    activity_data={'session_id': str(session.id), 'path_code': session.path_code},
                 )
 
-        payload = PathChatSessionSerializer(session).data
-        payload['distillation_queued'] = queued
+        if queued_for_distillation and session.status == PathChatSession.Status.CLOSED_FOR_DISTILLATION:
+            try:
+                distill_chat_session_memory.delay(str(session.id))
+            except Exception as exc:
+                logger.exception("Nie udało się zlecić destylacji sesji %s: %s", session.id, exc)
+                response_status = status.HTTP_503_SERVICE_UNAVAILABLE
+                queued_for_distillation = False
 
-        return Response({'session': payload}, status=response_status)
+        payload = PathChatSessionSerializer(session).data
+        payload['distillation_queued'] = queued_for_distillation
+
+        response_body = {'session': payload}
+        if response_status == status.HTTP_503_SERVICE_UNAVAILABLE:
+            response_body['detail'] = 'Kolejka destylacji chwilowo niedostępna. Spróbuj ponownie za chwilę.'
+
+        return Response(response_body, status=response_status)
 
 
 class AIMemoryFragmentViewSet(mixins.ListModelMixin,
@@ -490,23 +550,18 @@ class AIMemoryFragmentViewSet(mixins.ListModelMixin,
     serializer_class = AIMemoryFragmentSerializer
 
     def get_queryset(self):
-        qs = self.request.user.ai_memory_fragments.all().order_by('-created_at')
-        path = self.request.query_params.get('path')
+        qs = AIMemoryFragment.objects.filter(user=self.request.user)
+
+        path_code = self.request.query_params.get('path_code')
+        if path_code:
+            qs = qs.filter(path_code=path_code)
+
         pinned = self.request.query_params.get('pinned')
-        try:
-            limit = int(self.request.query_params.get('limit') or 0)
-        except Exception:
-            limit = 0
-        if path:
-            qs = qs.filter(path_code=path)
         if pinned is not None:
-            if pinned.lower() in ('1', 'true', 'yes'):
-                qs = qs.filter(is_pinned=True)
-            if pinned.lower() in ('0', 'false', 'no'):
-                qs = qs.filter(is_pinned=False)
-        if limit and limit > 0:
-            qs = qs[:limit]
-        return qs
+            pinned_value = str(pinned).lower() in {"1", "true", "t", "yes", "y"}
+            qs = qs.filter(is_pinned=pinned_value)
+
+        return qs.order_by('-is_pinned', '-importance', '-created_at')
 
     @action(detail=True, methods=['post'])
     def pin(self, request, pk=None):

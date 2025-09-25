@@ -173,6 +173,26 @@ CELERY_BEAT_SCHEDULE = {
         'task': 'analytics.tasks.calculate_metrics_for_all_active_users',
         'schedule': crontab(minute=0, hour=3),  # Codziennie o 3:00 w nocy
     },
+    'close-inactive-chat-sessions': {
+        'task': 'tools.tasks.close_inactive_chat_sessions',
+        'schedule': crontab(minute='*/15'),  # Co 15 minut
+    },
 }
+
+PATH_CHAT_DISTILLATION_COOLDOWN_SECONDS = int(
+    os.getenv('PATH_CHAT_DISTILLATION_COOLDOWN_SECONDS', 300)
+)
+
+PATH_CHAT_CONTEXT_FRAGMENT_LIMIT = int(
+    os.getenv('PATH_CHAT_CONTEXT_FRAGMENT_LIMIT', 10)
+)
+
+PATH_CHAT_CONTEXT_HISTORY_LIMIT = int(
+    os.getenv('PATH_CHAT_CONTEXT_HISTORY_LIMIT', 12)
+)
+
+PATH_CHAT_SESSION_INACTIVITY_MINUTES = int(
+    os.getenv('PATH_CHAT_SESSION_INACTIVITY_MINUTES', 60)
+)
 
 MOOD_CHECKIN_COOLDOWN_MINUTES = int(os.getenv("MOOD_CHECKIN_COOLDOWN_MINUTES", 60))

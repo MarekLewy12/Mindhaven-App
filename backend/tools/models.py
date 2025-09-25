@@ -135,6 +135,9 @@ class AIMemoryFragment(models.Model):
 
     class Meta:
         ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['user', 'path_code', '-created_at']),
+        ]
 
     def __str__(self):
         return f"{self.user_id}@{self.path_code}:{self.memory_type} — {self.summary[:30]}"
@@ -199,6 +202,14 @@ class PathChatSession(models.Model):
         indexes = [
             models.Index(fields=['user', 'path_code', 'status']),
             models.Index(fields=['created_at']),
+            models.Index(fields=['last_updated_at']),
+        ]
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'path_code'],
+                condition=models.Q(status='ACTIVE'),
+                name='uniq_active_session_per_user_path',
+            ),
         ]
         verbose_name = 'Sesja czatu ścieżki'
         verbose_name_plural = 'Sesje czatu ścieżki'

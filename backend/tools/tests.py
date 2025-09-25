@@ -7,16 +7,22 @@ from django.contrib.auth import get_user_model
 from rest_framework import status
 from rest_framework.test import APITestCase
 from django.utils import timezone
+from django.db import IntegrityError
 
 from onboarding.models import (
     GamificationVariant,
     GamificationUserAssignment,
     VariantType,
 )
+from onboarding.models import Path, UserPathSelection
 from gamification.models import ExperienceLevel, UserExperience
 from analytics.models import ActivityType, UserActivity
 from tools.models import AIJournalEntry, GratitudeJournalEntry, PathChatSession, AIMemoryFragment
-from tools.tasks import distill_chat_session_memory, close_inactive_chat_sessions
+from tools.tasks import (
+    distill_chat_session_memory,
+    close_inactive_chat_sessions,
+    _parse_fragment_response,
+)
 
 
 class AIJournalEntryViewSetTestCase(APITestCase):
@@ -268,6 +274,13 @@ class PathChatSessionTests(APITestCase):
             defaults={'current_level': self.level1, 'total_xp': 0, 'xp_to_next_level': 50},
         )
 
+        self.path, _ = Path.objects.get_or_create(
+            code_name='TEST_PATH',
+            defaults={'display_name': 'Test Path', 'description': 'Test description'},
+        )
+
+        UserPathSelection.objects.get_or_create(user=self.user, path=self.path)
+
         self.client.force_authenticate(self.user)
 
     @patch('tools.views.AIServiceFactory.create_service')
@@ -296,6 +309,39 @@ class PathChatSessionTests(APITestCase):
             ).exists()
         )
         mock_factory.assert_called_once()
+        args, _ = mock_service.generate_response.call_args
+        self.assertEqual(len(args), 2)
+        self.assertTrue(all(isinstance(arg, str) for arg in args))
+
+    def test_path_chat_rejects_unknown_path_code(self):
+        url = reverse('path-chat')
+        response = self.client.post(
+            url,
+            {'message': 'Cześć', 'path_code': 'NIEISTNIEJACY'},
+            format='json',
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        payload = response.json()
+        self.assertIn('detail', payload)
+
+    def test_path_chat_requires_assigned_path(self):
+        User = get_user_model()
+        no_path_user = User.objects.create_user(
+            email="nopatha@example.com",
+            username="nopatha",
+            password="secret123",
+        )
+        self.client.force_authenticate(no_path_user)
+
+        url = reverse('path-chat')
+        response = self.client.post(url, {'message': 'Cześć'}, format='json')
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        payload = response.json()
+        self.assertIn('detail', payload)
+
+        self.client.force_authenticate(self.user)
 
     @patch('tools.views.distill_chat_session_memory.delay')
     def test_end_session_with_distillation_marks_session(self, mock_delay):
@@ -324,11 +370,7 @@ class PathChatSessionTests(APITestCase):
         session = PathChatSession.objects.create(user=self.user, path_code='TEST_PATH')
 
         url = reverse('path-chat-end')
-        response = self.client.post(
-            url,
-            {'session_id': str(session.id), 'should_distill': False},
-            format='json',
-        )
+        response = self.client.post(url, {'session_id': str(session.id)}, format='json')
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         session.refresh_from_db()
@@ -340,6 +382,12 @@ class PathChatSessionTests(APITestCase):
                 activity_type=ActivityType.PATH_CHAT_SESSION_ENDED,
             ).exists()
         )
+
+    def test_parse_fragment_response_handles_single_dict(self):
+        payload = {'type': 'insight', 'summary': 'To działa', 'details': 'Szczegóły'}
+        fragments = _parse_fragment_response(payload)
+        self.assertEqual(len(fragments), 1)
+        self.assertEqual(fragments[0]['summary'], 'To działa')
 
     @patch('tools.tasks.AIServiceFactory.create_service')
     def test_distill_chat_session_memory_creates_fragments_and_awards_xp(self, mock_factory):
@@ -374,6 +422,90 @@ class PathChatSessionTests(APITestCase):
         self.assertIsNotNone(activity)
         experience = UserExperience.objects.get(user=self.user)
         self.assertEqual(experience.total_xp, 25)
+
+    @patch('tools.views.distill_chat_session_memory.delay')
+    def test_end_session_throttle_prevents_duplicate_enqueue(self, mock_delay):
+        session = PathChatSession.objects.create(user=self.user, path_code='TEST_PATH')
+
+        url = reverse('path-chat-end')
+        first = self.client.post(
+            url,
+            {'session_id': str(session.id), 'should_distill': True},
+            format='json',
+        )
+        self.assertEqual(first.status_code, status.HTTP_200_OK)
+        session.refresh_from_db()
+        self.assertEqual(mock_delay.call_count, 1)
+
+        second = self.client.post(
+            url,
+            {'session_id': str(session.id), 'should_distill': True},
+            format='json',
+        )
+        self.assertEqual(second.status_code, status.HTTP_429_TOO_MANY_REQUESTS)
+        self.assertEqual(mock_delay.call_count, 1)
+        payload = second.json()
+        self.assertIn('cooldown_seconds', payload)
+
+    @patch('tools.views.distill_chat_session_memory.delay')
+    def test_end_session_idempotent_after_distillation(self, mock_delay):
+        session = PathChatSession.objects.create(user=self.user, path_code='TEST_PATH')
+        url = reverse('path-chat-end')
+
+        self.client.post(
+            url,
+            {'session_id': str(session.id), 'should_distill': True},
+            format='json',
+        )
+        self.assertEqual(mock_delay.call_count, 1)
+
+        session.refresh_from_db()
+        session.status = PathChatSession.Status.DISTILLED
+        session.save(update_fields=['status'])
+
+        second = self.client.post(
+            url,
+            {'session_id': str(session.id), 'should_distill': True},
+            format='json',
+        )
+        self.assertEqual(second.status_code, status.HTTP_200_OK)
+        self.assertEqual(mock_delay.call_count, 1)
+
+    @patch('tools.views.AIServiceFactory.create_service')
+    def test_path_chat_handles_integrity_error_on_session_create(self, mock_factory):
+        mock_service = MagicMock()
+        mock_service.generate_response.return_value = 'Odpowiedź AI'
+        mock_factory.return_value = mock_service
+
+        existing_session = PathChatSession.objects.create(user=self.user, path_code='TEST_PATH')
+
+        def filter_side_effect(*args, **kwargs):
+            if filter_side_effect.calls == 0:
+                filter_side_effect.calls += 1
+                return PathChatSession._base_manager.none()
+            filter_side_effect.calls += 1
+            return PathChatSession._base_manager.filter(*args, **kwargs)
+
+        filter_side_effect.calls = 0
+
+        with patch('tools.views.PathChatSession.objects.filter', side_effect=filter_side_effect), \
+             patch('tools.views.PathChatSession.objects.create', side_effect=IntegrityError):
+            url = reverse('path-chat')
+            response = self.client.post(url, {'message': 'Cześć', 'path_code': 'TEST_PATH'}, format='json')
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            response.json()['session_id'],
+            str(existing_session.id),
+        )
+        self.assertEqual(
+            PathChatSession.objects.filter(
+                user=self.user,
+                path_code='TEST_PATH',
+                status=PathChatSession.Status.ACTIVE,
+            ).count(),
+            1,
+        )
 
     def test_close_inactive_chat_sessions_marks_old_sessions(self):
         session = PathChatSession.objects.create(user=self.user, path_code='TEST_PATH')
