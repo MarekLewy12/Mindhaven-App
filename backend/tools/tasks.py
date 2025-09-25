@@ -11,6 +11,7 @@ import json
 from datetime import timedelta
 from .models import AIJournalEntry, AIMemoryFragment, PathChatSession
 from .prompts import MEMORY_DISTILLER_PROMPT, CHAT_MEMORY_DISTILLER_PROMPT
+from .services.success_vault import MAX_SUMMARY_LENGTH, record_success, record_achievement
 
 logger = logging.getLogger(__name__)
 
@@ -57,6 +58,36 @@ def distill_and_save_memory(self, entry_id: int):
         # Zapis fragmentów
         for f in fragments:
             mtype = (f.get('type') or '').strip().lower() if isinstance(f, dict) else ''
+            if mtype == 'success':
+                summary = f.get('summary') if isinstance(f, dict) else None
+                if not summary:
+                    continue
+                try:
+                    record_success(
+                        user=user,
+                        summary=summary[:MAX_SUMMARY_LENGTH],
+                        source_tool=entry.tool_type,
+                        path_code=path_code,
+                        payload=f,
+                    )
+                except Exception as exc:
+                    logger.warning("Nie udało się zapisać sukcesu z destylacji entry_id=%s: %s", entry_id, exc)
+                continue
+            if mtype == 'achievement':
+                summary = f.get('summary') if isinstance(f, dict) else None
+                if not summary:
+                    continue
+                try:
+                    record_achievement(
+                        user=user,
+                        summary=summary[:MAX_SUMMARY_LENGTH],
+                        source_tool=entry.tool_type,
+                        path_code=path_code,
+                        payload=f,
+                    )
+                except Exception as exc:
+                    logger.warning("Nie udało się zapisać osiągnięcia z destylacji entry_id=%s: %s", entry_id, exc)
+                continue
             if mtype == 'insight':
                 memory_type = 'INSIGHT'
             elif mtype == 'worry':
@@ -214,6 +245,36 @@ def distill_chat_session_memory(self, session_id: str):
     created_fragments = []
     for fragment in fragments:
         mtype = (fragment.get('type') or '').strip().lower()
+        if mtype == 'success':
+            summary = fragment.get('summary')
+            if not summary:
+                continue
+            try:
+                record_success(
+                    user=user,
+                    summary=summary[:MAX_SUMMARY_LENGTH],
+                    source_tool='PATH_CHAT',
+                    path_code=path_code,
+                    payload=fragment,
+                )
+            except Exception as exc:
+                logger.warning("Nie udało się zapisać sukcesu z destylacji czatu %s: %s", session_id, exc)
+            continue
+        if mtype == 'achievement':
+            summary = fragment.get('summary')
+            if not summary:
+                continue
+            try:
+                record_achievement(
+                    user=user,
+                    summary=summary[:MAX_SUMMARY_LENGTH],
+                    source_tool='PATH_CHAT',
+                    path_code=path_code,
+                    payload=fragment,
+                )
+            except Exception as exc:
+                logger.warning("Nie udało się zapisać osiągnięcia z destylacji czatu %s: %s", session_id, exc)
+            continue
         if mtype == 'insight':
             memory_type = 'INSIGHT'
         elif mtype == 'worry':

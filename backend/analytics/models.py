@@ -37,6 +37,13 @@ class ActivityType(models.TextChoices):
 
     MOOD_CHECKIN_RECORDED = 'MOOD_CHECKIN_RECORDED', 'Zapisano nastrój'
 
+    # Aktywności Sejfu Sukcesów
+    SUCCESS_VAULT_MANUAL_ADDED = 'SUCCESS_VAULT_MANUAL_ADDED', 'Dodano sukces ręcznie'
+    SUCCESS_VAULT_FAVORITED = 'SUCCESS_VAULT_FAVORITED', 'Dodano sukces do ulubionych'
+    SUCCESS_VAULT_UNFAVORITED = 'SUCCESS_VAULT_UNFAVORITED', 'Usunięto sukces z ulubionych'
+    SUCCESS_VAULT_DELETED = 'SUCCESS_VAULT_DELETED', 'Usunięto sukces z Sejfu'
+    SUCCESS_VAULT_ACHIEVEMENT_RECORDED = 'SUCCESS_VAULT_ACHIEVEMENT_RECORDED', 'Dodano osiągnięcie do Sejfu'
+
 
 
 class UserActivity(models.Model):

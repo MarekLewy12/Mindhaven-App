@@ -536,6 +536,25 @@ class SuccessVaultViewSetTestCase(APITestCase):
         
         UserPathSelection.objects.create(user=self.user, path=self.path)
 
+        self.variant, _ = GamificationVariant.objects.get_or_create(
+            variant_type=VariantType.POINTS_AND_LEVELS,
+            defaults={
+                "display_name": "Points",
+                "description": "",
+                "config": {},
+                "is_active": True,
+            },
+        )
+        GamificationUserAssignment.objects.get_or_create(user=self.user, variant=self.variant)
+        ExperienceLevel.objects.get_or_create(
+            level_number=1,
+            defaults={"required_xp": 0, "name": "Start"},
+        )
+        ExperienceLevel.objects.get_or_create(
+            level_number=2,
+            defaults={"required_xp": 50, "name": "Level 2"},
+        )
+
         self.other_user = User.objects.create_user(
             email="other_user@example.com", username="other_user", password="secret123"
         )
@@ -586,20 +605,48 @@ class SuccessVaultViewSetTestCase(APITestCase):
         self.assertIn('ACHIEVEMENT', memory_types)
         self.assertNotIn('INSIGHT', memory_types)
 
+        for item in response.data:
+            self.assertIn('is_favorite', item)
+
+    def test_list_orders_favorites_first(self):
+        self.success_fragment.is_pinned = True
+        self.success_fragment.save(update_fields=['is_pinned'])
+
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data[0]['id'], self.success_fragment.id)
+        self.assertTrue(response.data[0]['is_favorite'])
+
     def test_create_manual_success(self):
         """Test: Czy POST poprawnie tworzy nowy, ręczny sukces?"""
-        payload = {"summary": "Udało mi się dzisiaj skończyć ważny raport."}
+        payload = {
+            "summary": "Udało mi się dzisiaj skończyć ważny raport.",
+        }
         response = self.client.post(self.url, payload, format='json')
         
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(response.data['summary'], payload['summary'])
         self.assertEqual(response.data['memory_type'], 'SUCCESS')
         self.assertEqual(response.data['source_tool'], 'MANUAL')
-        
+        self.assertEqual(response.data['xp_awarded'], 10)
+        self.assertTrue(
+            UserActivity.objects.filter(
+                user=self.user,
+                activity_type=ActivityType.SUCCESS_VAULT_MANUAL_ADDED,
+            ).exists()
+        )
+
         # Czy w bazie są 3 nowe sukcesy/osiągnięcia?
         self.assertEqual(AIMemoryFragment.objects.filter(
             user=self.user, memory_type__in=['SUCCESS', 'ACHIEVEMENT']
         ).count(), 3)
+
+    def test_create_rejects_too_long_summary(self):
+        payload = {
+            "summary": "a" * 281,
+        }
+        response = self.client.post(self.url, payload, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
 
     def test_favorite_and_unfavorite_actions(self):
         """Test: Czy akcje 'favorite' i 'unfavorite' działają poprawnie?"""
@@ -610,6 +657,15 @@ class SuccessVaultViewSetTestCase(APITestCase):
         response = self.client.post(favorite_url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertTrue(response.data['is_favorite'])
+        self.assertIn('xp_awarded', response.data)
+        self.assertEqual(response.data['xp_awarded'], 0)
+        self.assertTrue(
+            UserActivity.objects.filter(
+                user=self.user,
+                activity_type=ActivityType.SUCCESS_VAULT_FAVORITED,
+                activity_data__fragment_id=fragment_id,
+            ).exists()
+        )
         
         # sprawdzenie bazy
         self.success_fragment.refresh_from_db()
@@ -620,6 +676,15 @@ class SuccessVaultViewSetTestCase(APITestCase):
         response = self.client.post(unfavorite_url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertFalse(response.data['is_favorite'])
+        self.assertIn('xp_awarded', response.data)
+        self.assertEqual(response.data['xp_awarded'], 0)
+        self.assertTrue(
+            UserActivity.objects.filter(
+                user=self.user,
+                activity_type=ActivityType.SUCCESS_VAULT_UNFAVORITED,
+                activity_data__fragment_id=fragment_id,
+            ).exists()
+        )
 
         # sprawdzenie bazy ponownie
         self.success_fragment.refresh_from_db()
@@ -634,3 +699,10 @@ class SuccessVaultViewSetTestCase(APITestCase):
         
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertEqual(AIMemoryFragment.objects.filter(user=self.user).count(), initial_count - 1)
+        self.assertTrue(
+            UserActivity.objects.filter(
+                user=self.user,
+                activity_type=ActivityType.SUCCESS_VAULT_DELETED,
+                activity_data__fragment_id=self.success_fragment.id,
+            ).exists()
+        )

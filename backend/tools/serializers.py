@@ -68,21 +68,26 @@ class EndChatSessionSerializer(serializers.Serializer):
 
 class SuccessVaultFragmentSerializer(serializers.ModelSerializer):
     is_favorite = serializers.BooleanField(source='is_pinned', read_only=True)
-    
     source_tool = serializers.CharField(read_only=True)
     memory_type = serializers.CharField(read_only=True)
     created_at = serializers.DateTimeField(read_only=True)
 
-    summary = serializers.CharField()
+    summary = serializers.CharField(min_length=1, max_length=280)
 
     class Meta:
         model = AIMemoryFragment
         fields = [
-            'id', 
-            'summary',        
-            'source_tool', 
-            'memory_type', 
-            'is_favorite', 
-            'created_at'
+            'id',
+            'summary',
+            'source_tool',
+            'memory_type',
+            'is_favorite',
+            'created_at',
         ]
-        read_only_fields = ['id', 'source_tool', 'memory_type', 'created_at', 'is_favorite']
+        read_only_fields = [
+            'id',
+            'source_tool',
+            'memory_type',
+            'created_at',
+            'is_favorite',
+        ]

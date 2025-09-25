@@ -37,6 +37,7 @@ from .tasks import (
     create_mood_memory_fragment,
     distill_chat_session_memory,
 )
+from .services.success_vault import record_success
 
 from django.conf import settings
 from django.db import IntegrityError, transaction
@@ -767,30 +768,45 @@ class SuccessVaultViewSet(
     queryset = AIMemoryFragment.objects.none()  # nadpisane w get_queryset
 
     def get_queryset(self):
-        """
-        Zwraca tylko fragmenty typu SUCCESS i ACHIEVEMENT dla zalogowanego użytkownika.
-        """
-        user = self.request.user
         return AIMemoryFragment.objects.filter(
-            user=user,
+            user=self.request.user,
             memory_type__in=[
                 AIMemoryFragment.MemoryType.SUCCESS,
-                AIMemoryFragment.MemoryType.ACHIEVEMENT
-            ]
-        ).order_by('-created_at')
+                AIMemoryFragment.MemoryType.ACHIEVEMENT,
+            ],
+        ).order_by('-is_pinned', '-created_at')
 
-    def perform_create(self, serializer):
-        """
-        Przy ręcznym tworzeniu ustawiamy odpowiednie wartości domyślne.
-        """
-        path_code = get_user_path_code(self.request.user)
-        serializer.save(
-            user=self.request.user,
-            path_code=path_code,
-            memory_type=AIMemoryFragment.MemoryType.SUCCESS, # Ręczne dodanie to zawsze 'SUCCESS'
-            source_tool='MANUAL'
+    def _reward_and_log(self, *, user, fragment, action_type, activity_type):
+        xp_result = process_activity(user=user, action_type=action_type, instance=fragment)
+        xp_awarded = xp_result.get('xp_awarded', 0) if isinstance(xp_result, dict) else 0
+        log_user_activity(
+            user=user,
+            activity_type=activity_type,
+            activity_data={
+                'fragment_id': fragment.id,
+                'memory_type': fragment.memory_type,
+                'source_tool': fragment.source_tool,
+                'path_code': fragment.path_code,
+            },
+            xp_earned=xp_awarded,
         )
-        # TODO: logika przyznawania XP za ręczne dodanie sukcesu
+        return xp_awarded
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated = serializer.validated_data
+
+        fragment, xp_awarded = record_success(
+            user=request.user,
+            summary=validated['summary'],
+        )
+
+        response_serializer = self.get_serializer(fragment)
+        headers = self.get_success_headers(response_serializer.data)
+        response_data = response_serializer.data
+        response_data['xp_awarded'] = xp_awarded
+        return Response(response_data, status=status.HTTP_201_CREATED, headers=headers)
 
     @action(detail=True, methods=['post'])
     def favorite(self, request, pk=None):
@@ -798,7 +814,17 @@ class SuccessVaultViewSet(
         fragment = self.get_object()
         fragment.is_pinned = True
         fragment.save(update_fields=['is_pinned'])
-        return Response(self.get_serializer(fragment).data)
+
+        xp_awarded = self._reward_and_log(
+            user=request.user,
+            fragment=fragment,
+            action_type='SUCCESS_VAULT_FAVORITED',
+            activity_type=ActivityType.SUCCESS_VAULT_FAVORITED,
+        )
+
+        data = self.get_serializer(fragment).data
+        data['xp_awarded'] = xp_awarded
+        return Response(data)
 
     @action(detail=True, methods=['post'])
     def unfavorite(self, request, pk=None):
@@ -806,4 +832,26 @@ class SuccessVaultViewSet(
         fragment = self.get_object()
         fragment.is_pinned = False
         fragment.save(update_fields=['is_pinned'])
-        return Response(self.get_serializer(fragment).data)
+
+        xp_awarded = self._reward_and_log(
+            user=request.user,
+            fragment=fragment,
+            action_type='SUCCESS_VAULT_UNFAVORITED',
+            activity_type=ActivityType.SUCCESS_VAULT_UNFAVORITED,
+        )
+
+        data = self.get_serializer(fragment).data
+        data['xp_awarded'] = xp_awarded
+        return Response(data)
+
+    def destroy(self, request, *args, **kwargs):
+        fragment = self.get_object()
+
+        self._reward_and_log(
+            user=request.user,
+            fragment=fragment,
+            action_type='SUCCESS_VAULT_DELETED',
+            activity_type=ActivityType.SUCCESS_VAULT_DELETED,
+        )
+
+        return super().destroy(request, *args, **kwargs)

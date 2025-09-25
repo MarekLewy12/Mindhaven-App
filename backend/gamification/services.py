@@ -93,6 +93,21 @@ ACTION_REWARDS = {
     'PATH_CHAT_SESSION_DISTILLED': {
         'base_xp': 25,
     },
+    'SUCCESS_VAULT_MANUAL_ADDED': {
+        'base_xp': 10,
+    },
+    'SUCCESS_VAULT_FAVORITED': {
+        'base_xp': 0,
+    },
+    'SUCCESS_VAULT_UNFAVORITED': {
+        'base_xp': 0,
+    },
+    'SUCCESS_VAULT_DELETED': {
+        'base_xp': 0,
+    },
+    'SUCCESS_VAULT_ACHIEVEMENT_RECORDED': {
+        'base_xp': 2,
+    },
 }
 
 def process_activity(user, action_type, **kwargs):
