@@ -57,7 +57,10 @@ const PrivacyBox = () => (
     }}
   >
     <div className="d-flex align-items-start gap-2 mb-1">
-      <span className="benefit-icon" style={{ background: "#eef2ff", color: "#1d4ed8" }}>
+      <span
+        className="benefit-icon"
+        style={{ background: "#eef2ff", color: "#1d4ed8" }}
+      >
         <ShieldCheck size={20} />
       </span>
       <div>
@@ -65,7 +68,7 @@ const PrivacyBox = () => (
         <ul className="mb-0 mt-2" style={{ color: "#6b7280" }}>
           <li>Brak reklam i sprzedaży danych.</li>
           <li>Masz kontrolę nad zgodą badawczą.</li>
-          <li>Możesz pominąć wybór awatara lub zmienić go później.</li>
+          <li>Wszystkie dane wrażliwe są szyfrowane w bazie danych.</li>
         </ul>
       </div>
     </div>
@@ -143,8 +146,8 @@ const LoginBenefits = () => (
       <div>
         <h5 className="mb-1">Kontynuuj tam, gdzie przerwałeś</h5>
         <p className="mb-0" style={{ color: "#6b7280" }}>
-          Szybki dostęp do ostatnich aktywności i narzędzi: Dziennik Wdzięczności,
-          Stress Journal, Reframing i więcej.
+          Szybki dostęp do ostatnich aktywności i narzędzi: Dziennik
+          Wdzięczności, Stress Journal, Reframing i więcej.
         </p>
       </div>
     </li>
@@ -179,15 +182,18 @@ const LoginBenefits = () => (
       <div>
         <h5 className="mb-1">Dzisiejsze priorytety</h5>
         <p className="mb-0" style={{ color: "#6b7280" }}>
-          Sugerowane ćwiczenia na dziś dopasowane do Twojej ścieżki (Oaza Spokoju,
-          Pewny Krok, Sztuka Optymizmu).
+          Sugerowane ćwiczenia na dziś dopasowane do Twojej ścieżki (Oaza
+          Spokoju, Pewny Krok, Sztuka Optymizmu).
         </p>
       </div>
     </li>
   </>
 );
 
-export const AuthBenefitsContent = ({ variant = "register", animate = true }) => {
+export const AuthBenefitsContent = ({
+  variant = "register",
+  animate = true,
+}) => {
   const isLogin = variant === "login";
   const heading = isLogin
     ? "Witaj ponownie — kontynuuj swoją ścieżkę."
@@ -206,12 +212,16 @@ export const AuthBenefitsContent = ({ variant = "register", animate = true }) =>
 
   return (
     <motion.div className="benefits-content" {...motionProps}>
-      {!isLogin && <div className="benefits-eyebrow">Dla nowych użytkowników</div>}
+      {!isLogin && (
+        <div className="benefits-eyebrow">Dla nowych użytkowników</div>
+      )}
       <h1 className="display-5 fw-bold gradient-heading mb-2">{heading}</h1>
       <p className="fs-5 mb-5" style={{ color: "#6b7280" }}>
         {subheading}
       </p>
-      <ul className="benefits-list">{isLogin ? <LoginBenefits /> : <RegisterBenefits />}</ul>
+      <ul className="benefits-list">
+        {isLogin ? <LoginBenefits /> : <RegisterBenefits />}
+      </ul>
     </motion.div>
   );
 };

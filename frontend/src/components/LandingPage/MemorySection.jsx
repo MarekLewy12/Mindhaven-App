@@ -5,22 +5,26 @@ const memoryHighlights = [
   {
     icon: "🔒",
     title: "Prywatna i bezpieczna",
-    description: "Twoje dane należą tylko do Ciebie. Ja dbam o wsparcie, nie o zbieranie informacji.",
+    description:
+      "Twoje dane należą tylko do Ciebie. Ja dbam o wspieranie Ciebie i Twojego zdrowia psychicznego.",
   },
   {
     icon: "🧩",
     title: "Spójne wsparcie",
-    description: "AI pamięta kontekst i rozwija się razem z Tobą, aby podpowiadać właściwe kroki.",
+    description:
+      "AI pamięta kontekst i rozwija się razem z Tobą, aby podpowiadać właściwe kroki.",
   },
   {
     icon: "🏆",
     title: "Sejf sukcesów",
-    description: "Wracaj do chwil, które dodają Ci siły i pokazują Twoje postępy.",
+    description:
+      "Wracaj do chwil, które dodają Ci siły i pokazują Twoje postępy.",
   },
   {
     icon: "🧭",
     title: "Mądrzejsze narzędzia",
-    description: "Każde ćwiczenie korzysta z Twojej historii, aby proponować trafniejsze działania.",
+    description:
+      "Każde ćwiczenie korzysta z Twojej historii, aby proponować trafniejsze działania.",
   },
 ];
 
@@ -35,12 +39,12 @@ const MemorySection = () => {
           <Col lg={8}>
             <span className="memory-badge">Twoja Pamięć w MindHaven</span>
             <h2 className="display-4 fw-bold memory-title">
-              Pamięć, która wspiera — zawsze prywatna, zawsze Twoja
+              Pamięć, która wspiera - zawsze prywatna, zawsze Twoja
             </h2>
             <p className="lead memory-lead">
               MindHaven zapamiętuje Twoje sukcesy, nastroje i ważne momenty, aby
-              wracać do nich w odpowiednich chwilach. Ty decydujesz, co zostaje i
-              co znika.
+              wracać do nich w odpowiednich chwilach. Ty decydujesz, co zostaje
+              i co znika.
             </p>
           </Col>
         </Row>

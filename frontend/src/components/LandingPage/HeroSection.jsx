@@ -81,9 +81,11 @@ const HeroSection = () => {
               </motion.h1>
 
               <motion.p className="hero-subtext" variants={itemVariants}>
-                Jedyna w swoim rodzaju aplikacja z AI i Pamięcią. Stworzyłem ją,
-                aby dać Ci w pełni prywatne miejsce do pracy nad sobą — bez
-                reklam i lęku o Twoje dane.
+                Jedyna w swoim rodzaju aplikacja łącząca trening odporności
+                psychicznej, prywatne AI i system pamięci. Stworzyłem ją, aby
+                dać Ci w pełni prywatne miejsce do wygadania się i zrozumienia
+                jak wiele znaczysz - a to wszystko bez reklam i lęku o Twoje
+                dane.
               </motion.p>
 
               <motion.div
