@@ -1713,14 +1713,20 @@ a:hover {
   line-height: 1.2;
   transition:
     color 0.2s ease,
+    background 0.25s ease,
     box-shadow 0.2s ease,
     border-color 0.2s ease;
 }
 
 .btn-secondary:hover {
-  color: #3f49b5;
-  box-shadow: 0 18px 34px rgba(96, 109, 214, 0.18);
-  border-color: rgba(96, 109, 214, 0.45);
+  color: #2f3c9f;
+  background: linear-gradient(
+    135deg,
+    rgba(220, 226, 255, 0.95),
+    rgba(196, 230, 255, 0.95)
+  );
+  box-shadow: 0 20px 38px rgba(96, 109, 214, 0.22);
+  border-color: rgba(96, 109, 214, 0.55);
 }
 
 .btn-secondary:active {

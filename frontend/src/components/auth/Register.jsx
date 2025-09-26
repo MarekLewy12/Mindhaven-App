@@ -215,9 +215,14 @@ const Register = () => {
                   <button
                     key={a.id}
                     type="button"
-                    onClick={() => setSelectedAvatarId(a.id)}
+                    onClick={() =>
+                      setSelectedAvatarId((prev) =>
+                        prev === a.id ? null : a.id
+                      )
+                    }
                     className={`p-1 bg-transparent border-0`}
-                    aria-label={`Wybierz awatar: ${a.label || a.id}`}
+                    aria-pressed={isSelected}
+                    aria-label={`${isSelected ? "Odznacz" : "Wybierz"} awatar: ${a.label || a.id}`}
                     title={a.label || `Awatar ${a.id}`}
                   >
                     <img
