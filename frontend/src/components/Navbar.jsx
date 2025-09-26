@@ -3,9 +3,14 @@ import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 const NAV_ITEMS = [
-  { label: "Strona główna", to: "/", type: "navlink" },
-  { label: "O badaniu", to: "/#about", type: "link" },
-  { label: "Ścieżki do wyboru", to: "/#path-selection", type: "link" },
+  {
+    label: "Strona główna",
+    to: { pathname: "/", hash: "#hero" },
+    type: "navlink",
+  },
+  { label: "Pamięć AI", to: "/#memory", type: "link" },
+  { label: "Grywalizacja", to: "/#features", type: "link" },
+  { label: "Ścieżki", to: "/#path-selection", type: "link" },
 ];
 
 const Navbar = () => {

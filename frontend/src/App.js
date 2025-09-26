@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   BrowserRouter as Router,
   Route,
@@ -36,6 +36,14 @@ import "./App.css";
 
 function AppContent() {
   const location = useLocation();
+
+  useEffect(() => {
+    if (location.pathname !== "/" || !location.hash) return;
+    const target = document.querySelector(location.hash);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [location.hash, location.pathname]);
 
   // Lista tras które używają AppLayout i nie powinny pokazywać Navbar
   const appLayoutPaths = [
