@@ -22,7 +22,10 @@ const PerspectiveGenerator = ({ onSuccess }) => {
 
     try {
       const data = await createAiJournalEntry('GENERATOR_PERSPEKTYW', userInput.trim());
-      const result = data?.result || data?.ai_response || null;
+      const result = data?.intervention_toolkit ?? null;
+      if (!result || typeof result !== 'object') {
+        throw new Error('Brak danych z AI');
+      }
       setAiResponse(result);
       if (typeof onSuccess === 'function') {
         try { onSuccess(); } catch (_) {}
@@ -47,6 +50,7 @@ const PerspectiveGenerator = ({ onSuccess }) => {
         pytanie: combined,
         sourceTool: 'GENERATOR_PERSPEKTYW',
       });
+      addNotification('Pomyślnie zapisano do pamięci!', 'success');
       navigate('/tools');
     } catch (e) {
       const message = 'Nie udało się zapisać do Pamięci. Spróbuj ponownie.';
@@ -108,21 +112,27 @@ const PerspectiveGenerator = ({ onSuccess }) => {
                 <div className="wt-item-icon step"><Compass size={18} /></div>
                 <div className="wt-item-content">
                   <div className="wt-item-title">Perspektywa Realisty</div>
-                  <div className="wt-item-text">{aiResponse?.realista ?? '—'}</div>
+                  <div className="wt-item-text">
+                    {aiResponse?.realista?.trim?.() || 'AI nie wygenerowało treści. Spróbuj ponownie.'}
+                  </div>
                 </div>
               </div>
               <div className="wt-item">
                 <div className="wt-item-icon question"><Sun size={18} /></div>
                 <div className="wt-item-content">
                   <div className="wt-item-title">Perspektywa Optymisty</div>
-                  <div className="wt-item-text">{aiResponse?.optymista ?? '—'}</div>
+                  <div className="wt-item-text">
+                    {aiResponse?.optymista?.trim?.() || 'AI nie wygenerowało treści. Spróbuj ponownie.'}
+                  </div>
                 </div>
               </div>
               <div className="wt-item">
                 <div className="wt-item-icon mantra"><Landmark size={18} /></div>
                 <div className="wt-item-content">
                   <div className="wt-item-title">Perspektywa Stoika</div>
-                  <div className="wt-item-text">{aiResponse?.stoik ?? '—'}</div>
+                  <div className="wt-item-text">
+                    {aiResponse?.stoik?.trim?.() || 'AI nie wygenerowało treści. Spróbuj ponownie.'}
+                  </div>
                 </div>
               </div>
             </div>

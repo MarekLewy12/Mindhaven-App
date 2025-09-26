@@ -22,7 +22,10 @@ const EvidenceVault = ({ onSuccess }) => {
 
     try {
       const data = await createAiJournalEntry('SKARBIEC_DOWODOW', userInput.trim());
-      const result = data?.result || data?.ai_response || null;
+      const result = data?.intervention_toolkit ?? null;
+      if (!result || typeof result !== 'object') {
+        throw new Error('Brak danych z AI');
+      }
       setAiResponse(result);
       if (typeof onSuccess === 'function') {
         try { onSuccess(); } catch (_) {}
@@ -42,9 +45,11 @@ const EvidenceVault = ({ onSuccess }) => {
       await saveWorryTransformerMemory({
         userInput,
         mantra: aiResponse?.mantra,
+        krok: aiResponse?.krok,
         pytanie: aiResponse?.pytanie,
         sourceTool: 'SKARBIEC_DOWODOW',
       });
+      addNotification('Pomyślnie zapisano do pamięci!', 'success');
       navigate('/tools');
     } catch (e) {
       const message = 'Nie udało się zapisać do Pamięci. Spróbuj ponownie.';
@@ -106,21 +111,27 @@ const EvidenceVault = ({ onSuccess }) => {
                 <div className="wt-item-icon mantra"><Heart size={18} /></div>
                 <div className="wt-item-content">
                   <div className="wt-item-title">Afirmacja Wartości</div>
-                  <div className="wt-item-text">{aiResponse?.mantra ?? '—'}</div>
+                  <div className="wt-item-text">
+                    {aiResponse?.mantra?.trim?.() || 'AI nie wygenerowało treści. Spróbuj ponownie.'}
+                  </div>
                 </div>
               </div>
               <div className="wt-item">
                 <div className="wt-item-icon step"><CheckCircle2 size={18} /></div>
                 <div className="wt-item-content">
                   <div className="wt-item-title">Mikro‑Wyzwanie</div>
-                  <div className="wt-item-text">{aiResponse?.krok ?? '—'}</div>
+                  <div className="wt-item-text">
+                    {aiResponse?.krok?.trim?.() || 'AI nie wygenerowało treści. Spróbuj ponownie.'}
+                  </div>
                 </div>
               </div>
               <div className="wt-item">
                 <div className="wt-item-icon question"><HelpCircle size={18} /></div>
                 <div className="wt-item-content">
                   <div className="wt-item-title">Pytanie Wzmacniające</div>
-                  <div className="wt-item-text">{aiResponse?.pytanie ?? '—'}</div>
+                  <div className="wt-item-text">
+                    {aiResponse?.pytanie?.trim?.() || 'AI nie wygenerowało treści. Spróbuj ponownie.'}
+                  </div>
                 </div>
               </div>
             </div>

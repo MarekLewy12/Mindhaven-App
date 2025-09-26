@@ -104,18 +104,35 @@ export async function saveWorryTransformerMemory({
   userInput,
   mantra,
   pytanie,
+  krok,
   sourceTool,
 }) {
-  const payload = {
-    user_input: userInput,
-    mantra,
-    pytanie,
+  const toolLabels = {
+    TRANSFORMATOR_ZMARTWIEN: "Transformator Zmartwień",
+    SKARBIEC_DOWODOW: "Skarbiec Dowodów",
+    GENERATOR_PERSPEKTYW: "Generator Perspektyw",
   };
-  if (sourceTool) payload.source_tool = sourceTool;
 
-  const { data } = await axiosInstance.post(
-    "/tools/transformer/save-memory/",
-    payload,
-  );
+  const parts = [];
+  const label = sourceTool && toolLabels[sourceTool];
+  if (label) parts.push(label);
+  if (userInput) parts.push(`Wejście: ${userInput}`);
+  if (mantra) parts.push(`Afirmacja: ${mantra}`);
+  if (krok) parts.push(`Mikro-krok: ${krok}`);
+  if (pytanie) parts.push(`Pytanie: ${pytanie}`);
+
+  const summary = parts
+    .map((chunk) => chunk?.trim?.())
+    .filter(Boolean)
+    .join(" | ")
+    .slice(0, 280);
+
+  if (!summary) {
+    throw new Error("Brak danych do zapisania w Sejfie Sukcesów");
+  }
+
+  const { data } = await axiosInstance.post("/tools/success-vault/", {
+    summary,
+  });
   return data;
 }
