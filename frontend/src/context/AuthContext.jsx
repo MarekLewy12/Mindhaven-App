@@ -23,7 +23,6 @@ export const AuthProvider = ({ children }) => {
 
   const [profile, setProfile] = useState(null);
   const [variantType, setVariantType] = useState(null);
-  const [aiSupportEnabled, setAiSupportEnabled] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [onboardingCompleted, setOnboardingCompleted] = useState(null);
@@ -46,11 +45,6 @@ export const AuthProvider = ({ children }) => {
       const profileData = profileResponse.data;
       setProfile(profileData);
       setVariantType(profileData?.variant_type || null);
-      setAiSupportEnabled(
-        typeof profileData?.ai_support_default_enabled === "boolean"
-          ? profileData.ai_support_default_enabled
-          : true,
-      );
       setWelcomePanelSeen(profileData.has_seen_welcome_panel);
 
       // status onboardingu
@@ -137,7 +131,6 @@ export const AuthProvider = ({ children }) => {
     () => ({
       profile,
       variantType,
-      aiSupportEnabled,
       authTokens,
       loginUser,
       registerUser,
@@ -147,24 +140,6 @@ export const AuthProvider = ({ children }) => {
       onboardingCompleted,
       welcomePanelSeen,
       markWelcomeAsSeen,
-      updateAiSupportEnabled: async (enabled) => {
-        try {
-          await axiosInstance.patch("/profile/", {
-            ai_support_default_enabled: enabled,
-          });
-          setAiSupportEnabled(enabled);
-          setProfile((prev) =>
-            prev ? { ...prev, ai_support_default_enabled: enabled } : prev,
-          );
-          return true;
-        } catch (e) {
-          addNotification(
-            "Nie udało się zapisać preferencji AI. Spróbuj ponownie później.",
-            "error",
-          );
-          return false;
-        }
-      },
       refreshOnboardingStatus: async () => {
         const data = await fetchProfileAndStatus();
         return data ? data.onboardingCompleted : null;
@@ -173,7 +148,6 @@ export const AuthProvider = ({ children }) => {
     [
       profile,
       variantType,
-      aiSupportEnabled,
       authTokens,
       loading,
       error,
@@ -182,7 +156,6 @@ export const AuthProvider = ({ children }) => {
       welcomePanelSeen,
       markWelcomeAsSeen,
       fetchProfileAndStatus,
-      addNotification,
     ],
   );
 

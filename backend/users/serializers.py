@@ -74,7 +74,6 @@ class UserProfileSerializer(serializers.ModelSerializer):
             'birth_year',
             'study_consent',
             'ai_model_preference',
-            'ai_support_default_enabled',
             'has_seen_welcome_panel',
             'path_code_name',
             'variant_type',

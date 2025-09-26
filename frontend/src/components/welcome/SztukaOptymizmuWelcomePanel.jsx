@@ -37,6 +37,9 @@ const SztukaOptymizmuWelcomePanel = ({ onProceed }) => {
     stepsTitleIcon: <Eye className="title-icon" />,
     stepsTitle: "Jak trenować optymizm?",
     aiTitleIcon: <Sparkles className="title-icon me-2" />,
+    aiTitle: "MindHaven Assistant buduje Twoją galerię promyków",
+    aiDescription:
+      "Inteligentne wsparcie AI inspiruje do odkrywania pozytywnych perspektyw i zapisuje ważne wnioski, dzięki czemu optymizm staje się codziennym nawykiem.",
     fabIcon: <Rocket size={22} />,
   };
 

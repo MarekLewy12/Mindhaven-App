@@ -36,6 +36,9 @@ const PewnyKrokWelcomePanel = ({ onProceed }) => {
     stepsTitleIcon: <TrendingUp className="title-icon" />,
     stepsTitle: "Twoja droga do pewności siebie",
     aiTitleIcon: <Sparkles className="title-icon me-2" />,
+    aiTitle: "MindHaven Assistant wzmacnia każde Twoje osiągnięcie",
+    aiDescription:
+      "Automatyczne wsparcie AI analizuje Twoje zapisy i proponuje pytania pogłębiające refleksję, aby transformować sukcesy w trwałą pewność siebie.",
     fabIcon: <Rocket size={22} />,
   };
 

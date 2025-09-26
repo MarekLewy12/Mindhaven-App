@@ -25,6 +25,9 @@ const OazaSpokojuWelcomePanel = ({ onProceed }) => {
     stepsTitle: "Jak budować swoją oazę spokoju?",
     stepsSubtitle: "Proces opiera się na trzech prostych, powtarzalnych krokach.",
     aiTitleIcon: <Sparkles className="title-icon me-2" />,
+    aiTitle: "MindHaven Assistant czuwa nad Twoim spokojem",
+    aiDescription:
+      "MindHaven AI prowadzi Cię przez narzędzia tej ścieżki i dba, by podpowiedzi oraz wsparcie emocjonalne pojawiały się dokładnie wtedy, gdy ich potrzebujesz.",
     fabIcon: <Rocket size={22} />,
   };
 
@@ -71,7 +74,6 @@ const OazaSpokojuWelcomePanel = ({ onProceed }) => {
       hero={hero}
       learnItems={learnItems}
       tools={tools}
-      commonTools={true}
       steps={steps}
       variantIntro={true}
       aiSection={true}
