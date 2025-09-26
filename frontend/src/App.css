@@ -4042,6 +4042,22 @@ body {
   box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06) !important;
 }
 
+/* Tematyczne style dla karty empty state */
+.theme-oaza_spokoju .empty-state-card {
+  background: linear-gradient(135deg, #ecfeff 0%, #ffffff 100%);
+  border: 1px solid rgba(14, 165, 233, 0.2);
+}
+
+.theme-pewny_krok .empty-state-card {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.theme-sztuka_optymizmu .empty-state-card {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
 .success-form-card {
   background: #ffffff;
   border-radius: 24px;
@@ -4120,6 +4136,18 @@ body {
   pointer-events: none;
 }
 
+.theme-oaza_spokoju .placeholder-hint {
+  color: rgba(14, 116, 144, 0.85);
+}
+
+.theme-pewny_krok .placeholder-hint {
+  color: rgba(16, 185, 129, 0.85);
+}
+
+.theme-sztuka_optymizmu .placeholder-hint {
+  color: rgba(255, 122, 89, 0.85);
+}
+
 .placeholder-hint.hint-on {
   opacity: 1;
   transform: translateY(0);
@@ -4137,6 +4165,24 @@ body {
   box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
 }
 
+.theme-oaza_spokoju .success-form-card .btn-success {
+  background-color: #0e7490;
+  border-color: #0e7490;
+  box-shadow: 0 10px 24px rgba(14, 116, 144, 0.25);
+}
+
+.theme-pewny_krok .success-form-card .btn-success {
+  background-color: #0f766e;
+  border-color: #0f766e;
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
+}
+
+.theme-sztuka_optymizmu .success-form-card .btn-success {
+  background-color: #d97706;
+  border-color: #d97706;
+  box-shadow: 0 10px 24px rgba(255, 122, 89, 0.25);
+}
+
 .success-form-card .btn-success:disabled {
   opacity: 0.55;
   box-shadow: none;
@@ -4144,6 +4190,37 @@ body {
 
 .success-form-card .btn-success:not(:disabled):hover {
   box-shadow: 0 16px 38px rgba(16, 185, 129, 0.4);
+}
+
+.theme-oaza_spokoju .success-form-card .btn-success:not(:disabled):hover {
+  background-color: #0ea5e9;
+  border-color: #0ea5e9;
+  box-shadow: 0 16px 38px rgba(14, 116, 144, 0.4);
+}
+
+.theme-pewny_krok .success-form-card .btn-success:not(:disabled):hover {
+  background-color: #10b981;
+  border-color: #10b981;
+  box-shadow: 0 16px 38px rgba(16, 185, 129, 0.4);
+}
+
+.theme-sztuka_optymizmu .success-form-card .btn-success:not(:disabled):hover {
+  background-color: #f59e0b;
+  border-color: #f59e0b;
+  box-shadow: 0 16px 38px rgba(255, 122, 89, 0.4);
+}
+
+/* Tematyczne kolory dla elementów success w Success Vault */
+.theme-oaza_spokoju .success-vault-page .text-success {
+  color: #0e7490 !important;
+}
+
+.theme-pewny_krok .success-vault-page .text-success {
+  color: #10b981 !important;
+}
+
+.theme-sztuka_optymizmu .success-vault-page .text-success {
+  color: #f59e0b !important;
 }
 
 .success-vault-page .hero-full-tagline {

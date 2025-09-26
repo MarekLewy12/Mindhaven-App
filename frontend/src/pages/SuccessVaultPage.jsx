@@ -20,6 +20,7 @@ import {
   deleteSuccessEntry,
 } from "../api/aiJournalService";
 import { useNotification } from "../context/NotificationContext";
+import { useAuth } from "../context/AuthContext";
 import "../App.css";
 
 const SOURCE_META = {
@@ -83,6 +84,7 @@ const PLACEHOLDER_PROMPTS = [
 ];
 
 const SuccessVaultPage = () => {
+  const { user } = useAuth();
   const { addNotification } = useNotification();
   const [entries, setEntries] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -103,7 +105,7 @@ const SuccessVaultPage = () => {
       } catch (e) {
         addNotification(
           "Nie udało się pobrać Sejfu Sukcesów. Spróbuj ponownie.",
-          "error",
+          "error"
         );
       } finally {
         if (mounted) setLoading(false);
@@ -137,7 +139,7 @@ const SuccessVaultPage = () => {
 
   const pinnedEntries = useMemo(
     () => entries.filter((entry) => entry.is_favorite),
-    [entries],
+    [entries]
   );
 
   const derivedEntries = useMemo(() => {
@@ -193,13 +195,11 @@ const SuccessVaultPage = () => {
         ? await unfavoriteSuccessEntry(id)
         : await favoriteSuccessEntry(id);
       setEntries((prev) =>
-        prev.map((item) => (item.id === id ? { ...item, ...updated } : item)),
+        prev.map((item) => (item.id === id ? { ...item, ...updated } : item))
       );
       addNotification(
-        is_favorite
-          ? "Usunięto z ulubionych."
-          : "Dodano do ulubionych!",
-        "success",
+        is_favorite ? "Usunięto z ulubionych." : "Dodano do ulubionych!",
+        "success"
       );
     } catch (e) {
       addNotification("Nie udało się zaktualizować wpisu.", "error");
@@ -295,7 +295,10 @@ const SuccessVaultPage = () => {
     const meta = iconMap[section.type] || iconMap.note;
     const Icon = meta.icon;
     return (
-      <div key={`${meta.label}-${index}`} className={`success-section ${meta.className}`}>
+      <div
+        key={`${meta.label}-${index}`}
+        className={`success-section ${meta.className}`}
+      >
         <div className="section-header">
           <Icon size={16} /> <span>{meta.label}</span>
         </div>
@@ -327,7 +330,10 @@ const SuccessVaultPage = () => {
             <div className="d-flex align-items-start gap-3">
               <div
                 className="success-entry-icon"
-                style={{ backgroundColor: `${meta.accent}1A`, color: meta.accent }}
+                style={{
+                  backgroundColor: `${meta.accent}1A`,
+                  color: meta.accent,
+                }}
                 aria-hidden
               >
                 <Icon size={18} />
@@ -382,7 +388,9 @@ const SuccessVaultPage = () => {
 
           {sections.length > 0 && (
             <div className="success-entry-sections mt-3">
-              {sections.map((section, index) => renderSectionBlock(section, index))}
+              {sections.map((section, index) =>
+                renderSectionBlock(section, index)
+              )}
             </div>
           )}
         </Card.Body>
@@ -413,18 +421,57 @@ const SuccessVaultPage = () => {
     <Card className="shadow-sm border-0 empty-state-card">
       <Card.Body className="text-center py-5">
         <Trophy size={48} className="mb-3 text-success" />
-        <h4>Twój Sejf Sukcesów jest gotowy!</h4>
+        <h4>Zacznij budować swoją kolekcję sukcesów!</h4>
         <p className="text-muted">
-          To tutaj zgromadzimy wszystkie Twoje osiągnięcia, dowody siły i momenty
-          dumy. Zapisz swój pierwszy sukces, aby rozpocząć budowanie swojej
-          wewnętrznej twierdzy.
+          To tutaj zgromadzisz wszystkie Twoje osiągnięcia, dowody siły i
+          momenty dumy. Zapisz swój pierwszy sukces, aby rozpocząć budowanie
+          swojej wewnętrznej twierdzy.
         </p>
       </Card.Body>
     </Card>
   );
 
+  // Określ dynamiczną klasę motywu na podstawie ścieżki użytkownika
+  const themeClass = user?.path ? `theme-${user.path}` : "theme-default";
+
+  const renderSuccessCount = (count) => {
+    const getDowodyForm = (num) => {
+      if (num === 1) return "dowód";
+      if (
+        num % 10 >= 2 &&
+        num % 10 <= 4 &&
+        (num % 100 < 10 || num % 100 >= 20)
+      ) {
+        return "dowody";
+      }
+      return "dowodów";
+    };
+
+    if (count === 0) {
+      return (
+        <div className="success-count text-muted small fw-semibold mt-3">
+          Zacznij budować swoją kolekcję dowodów na własną siłę.
+        </div>
+      );
+    }
+
+    if (count === 1) {
+      return (
+        <div className="success-count text-muted small fw-semibold mt-3">
+          Gratulacje! To Twój pierwszy dowód siły.
+        </div>
+      );
+    }
+
+    return (
+      <div className="success-count text-muted small fw-semibold mt-3">
+        Zgromadzono już {count} {getDowodyForm(count)} Twojej siły!
+      </div>
+    );
+  };
+
   return (
-    <div className="tools-page theme-pewny_krok success-vault-page">
+    <div className={`tools-page ${themeClass} success-vault-page`}>
       <section className="dashboard-hero-full">
         <div className="hero-full-inner">
           <div className="tools-hero-header">
@@ -439,8 +486,8 @@ const SuccessVaultPage = () => {
               gdy potrzebujesz inspiracji.
             </p>
             <p className="tools-hero-description">
-              Przypinaj najważniejsze zwycięstwa i korzystaj z nich, gdy pojawią się
-              wątpliwości.
+              Przypinaj najważniejsze zwycięstwa i korzystaj z nich, gdy pojawią
+              się wątpliwości.
             </p>
           </div>
         </div>
@@ -453,13 +500,17 @@ const SuccessVaultPage = () => {
               <div>
                 <h2 className="mb-1">Dodaj nowy sukces</h2>
                 <small className="text-muted">
-                  Zapisz małe zwycięstwo, aby wrócić do niego w odpowiednim momencie.
+                  Zapisz małe zwycięstwo, aby wrócić do niego w odpowiednim
+                  momencie.
                 </small>
               </div>
             </div>
             <Form onSubmit={handleAddEntry} className="success-form">
               {celebrating && <div className="success-confetti" aria-hidden />}
-              <Form.Group controlId="successSummary" className="success-form-group">
+              <Form.Group
+                controlId="successSummary"
+                className="success-form-group"
+              >
                 <Form.Control
                   as="textarea"
                   rows={4}
@@ -494,9 +545,7 @@ const SuccessVaultPage = () => {
                 </Button>
               </div>
             </Form>
-            <div className="success-count text-muted small fw-semibold mt-3">
-              Ilość Twoich dowodów na siłę: {totalCount}
-            </div>
+            {renderSuccessCount(totalCount)}
           </Card.Body>
         </Card>
 
@@ -505,9 +554,7 @@ const SuccessVaultPage = () => {
             <Spinner animation="border" />
           </div>
         ) : totalCount === 0 ? (
-          <>
-            {renderEmptyState()}
-          </>
+          <>{renderEmptyState()}</>
         ) : (
           <div className="success-vault-grid">
             {pinnedEntries.length > 0 && renderPinnedSlider()}
@@ -523,18 +570,20 @@ const SuccessVaultPage = () => {
                 </Card.Body>
               </Card>
             ) : (
-              Array.from(groupedEntries.entries()).map(([month, monthEntries]) => (
-                <div key={month} className="monthly-group">
-                  <div className="d-flex align-items-center gap-2 mb-3">
-                    <CalendarDays size={18} className="text-success" />
-                    <h5 className="mb-0 text-capitalize">{month}</h5>
-                    <Badge bg="success">{monthEntries.length}</Badge>
+              Array.from(groupedEntries.entries()).map(
+                ([month, monthEntries]) => (
+                  <div key={month} className="monthly-group">
+                    <div className="d-flex align-items-center gap-2 mb-3">
+                      <CalendarDays size={18} className="text-success" />
+                      <h5 className="mb-0 text-capitalize">{month}</h5>
+                      <Badge bg="success">{monthEntries.length}</Badge>
+                    </div>
+                    <div className="success-grid">
+                      {monthEntries.map((entry) => renderEntryCard(entry))}
+                    </div>
                   </div>
-                  <div className="success-grid">
-                    {monthEntries.map((entry) => renderEntryCard(entry))}
-                  </div>
-                </div>
-              ))
+                )
+              )
             )}
           </div>
         )}
