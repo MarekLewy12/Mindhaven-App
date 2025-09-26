@@ -20,13 +20,13 @@
   --ring: rgba(247, 120, 171, 0.25);
   --nav-bg: linear-gradient(
     135deg,
-    rgba(235, 243, 255, 0.85),
-    rgba(225, 244, 255, 0.85)
+    rgba(235, 243, 255, 1),
+    rgba(225, 244, 255, 1)
   );
   --nav-bg-scrolled: linear-gradient(
     135deg,
-    rgba(241, 247, 255, 0.95),
-    rgba(229, 246, 255, 0.95)
+    rgba(241, 247, 255, 1),
+    rgba(229, 246, 255, 1)
   );
   --nav-border: rgba(107, 120, 255, 0.22);
   --nav-text: #111827;
