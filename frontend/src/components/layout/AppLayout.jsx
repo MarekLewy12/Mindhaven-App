@@ -313,7 +313,7 @@ const AppLayout = () => {
 
   return (
     <div className={`app-layout ${themeClassName}`}>
-      <div className="mobile-header d-lg-none">
+      <div className="mobile-header d-xl-none">
         <button className="mobile-menu-toggle" onClick={toggleSidebar}>
           <Menu size={24} />
         </button>
@@ -327,11 +327,11 @@ const AppLayout = () => {
       </div>
 
       {sidebarOpen && (
-        <div className="mobile-overlay d-lg-none" onClick={closeSidebar} />
+        <div className="mobile-overlay d-xl-none" onClick={closeSidebar} />
       )}
 
       <div
-        className={`sidebar-wrapper d-none d-lg-block ${sidebarOpen ? "mobile-open" : ""}`}
+        className={`sidebar-wrapper d-none d-xl-block ${sidebarOpen ? "mobile-open" : ""}`}
       >
         <Sidebar
           dashboardData={dashboardData}
@@ -341,7 +341,7 @@ const AppLayout = () => {
       </div>
 
       <div
-        className={`mobile-sidebar d-lg-none ${sidebarOpen ? "open" : ""}`}
+        className={`mobile-sidebar d-xl-none ${sidebarOpen ? "open" : ""}`}
         aria-hidden={sidebarOpen ? "false" : "true"}
         inert={sidebarOpen ? undefined : ""}
       >
