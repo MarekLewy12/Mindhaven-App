@@ -10,7 +10,7 @@ import FinalCTASection from "../components/FinalCTASection";
 
 const MainPage = () => {
   return (
-    <React.Fragment>
+    <main className="landing-page">
       <HeroSection />
       <IntroSection />
       <MemorySection />
@@ -19,7 +19,7 @@ const MainPage = () => {
       <PathSelection />
       <StepsSection />
       <FinalCTASection />
-    </React.Fragment>
+    </main>
   );
 };
 

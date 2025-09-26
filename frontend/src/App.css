@@ -1038,6 +1038,12 @@ a:hover {
   }
 }
 
+@media (min-width: 768px) and (max-width: 1199px) {
+  .landing-page .container {
+    max-width: min(1080px, 96vw) !important;
+  }
+}
+
 /* Steps section */
 .section-steps {
   background: radial-gradient(
