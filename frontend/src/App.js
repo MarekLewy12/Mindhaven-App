@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   BrowserRouter as Router,
   Route,
@@ -36,6 +36,7 @@ import "./App.css";
 
 function AppContent() {
   const location = useLocation();
+  const [activeSection, setActiveSection] = useState(null);
 
   useEffect(() => {
     if (location.pathname !== "/" || !location.hash) return;
@@ -69,10 +70,13 @@ function AppContent() {
 
   return (
     <div className="App">
-      {shouldShowNavbar && <Navbar />}
+      {shouldShowNavbar && <Navbar activeSection={activeSection} />}
       <NotificationContainer />
       <Routes>
-        <Route path="/" element={<MainPage />} />
+        <Route
+          path="/"
+          element={<MainPage setActiveSection={setActiveSection} />}
+        />
 
         <Route element={<Layout />}>
           <Route path="/login" element={<LoginPage />} />

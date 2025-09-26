@@ -1,19 +1,26 @@
 import React, { useState, useEffect } from "react";
-import { NavLink, Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 const NAV_ITEMS = [
   {
     label: "Strona główna",
     to: { pathname: "/", hash: "#hero" },
-    type: "navlink",
+    type: "link",
   },
-  { label: "Pamięć AI", to: "/#memory", type: "link" },
-  { label: "Grywalizacja", to: "/#features", type: "link" },
-  { label: "Ścieżki", to: "/#path-selection", type: "link" },
+  { label: "Pamięć AI", to: { pathname: "/", hash: "#memory" }, type: "link" },
+  {
+    label: "Grywalizacja",
+    to: { pathname: "/", hash: "#features" },
+    type: "link",
+  },
+  {
+    label: "Ścieżki",
+    to: { pathname: "/", hash: "#path-selection" },
+    type: "link",
+  },
 ];
-
-const Navbar = () => {
+const Navbar = ({ activeSection }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { authTokens, profile, onboardingCompleted, logoutUser } = useAuth();
@@ -80,33 +87,20 @@ const Navbar = () => {
   };
 
   const renderNavItem = (item, variant) => {
-    if (item.type === "navlink") {
-      return (
-        <NavLink
-          end
-          to={item.to}
-          className={({ isActive }) =>
-            [
-              "nav-link",
-              variant === "mobile" && "mobile-drawer__link",
-              isActive && "active",
-            ]
-              .filter(Boolean)
-              .join(" ")
-          }
-          onClick={variant === "mobile" ? closeMenu : undefined}
-        >
-          {item.label}
-        </NavLink>
-      );
-    }
+    const isActive = item.to.hash === `#${activeSection}`;
+
+    const linkClasses = [
+      "nav-link",
+      variant === "mobile" && "mobile-drawer__link",
+      isActive && "active",
+    ]
+      .filter(Boolean)
+      .join(" ");
 
     return (
       <Link
         to={item.to}
-        className={`nav-link${
-          variant === "mobile" ? " mobile-drawer__link" : ""
-        }`}
+        className={linkClasses}
         onClick={variant === "mobile" ? closeMenu : undefined}
       >
         {item.label}
