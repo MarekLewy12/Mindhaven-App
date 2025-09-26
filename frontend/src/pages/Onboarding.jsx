@@ -68,9 +68,9 @@ const Onboarding = () => {
   return (
     <section
       id="onboarding"
-      className="py-5 position-relative overflow-hidden section-paths"
+      className="py-5 position-relative overflow-hidden section-paths onboarding-section"
     >
-      <div className="container">
+      <div className="container onboarding-container">
         <div className="text-center mb-5">
           <div className="badge bg-primary-soft text-primary mb-3 px-3 py-2 rounded-pill">
             🎯 Onboarding

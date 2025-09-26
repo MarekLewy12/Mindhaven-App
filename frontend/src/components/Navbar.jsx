@@ -55,7 +55,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 992) {
+      if (window.innerWidth >= 1200) {
         setIsMenuOpen(false);
       }
     };
@@ -205,11 +205,7 @@ const Navbar = () => {
       >
         <div className="mobile-drawer__content">
           <div className="mobile-drawer__header">
-            <Link
-              to="/"
-              className="mobile-drawer__brand"
-              onClick={closeMenu}
-            >
+            <Link to="/" className="mobile-drawer__brand" onClick={closeMenu}>
               <img
                 src="/mindhaven_no_text.png"
                 alt="Logo MindHaven"
