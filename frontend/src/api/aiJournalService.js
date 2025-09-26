@@ -75,6 +75,39 @@ export async function clearAllMemoryFragments() {
   return data;
 }
 
+export async function listSuccessVaultEntries() {
+  const { data } = await axiosInstance.get(`/tools/success-vault/`);
+  return data;
+}
+
+export async function addSuccessVaultEntry(summary) {
+  const { data } = await axiosInstance.post(`/tools/success-vault/`, {
+    summary,
+  });
+  return data;
+}
+
+export async function favoriteSuccessEntry(id) {
+  const { data } = await axiosInstance.post(
+    `/tools/success-vault/${id}/favorite/`,
+  );
+  return data;
+}
+
+export async function unfavoriteSuccessEntry(id) {
+  const { data } = await axiosInstance.post(
+    `/tools/success-vault/${id}/unfavorite/`,
+  );
+  return data;
+}
+
+export async function deleteSuccessEntry(id) {
+  const { data } = await axiosInstance.delete(
+    `/tools/success-vault/${id}/`,
+  );
+  return data;
+}
+
 export async function respondAiJournalEntry(id, responseText) {
   const response = await axiosInstance.post(`/tools/ai-journal/${id}/respond/`, {
     response: responseText,

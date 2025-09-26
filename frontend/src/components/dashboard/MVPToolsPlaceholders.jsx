@@ -1,5 +1,6 @@
 import React from "react";
-import { Card } from "react-bootstrap";
+import { Card, Button } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import { Trophy, Sparkles, Footprints } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 
@@ -11,7 +12,8 @@ const MVPToolsPlaceholders = () => {
       description:
         "Twoje osobiste repozytorium osiągnięć i sukcesów. Dostęp do dowodów swojej siły w trudnych momentach.",
       color: "#10b981",
-      comingSoon: true,
+      link: "/tools/success-vault",
+      comingSoon: false,
     },
     {
       icon: Sparkles,
@@ -47,8 +49,18 @@ const MVPToolsPlaceholders = () => {
               </div>
               <h6 className="tool-title">{tool.title}</h6>
               <p className="tool-description">{tool.description}</p>
-              {tool.comingSoon && (
+              {tool.comingSoon ? (
                 <span className="coming-soon-badge">Wkrótce</span>
+              ) : (
+                <Button
+                  as={Link}
+                  to={tool.link}
+                  variant="success"
+                  className="mt-3"
+                  size="sm"
+                >
+                  Otwórz narzędzie
+                </Button>
               )}
             </div>
           ))}

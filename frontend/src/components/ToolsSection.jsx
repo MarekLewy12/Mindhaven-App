@@ -7,12 +7,21 @@ import {
   Waves,
   ArrowRight,
   BookHeart,
+  Trophy,
 } from "lucide-react";
 
 const ToolsSection = ({ pathCodeName }) => {
   // Definicje narzędzi dla każdej ścieżki
   const getToolsForPath = (pathCode) => {
     const commonTools = [
+      {
+        title: "Sejf Twoich Sukcesów",
+        description:
+          "Przeglądaj i przypinaj swoje sukcesy. Wracaj do nich, gdy potrzebujesz dowodu swojej siły.",
+        link: "/tools/success-vault",
+        icon: Trophy,
+        category: "Pamięć",
+      },
       {
         title: "Strefa Detoksu",
         description:

@@ -27,6 +27,7 @@ import PerspectiveGeneratorPage from "./pages/PerspectiveGeneratorPage";
 import TrenerPewnosciPage from "./pages/TrenerPewnosciPage";
 import KultywatorNadzieiPage from "./pages/KultywatorNadzieiPage";
 import NavigatorSpokojuPage from "./pages/NavigatorSpokojuPage";
+import SuccessVaultPage from "./pages/SuccessVaultPage";
 import RequireOnboarding from "./components/auth/RequireOnboarding";
 import Layout from "./components/layout/Layout";
 import AppLayout from "./components/layout/AppLayout";
@@ -63,6 +64,7 @@ function AppContent() {
     "/tools/skarbiec-dowodow",
     "/tools/kultywator-nadziei",
     "/tools/generator-perspektyw",
+    "/tools/success-vault",
   ];
   const shouldShowNavbar = !appLayoutPaths.some((path) =>
     location.pathname.startsWith(path)
@@ -204,6 +206,14 @@ function AppContent() {
               element={
                 <RequireOnboarding>
                   <KultywatorNadzieiPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/tools/success-vault"
+              element={
+                <RequireOnboarding>
+                  <SuccessVaultPage />
                 </RequireOnboarding>
               }
             />
