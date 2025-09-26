@@ -33,7 +33,7 @@ const PathSelection = () => {
 
   if (loading) {
     return (
-      <div className="text-center py-5">
+      <div className="text-center py-4">
         <Spinner animation="border" />
         <p className="mt-3">Ładowanie ścieżek rozwoju...</p>
       </div>
@@ -42,7 +42,7 @@ const PathSelection = () => {
 
   if (error) {
     return (
-      <section className="py-5">
+      <section className="py-4">
         <div className="container">
           <Alert variant="danger">{error}</Alert>
         </div>
@@ -54,7 +54,7 @@ const PathSelection = () => {
     <>
       <section
         id="path-selection"
-        className="py-5 position-relative overflow-hidden section-paths"
+        className="py-4 position-relative overflow-hidden section-paths"
       >
         <div className="container">
           <div className="text-center mb-5">

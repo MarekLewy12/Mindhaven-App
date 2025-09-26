@@ -26,7 +26,7 @@ const StepsSection = () => {
   ];
 
   return (
-    <section id="steps" className="py-5 section-steps position-relative overflow-hidden">
+    <section id="steps" className="py-4 section-steps position-relative overflow-hidden">
       <div className="container">
         <div className="text-center mb-5">
           <div className="badge bg-primary-soft text-primary mb-3 px-3 py-2 rounded-pill">

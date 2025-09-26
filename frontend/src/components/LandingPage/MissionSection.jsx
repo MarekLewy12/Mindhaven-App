@@ -23,7 +23,7 @@ const MissionSection = () => {
   return (
     <section
       id="mission"
-      className="mission-section py-5 position-relative overflow-hidden"
+      className="mission-section py-4 position-relative overflow-hidden"
     >
       <Container>
         <Row className="justify-content-center text-center">

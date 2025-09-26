@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const FinalCTASection = () => {
   return (
-    <section id="final-cta" className="section-final-cta py-5 position-relative overflow-hidden">
+    <section id="final-cta" className="section-final-cta py-4 position-relative overflow-hidden">
       <div className="container">
         <div className="row align-items-center g-4 g-lg-5">
           <div className="col-lg-7">

@@ -28,7 +28,7 @@ const MemorySection = () => {
   return (
     <section
       id="memory"
-      className="memory-section py-5 position-relative overflow-hidden"
+      className="memory-section py-4 position-relative overflow-hidden"
     >
       <Container>
         <Row className="justify-content-center text-center">
