@@ -3705,21 +3705,21 @@ body {
 }
 
 .theme-pewny_krok {
-  --tool-accent-color: #ea580c;
-  --tool-accent-light: rgba(234, 88, 12, 0.1);
-  --tool-accent-gradient: linear-gradient(135deg, #f97316, #ea580c);
-  --tool-icon-bg: rgba(234, 88, 12, 0.08);
-  --tool-shadow: rgba(234, 88, 12, 0.3);
-  --tool-shadow-hover: rgba(234, 88, 12, 0.4);
+  --tool-accent-color: #0f766e;
+  --tool-accent-light: rgba(45, 212, 191, 0.14);
+  --tool-accent-gradient: linear-gradient(135deg, #34d399, #0f766e);
+  --tool-icon-bg: rgba(45, 212, 191, 0.1);
+  --tool-shadow: rgba(15, 118, 110, 0.24);
+  --tool-shadow-hover: rgba(15, 118, 110, 0.32);
 }
 
 .theme-sztuka_optymizmu {
-  --tool-accent-color: #c026d3;
-  --tool-accent-light: rgba(192, 38, 211, 0.1);
-  --tool-accent-gradient: linear-gradient(135deg, #d946ef, #c026d3);
-  --tool-icon-bg: rgba(192, 38, 211, 0.08);
-  --tool-shadow: rgba(192, 38, 211, 0.3);
-  --tool-shadow-hover: rgba(192, 38, 211, 0.4);
+  --tool-accent-color: #ff7a59;
+  --tool-accent-light: rgba(255, 183, 3, 0.14);
+  --tool-accent-gradient: linear-gradient(135deg, #ffb703, #ff7a59);
+  --tool-icon-bg: rgba(255, 183, 3, 0.1);
+  --tool-shadow: rgba(255, 122, 89, 0.24);
+  --tool-shadow-hover: rgba(255, 122, 89, 0.32);
 }
 
 /* Default theme for fallback */
@@ -3801,15 +3801,15 @@ body {
 }
 
 .theme-pewny_krok {
-  --gratitude-btn-gradient: linear-gradient(135deg, #f97316, #ea580c);
-  --gratitude-btn-shadow: rgba(234, 88, 12, 0.3);
-  --gratitude-btn-shadow-hover: rgba(234, 88, 12, 0.4);
+  --gratitude-btn-gradient: linear-gradient(135deg, #34d399, #0f766e);
+  --gratitude-btn-shadow: rgba(15, 118, 110, 0.26);
+  --gratitude-btn-shadow-hover: rgba(15, 118, 110, 0.34);
 }
 
 .theme-sztuka_optymizmu {
-  --gratitude-btn-gradient: linear-gradient(135deg, #d946ef, #c026d3);
-  --gratitude-btn-shadow: rgba(192, 38, 211, 0.3);
-  --gratitude-btn-shadow-hover: rgba(192, 38, 211, 0.4);
+  --gratitude-btn-gradient: linear-gradient(135deg, #ffb703, #ff7a59);
+  --gratitude-btn-shadow: rgba(255, 122, 89, 0.26);
+  --gratitude-btn-shadow-hover: rgba(255, 122, 89, 0.34);
 }
 
 .btn-outline-secondary:focus,

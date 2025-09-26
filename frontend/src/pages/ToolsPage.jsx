@@ -55,9 +55,9 @@ const ToolsPage = () => {
           subtitle: "Rozwiń prawdziwą pewność siebie",
           description:
             "Zaawansowane metody budowania samoświadomości i wiary we własne możliwości.",
-          color: "#ea580c",
+          color: "#0f766e",
           gradient:
-            "linear-gradient(135deg, #f97316 0%, #ea580c 50%, #c2410c 100%)",
+            "linear-gradient(135deg, #34d399 0%, #10b981 50%, #0f766e 100%)",
           benefits: [
             {
               icon: <Target size={18} />,
@@ -80,9 +80,9 @@ const ToolsPage = () => {
           subtitle: "Rozwijaj pozytywną perspektywę życia",
           description:
             "Innowacyjne podejście do treningu optymistycznego myślenia i znajdowania radości w codzienności.",
-          color: "#c026d3",
+          color: "#ff7a59",
           gradient:
-            "linear-gradient(135deg, #d946ef 0%, #c026d3 50%, #a21caf 100%)",
+            "linear-gradient(135deg, #ffb703 0%, #ff7a59 50%, #f97316 100%)",
           benefits: [
             {
               icon: <Lightbulb size={18} />,
