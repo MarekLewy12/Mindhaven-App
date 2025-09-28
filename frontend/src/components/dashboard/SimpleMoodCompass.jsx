@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { Card, Spinner } from "react-bootstrap";
-import { Compass } from "lucide-react";
+import { Compass, Calendar } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import axiosInstance from "../../api/axiosInstance";
+import { useOutletContext } from "react-router-dom";
 
 const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
   const [selected, setSelected] = useState(null);
@@ -10,6 +11,10 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
+
+  // Funkcja otwierania historii nastrojów z AppLayout
+  const outlet = useOutletContext();
+  const { openMoodHistory } = outlet || {};
 
   const moods = [
     { emoji: "😊", label: "Świetnie", value: "GREAT" },
@@ -56,7 +61,18 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
       }}
     >
       <Card.Body className="p-3">
-        <SectionHeader title="🧭 Jak się czujesz?" Icon={Compass} />
+        <div className="mood-compass-header">
+          <SectionHeader title="🧭 Jak się czujesz?" Icon={Compass} />
+          <button
+            type="button"
+            className="mood-history-btn"
+            onClick={() => openMoodHistory && openMoodHistory()}
+            title="Zobacz historię nastrojów"
+          >
+            <Calendar size={14} />
+            Historia
+          </button>
+        </div>
 
         <div className="text-center mb-3">
           <p className="mb-3 text-muted" style={{ fontSize: "0.9rem" }}>

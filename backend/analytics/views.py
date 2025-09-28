@@ -2,10 +2,13 @@ from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import status
+from datetime import datetime, timedelta
+from django.utils import timezone
 
 from .services import log_user_activity
 from gamification.services import process_activity
 from .models import ActivityType
+from tools.models import AIJournalEntry
 
 
 class LogActivityView(APIView):
@@ -75,3 +78,36 @@ class LogActivityView(APIView):
         )
 
         return Response({"status": "ok", "xp_earned": xp_earned}, status=status.HTTP_201_CREATED)
+
+
+class MoodHistoryView(APIView):
+    """
+    Endpoint zwracający historię nastrojów użytkownika z ostatniego miesiąca.
+    """
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, *args, **kwargs):
+        # Ostatnie 30 dni
+        thirty_days_ago = timezone.now() - timedelta(days=30)
+        
+        mood_entries = AIJournalEntry.objects.filter(
+            user=request.user,
+            tool_type=AIJournalEntry.ToolType.MOOD_COMPASS,
+            created_at__gte=thirty_days_ago
+        ).order_by('created_at')
+        
+        # JSON
+        mood_history = []
+        for entry in mood_entries:
+            # nastrój z session_metadata
+            mood = None
+            if entry.session_metadata and isinstance(entry.session_metadata, dict):
+                mood = entry.session_metadata.get('mood')
+            
+            if mood:
+                mood_history.append({
+                    "date": entry.created_at.date().isoformat(),  # Format YYYY-MM-DD
+                    "mood": mood
+                })
+        
+        return Response(mood_history, status=status.HTTP_200_OK)

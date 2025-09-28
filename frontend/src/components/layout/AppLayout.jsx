@@ -7,6 +7,7 @@ import Sidebar from "./Sidebar";
 import "./AppLayout.css";
 import FragmentsDrawer from "../memory/FragmentsDrawer";
 import ChatDrawer from "../chat/ChatDrawer";
+import MoodHistoryDrawer from "../mood/MoodHistoryDrawer";
 import {
   getMemoryFragments,
   pinMemoryFragment,
@@ -14,6 +15,7 @@ import {
   deleteMemoryFragment,
   clearAllMemoryFragments,
 } from "../../api/aiJournalService";
+import { getMoodHistory } from "../../api/moodService";
 import { useNotification } from "../../context/NotificationContext";
 
 const AppLayout = () => {
@@ -29,6 +31,9 @@ const AppLayout = () => {
   const [chatSession, setChatSession] = useState(null);
   const [memoryLoading, setMemoryLoading] = useState(false);
   const [fragments, setFragments] = useState([]);
+  const [moodHistoryOpen, setMoodHistoryOpen] = useState(false);
+  const [moodHistory, setMoodHistory] = useState([]);
+  const [moodHistoryLoading, setMoodHistoryLoading] = useState(false);
   const hasDashboardDataRef = useRef(false);
   const dashboardDataRef = useRef(null);
 
@@ -46,10 +51,10 @@ const AppLayout = () => {
       }
 
       const prevLevel = Number(
-        prevGamification.current_level ?? prevGamification.level ?? 0,
+        prevGamification.current_level ?? prevGamification.level ?? 0
       );
       const nextLevel = Number(
-        nextGamification.current_level ?? nextGamification.level ?? 0,
+        nextGamification.current_level ?? nextGamification.level ?? 0
       );
       if (
         !Number.isNaN(prevLevel) &&
@@ -69,8 +74,10 @@ const AppLayout = () => {
       if (nextBadges.length) {
         const prevKeys = new Set(
           prevBadges
-            .map((badge) => badge?.id ?? badge?.slug ?? badge?.code ?? badge?.name)
-            .filter(Boolean),
+            .map(
+              (badge) => badge?.id ?? badge?.slug ?? badge?.code ?? badge?.name
+            )
+            .filter(Boolean)
         );
 
         nextBadges.forEach((badge) => {
@@ -78,7 +85,7 @@ const AppLayout = () => {
           if (key && !prevKeys.has(key)) {
             addNotification(
               `Nowa odznaka: ${badge.name || "zdobyto osiągnięcie"}!`,
-              "success",
+              "success"
             );
           }
         });
@@ -91,18 +98,19 @@ const AppLayout = () => {
 
       if (
         typeof nextChapter === "number" &&
-        (typeof prevChapterNumber !== "number" || nextChapter > prevChapterNumber)
+        (typeof prevChapterNumber !== "number" ||
+          nextChapter > prevChapterNumber)
       ) {
         const chapterTitle =
           nextGamification.story_progress?.current_chapter?.title;
         const titleSuffix = chapterTitle ? `: ${chapterTitle}` : "";
         addNotification(
           `Nowy rozdział odblokowany - ${nextChapter}${titleSuffix}!`,
-          "info",
+          "info"
         );
       }
     },
-    [addNotification],
+    [addNotification]
   );
 
   const fetchDashboardData = useCallback(
@@ -119,7 +127,10 @@ const AppLayout = () => {
         const nextData = response.data;
 
         if (previousGamification && nextData?.gamification) {
-          notifyGamificationChanges(previousGamification, nextData.gamification);
+          notifyGamificationChanges(
+            previousGamification,
+            nextData.gamification
+          );
         }
 
         setDashboardData(nextData);
@@ -176,7 +187,6 @@ const AppLayout = () => {
     setSidebarOpen(false);
   };
 
-
   const themeClassName = dashboardData?.user?.path_code_name
     ? `theme-${dashboardData.user.path_code_name.toLowerCase()}`
     : "theme-default";
@@ -193,7 +203,7 @@ const AppLayout = () => {
     } catch (e) {
       addNotification(
         "Nie udało się załadować pamięci ścieżki. Spróbuj ponownie później.",
-        "error",
+        "error"
       );
     } finally {
       setMemoryLoading(false);
@@ -214,13 +224,29 @@ const AppLayout = () => {
     if (!pathCode) {
       addNotification(
         "Najpierw wybierz ścieżkę, aby rozpocząć rozmowę z Asystentem.",
-        "warning",
+        "warning"
       );
       return;
     }
     setChatOpen(true);
   }, [dashboardData, addNotification]);
   const closePathChat = useCallback(() => setChatOpen(false), []);
+
+  const openMoodHistory = useCallback(async () => {
+    setMoodHistoryOpen(true);
+    setMoodHistoryLoading(true);
+    try {
+      const history = await getMoodHistory();
+      setMoodHistory(history);
+    } catch (error) {
+      console.error("Błąd pobierania historii nastrojów:", error);
+      setMoodHistory([]);
+    } finally {
+      setMoodHistoryLoading(false);
+    }
+  }, []);
+
+  const closeMoodHistory = useCallback(() => setMoodHistoryOpen(false), []);
 
   useEffect(() => {
     if (!dashboardData?.user?.path_code_name && chatSession) {
@@ -272,7 +298,7 @@ const AppLayout = () => {
     } catch (e) {
       addNotification(
         "Nie udało się przypiąć wpisu w pamięci. Spróbuj ponownie.",
-        "error",
+        "error"
       );
     }
   };
@@ -283,7 +309,7 @@ const AppLayout = () => {
     } catch (e) {
       addNotification(
         "Nie udało się odpiąć wpisu w pamięci. Spróbuj ponownie.",
-        "error",
+        "error"
       );
     }
   };
@@ -294,7 +320,7 @@ const AppLayout = () => {
     } catch (e) {
       addNotification(
         "Nie udało się usunąć wpisu w pamięci. Spróbuj ponownie.",
-        "error",
+        "error"
       );
     }
   };
@@ -306,7 +332,7 @@ const AppLayout = () => {
     } catch (e) {
       addNotification(
         "Nie udało się wyczyścić pamięci ścieżki. Spróbuj ponownie.",
-        "error",
+        "error"
       );
     }
   };
@@ -366,6 +392,7 @@ const AppLayout = () => {
               refetchDashboardData,
               refetchDashboardDataSilent,
               openPathChat,
+              openMoodHistory,
               isDashboardLoading: loading,
               dashboardError: loadError,
             }}
@@ -401,6 +428,17 @@ const AppLayout = () => {
           session={chatSession}
           onSessionChange={handleChatSessionChange}
           onSessionClear={handleChatSessionClear}
+        />
+
+        {/* Mood history drawer */}
+        {moodHistoryOpen && (
+          <div className="aj-drawer-overlay" onClick={closeMoodHistory} />
+        )}
+        <MoodHistoryDrawer
+          open={moodHistoryOpen}
+          onClose={closeMoodHistory}
+          moodHistory={moodHistory}
+          loading={moodHistoryLoading}
         />
       </>
     </div>
