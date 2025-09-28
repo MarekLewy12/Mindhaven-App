@@ -21,7 +21,7 @@ import { useAuth } from "../context/AuthContext";
 import "../App.css";
 
 const ActionPlanPage = () => {
-  const { user } = useAuth();
+  const { user, variantType } = useAuth();
   const { addNotification } = useNotification();
   const [plans, setPlans] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -80,7 +80,24 @@ const ActionPlanPage = () => {
       setPlans((prev) => [created, ...prev]);
       setFormTitle("");
       setFormGoal("");
-      addNotification("Stworzono plan działania! +10 XP", "success");
+
+      // Powiadomienia dostosowane do systemu grywalizacji
+      if (variantType === "POINTS_AND_LEVELS") {
+        addNotification("Stworzono plan działania! +10 XP", "success");
+      } else if (variantType === "BADGES_AND_ACHIEVEMENTS") {
+        addNotification(
+          "Stworzono plan działania! Sprawdź swoje odznaki.",
+          "success"
+        );
+      } else if (variantType === "NARRATIVE_JOURNEY") {
+        addNotification(
+          "Stworzono plan działania! Twoja historia się rozwija.",
+          "success"
+        );
+      } else {
+        addNotification("Stworzono plan działania!", "success");
+      }
+
       setCelebrating(true);
       setTimeout(() => setCelebrating(false), 1500);
     } catch (e) {
@@ -97,7 +114,17 @@ const ActionPlanPage = () => {
     try {
       const updated = await completeActionStep(plan.id, step.id);
       setPlans((prev) => prev.map((p) => (p.id === plan.id ? updated : p)));
-      addNotification("Krok ukończony! +5 XP", "success");
+
+      // Powiadomienia dostosowane do systemu grywalizacji
+      if (variantType === "POINTS_AND_LEVELS") {
+        addNotification("Krok ukończony! +5 XP", "success");
+      } else if (variantType === "BADGES_AND_ACHIEVEMENTS") {
+        addNotification("Krok ukończony! Sprawdź swoje odznaki.", "success");
+      } else if (variantType === "NARRATIVE_JOURNEY") {
+        addNotification("Krok ukończony! Twoja podróż trwa dalej.", "success");
+      } else {
+        addNotification("Krok ukończony!", "success");
+      }
     } catch (e) {
       addNotification(
         "Nie udało się oznaczyć kroku jako ukończonego.",
