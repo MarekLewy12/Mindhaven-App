@@ -3702,6 +3702,7 @@ body {
   --tool-icon-bg: rgba(14, 116, 144, 0.08);
   --tool-shadow: rgba(14, 116, 144, 0.3);
   --tool-shadow-hover: rgba(14, 116, 144, 0.4);
+  --bg-input: #eff8ff;
 }
 
 .theme-pewny_krok {
@@ -3711,6 +3712,7 @@ body {
   --tool-icon-bg: rgba(45, 212, 191, 0.1);
   --tool-shadow: rgba(15, 118, 110, 0.24);
   --tool-shadow-hover: rgba(15, 118, 110, 0.32);
+  --bg-input: #f0fdf9;
 }
 
 .theme-sztuka_optymizmu {
@@ -3720,6 +3722,7 @@ body {
   --tool-icon-bg: rgba(255, 183, 3, 0.1);
   --tool-shadow: rgba(255, 122, 89, 0.24);
   --tool-shadow-hover: rgba(255, 122, 89, 0.32);
+  --bg-input: #fffaf7;
 }
 
 /* Default theme for fallback */
@@ -4272,5 +4275,160 @@ body {
   }
 }
 .success-count {
+  letter-spacing: 0.2px;
+}
+
+/*--------------------------------------------------------------
+# Action Plan Page Styles
+--------------------------------------------------------------*/
+
+.action-plan-page .action-form-card {
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.action-plan-page .action-textarea,
+.action-plan-page .action-input {
+  position: relative;
+  border-radius: 0.75rem;
+  border: 2px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.action-plan-page .action-plan-card {
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.action-plan-page .action-plan-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.action-plan-page .step-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.action-plan-page .step-item:last-child {
+  border-bottom: none;
+}
+
+.action-plan-page .step-checkbox {
+  border: none;
+  padding: 0;
+  background: none;
+  color: #6b7280;
+  transition: color 0.2s ease;
+  margin-right: 0.75rem;
+}
+
+.action-plan-page .step-checkbox:hover {
+  color: #f59e0b;
+}
+
+.action-plan-page .step-checkbox.step-completed {
+  color: #10b981;
+}
+
+.action-plan-page .step-done-text {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+.action-plan-page .completion-stats .progress {
+  border-radius: 1rem;
+  background-color: #f3f4f6;
+}
+
+.action-plan-page .completion-stats .progress-bar {
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+}
+
+.action-plan-page .primary-button {
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  border: none;
+  color: white;
+}
+
+.action-plan-page .plans-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .action-plan-page .plans-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .action-plan-page .plans-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Theme-specific styles for Action Plans */
+.theme-oaza_spokoju .action-plan-page .action-textarea:focus,
+.theme-oaza_spokoju .action-plan-page .action-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25) !important;
+}
+
+.theme-oaza_spokoju .action-plan-page .completion-stats .progress-bar {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa) !important;
+}
+
+.theme-oaza_spokoju .action-plan-page .step-checkbox:hover {
+  color: #3b82f6 !important;
+}
+
+.theme-oaza_spokoju .action-plan-page .primary-button {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa) !important;
+}
+
+.theme-pewny_krok .action-plan-page .action-textarea:focus,
+.theme-pewny_krok .action-plan-page .action-input:focus {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25) !important;
+}
+
+.theme-pewny_krok .action-plan-page .completion-stats .progress-bar {
+  background: linear-gradient(135deg, #10b981, #34d399) !important;
+}
+
+.theme-pewny_krok .action-plan-page .step-checkbox:hover {
+  color: #10b981 !important;
+}
+
+.theme-pewny_krok .action-plan-page .primary-button {
+  background: linear-gradient(135deg, #10b981, #34d399) !important;
+}
+
+.theme-sztuka_optymizmu .action-plan-page .action-textarea:focus,
+.theme-sztuka_optymizmu .action-plan-page .action-input:focus {
+  border-color: #fb923c !important;
+  box-shadow: 0 0 0 0.2rem rgba(251, 146, 60, 0.25) !important;
+}
+
+.theme-sztuka_optymizmu .action-plan-page .completion-stats .progress-bar {
+  background: linear-gradient(135deg, #fb923c, #f97316) !important;
+}
+
+.theme-sztuka_optymizmu .action-plan-page .step-checkbox:hover {
+  color: #fb923c !important;
+}
+
+.theme-sztuka_optymizmu .action-plan-page .primary-button {
+  background: linear-gradient(135deg, #fb923c, #f97316) !important;
+}
+
+.action-plan-page .step-count {
   letter-spacing: 0.2px;
 }

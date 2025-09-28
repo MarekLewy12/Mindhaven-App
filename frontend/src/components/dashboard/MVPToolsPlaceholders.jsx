@@ -29,7 +29,8 @@ const MVPToolsPlaceholders = () => {
       description:
         "Rozbija większe cele na małe, wykonalne kroki. Zwalcza prokrastynację i buduje poczucie sprawczości.",
       color: "#f59e0b",
-      comingSoon: true,
+      link: "/tools/action-plans",
+      comingSoon: false,
     },
   ];
 

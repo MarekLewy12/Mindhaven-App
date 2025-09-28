@@ -41,7 +41,7 @@ from .tasks import (
     create_mood_memory_fragment,
     distill_chat_session_memory,
 )
-from .services.success_vault import record_success
+from .services.success_vault import record_success, record_achievement
 
 from django.conf import settings
 from django.db import IntegrityError, transaction
@@ -928,6 +928,7 @@ class ActionPlanViewSet(viewsets.ModelViewSet):
     queryset = ActionPlan.objects.all()
     serializer_class = ActionPlanDetailSerializer
     permission_classes = [permissions.IsAuthenticated]
+    pagination_class = None  # brak paginacji
 
     def get_queryset(self):
         return ActionPlan.objects.filter(user=self.request.user)
@@ -988,6 +989,25 @@ class ActionPlanViewSet(viewsets.ModelViewSet):
             step.is_done = True
             step.done_at = timezone.now()
             step.save(update_fields=['is_done', 'done_at'])
+
+            # Zapisz osiągnięcie w Sejfie Sukcesów
+            achievement_summary = f"Ukończono krok: {step.content[:60]}" + ("..." if len(step.content) > 60 else "")
+            try:
+                record_achievement(
+                    user=request.user,
+                    summary=achievement_summary,
+                    source_tool='GENERATOR_KROKOW',
+                    path_code=get_user_path_code(request.user),
+                    payload={
+                        'plan_id': action_plan.id,
+                        'plan_title': action_plan.title,
+                        'step_id': step.id,
+                        'step_content': step.content
+                    },
+                    log_activity=False  # Nie podwójnie loguj aktywności
+                )
+            except Exception as e:
+                logger.error(f"Nie udało się zapisać osiągnięcia do Sejfu: {e}")
 
             # Grywalizacja i Analityka za ukończenie kroku
             xp_result = process_activity(user=request.user, action_type='ACTION_STEP_COMPLETED')

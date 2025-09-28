@@ -23,14 +23,14 @@ export async function getAiJournalMemory(currentId = null) {
 
 export async function clearAiJournalMemory(id) {
   const response = await axiosInstance.post(
-    `/tools/ai-journal/${id}/clear_memory/`,
+    `/tools/ai-journal/${id}/clear_memory/`
   );
   return response.data;
 }
 
 export async function clearAllAiJournalMemory() {
   const response = await axiosInstance.post(
-    `/tools/ai-journal/clear_all_memory/`,
+    `/tools/ai-journal/clear_all_memory/`
   );
   return response.data;
 }
@@ -49,28 +49,26 @@ export async function getMemoryFragments({ pathCode, limit, pinned } = {}) {
 
 export async function pinMemoryFragment(id) {
   const { data } = await axiosInstance.post(
-    `/tools/memory/fragments/${id}/pin/`,
+    `/tools/memory/fragments/${id}/pin/`
   );
   return data;
 }
 
 export async function unpinMemoryFragment(id) {
   const { data } = await axiosInstance.post(
-    `/tools/memory/fragments/${id}/unpin/`,
+    `/tools/memory/fragments/${id}/unpin/`
   );
   return data;
 }
 
 export async function deleteMemoryFragment(id) {
-  const { data } = await axiosInstance.delete(
-    `/tools/memory/fragments/${id}/`,
-  );
+  const { data } = await axiosInstance.delete(`/tools/memory/fragments/${id}/`);
   return data;
 }
 
 export async function clearAllMemoryFragments() {
   const { data } = await axiosInstance.post(
-    `/tools/memory/fragments/clear_all/`,
+    `/tools/memory/fragments/clear_all/`
   );
   return data;
 }
@@ -89,29 +87,61 @@ export async function addSuccessVaultEntry(summary) {
 
 export async function favoriteSuccessEntry(id) {
   const { data } = await axiosInstance.post(
-    `/tools/success-vault/${id}/favorite/`,
+    `/tools/success-vault/${id}/favorite/`
   );
   return data;
 }
 
 export async function unfavoriteSuccessEntry(id) {
   const { data } = await axiosInstance.post(
-    `/tools/success-vault/${id}/unfavorite/`,
+    `/tools/success-vault/${id}/unfavorite/`
   );
   return data;
 }
 
 export async function deleteSuccessEntry(id) {
-  const { data } = await axiosInstance.delete(
-    `/tools/success-vault/${id}/`,
+  const { data } = await axiosInstance.delete(`/tools/success-vault/${id}/`);
+  return data;
+}
+
+// Action Plans API methods
+export async function listActionPlans() {
+  const { data } = await axiosInstance.get(`/tools/action-plans/`);
+  return data;
+}
+
+export async function createActionPlan(title, goal) {
+  const { data } = await axiosInstance.post(`/tools/action-plans/`, {
+    title,
+    goal,
+  });
+  return data;
+}
+
+export async function getActionPlan(id) {
+  const { data } = await axiosInstance.get(`/tools/action-plans/${id}/`);
+  return data;
+}
+
+export async function completeActionStep(planId, stepId) {
+  const { data } = await axiosInstance.post(
+    `/tools/action-plans/${planId}/steps/${stepId}/complete/`
   );
   return data;
 }
 
+export async function deleteActionPlan(id) {
+  const { data } = await axiosInstance.delete(`/tools/action-plans/${id}/`);
+  return data;
+}
+
 export async function respondAiJournalEntry(id, responseText) {
-  const response = await axiosInstance.post(`/tools/ai-journal/${id}/respond/`, {
-    response: responseText,
-  });
+  const response = await axiosInstance.post(
+    `/tools/ai-journal/${id}/respond/`,
+    {
+      response: responseText,
+    }
+  );
   return response.data;
 }
 
