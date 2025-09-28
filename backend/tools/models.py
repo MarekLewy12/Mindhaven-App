@@ -45,7 +45,7 @@ class AIJournalEntry(models.Model):
         choices=ToolType.choices,
     )
     session_id = models.UUIDField(default=uuid.uuid4, editable=False)
-    user_input = EncryptedTextField()
+    user_input = EncryptedTextField(null=True, blank=True)
     # Etap 1: diagnostyka
     diagnostic_summary = EncryptedJSONField(
         null=True,

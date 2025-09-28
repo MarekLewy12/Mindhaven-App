@@ -678,7 +678,9 @@ class MoodCheckinView(APIView):
 
     def post(self, request, *args, **kwargs):
         mood = request.data.get('mood')
-        note = request.data.get('note', '')
+        note = request.data.get('note')
+        if not note or not note.strip():
+            note = None
         source = request.data.get('source', 'unknown')
 
         if not mood:

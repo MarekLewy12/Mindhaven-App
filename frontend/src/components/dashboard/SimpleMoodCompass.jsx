@@ -12,11 +12,11 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
   const [error, setError] = useState("");
 
   const moods = [
-    { emoji: "😊", label: "Świetnie", value: "great" },
-    { emoji: "🙂", label: "Dobrze", value: "good" },
-    { emoji: "😐", label: "Średnio", value: "ok" },
-    { emoji: "😟", label: "Kiepsko", value: "low" },
-    { emoji: "😥", label: "Źle", value: "bad" },
+    { emoji: "😊", label: "Świetnie", value: "GREAT" },
+    { emoji: "🙂", label: "Dobrze", value: "GOOD" },
+    { emoji: "😐", label: "Średnio", value: "OK" },
+    { emoji: "😟", label: "Kiepsko", value: "LOW" },
+    { emoji: "😥", label: "Źle", value: "BAD" },
   ];
 
   const submitMood = async () => {
@@ -28,9 +28,9 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
     try {
       const payload = {
         mood: selected.value,
+        note: note.trim(),
         source: "dashboard",
       };
-      if (note.trim()) payload.note = note.trim();
 
       const { data } = await axiosInstance.post(
         "/tools/mood-checkin/",
@@ -63,7 +63,11 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
             Wybierz nastrój:
           </p>
 
-          <div className="mood-emoji-grid" role="radiogroup" aria-label="Wybór nastroju">
+          <div
+            className="mood-emoji-grid"
+            role="radiogroup"
+            aria-label="Wybór nastroju"
+          >
             {moods.map((m) => {
               const isSelected = selected?.value === m.value;
               return (
@@ -96,10 +100,7 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
                 <strong>{selected.label}</strong>
               </div>
 
-              <label
-                htmlFor="mood-note"
-                className="mood-note-label"
-              >
+              <label htmlFor="mood-note" className="mood-note-label">
                 Krótka notatka (opcjonalnie)
               </label>
               <textarea
@@ -140,9 +141,7 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
                 </button>
               </div>
 
-              {error && (
-                <div className="mood-error-message">{error}</div>
-              )}
+              {error && <div className="mood-error-message">{error}</div>}
             </div>
           )}
 
@@ -174,8 +173,8 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
           )}
           {result?.cooldown?.active && (
             <div className="mt-2 text-muted" style={{ fontSize: 12 }}>
-              XP za check-in naliczamy max raz na {result.cooldown.minutes} min.
-              Następny bonus po:{" "}
+              nagrody za check-in są naliczane raz na {result.cooldown.minutes}{" "}
+              min. Następny bonus po:{" "}
               {new Date(result.cooldown.next_award_at).toLocaleTimeString()}
             </div>
           )}
