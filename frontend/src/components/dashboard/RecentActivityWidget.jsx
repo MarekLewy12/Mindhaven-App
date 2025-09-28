@@ -10,10 +10,21 @@ import {
   LogIn,
   LayoutDashboard,
   Activity,
+  Sparkles,
+  HeartHandshake,
+  Smile,
+  Trophy,
+  Target,
+  CheckCircle2,
+  Bot,
+  BookOpen,
+  MessageSquarePlus,
+  Hand,
 } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 
 const activityDetails = {
+  // --- Użytkownik i System ---
   USER_REGISTERED: {
     icon: <UserPlus size={18} className="text-success" />,
     text: "Witaj w MindHaven! Konto zostało utworzone.",
@@ -26,11 +37,74 @@ const activityDetails = {
     icon: <LayoutDashboard size={18} className="text-secondary" />,
     text: "Odwiedzono panel główny",
   },
-
-  STRESS_JOURNAL_ENTRY: {
-    icon: <PenSquare size={18} className="text-primary" />,
-    text: "Dodano wpis w Dzienniku Stresu",
+  MOOD_CHECKIN_RECORDED: {
+    icon: <Smile size={18} className="text-primary" />,
+    text: "Zanotowano nastrój",
   },
+  WELCOME_PANEL_VIEW: {
+    icon: <Hand size={18} className="text-info" />,
+    text: "Wyświetlono panel powitalny",
+  },
+  WELCOME_TOOL_CLICK: {
+    icon: <Hand size={18} className="text-primary" />,
+    text: "Rozpoczęto narzędzie z panelu powitalnego",
+  },
+
+  // --- Narzędzia AI i Czat ---
+  AI_TOOL_SESSION_COMPLETED: {
+    icon: <Wind size={18} className="text-info" />,
+    text: "Ukończono ćwiczenie relaksacyjne",
+  },
+  AI_TOOL_ONE_SHOT_USED: {
+    icon: <Sparkles size={18} className="text-primary" />,
+    text: "Użyto szybkiego narzędzia AI",
+  },
+  PATH_CHAT_MESSAGE_SENT: {
+    icon: <Bot size={18} className="text-secondary" />,
+    text: "Wysłano wiadomość na czacie",
+  },
+
+  // --- Dziennik Wdzięczności ---
+  GRATITUDE_JOURNAL_ENTRY_CREATED: {
+    icon: <HeartHandshake size={18} className="text-danger" />,
+    text: "Dodano wpis w Dzienniku Wdzięczności",
+  },
+  GRATITUDE_JOURNAL_ANSWER_RECORDED: {
+    icon: <MessageSquarePlus size={18} className="text-danger" />,
+    text: "Odpowiedziano na pytanie w dzienniku",
+  },
+
+  // --- Sejf Sukcesów ---
+  SUCCESS_VAULT_MANUAL_ADDED: {
+    icon: <Trophy size={18} className="text-warning" />,
+    text: "Dodano sukces do Sejfu",
+  },
+  SUCCESS_VAULT_ACHIEVEMENT_RECORDED: {
+    icon: <Trophy size={18} className="text-warning" />,
+    text: "Osiągnięcie dodane do Sejfu",
+  },
+  SUCCESS_VAULT_FAVORITED: {
+    icon: <Star size={18} className="text-warning" />,
+    text: "Oznaczono sukces jako ulubiony",
+  },
+
+  // --- Generator Afirmacji ---
+  AFFIRMATIONS_GENERATED: {
+    icon: <Sparkles size={18} className="text-info" />,
+    text: "Wygenerowano nowe afirmacje",
+  },
+
+  // --- Plany Działania ---
+  ACTION_PLAN_CREATED: {
+    icon: <Target size={18} className="text-primary" />,
+    text: "Stworzono nowy plan działania",
+  },
+  ACTION_STEP_COMPLETED: {
+    icon: <CheckCircle2 size={18} className="text-success" />,
+    text: "Ukończono krok w planie działania",
+  },
+
+  // --- Grywalizacja ---
   LEVEL_UP: {
     icon: <Star size={18} className="text-warning" />,
     text: "Osiągnięto nowy poziom!",
@@ -39,10 +113,12 @@ const activityDetails = {
     icon: <Award size={18} className="text-warning" />,
     text: "Zdobyto nową odznakę!",
   },
-  AI_TOOL_SESSION_COMPLETED: {
-    icon: <Wind size={18} className="text-info" />,
-    text: "Ukończono sesję detoksu",
+  STORY_PROGRESS: {
+    icon: <BookOpen size={18} className="text-success" />,
+    text: "Odkryto nowy rozdział historii!",
   },
+
+  // --- Domyślny, awaryjny wpis ---
   default: {
     icon: <BarChart3 size={18} className="text-muted" />,
     text: "Zanotowano nową aktywność",

@@ -146,7 +146,8 @@ const DashboardHeader = ({ userName, gamificationData, pathCodeName }) => {
 
             {gamificationData?.variant_type === "NARRATIVE_JOURNEY" && (
               <>
-                {gamificationData.story_progress?.current_chapter && (
+                {gamificationData.story_progress?.current_chapter
+                  ?.chapter_number > 0 && (
                   <span className="meta-chip">
                     📖 Rozdział{" "}
                     {
@@ -155,8 +156,8 @@ const DashboardHeader = ({ userName, gamificationData, pathCodeName }) => {
                     }
                   </span>
                 )}
-                {gamificationData.story_progress?.progress_in_chapter
-                  ?.percent && (
+                {gamificationData.story_progress?.progress_in_chapter?.percent >
+                  0 && (
                   <span className="meta-chip">
                     ⏳{" "}
                     {Math.round(
