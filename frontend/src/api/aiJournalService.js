@@ -199,3 +199,9 @@ export async function saveWorryTransformerMemory({
   });
   return data;
 }
+
+// Generator Afirmacji
+export async function generateAffirmations() {
+  const { data } = await axiosInstance.post("/tools/affirmation-generator/");
+  return data;
+}

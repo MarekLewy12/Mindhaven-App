@@ -872,9 +872,14 @@ class AffirmationGeneratorView(APIView):
             ],
         ).order_by('-is_pinned', '-created_at')[:7]
 
-        if not user_fragments.exists():
+        fragments_count = user_fragments.count()
+        if fragments_count < 3:
             return Response(
-                {"detail": "Aby wygenerować afirmacje, najpierw dodaj kilka sukcesów do Sejfu Sukcesów, albo po prostu korzystaj z narzędzi!"},
+                {
+                    "detail": f"Potrzebujesz co najmniej 3 sukcesów w Sejfie, żeby stworzyć zróżnicowane afirmacje. Masz obecnie {fragments_count}. Spróbuj skorzystać z innych narzędzi lub dodaj sukcesy ręcznie!",
+                    "current_count": fragments_count,
+                    "required_count": 3
+                },
                 status=status.HTTP_400_BAD_REQUEST,
             )
 

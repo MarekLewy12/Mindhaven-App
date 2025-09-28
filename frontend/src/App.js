@@ -29,6 +29,7 @@ import KultywatorNadzieiPage from "./pages/KultywatorNadzieiPage";
 import NavigatorSpokojuPage from "./pages/NavigatorSpokojuPage";
 import SuccessVaultPage from "./pages/SuccessVaultPage";
 import ActionPlanPage from "./pages/ActionPlanPage";
+import AffirmationGeneratorPage from "./pages/AffirmationGeneratorPage";
 import RequireOnboarding from "./components/auth/RequireOnboarding";
 import Layout from "./components/layout/Layout";
 import AppLayout from "./components/layout/AppLayout";
@@ -148,6 +149,14 @@ function AppContent() {
               }
             />
             <Route
+              path="/tools/gratitude-journal"
+              element={
+                <RequireOnboarding>
+                  <GratitudeJournalPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
               path="/detox"
               element={
                 <RequireOnboarding>
@@ -224,6 +233,14 @@ function AppContent() {
               element={
                 <RequireOnboarding>
                   <ActionPlanPage />
+                </RequireOnboarding>
+              }
+            />
+            <Route
+              path="/tools/affirmation-generator"
+              element={
+                <RequireOnboarding>
+                  <AffirmationGeneratorPage />
                 </RequireOnboarding>
               }
             />

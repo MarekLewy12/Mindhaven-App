@@ -21,7 +21,8 @@ const MVPToolsPlaceholders = () => {
       description:
         "Przekształca Twoje sukcesy w spersonalizowane afirmacje oparte na autentycznych doświadczeniach.",
       color: "#3b82f6",
-      comingSoon: true,
+      link: "/tools/affirmation-generator",
+      comingSoon: false,
     },
     {
       icon: Footprints,

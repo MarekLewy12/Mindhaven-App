@@ -8,20 +8,41 @@ import {
   ArrowRight,
   BookHeart,
   Trophy,
+  Sparkles,
+  Footprints,
 } from "lucide-react";
 
 const ToolsSection = ({ pathCodeName }) => {
   // Definicje narzędzi dla każdej ścieżki
   const getToolsForPath = (pathCode) => {
-    const commonTools = [
+    const mvpPlusTools = [
       {
         title: "Sejf Twoich Sukcesów",
         description:
-          "Przeglądaj i przypinaj swoje sukcesy. Wracaj do nich, gdy potrzebujesz dowodu swojej siły.",
+          "Twoje osobiste repozytorium osiągnięć i sukcesów. Dostęp do dowodów swojej siły w trudnych momentach.",
         link: "/tools/success-vault",
         icon: Trophy,
-        category: "Pamięć",
+        category: "MVP+",
       },
+      {
+        title: "Generator Afirmacji",
+        description:
+          "Przekształca Twoje sukcesy w spersonalizowane afirmacje oparte na autentycznych doświadczeniach.",
+        link: "/tools/affirmation-generator",
+        icon: Sparkles,
+        category: "MVP+",
+      },
+      {
+        title: "Generator Małych Kroków",
+        description:
+          "Rozbija większe cele na małe, wykonalne kroki. Zwalcza prokrastynację i buduje poczucie sprawczości.",
+        link: "/tools/action-plans",
+        icon: Footprints,
+        category: "MVP+",
+      },
+    ];
+
+    const commonTools = [
       {
         title: "Strefa Detoksu",
         description:
@@ -35,6 +56,7 @@ const ToolsSection = ({ pathCodeName }) => {
     switch (pathCode) {
       case "OAZA_SPOKOJU":
         return [
+          ...mvpPlusTools,
           {
             title: "Navigator Spokoju",
             description:
@@ -55,7 +77,7 @@ const ToolsSection = ({ pathCodeName }) => {
             title: "Dziennik Wdzięczności",
             description:
               "Codzienna praktyka zapisywania momentów wdzięczności. Pomaga budować spokój przez docenianie pozytywów i wzmacnia poczucie równowagi.",
-            link: "/tools/dziennik-wdziecznosci?path=oaza_spokoju",
+            link: "/tools/gratitude-journal?path=oaza_spokoju",
             icon: BookHeart,
             category: "Praktyka",
           },
@@ -64,6 +86,7 @@ const ToolsSection = ({ pathCodeName }) => {
 
       case "PEWNY_KROK":
         return [
+          ...mvpPlusTools,
           {
             title: "Trener Pewności",
             description:
@@ -84,7 +107,7 @@ const ToolsSection = ({ pathCodeName }) => {
             title: "Dziennik Wdzięczności",
             description:
               "Codzienne zapisywanie swoich osiągnięć i sukcesów za które jesteś wdzięczny. Wzmacnia pewność siebie przez uświadamianie własnej wartości.",
-            link: "/tools/dziennik-wdziecznosci?path=pewny_krok",
+            link: "/tools/gratitude-journal?path=pewny_krok",
             icon: BookHeart,
             category: "Praktyka",
           },
@@ -93,6 +116,7 @@ const ToolsSection = ({ pathCodeName }) => {
 
       case "SZTUKA_OPTYMIZMU":
         return [
+          ...mvpPlusTools,
           {
             title: "Kultywator Nadziei",
             description:
@@ -113,7 +137,7 @@ const ToolsSection = ({ pathCodeName }) => {
             title: "Dziennik Wdzięczności",
             description:
               "Zbieraj codzienne promyki radości i powody do wdzięczności. Trenuj optymistyczne myślenie przez świadome docenianie dobrych chwil.",
-            link: "/tools/dziennik-wdziecznosci?path=sztuka_optymizmu",
+            link: "/tools/gratitude-journal?path=sztuka_optymizmu",
             icon: BookHeart,
             category: "Praktyka",
           },
@@ -121,7 +145,7 @@ const ToolsSection = ({ pathCodeName }) => {
         ];
 
       default:
-        return commonTools;
+        return [...mvpPlusTools, ...commonTools];
     }
   };
 

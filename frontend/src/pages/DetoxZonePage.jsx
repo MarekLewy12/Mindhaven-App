@@ -29,22 +29,25 @@ const presets = [
     hint: "Gdy czujesz napięcie i chcesz wyciszenia.",
     Icon: CloudRain,
     className: "preset-calm",
+    disabled: false,
   },
   {
     code: "breath",
     title: "Oddech",
     sub: "4 min • las • pacer 4–6",
-    hint: "Gdy potrzebujesz rytmu i koncentracji.",
+    hint: "Wkrótce dostępne",
     Icon: Trees,
     className: "preset-breath",
+    disabled: true,
   },
   {
     code: "eyes",
     title: "Pauza dla oczu",
     sub: "60 s • punkt",
-    hint: "Krótki odpoczynek dla oczu.",
+    hint: "Wkrótce dostępne",
     Icon: Eye,
     className: "preset-eyes",
+    disabled: true,
   },
 ];
 
@@ -69,7 +72,7 @@ export default function DetoxZonePage() {
       breath: { seconds: 240 },
       eyes: { seconds: 60 },
     }),
-    [],
+    []
   );
   const VIDEO_SRC = React.useMemo(
     () => ({
@@ -77,7 +80,7 @@ export default function DetoxZonePage() {
       breath: "/videos/forest.mp4",
       eyes: "/videos/eye-focus.mp4",
     }),
-    [],
+    []
   );
 
   // Afirmacje
@@ -108,7 +111,7 @@ export default function DetoxZonePage() {
         "Chwila wytchnienia dobrze mi robi.",
       ],
     }),
-    [],
+    []
   );
 
   // Można dodać telemetry w przyszłości; na razie bez wywołań API przy otwarciu strefy
@@ -137,7 +140,7 @@ export default function DetoxZonePage() {
           document.webkitFullscreenElement ||
           document.mozFullScreenElement ||
           document.msFullscreenElement
-        ),
+        )
       );
     document.addEventListener("fullscreenchange", onFs);
     document.addEventListener("webkitfullscreenchange", onFs);
@@ -251,8 +254,8 @@ export default function DetoxZonePage() {
       Math.round(
         session.startedAt
           ? (Date.now() - session.startedAt) / 1000
-          : session.plannedSec - remaining,
-      ),
+          : session.plannedSec - remaining
+      )
     );
     try {
       const resp = await logActivity("AI_TOOL_SESSION_COMPLETED", {
@@ -398,22 +401,31 @@ export default function DetoxZonePage() {
           </div>
 
           <SectionHeader title="Wybierz preset" Icon={Wind} />
+          <div className="mb-3">
+            <p className="text-muted small">
+              ⚡ Kolejne presety (Oddech, Pauza dla oczu) będą wdrażane z
+              czasem. Na razie dostępne jest Uspokojenie.
+            </p>
+          </div>
           <div className="detox-zone-grid">
-            {presets.map(({ code, title, sub, hint, Icon, className }) => (
-              <button
-                key={code}
-                className={`detox-zone-card ${className}`}
-                aria-label={`${title} – ${sub}`}
-                onClick={() => startPreset(code)}
-              >
-                <span className="dzc-icon" aria-hidden>
-                  <Icon size={20} />
-                </span>
-                <span className="dzc-title">{title}</span>
-                <span className="dzc-sub">{sub}</span>
-                <span className="dzc-hint">{hint}</span>
-              </button>
-            ))}
+            {presets.map(
+              ({ code, title, sub, hint, Icon, className, disabled }) => (
+                <button
+                  key={code}
+                  className={`detox-zone-card ${className} ${disabled ? "disabled" : ""}`}
+                  aria-label={`${title} – ${sub}`}
+                  onClick={() => !disabled && startPreset(code)}
+                  disabled={disabled}
+                >
+                  <span className="dzc-icon" aria-hidden>
+                    <Icon size={20} />
+                  </span>
+                  <span className="dzc-title">{title}</span>
+                  <span className="dzc-sub">{sub}</span>
+                  <span className="dzc-hint">{hint}</span>
+                </button>
+              )
+            )}
           </div>
 
           <div className="detox-info-grid">
@@ -487,46 +499,6 @@ export default function DetoxZonePage() {
             </div>
           </div>
 
-          {/* Wskazówki i skróty */}
-          <SectionHeader title="Wskazówki i skróty" Icon={Keyboard} />
-          <div className="detox-tips-grid">
-            <div className="tips">
-              <ul>
-                <li>
-                  Najłatwiej zacząć od „Uspokojenie” — jest łagodne i
-                  uniwersalne.
-                </li>
-                <li>
-                  Jeśli masz mało czasu, wybierz „Pauza dla oczu” — 60 sekund
-                  ulgi.
-                </li>
-                <li>
-                  Możesz wyłączyć afirmacje, jeśli wolisz ciszę z samym
-                  ambientem.
-                </li>
-              </ul>
-            </div>
-            <div className="shortcuts">
-              <div
-                className="shortcuts-chips"
-                role="list"
-                aria-label="Skróty klawiaturowe"
-              >
-                <span className="chip" role="listitem">
-                  Spacja — pauza/wznów
-                </span>
-                <span className="chip" role="listitem">
-                  M — wycisz
-                </span>
-                <span className="chip" role="listitem">
-                  Esc — wyjście
-                </span>
-              </div>
-              <p className="small text-muted mt-2">
-                W trybie „Reduce motion” animacje będą ograniczone.
-              </p>
-            </div>
-          </div>
           {justFinished && (
             <div className="card shadow-sm card-variant-activity mt-3">
               <div
@@ -607,7 +579,7 @@ export default function DetoxZonePage() {
               </div>
             )}
           </div>,
-          document.body,
+          document.body
         )}
     </div>
   );

@@ -4429,6 +4429,381 @@ body {
   background: linear-gradient(135deg, #fb923c, #f97316) !important;
 }
 
+/* Generator Afirmacji Styles */
+.affirmation-generator-page .generator-main-card {
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+}
+
+.affirmation-generator-page .generator-main-icon {
+  color: #8b5cf6;
+  opacity: 0.8;
+}
+
+.affirmation-generator-page .generator-main-button {
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.affirmation-generator-page .generator-main-button:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+  filter: brightness(1.1);
+}
+
+.affirmation-generator-page .generator-refresh-button {
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+}
+
+.affirmation-generator-page .affirmations-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .affirmation-generator-page .affirmations-grid {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  }
+}
+
+.affirmation-generator-page .affirmation-card {
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  background: linear-gradient(135deg, #ffffff, #fef7ff);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.affirmation-generator-page .affirmation-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(139, 92, 246, 0.15);
+}
+
+.affirmation-generator-page .affirmation-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
+}
+
+.affirmation-generator-page .affirmation-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+  color: #8b5cf6;
+  opacity: 0.7;
+}
+
+.affirmation-generator-page .affirmation-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  text-align: center;
+  margin: 0;
+  color: #374151;
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* Theme-specific styles for Affirmation Generator */
+.theme-oaza_spokoju .affirmation-generator-page .generator-main-button {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa) !important;
+}
+
+.theme-oaza_spokoju .affirmation-generator-page .generator-main-button:hover {
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3) !important;
+}
+
+.theme-oaza_spokoju .affirmation-generator-page .affirmation-card::before {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa) !important;
+}
+
+.theme-oaza_spokoju .affirmation-generator-page .affirmation-icon {
+  color: #3b82f6 !important;
+}
+
+.theme-pewny_krok .affirmation-generator-page .generator-main-button {
+  background: linear-gradient(135deg, #10b981, #34d399) !important;
+}
+
+.theme-pewny_krok .affirmation-generator-page .generator-main-button:hover {
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3) !important;
+}
+
+.theme-pewny_krok .affirmation-generator-page .affirmation-card::before {
+  background: linear-gradient(135deg, #10b981, #34d399) !important;
+}
+
+.theme-pewny_krok .affirmation-generator-page .affirmation-icon {
+  color: #10b981 !important;
+}
+
+.theme-sztuka_optymizmu .affirmation-generator-page .generator-main-button {
+  background: linear-gradient(135deg, #fb923c, #f97316) !important;
+}
+
+.theme-sztuka_optymizmu
+  .affirmation-generator-page
+  .generator-main-button:hover {
+  box-shadow: 0 8px 25px rgba(251, 146, 60, 0.3) !important;
+}
+
+.theme-sztuka_optymizmu .affirmation-generator-page .affirmation-card::before {
+  background: linear-gradient(135deg, #fb923c, #f97316) !important;
+}
+
+.theme-sztuka_optymizmu .affirmation-generator-page .affirmation-icon {
+  color: #fb923c !important;
+}
+
 .action-plan-page .step-count {
   letter-spacing: 0.2px;
+}
+
+/* MVP Tools Cards - Elegant styling */
+.mvp-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.mvp-tool-placeholder {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(248, 250, 252, 1)
+  );
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.mvp-tool-placeholder::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(99, 102, 241, 0.3),
+    transparent
+  );
+  transition: all 0.3s ease;
+}
+
+.mvp-tool-placeholder:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.mvp-tool-placeholder:hover::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(99, 102, 241, 0.6),
+    transparent
+  );
+}
+
+.tool-icon-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem auto;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.mvp-tool-placeholder:hover .tool-icon-wrapper {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.tool-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: #1e293b;
+  line-height: 1.4;
+}
+
+.tool-description {
+  font-size: 0.9rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+/* Elegant button styling */
+.mvp-tool-placeholder .btn {
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #475569;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.mvp-tool-placeholder .btn:hover {
+  background: linear-gradient(135deg, #f1f5f9, #cbd5e1);
+  border-color: rgba(99, 102, 241, 0.4);
+  color: #334155;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.mvp-tool-placeholder .btn:active {
+  transform: translateY(0);
+}
+
+.coming-soon-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+  border: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+/* Theme-aware enhancements with beautiful borders */
+.theme-oaza_spokoju .mvp-tool-placeholder {
+  border-color: rgba(14, 116, 144, 0.2);
+  box-shadow:
+    0 4px 20px rgba(14, 116, 144, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.theme-oaza_spokoju .mvp-tool-placeholder::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(14, 116, 144, 0.4),
+    transparent
+  );
+}
+
+.theme-oaza_spokoju .mvp-tool-placeholder:hover {
+  border-color: rgba(14, 116, 144, 0.4);
+  box-shadow:
+    0 20px 50px rgba(14, 116, 144, 0.15),
+    0 4px 12px rgba(14, 116, 144, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.theme-oaza_spokoju .mvp-tool-placeholder:hover::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(14, 116, 144, 0.7),
+    transparent
+  );
+}
+
+.theme-pewny_krok .mvp-tool-placeholder {
+  border-color: rgba(15, 118, 110, 0.2);
+  box-shadow:
+    0 4px 20px rgba(15, 118, 110, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.theme-pewny_krok .mvp-tool-placeholder::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(15, 118, 110, 0.4),
+    transparent
+  );
+}
+
+.theme-pewny_krok .mvp-tool-placeholder:hover {
+  border-color: rgba(15, 118, 110, 0.4);
+  box-shadow:
+    0 20px 50px rgba(15, 118, 110, 0.15),
+    0 4px 12px rgba(15, 118, 110, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.theme-pewny_krok .mvp-tool-placeholder:hover::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(15, 118, 110, 0.7),
+    transparent
+  );
+}
+
+.theme-sztuka_optymizmu .mvp-tool-placeholder {
+  border-color: rgba(255, 122, 89, 0.2);
+  box-shadow:
+    0 4px 20px rgba(255, 122, 89, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.theme-sztuka_optymizmu .mvp-tool-placeholder::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 122, 89, 0.4),
+    transparent
+  );
+}
+
+.theme-sztuka_optymizmu .mvp-tool-placeholder:hover {
+  border-color: rgba(255, 122, 89, 0.4);
+  box-shadow:
+    0 20px 50px rgba(255, 122, 89, 0.15),
+    0 4px 12px rgba(255, 122, 89, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.theme-sztuka_optymizmu .mvp-tool-placeholder:hover::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 122, 89, 0.7),
+    transparent
+  );
 }
