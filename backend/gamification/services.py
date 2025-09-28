@@ -108,6 +108,9 @@ ACTION_REWARDS = {
     'SUCCESS_VAULT_ACHIEVEMENT_RECORDED': {
         'base_xp': 2,
     },
+    'AFFIRMATIONS_GENERATED': {
+        'base_xp': 15,
+    },
 }
 
 def process_activity(user, action_type, **kwargs):

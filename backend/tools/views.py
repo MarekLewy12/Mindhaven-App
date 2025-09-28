@@ -14,7 +14,7 @@ from gamification.services import process_activity, AIServiceFactory
 
 from .ai_services import get_ai_response
 from .conversation_services import AIConversationManager
-from .prompts import PATH_CHAT_SYSTEM_PROMPT
+from .prompts import PATH_CHAT_SYSTEM_PROMPT, SYSTEM_PROMPTS
 from .models import (
     AIJournalEntry,
     AIFeedback,
@@ -855,3 +855,63 @@ class SuccessVaultViewSet(
         )
 
         return super().destroy(request, *args, **kwargs)
+
+class AffirmationGeneratorView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request, *args, **kwargs):
+        user_fragments = AIMemoryFragment.objects.filter(
+            user=request.user,
+            memory_type__in=[
+                AIMemoryFragment.MemoryType.SUCCESS,
+                AIMemoryFragment.MemoryType.ACHIEVEMENT,
+            ],
+        ).order_by('-is_pinned', '-created_at')[:7]
+
+        if not user_fragments.exists():
+            return Response(
+                {"detail": "Aby wygenerować afirmacje, najpierw dodaj kilka sukcesów do Sejfu Sukcesów, albo po prostu korzystaj z narzędzi!"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        success_list = [f"- {frag.summary}" for frag in user_fragments]
+        context_for_ai = "\n".join(success_list)
+
+        try:
+            system_prompt = SYSTEM_PROMPTS.get('AFFIRMATION_GENERATOR')
+
+            ai_service = AIServiceFactory.create_service("gpt")
+            ai_response_str = ai_service.generate_response(system_prompt, context_for_ai)
+
+            response_data = json.loads(ai_response_str)
+            affirmations = response_data.get('afirmacje', [])
+
+            if not affirmations:
+                raise ValueError("Brak afirmacji w odpowiedzi AI")
+
+        except (ValueError, json.JSONDecodeError) as e:
+            # Błąd, jeśli AI zwróciło coś w złym formacie
+            return Response({"detail": f"Wystąpił błąd podczas przetwarzania odpowiedzi AI: {e}"}, status=status.HTTP_502_BAD_GATEWAY)
+         
+        except Exception as e:
+            # Ogólny błąd serwisu AI
+            return Response({"detail": f"Wystąpił błąd komunikacji z serwisem AI: {e}"}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+
+        xp_result = process_activity(user=request.user, action_type='AFFIRMATIONS_GENERATED')
+        xp_awarded = xp_result.get('xp_awarded', 0)
+
+        log_user_activity(
+            user=request.user,
+            activity_type=ActivityType.AFFIRMATIONS_GENERATED,
+            activity_data={
+                'used_fragment_ids': [f.id for f in user_fragments],
+                'num_fragments_used': user_fragments.count(),
+                'num_affirmations_generated': len(affirmations),
+            },
+            xp_earned=xp_awarded,
+        )
+
+        return Response({
+            'afirmacje': affirmations,
+            'xp_awarded': xp_awarded,
+        }, status=status.HTTP_200_OK)

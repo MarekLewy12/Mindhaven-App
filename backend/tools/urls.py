@@ -8,6 +8,7 @@ from .views import (
     EndChatSessionView,
     MoodCheckinView,
     SuccessVaultViewSet,
+    AffirmationGeneratorView,
 )
 
 router = DefaultRouter()
@@ -21,4 +22,5 @@ urlpatterns = [
     path('path-chat/', PathChatView.as_view(), name='path-chat'),
     path('path-chat/end/', EndChatSessionView.as_view(), name='path-chat-end'),
     path("mood-checkin/", MoodCheckinView.as_view(), name="mood-checkin"),
+    path("affirmation-generator/", AffirmationGeneratorView.as_view(), name="affirmation-generator"),
 ]

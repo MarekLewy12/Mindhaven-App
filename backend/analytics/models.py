@@ -44,6 +44,7 @@ class ActivityType(models.TextChoices):
     SUCCESS_VAULT_DELETED = 'SUCCESS_VAULT_DELETED', 'Usunięto sukces z Sejfu'
     SUCCESS_VAULT_ACHIEVEMENT_RECORDED = 'SUCCESS_VAULT_ACHIEVEMENT_RECORDED', 'Dodano osiągnięcie do Sejfu'
 
+    AFFIRMATIONS_GENERATED = 'AFFIRMATIONS_GENERATED', 'Wygenerowano afirmacje'
 
 
 class UserActivity(models.Model):
