@@ -53,7 +53,7 @@ const FinalCTASection = () => {
           </div>
           <div className="col-lg-5 text-center">
             <img
-              src="/mindhaven_no_text.png"
+              src="/mindhaven_full.png"
               alt="MindHaven logo"
               className="img-fluid"
               style={{ maxWidth: 240 }}

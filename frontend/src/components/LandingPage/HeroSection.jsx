@@ -39,7 +39,7 @@ const HeroSection = () => {
       icon: ShieldCheck,
       title: "Prywatność przede wszystkim",
       description:
-        "Twoje dane należą do Ciebie i służą tylko Twojemu wsparciu. Nigdy nie sprzedam ich ani nie użyję do wyświetlania reklam. To moja obietnica.",
+        "Twoje dane należą do Ciebie i służą tylko Twojemu wsparciu. Wszelkie dane wrażliwe, Twoje pamięci, Twoje rozmowy, Twoje otwieranie serca - wszystko jest szyfrowane i tylko Ty masz do tego dostęp.",
     },
     {
       icon: BrainCircuit,

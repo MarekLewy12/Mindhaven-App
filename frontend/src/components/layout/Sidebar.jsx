@@ -50,16 +50,6 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat, onNavigate }) => {
 
   // Narracja
   const story = gam?.story_progress;
-  const storyPercent = React.useMemo(() => {
-    const p = story?.progress_in_chapter;
-    if (!p) return null;
-    if (typeof p.percent === "number") {
-      return Math.max(0, Math.min(100, Math.round(p.percent)));
-    }
-    const done = Number(p.steps_completed ?? 0);
-    const total = Number(p.total_steps ?? 0);
-    return total > 0 ? Math.min(100, Math.round((done / total) * 100)) : null;
-  }, [story]);
 
   // Mini-odznaki
   const recentBadges = Array.isArray(gam?.recent_badges)
@@ -218,7 +208,7 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat, onNavigate }) => {
                     </div>
                   )}
 
-                  {/* Narrative Progress - bezpośrednio bez dodatkowej karty */}
+                  {/* Narrative Journey - bez paska postępu */}
                   {gam?.variant_type === "NARRATIVE_JOURNEY" && story && (
                     <div
                       className={`sidebar-narrative-progress theme-${dashboardData?.user?.path_code_name?.toLowerCase()}`}
@@ -237,27 +227,12 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat, onNavigate }) => {
                           {story?.current_chapter?.title}
                         </div>
                       </div>
-                      {storyPercent !== null && (
-                        <div className="narrative-progress-container mb-2">
-                          <div className="d-flex justify-content-between align-items-center mb-1">
-                            <small className="progress-label">Postęp</small>
-                            <small className="progress-percent">
-                              {storyPercent}%
-                            </small>
-                          </div>
-                          <div
-                            className="sidebar-progress-bar narrative-progress-bar"
-                            aria-label="Postęp w rozdziale"
-                          >
-                            <motion.div
-                              className="progress-fill narrative-progress-fill"
-                              initial={{ width: 0 }}
-                              animate={{ width: `${storyPercent}%` }}
-                              transition={{ duration: 1, ease: "easeOut" }}
-                            />
-                          </div>
-                        </div>
-                      )}
+                      <div className="narrative-description mb-3">
+                        <small className="text-muted">
+                          Twoja historia się rozwija. Odkryj kolejny rozdział
+                          swojej podróży.
+                        </small>
+                      </div>
                       <button
                         className="narrative-continue-btn"
                         onClick={() => navigate("/journey")}
