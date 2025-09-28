@@ -114,7 +114,7 @@ class ActionStepSerializer(serializers.ModelSerializer):
     """
     class Meta:
         model = ActionStep
-        fields = ['id', 'description', 'is_completed', 'order']
+        fields = ['id', 'content', 'is_done', 'order', 'done_at']
 
 
 class ActionPlanDetailSerializer(serializers.ModelSerializer):
