@@ -11,6 +11,37 @@ const affirmations = [
   "Stworzone dla Ciebie i Twojego spokoju 🌿",
 ];
 
+// Konfiguracja presetów - zsynchronizowana z DetoxZonePage
+const presets = [
+  {
+    code: "calm",
+    title: "Uspokojenie",
+    sub: "5 min • deszcz",
+    hint: "Gdy czujesz napięcie i chcesz wyciszenia.",
+    Icon: CloudRain,
+    className: "preview-rain",
+    disabled: false,
+  },
+  {
+    code: "breath",
+    title: "Oddech",
+    sub: "4 min • las",
+    hint: "Gdy potrzebujesz rytmu i koncentracji.",
+    Icon: Trees,
+    className: "preview-forest",
+    disabled: true, // Wyłączone w MVP
+  },
+  {
+    code: "eyes",
+    title: "Pauza dla oczu",
+    sub: "60 s • punkt",
+    hint: "Krótki odpoczynek dla oczu.",
+    Icon: Eye,
+    className: "preview-eye",
+    disabled: true, // Wyłączone w MVP
+  },
+];
+
 export default function DetoxPromoCard() {
   const navigate = useNavigate();
   const [affIdx] = React.useState(() =>
@@ -45,7 +76,7 @@ export default function DetoxPromoCard() {
                 <h3 className="detox-title mb-0">Strefa Detoksu</h3>
               </div>
               <p className="detox-sub mb-2">
-                Ulga w 2 kliknięciach: uspokojenie, oddech lub pauza dla oczu.
+                Ulga w 2 kliknięciach: uspokojenie przez deszcz i afirmacje.
               </p>
               <div className="detox-tags mb-3" aria-hidden>
                 <span className="tag">
@@ -75,48 +106,45 @@ export default function DetoxPromoCard() {
 
             {/* Sekcja presetów poniżej głównej zawartości */}
             <div className="detox-presets-section">
-              <div className="detox-presets-label">Presety do wyboru</div>
+              <div className="detox-presets-label">
+                {presets.filter((p) => !p.disabled).length === 1
+                  ? "Dostępny preset"
+                  : "Presety do wyboru"}
+              </div>
               <div className="detox-visual" aria-label="Podgląd presetów">
-                <button
-                  className="detox-preview preview-rain"
-                  onClick={() => presetClick("uspokojenie")}
-                  aria-label="Uspokojenie – deszcz"
-                >
-                  <span className="pi icon">
-                    <CloudRain size={16} />
-                  </span>
-                  <span className="pi title">Uspokojenie</span>
-                  <span className="pi sub">5 min • deszcz</span>
-                  <span className="pi hint">
-                    Gdy czujesz napięcie i chcesz wyciszenia.
-                  </span>
-                </button>
-                <button
-                  className="detox-preview preview-forest"
-                  onClick={() => presetClick("oddech")}
-                  aria-label="Oddech – las"
-                >
-                  <span className="pi icon">
-                    <Trees size={16} />
-                  </span>
-                  <span className="pi title">Oddech</span>
-                  <span className="pi sub">4 min • las</span>
-                  <span className="pi hint">
-                    Gdy potrzebujesz rytmu i koncentracji.
-                  </span>
-                </button>
-                <button
-                  className="detox-preview preview-eye"
-                  onClick={() => presetClick("pauza")}
-                  aria-label="Pauza dla oczu"
-                >
-                  <span className="pi icon">
-                    <Eye size={16} />
-                  </span>
-                  <span className="pi title">Pauza dla oczu</span>
-                  <span className="pi sub">60 s • punkt</span>
-                  <span className="pi hint">Krótki odpoczynek dla oczu.</span>
-                </button>
+                {presets
+                  .filter((preset) => !preset.disabled) // Pokazuj tylko aktywne presety
+                  .map(({ code, title, sub, hint, Icon, className }) => (
+                    <button
+                      key={code}
+                      className={`detox-preview ${className}`}
+                      onClick={() => presetClick(code)}
+                      aria-label={`${title} – ${sub}`}
+                    >
+                      <span className="pi icon">
+                        <Icon size={16} />
+                      </span>
+                      <span className="pi title">{title}</span>
+                      <span className="pi sub">{sub}</span>
+                      <span className="pi hint">{hint}</span>
+                    </button>
+                  ))}
+
+                {/* Pokaż informację o presetach które będą dostępne */}
+                {presets.filter((p) => p.disabled).length > 0 && (
+                  <div className="detox-coming-soon">
+                    <div className="pi-coming-title">Wkrótce dostępne:</div>
+                    <div className="pi-coming-list">
+                      {presets
+                        .filter((preset) => preset.disabled)
+                        .map(({ title, sub }) => (
+                          <span key={title} className="pi-coming-item">
+                            {title} ({sub})
+                          </span>
+                        ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
