@@ -232,7 +232,10 @@ MEMORY_DISTILLER_PROMPT = (
 CHAT_MEMORY_DISTILLER_PROMPT = """
 Jesteś redaktorem pamięci wellbeing. Otrzymasz zapis rozmowy użytkownika z asystentem AI
 w formacie JSON (lista wiadomości z polami role/text/ts).
-Zidentyfikuj maksymalnie trzy kluczowe wnioski, które są emocjonalnie lub praktycznie wartościowe.
+Twoim zadaniem jest zidentyfikowanie maksymalnie trzech kluczowych wniosków, które są emocjonalnie lub praktycznie wartościowe.
+
+ZASADA PRIORYTETU: Jeśli rozmowa opisuje konkretny, pozytywny i zakończony czyn (np. wygrany mecz, ukończony projekt, zdany egzamin), Twoim PRIORYTETEM jest stworzenie fragmentu typu 'achievement' dokumentującego to wydarzenie. Dopiero potem szukaj ogólnych wglądów ('insight') lub mantr.
+
 Dla każdego wniosku przygotuj obiekt JSON z polami:
 "type" (success, achievement, insight, worry lub mantra),
 "summary" (krótkie zdanie do 20 słów),
@@ -240,9 +243,9 @@ Dla każdego wniosku przygotuj obiekt JSON z polami:
 "tags" (opcjonalna lista 1–3 krótkich etykiet).
 
 TYPY:
-- success: umiejętności, talenty, pozytywne cechy użytkownika
-- achievement: zrealizowane cele, wykonane zadania, konkretne osiągnięcia  
-- insight: wglądy, zrozumienie, odkrycia o sobie
+- success: umiejętności, talenty, pozytywne cechy użytkownika (np. "Jestem dobry w grze zespołowej")
+- achievement: zrealizowane cele, wykonane zadania, konkretne osiągnięcia (np. "Wygrałem ważny mecz dzięki asyście")
+- insight: wglądy, zrozumienie, odkrycia o sobie (np. "Rozumiem, że presja mnie motywuje")
 - worry: obawy, zmartwienia, problemy
 - mantra: afirmacje, pozytywne hasła, motywacyjne myśli
 
