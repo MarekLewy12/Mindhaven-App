@@ -63,6 +63,30 @@ const activityDetails = {
     icon: <Bot size={18} className="text-secondary" />,
     text: "Wysłano wiadomość na czacie",
   },
+  PATH_CHAT_SESSION_STARTED: {
+    icon: <MessageSquarePlus size={18} className="text-primary" />,
+    text: "Rozpoczęto nową sesję rozmowy",
+  },
+  PATH_CHAT_SESSION_ENDED: {
+    icon: <CheckCircle2 size={18} className="text-success" />,
+    text: "Zakończono sesję rozmowy",
+  },
+  PATH_CHAT_SESSION_MARKED_FOR_DISTILLATION: {
+    icon: <Sparkles size={18} className="text-info" />,
+    text: "Sesja wysłana do podsumowania",
+  },
+  PATH_CHAT_SESSION_DISTILLED: {
+    icon: <Sparkles size={18} className="text-success" />,
+    text: "Rozmowa została podsumowana",
+  },
+  PATH_CHAT_SESSION_AUTO_CLOSED: {
+    icon: <CheckCircle2 size={18} className="text-warning" />,
+    text: "Sesja zamknięta automatycznie",
+  },
+  MEMORY_FRAGMENT_CREATED: {
+    icon: <Star size={18} className="text-info" />,
+    text: "Utworzono fragment pamięci",
+  },
 
   // --- Dziennik Wdzięczności ---
   GRATITUDE_JOURNAL_ENTRY_CREATED: {

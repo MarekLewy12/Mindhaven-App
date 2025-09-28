@@ -22,7 +22,8 @@ const SESSION_STATUS_CONFIG = {
   ACTIVE: {
     label: "Sesja aktywna",
     tone: "active",
-    description: "Rozmowa jest otwarta. Możesz zakończyć ją, gdy uznasz to za potrzebne.",
+    description:
+      "Rozmowa jest otwarta. Możesz zakończyć ją, gdy uznasz to za potrzebne.",
   },
 };
 
@@ -40,7 +41,7 @@ const normalizeSessionPayload = (payload, fallbackId = null) => {
     distillation_queued:
       typeof rawSession.distillation_queued !== "undefined"
         ? rawSession.distillation_queued
-        : payload.distillation_queued ?? false,
+        : (payload.distillation_queued ?? false),
   };
 };
 
@@ -113,7 +114,7 @@ export default function ChatDrawer({
         onSessionClear?.();
       }
     },
-    [onSessionChange, onSessionClear],
+    [onSessionChange, onSessionClear]
   );
 
   React.useEffect(() => {
@@ -208,7 +209,7 @@ export default function ChatDrawer({
       } else {
         addNotification(
           "Przepraszam, mam trudność z odpowiedzią. Spróbuj ponownie za chwilę.",
-          "error",
+          "error"
         );
       }
 
@@ -276,18 +277,18 @@ export default function ChatDrawer({
         addNotification(
           data?.detail ||
             "Destylacja niedostępna w tej chwili. Spróbuj ponownie za kilka chwil.",
-          "warning",
+          "warning"
         );
       } else if (status === 503) {
         addNotification(
           data?.detail ||
             "Kolejka destylacji jest chwilowo zajęta. Spróbuj ponownie za moment.",
-          "error",
+          "error"
         );
       } else {
         addNotification(
           "Nie udało się zakończyć sesji. Spróbuj ponownie za chwilę.",
-          "error",
+          "error"
         );
       }
     } finally {
@@ -311,7 +312,8 @@ export default function ChatDrawer({
       SESSION_STATUS_CONFIG.ACTIVE || {
         label: "Sesja aktywna",
         tone: "active",
-        description: "Rozmowa jest otwarta. Możesz zakończyć ją, gdy uznasz to za potrzebne.",
+        description:
+          "Rozmowa jest otwarta. Możesz zakończyć ją, gdy uznasz to za potrzebne.",
       }
     );
   }, [sessionState]);
