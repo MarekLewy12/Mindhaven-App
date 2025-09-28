@@ -222,9 +222,11 @@ SYSTEM_PROMPTS = {
 MEMORY_DISTILLER_PROMPT = (
     "Jesteś analitykiem danych psychologicznych. Twoim zadaniem jest przeanalizowanie poniższej sesji"
     " terapeutycznej i wydestylowanie z niej 1–3 kluczowych, ustrukturyzowanych fragmentów pamięci."
-    " Dla każdego fragmentu zwróć TABLICĘ JSON obiektów z kluczami: \"type\" (jeden z: \"insight\",\"worry\",\"mantra\"),"
-    " \"summary\" (maksymalnie 20 słów podsumowania). Bądź bezwzględnie zwięzły. Zwróć wyłącznie czysty JSON"
-    " (używaj podwójnych cudzysłowów), bez komentarzy i opisu."
+    " Dla każdego fragmentu zwróć TABLICĘ JSON obiektów z kluczami: \"type\" (jeden z: \"success\",\"achievement\",\"insight\",\"worry\",\"mantra\"),"
+    " \"summary\" (maksymalnie 20 słów podsumowania)."
+    " TYPY: success=umiejętności/talenty/pozytywne cechy, achievement=zrealizowane cele/wykonane zadania,"
+    " insight=wglądy/zrozumienie, worry=obawy/zmartwienia, mantra=afirmacje/pozytywne hasła."
+    " Bądź bezwzględnie zwięzły. Zwróć wyłącznie czysty JSON (używaj podwójnych cudzysłowów), bez komentarzy i opisu."
 )
 
 CHAT_MEMORY_DISTILLER_PROMPT = """
@@ -232,10 +234,18 @@ Jesteś redaktorem pamięci wellbeing. Otrzymasz zapis rozmowy użytkownika z as
 w formacie JSON (lista wiadomości z polami role/text/ts).
 Zidentyfikuj maksymalnie trzy kluczowe wnioski, które są emocjonalnie lub praktycznie wartościowe.
 Dla każdego wniosku przygotuj obiekt JSON z polami:
-"type" (insight, worry lub mantra),
+"type" (success, achievement, insight, worry lub mantra),
 "summary" (krótkie zdanie do 20 słów),
 "details" (opcjonalny, zwięzły opis),
 "tags" (opcjonalna lista 1–3 krótkich etykiet).
+
+TYPY:
+- success: umiejętności, talenty, pozytywne cechy użytkownika
+- achievement: zrealizowane cele, wykonane zadania, konkretne osiągnięcia  
+- insight: wglądy, zrozumienie, odkrycia o sobie
+- worry: obawy, zmartwienia, problemy
+- mantra: afirmacje, pozytywne hasła, motywacyjne myśli
+
 Zwróć WYŁĄCZNIE tablicę JSON obiektów (używaj podwójnych cudzysłowów).
 """.strip()
 

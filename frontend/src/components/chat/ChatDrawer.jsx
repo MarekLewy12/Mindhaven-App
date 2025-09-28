@@ -17,31 +17,12 @@ import { useNotification } from "../../context/NotificationContext";
 import ConfirmationModal from "../shared/ConfirmationModal";
 import "../../styles/pathChat.css";
 
+// Uproszczona konfiguracja - tylko podstawowe stany
 const SESSION_STATUS_CONFIG = {
   ACTIVE: {
     label: "Sesja aktywna",
     tone: "active",
     description: "Rozmowa jest otwarta. Możesz zakończyć ją, gdy uznasz to za potrzebne.",
-  },
-  CLOSED_FOR_DISTILLATION: {
-    label: "Sesja w kolejce do podsumowania",
-    tone: "info",
-    description: "AI przygotowuje destylat Twojej rozmowy. To może potrwać kilkanaście sekund.",
-  },
-  DISTILLED: {
-    label: "Sesja podsumowana",
-    tone: "success",
-    description: "Wnioski z tej rozmowy trafiły do Twojej Pamięci MindHaven.",
-  },
-  CLOSED_BY_USER: {
-    label: "Sesja zakończona",
-    tone: "neutral",
-    description: "Rozmowa została zamknięta bez tworzenia nowych fragmentów pamięci.",
-  },
-  CLOSED_INACTIVE: {
-    label: "Sesja zamknięta z powodu braku aktywności",
-    tone: "warning",
-    description: "Brak aktywności przez dłuższy czas spowodował zamknięcie tej sesji.",
   },
 };
 
@@ -264,25 +245,22 @@ export default function ChatDrawer({
     setEndingSession(true);
     setCooldownRemaining(null);
     try {
-      const data = await endPathChatSession({
+      await endPathChatSession({
         sessionId: sessionState.id,
         shouldDistill,
       });
-      const nextSession = normalizeSessionPayload(data, sessionState.id);
-      propagateSession(nextSession);
+
+      // Po udanym zakończeniu - wyczyść czat i zresetuj stan
+      setMessages([]);
+      setSessionState(null);
+      onSessionClear?.();
 
       if (shouldDistill) {
-        if (nextSession?.distillation_queued) {
-          addNotification(
-            "Sesja została wysłana do podsumowania. Daj mi chwilkę!",
-            "success",
-          );
-        } else {
-          addNotification(
-            "Sesja została zamknięta do podsumowania.",
-            "info",
-          );
-        }
+        addNotification(
+          "Rozmowa została wysłana do podsumowania i zapisana w Twojej Pamięci MindHaven!",
+          "success",
+          5000
+        );
       } else {
         addNotification("Sesja została zakończona.", "success");
       }
@@ -300,20 +278,12 @@ export default function ChatDrawer({
             "Destylacja niedostępna w tej chwili. Spróbuj ponownie za kilka chwil.",
           "warning",
         );
-        if (data?.session) {
-          const nextSession = normalizeSessionPayload(data, sessionState.id);
-          propagateSession(nextSession);
-        }
       } else if (status === 503) {
         addNotification(
           data?.detail ||
             "Kolejka destylacji jest chwilowo zajęta. Spróbuj ponownie za moment.",
           "error",
         );
-        if (data?.session) {
-          const nextSession = normalizeSessionPayload(data, sessionState.id);
-          propagateSession(nextSession);
-        }
       } else {
         addNotification(
           "Nie udało się zakończyć sesji. Spróbuj ponownie za chwilę.",
@@ -336,10 +306,12 @@ export default function ChatDrawer({
       };
     }
 
+    // Dla aktywnej sesji używamy konfiguracji, dla pozostałych domyślną
     return (
-      SESSION_STATUS_CONFIG[sessionState.status] || {
-        label: `Sesja (${sessionState.status})`,
-        tone: "neutral",
+      SESSION_STATUS_CONFIG.ACTIVE || {
+        label: "Sesja aktywna",
+        tone: "active",
+        description: "Rozmowa jest otwarta. Możesz zakończyć ją, gdy uznasz to za potrzebne.",
       }
     );
   }, [sessionState]);
@@ -348,21 +320,13 @@ export default function ChatDrawer({
 
   const extraStatusNotes = React.useMemo(() => {
     const notes = [];
-    if (sessionState?.distillation_queued) {
-      notes.push(
-        "Twoja rozmowa jest podsumowywana. Otrzymasz fragment pamięci, gdy będzie gotowy.",
-      );
-    }
     if (cooldownRemaining !== null) {
       notes.push(`Spróbuj ponownie za ${cooldownRemaining}s.`);
     }
-    if (sessionState && sessionState.status !== "ACTIVE") {
-      notes.push("Wyślij nową wiadomość, aby rozpocząć kolejną sesję.");
-    }
     return notes;
-  }, [sessionState, cooldownRemaining]);
+  }, [cooldownRemaining]);
 
-  const canEndSession = sessionState?.status === "ACTIVE";
+  const canEndSession = sessionState?.id; // Sesja może być zakończona jeśli ma ID
 
   return (
     <div

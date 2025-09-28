@@ -35,6 +35,7 @@ import Layout from "./components/layout/Layout";
 import AppLayout from "./components/layout/AppLayout";
 import AnimatedOutlet from "./components/layout/AnimatedOutlet";
 import NotificationContainer from "./components/notifications/NotificationContainer";
+import ScrollToTop from "./components/layout/ScrollToTop";
 import "./App.css";
 
 function AppContent() {
@@ -75,6 +76,7 @@ function AppContent() {
 
   return (
     <div className="App">
+      <ScrollToTop />
       {shouldShowNavbar && <Navbar activeSection={activeSection} />}
       <NotificationContainer />
       <Routes>

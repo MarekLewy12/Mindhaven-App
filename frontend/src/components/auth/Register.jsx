@@ -48,7 +48,7 @@ const Register = () => {
     username: "",
     password: "",
     confirmPassword: "",
-    consent: false,
+    consent: true,
   });
   const [errors, setErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
