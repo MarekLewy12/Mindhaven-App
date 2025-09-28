@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Card, Button, Form, Spinner, Badge } from "react-bootstrap";
+import { useOutletContext } from "react-router-dom";
 import {
   Footprints,
   Plus,
@@ -23,6 +24,7 @@ import "../App.css";
 const ActionPlanPage = () => {
   const { user, variantType } = useAuth();
   const { addNotification } = useNotification();
+  const { refetchDashboardDataSilent } = useOutletContext() || {};
   const [plans, setPlans] = useState([]);
   const [loading, setLoading] = useState(true);
   const [formTitle, setFormTitle] = useState("");
@@ -31,6 +33,12 @@ const ActionPlanPage = () => {
   const [completing, setCompleting] = useState({});
   const [removing, setRemoving] = useState({});
   const [celebrating, setCelebrating] = useState(false);
+
+  const refreshDashboard = () => {
+    if (typeof refetchDashboardDataSilent === "function") {
+      refetchDashboardDataSilent();
+    }
+  };
 
   useEffect(() => {
     let mounted = true;
@@ -100,6 +108,9 @@ const ActionPlanPage = () => {
 
       setCelebrating(true);
       setTimeout(() => setCelebrating(false), 1500);
+
+      // Odśwież sidebar po otrzymaniu XP
+      refreshDashboard();
     } catch (e) {
       addNotification("Nie udało się utworzyć planu działania.", "error");
     } finally {
@@ -125,6 +136,9 @@ const ActionPlanPage = () => {
       } else {
         addNotification("Krok ukończony!", "success");
       }
+
+      // Odśwież sidebar po otrzymaniu XP
+      refreshDashboard();
     } catch (e) {
       addNotification(
         "Nie udało się oznaczyć kroku jako ukończonego.",

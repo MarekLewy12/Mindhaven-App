@@ -9,7 +9,6 @@ import GratitudeInfoCards from "../components/gratitude/GratitudeInfoCards";
 import GratitudeForm from "../components/gratitude/GratitudeForm";
 import GratitudeEntry from "../components/gratitude/GratitudeEntry";
 import GratitudeStats from "../components/gratitude/GratitudeStats";
-import RewardModal from "../components/gamification/RewardModal";
 
 import {
   fetchGratitudeEntries,
@@ -25,8 +24,6 @@ const GratitudeJournalPage = () => {
   const [entries, setEntries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
-  const [showRewardModal, setShowRewardModal] = useState(false);
-  const [rewardData, setRewardData] = useState({ base: 10, bonus: 0 });
   const [pagination, setPagination] = useState({
     currentPage: 1,
     hasNext: false,
@@ -92,10 +89,16 @@ const GratitudeJournalPage = () => {
 
       setEntries((prev) => [newEntry, ...prev]);
 
-      // Pokaż modal nagrody jeśli to wariant z XP
+      // Notyfikacja o dodaniu wpisu
       if (variantType === "POINTS_AND_LEVELS") {
-        setRewardData({ base: 10, bonus: 0 });
-        setShowRewardModal(true);
+        addNotification("Wpis dodany! +10 XP 🎉", "success");
+      } else if (variantType === "BADGES_AND_ACHIEVEMENTS") {
+        addNotification("Wpis dodany! Sprawdź swoje odznaki 🎉", "success");
+      } else if (variantType === "NARRATIVE_JOURNEY") {
+        addNotification(
+          "Wpis dodany! Twoja historia się rozwija 🎉",
+          "success"
+        );
       } else {
         addNotification("Wpis dodany! 🎉", "success");
       }
@@ -121,10 +124,19 @@ const GratitudeJournalPage = () => {
         prev.map((entry) => (entry.id === entryId ? updatedEntry : entry))
       );
 
-      // Pokaż modal nagrody za odpowiedź (mniejszy bonus)
+      // Notyfikacja o zapisaniu odpowiedzi
       if (variantType === "POINTS_AND_LEVELS") {
-        setRewardData({ base: 0, bonus: 5 });
-        setShowRewardModal(true);
+        addNotification("Odpowiedź zapisana! +5 XP ✨", "success");
+      } else if (variantType === "BADGES_AND_ACHIEVEMENTS") {
+        addNotification(
+          "Odpowiedź zapisana! Sprawdź swoje odznaki ✨",
+          "success"
+        );
+      } else if (variantType === "NARRATIVE_JOURNEY") {
+        addNotification(
+          "Odpowiedź zapisana! Twoja podróż trwa dalej ✨",
+          "success"
+        );
       } else {
         addNotification("Odpowiedź zapisana! ✨", "success");
       }
@@ -285,13 +297,6 @@ const GratitudeJournalPage = () => {
           </button>
         </div>
       </section>
-
-      {/* Modal nagrody */}
-      <RewardModal
-        show={showRewardModal}
-        onClose={() => setShowRewardModal(false)}
-        xpBreakdown={rewardData}
-      />
     </div>
   );
 };

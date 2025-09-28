@@ -4,6 +4,7 @@ import { Compass, Calendar } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import axiosInstance from "../../api/axiosInstance";
 import { useOutletContext } from "react-router-dom";
+import { useNotification } from "../../context/NotificationContext";
 
 const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
   const [selected, setSelected] = useState(null);
@@ -14,7 +15,18 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
 
   // Funkcja otwierania historii nastrojów z AppLayout
   const outlet = useOutletContext();
-  const { openMoodHistory } = outlet || {};
+  const { openMoodHistory, refetchDashboardDataSilent, dashboardData } =
+    outlet || {};
+  const { addNotification } = useNotification();
+
+  const variantType =
+    dashboardData?.gamification?.variant_type || "POINTS_AND_LEVELS";
+
+  const refreshDashboard = () => {
+    if (typeof refetchDashboardDataSilent === "function") {
+      refetchDashboardDataSilent();
+    }
+  };
 
   const moods = [
     { emoji: "😊", label: "Świetnie", value: "GREAT" },
@@ -43,6 +55,31 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
       );
       // oczekiwane pola: xp_awarded, streak_days, micro_intervention
       setResult(data);
+
+      // Pokaż notyfikację zależnie od wariantu
+      if (variantType === "POINTS_AND_LEVELS") {
+        addNotification({
+          type: "success",
+          message: `Nastrój zapisany! Zdobyłeś/aś XP za refleksję nad nastrojem.`,
+          duration: 4000,
+        });
+      } else if (variantType === "BADGES_AND_ACHIEVEMENTS") {
+        addNotification({
+          type: "success",
+          message: `Nastrój zapisany! Każda refleksja przybliża Cię do kolejnych osiągnięć.`,
+          duration: 4000,
+        });
+      } else if (variantType === "NARRATIVE_JOURNEY") {
+        addNotification({
+          type: "success",
+          message: `Nastrój zapisany! Twoja podróż ku równowadze emocjonalnej trwa dalej.`,
+          duration: 4000,
+        });
+      }
+
+      // Odśwież dashboard
+      refreshDashboard();
+
       setNote("");
     } catch (e) {
       setError("Nie udało się zapisać nastroju. Spróbuj ponownie.");

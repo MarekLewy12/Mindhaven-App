@@ -1,0 +1,98 @@
+/* Nowa uproszczona struktura fragmentów pamięci */
+.aj-fragments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aj-fragment-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border: 2px solid rgba(17, 24, 39, 0.08);
+  border-radius: 12px;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+.aj-fragment-item:hover {
+  border-color: rgba(17, 24, 39, 0.16);
+  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.1);
+}
+
+.aj-fragment-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.15);
+}
+
+.aj-fragment-icon.type-insight {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+}
+.aj-fragment-icon.type-worry {
+  background: linear-gradient(135deg, #9ca3af, #6b7280);
+}
+.aj-fragment-icon.type-mantra {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+.aj-fragment-icon.type-success {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+.aj-fragment-icon.type-achievement {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+.aj-fragment-icon.type-mood_log {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+}
+.aj-fragment-icon.type-generic {
+  background: linear-gradient(135deg, #64748b, #475569);
+}
+
+.aj-fragment-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.aj-fragment-title {
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.aj-fragment-meta {
+  font-size: 0.85rem;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.aj-fragment-actions {
+  flex-shrink: 0;
+}
+
+.aj-fragment-delete {
+  padding: 6px;
+  border: none;
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aj-fragment-delete:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #b91c1c;
+}

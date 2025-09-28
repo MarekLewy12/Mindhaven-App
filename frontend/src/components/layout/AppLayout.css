@@ -686,6 +686,18 @@
 .aj-mem-type-dot.type-mantra {
   background: linear-gradient(180deg, #10b981, #059669);
 }
+.aj-mem-type-dot.type-success {
+  background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+}
+.aj-mem-type-dot.type-achievement {
+  background: linear-gradient(180deg, #8b5cf6, #7c3aed);
+}
+.aj-mem-type-dot.type-mood_log {
+  background: linear-gradient(180deg, #f97316, #ea580c);
+}
+.aj-mem-type-dot.type-generic {
+  background: linear-gradient(180deg, #64748b, #475569);
+}
 .aj-mem-item {
   text-align: left;
   border: 2px solid rgba(17, 24, 39, 0.08);
@@ -813,6 +825,18 @@
 }
 .aj-mem-type-dot.type-mantra {
   background: linear-gradient(180deg, #10b981, #059669);
+}
+.aj-mem-type-dot.type-success {
+  background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+}
+.aj-mem-type-dot.type-achievement {
+  background: linear-gradient(180deg, #8b5cf6, #7c3aed);
+}
+.aj-mem-type-dot.type-mood_log {
+  background: linear-gradient(180deg, #f97316, #ea580c);
+}
+.aj-mem-type-dot.type-generic {
+  background: linear-gradient(180deg, #64748b, #475569);
 }
 .aj-mem-item {
   text-align: left;

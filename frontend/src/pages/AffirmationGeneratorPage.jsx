@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { Button, Spinner, Alert, Card } from "react-bootstrap";
+import { useOutletContext } from "react-router-dom";
 import { Sparkles, RefreshCw, Heart, Award } from "lucide-react";
 import {
   generateAffirmations,
@@ -12,11 +13,18 @@ import "../App.css";
 const AffirmationGeneratorPage = () => {
   const { user, variantType } = useAuth();
   const { addNotification } = useNotification();
+  const { refetchDashboardDataSilent } = useOutletContext() || {};
   const [affirmations, setAffirmations] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [successCount, setSuccessCount] = useState(0);
   const [checkingCount, setCheckingCount] = useState(true);
+
+  const refreshDashboard = () => {
+    if (typeof refetchDashboardDataSilent === "function") {
+      refetchDashboardDataSilent();
+    }
+  };
 
   const themeClass = useMemo(() => {
     if (!user?.selected_path) return "";
@@ -80,6 +88,9 @@ const AffirmationGeneratorPage = () => {
       } else {
         addNotification("Wygenerowano spersonalizowane afirmacje!", "success");
       }
+
+      // Odśwież sidebar po otrzymaniu XP
+      refreshDashboard();
     } catch (err) {
       const errorData = err.response?.data;
       const errorMsg =

@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Container, Spinner } from "react-bootstrap";
+import { useOutletContext } from "react-router-dom";
 import {
   Sparkles,
   MessageSquare,
@@ -67,12 +68,19 @@ const Message = ({ from, children }) => (
 );
 
 const AIJournalPage = () => {
+  const { refetchDashboardDataSilent } = useOutletContext() || {};
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [session, setSession] = useState(null);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState([]);
   const [selectedPerspective, setSelectedPerspective] = useState(null);
+
+  const refreshDashboard = () => {
+    if (typeof refetchDashboardDataSilent === "function") {
+      refetchDashboardDataSilent();
+    }
+  };
 
   const scrollRef = useAutoScroll(messages);
 
@@ -109,6 +117,9 @@ const AIJournalPage = () => {
           { from: "ai", type: "text", payload: question },
         ]);
         setInput("");
+
+        // Odśwież sidebar po rozpoczęciu sesji (XP za początek)
+        refreshDashboard();
       } else if (data?.result) {
         // one-shot
         setMessages([
@@ -144,6 +155,9 @@ const AIJournalPage = () => {
     try {
       const updated = await respondAiJournalEntry(session.id, enhanced);
       setSession(updated);
+
+      // Odśwież sidebar po otrzymaniu odpowiedzi (może być XP)
+      refreshDashboard();
 
       if (!updated.cognitive_distortion_identified) {
         // neutralny komunikat jeśli brak odpowiedzi

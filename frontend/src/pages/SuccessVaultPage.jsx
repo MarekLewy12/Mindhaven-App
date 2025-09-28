@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Card, Button, Form, Spinner, Badge } from "react-bootstrap";
+import { useOutletContext } from "react-router-dom";
 import {
   Trophy,
   Star,
@@ -86,6 +87,7 @@ const PLACEHOLDER_PROMPTS = [
 const SuccessVaultPage = () => {
   const { user } = useAuth();
   const { addNotification } = useNotification();
+  const { refetchDashboardDataSilent } = useOutletContext() || {};
   const [entries, setEntries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [formValue, setFormValue] = useState("");
@@ -95,6 +97,12 @@ const SuccessVaultPage = () => {
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
   const [placeholderActive, setPlaceholderActive] = useState(true);
   const [celebrating, setCelebrating] = useState(false);
+
+  const refreshDashboard = () => {
+    if (typeof refetchDashboardDataSilent === "function") {
+      refetchDashboardDataSilent();
+    }
+  };
 
   useEffect(() => {
     let mounted = true;
@@ -180,6 +188,9 @@ const SuccessVaultPage = () => {
       addNotification("Dodano sukces do Sejfu! +10 XP", "success");
       setCelebrating(true);
       setTimeout(() => setCelebrating(false), 1500);
+
+      // Odśwież sidebar po otrzymaniu XP
+      refreshDashboard();
     } catch (e) {
       addNotification("Nie udało się dodać sukcesu.", "error");
     } finally {

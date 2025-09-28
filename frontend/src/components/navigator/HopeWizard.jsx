@@ -34,11 +34,14 @@ function ensureThreeOptions(arr) {
   const list = Array.isArray(arr) ? arr.filter(Boolean).map(String) : [];
   if (list.length >= 3) return list.slice(0, 3);
   const needed = 3 - list.length;
-  const fillers = DEFAULT_ASSISTANCE.filter((x) => !list.includes(x)).slice(0, needed);
+  const fillers = DEFAULT_ASSISTANCE.filter((x) => !list.includes(x)).slice(
+    0,
+    needed
+  );
   return [...list, ...fillers];
 }
 
-export default function HopeWizard({ onStepChange }) {
+export default function HopeWizard({ onStepChange, onSuccess }) {
   const navigate = useNavigate();
   const outlet = useOutletContext();
   const { openPathChat } = outlet || {};
@@ -52,7 +55,7 @@ export default function HopeWizard({ onStepChange }) {
   const [selectedOption, setSelectedOption] = React.useState(null);
 
   React.useEffect(() => {
-    if (typeof onStepChange === 'function') onStepChange(step);
+    if (typeof onStepChange === "function") onStepChange(step);
   }, [step]);
 
   async function handleAnalyze() {
@@ -63,14 +66,24 @@ export default function HopeWizard({ onStepChange }) {
       const created = await createAiJournalEntry(TOOL_TYPE, inputText.trim());
       setSession(created);
       try {
-        const updated = await respondAiJournalEntry(created.id, inputText.trim());
+        const updated = await respondAiJournalEntry(
+          created.id,
+          inputText.trim()
+        );
         setSession(updated);
         const raw = extractOptions(updated.reframing_challenge_data);
         setAssistanceOptions(ensureThreeOptions(raw));
       } catch (e) {}
       setStep(2);
+
+      // Wywołaj callback do odświeżenia sidebar
+      if (typeof onSuccess === "function") {
+        onSuccess();
+      }
     } catch (e) {
-      setError(e?.response?.data?.detail || "Nie udało się zainicjować analizy.");
+      setError(
+        e?.response?.data?.detail || "Nie udało się zainicjować analizy."
+      );
     } finally {
       setLoading(false);
     }
@@ -92,6 +105,11 @@ export default function HopeWizard({ onStepChange }) {
       const updated = await respondAiJournalEntry(session.id, selectedOption);
       setSession(updated);
       setStep(4);
+
+      // Wywołaj callback do odświeżenia sidebar
+      if (typeof onSuccess === "function") {
+        onSuccess();
+      }
     } catch (e) {
       setError(e?.response?.data?.detail || "Nie udało się złożyć toolkitu.");
     } finally {
@@ -104,7 +122,7 @@ export default function HopeWizard({ onStepChange }) {
   }
 
   function handleOpenChat() {
-    if (typeof openPathChat === 'function') {
+    if (typeof openPathChat === "function") {
       openPathChat();
     }
   }
@@ -120,11 +138,16 @@ export default function HopeWizard({ onStepChange }) {
 
   const stepTitle = () => {
     switch (step) {
-      case 1: return "Krok 1: Opisz trudną lub neutralną sytuację";
-      case 2: return "Krok 2: Rozpoznanie filtra/potencjału do nauki";
-      case 3: return "Krok 3: Wybierz technikę perspektywy";
-      case 4: return "Krok 4: Twój zestaw praktyk nadziei";
-      default: return "Krok";
+      case 1:
+        return "Krok 1: Opisz trudną lub neutralną sytuację";
+      case 2:
+        return "Krok 2: Rozpoznanie filtra/potencjału do nauki";
+      case 3:
+        return "Krok 3: Wybierz technikę perspektywy";
+      case 4:
+        return "Krok 4: Twój zestaw praktyk nadziei";
+      default:
+        return "Krok";
     }
   };
 
@@ -134,7 +157,13 @@ export default function HopeWizard({ onStepChange }) {
         <div className="nw-stage-title">{stepTitle()}</div>
         <AnimatePresence mode="wait">
           {step === 1 && (
-            <motion.div key="step1" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
+            <motion.div
+              key="step1"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+            >
               <Step1_InputForm
                 value={inputText}
                 onChange={setInputText}
@@ -145,7 +174,13 @@ export default function HopeWizard({ onStepChange }) {
           )}
 
           {step === 2 && (
-            <motion.div key="step2" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
+            <motion.div
+              key="step2"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+            >
               <Step2_DiagnosisCard
                 diagnosticSummary={session?.diagnostic_summary}
                 distortionCode={session?.cognitive_distortion_identified}
@@ -155,7 +190,13 @@ export default function HopeWizard({ onStepChange }) {
           )}
 
           {step === 3 && (
-            <motion.div key="step3" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
+            <motion.div
+              key="step3"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+            >
               <Step3_AssistanceSelector
                 options={assistanceOptions}
                 selected={selectedOption}
@@ -167,7 +208,13 @@ export default function HopeWizard({ onStepChange }) {
           )}
 
           {step === 4 && (
-            <motion.div key="step4" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
+            <motion.div
+              key="step4"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+            >
               <Step4_ToolkitCard
                 toolkit={session?.intervention_toolkit}
                 mantraLabel="Zdanie wzmacniające nadzieję"
@@ -177,34 +224,65 @@ export default function HopeWizard({ onStepChange }) {
           )}
         </AnimatePresence>
 
-        {error && <div className="nw-error" role="alert">{error}</div>}
+        {error && (
+          <div className="nw-error" role="alert">
+            {error}
+          </div>
+        )}
       </div>
 
       <div className="nw-actionbar">
         {step > 1 && (
-          <button className="nw-btn text" onClick={resetAll} disabled={loading}>Zacznij od nowa</button>
+          <button className="nw-btn text" onClick={resetAll} disabled={loading}>
+            Zacznij od nowa
+          </button>
         )}
         {step === 1 && (
-          <button className="nw-btn primary" onClick={handleAnalyze} disabled={loading || !inputText.trim()}>
+          <button
+            className="nw-btn primary"
+            onClick={handleAnalyze}
+            disabled={loading || !inputText.trim()}
+          >
             {loading ? "Analizuję…" : "Rozszerz perspektywę"}
           </button>
         )}
         {step === 2 && (
-          <button className="nw-btn primary" onClick={goToHelp} disabled={loading}>Pokaż techniki perspektywy</button>
+          <button
+            className="nw-btn primary"
+            onClick={goToHelp}
+            disabled={loading}
+          >
+            Pokaż techniki perspektywy
+          </button>
         )}
         {step === 3 && (
-          <button className="nw-btn primary" onClick={handleGenerateToolkit} disabled={loading || !selectedOption}>
+          <button
+            className="nw-btn primary"
+            onClick={handleGenerateToolkit}
+            disabled={loading || !selectedOption}
+          >
             {loading ? "Generuję…" : "Wygeneruj zestaw praktyk"}
           </button>
         )}
         {step === 4 && (
           <div className="nw-final-actions">
-            <button className="nw-btn primary" onClick={handleFinish} disabled={loading}>Zapisz w Pamięci i Zakończ</button>
-            <button className="nw-btn ghost" onClick={handleOpenChat} disabled={loading}>Chcę o tym porozmawiać w AI Chat</button>
+            <button
+              className="nw-btn primary"
+              onClick={handleFinish}
+              disabled={loading}
+            >
+              Zapisz w Pamięci i Zakończ
+            </button>
+            <button
+              className="nw-btn ghost"
+              onClick={handleOpenChat}
+              disabled={loading}
+            >
+              Chcę o tym porozmawiać w AI Chat
+            </button>
           </div>
         )}
       </div>
     </div>
   );
 }
-

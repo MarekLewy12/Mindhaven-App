@@ -1,0 +1,2776 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+fixtures/
+  initial_gamification_data.json
+migrations/
+  0001_initial.py
+tests/
+  test_gamification_integration.py
+  test_process_activity.py
+tests_legacy/
+  test_badge_system.py
+  test_narrative_system.py
+  test_xp_system.py
+admin.py
+apps.py
+models.py
+serializers.py
+services.py
+urls.py
+views.py
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="fixtures/initial_gamification_data.json">
+[
+  {
+    "model": "gamification.experiencelevel",
+    "pk": 1,
+    "fields": {
+      "level_number": 1,
+      "required_xp": 0,
+      "name": "Nowicjusz",
+      "description": "Pierwszy krok na ścieżce.",
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.experiencelevel",
+    "pk": 2,
+    "fields": {
+      "level_number": 2,
+      "required_xp": 100,
+      "name": "Odkrywca",
+      "description": "Zaczynasz odkrywać swoją wewnętrzną siłę.",
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.experiencelevel",
+    "pk": 3,
+    "fields": {
+      "level_number": 3,
+      "required_xp": 250,
+      "name": "Praktyk",
+      "description": "Twoja regularność przynosi pierwsze owoce.",
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.experiencelevel",
+    "pk": 4,
+    "fields": {
+      "level_number": 4,
+      "required_xp": 500,
+      "name": "Adept",
+      "description": "Coraz pewniej poruszasz się po ścieżce.",
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.experiencelevel",
+    "pk": 5,
+    "fields": {
+      "level_number": 5,
+      "required_xp": 1000,
+      "name": "Weteran",
+      "description": "Opanowałeś podstawowe narzędzia.",
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.experiencelevel",
+    "pk": 6,
+    "fields": {
+      "level_number": 6,
+      "required_xp": 1750,
+      "name": "Ekspert",
+      "description": "Twoja wiedza i praktyka stają się inspiracją.",
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.experiencelevel",
+    "pk": 7,
+    "fields": {
+      "level_number": 7,
+      "required_xp": 3000,
+      "name": "Mentor",
+      "description": "Potrafisz już nie tylko pomóc sobie, ale i wesprzeć innych.",
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.experiencelevel",
+    "pk": 8,
+    "fields": {
+      "level_number": 8,
+      "required_xp": 5000,
+      "name": "Mistrz Spokoju",
+      "description": "Osiągnąłeś głębokie zrozumienie swojej ścieżki.",
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.experiencelevel",
+    "pk": 9,
+    "fields": {
+      "level_number": 9,
+      "required_xp": 7500,
+      "name": "Arcymistrz Wewnętrzny",
+      "description": "Twoja odporność psychiczna jest Twoją supermocą.",
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.experiencelevel",
+    "pk": 10,
+    "fields": {
+      "level_number": 10,
+      "required_xp": 10000,
+      "name": "Legenda Odporności",
+      "description": "Jesteś inspiracją dla całej społeczności.",
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 1,
+    "fields": {
+      "path": 1,
+      "code_name": "NAVIGATOR_SPOKOJU_1",
+      "display_name": "Pierwszy Krok do Spokoju",
+      "description": "Ukończono pierwszą sesję z Nawigatorem Spokoju.",
+      "rarity": "COMMON",
+      "criteria": {
+        "ai_tool_type": "NAVIGATOR_SPOKOJU",
+        "type": "count",
+        "threshold": 1
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 2,
+    "fields": {
+      "path": 1,
+      "code_name": "NAVIGATOR_SPOKOJU_5",
+      "display_name": "Wojownik Spokoju - Brąz",
+      "description": "Ukończono 5 sesji z Nawigatorem Spokoju.",
+      "rarity": "UNCOMMON",
+      "criteria": {
+        "ai_tool_type": "NAVIGATOR_SPOKOJU",
+        "type": "count",
+        "threshold": 5
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 3,
+    "fields": {
+      "path": 1,
+      "code_name": "NAVIGATOR_SPOKOJU_10",
+      "display_name": "Wojownik Spokoju - Srebro",
+      "description": "Ukończono 10 sesji z Nawigatorem Spokoju.",
+      "rarity": "RARE",
+      "criteria": {
+        "ai_tool_type": "NAVIGATOR_SPOKOJU",
+        "type": "count",
+        "threshold": 10
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 4,
+    "fields": {
+      "path": 1,
+      "code_name": "NAVIGATOR_SPOKOJU_25",
+      "display_name": "Wojownik Spokoju - Złoto",
+      "description": "Ukończono 25 sesji z Nawigatorem Spokoju.",
+      "rarity": "EPIC",
+      "criteria": {
+        "ai_tool_type": "NAVIGATOR_SPOKOJU",
+        "type": "count",
+        "threshold": 25
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 5,
+    "fields": {
+      "path": 1,
+      "code_name": "TRANSFORMATOR_ZMARTWIEN_1",
+      "display_name": "Alchemik Myśli",
+      "description": "Po raz pierwszy użyto Transformatora Zmartwień.",
+      "rarity": "COMMON",
+      "criteria": {
+        "ai_tool_type": "TRANSFORMATOR_ZMARTWIEN",
+        "type": "count",
+        "threshold": 1
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 6,
+    "fields": {
+      "path": 2,
+      "code_name": "TRENER_PEWNOSCI_1",
+      "display_name": "Uznanie Sukcesu",
+      "description": "Ukończono pierwszą sesję z Trenerem Pewności.",
+      "rarity": "COMMON",
+      "criteria": {
+        "ai_tool_type": "TRENER_PEWNOSCI",
+        "type": "count",
+        "threshold": 1
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 7,
+    "fields": {
+      "path": 2,
+      "code_name": "TRENER_PEWNOSCI_5",
+      "display_name": "Architekt Pewności - Brąz",
+      "description": "Ukończono 5 sesji z Trenerem Pewności.",
+      "rarity": "UNCOMMON",
+      "criteria": {
+        "ai_tool_type": "TRENER_PEWNOSCI",
+        "type": "count",
+        "threshold": 5
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 8,
+    "fields": {
+      "path": 2,
+      "code_name": "TRENER_PEWNOSCI_10",
+      "display_name": "Architekt Pewności - Srebro",
+      "description": "Ukończono 10 sesji z Trenerem Pewności.",
+      "rarity": "RARE",
+      "criteria": {
+        "ai_tool_type": "TRENER_PEWNOSCI",
+        "type": "count",
+        "threshold": 10
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 9,
+    "fields": {
+      "path": 2,
+      "code_name": "TRENER_PEWNOSCI_25",
+      "display_name": "Architekt Pewności - Złoto",
+      "description": "Ukończono 25 sesji z Trenerem Pewności.",
+      "rarity": "EPIC",
+      "criteria": {
+        "ai_tool_type": "TRENER_PEWNOSCI",
+        "type": "count",
+        "threshold": 25
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 10,
+    "fields": {
+      "path": 2,
+      "code_name": "SKARBIEC_DOWODOW_1",
+      "display_name": "Strażnik Skarbca",
+      "description": "Po raz pierwszy użyto Skarbca Dowodów.",
+      "rarity": "COMMON",
+      "criteria": {
+        "ai_tool_type": "SKARBIEC_DOWODOW",
+        "type": "count",
+        "threshold": 1
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 11,
+    "fields": {
+      "path": 3,
+      "code_name": "KULTYWATOR_NADZIEI_1",
+      "display_name": "Ziarno Optymizmu",
+      "description": "Ukończono pierwszą sesję z Kultywatorem Nadziei.",
+      "rarity": "COMMON",
+      "criteria": {
+        "ai_tool_type": "KULTYWATOR_NADZIEI",
+        "type": "count",
+        "threshold": 1
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 12,
+    "fields": {
+      "path": 3,
+      "code_name": "KULTYWATOR_NADZIEI_5",
+      "display_name": "Kolekcjoner Perspektyw - Brąz",
+      "description": "Ukończono 5 sesji z Kultywatorem Nadziei.",
+      "rarity": "UNCOMMON",
+      "criteria": {
+        "ai_tool_type": "KULTYWATOR_NADZIEI",
+        "type": "count",
+        "threshold": 5
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 13,
+    "fields": {
+      "path": 3,
+      "code_name": "KULTYWATOR_NADZIEI_10",
+      "display_name": "Kolekcjoner Perspektyw - Srebro",
+      "description": "Ukończono 10 sesji z Kultywatorem Nadziei.",
+      "rarity": "RARE",
+      "criteria": {
+        "ai_tool_type": "KULTYWATOR_NADZIEI",
+        "type": "count",
+        "threshold": 10
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 14,
+    "fields": {
+      "path": 3,
+      "code_name": "KULTYWATOR_NADZIEI_25",
+      "display_name": "Kolekcjoner Perspektyw - Złoto",
+      "description": "Ukończono 25 sesji z Kultywatorem Nadziei.",
+      "rarity": "EPIC",
+      "criteria": {
+        "ai_tool_type": "KULTYWATOR_NADZIEI",
+        "type": "count",
+        "threshold": 25
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 15,
+    "fields": {
+      "path": 3,
+      "code_name": "GENERATOR_PERSPEKTYW_1",
+      "display_name": "Mistrz Perspektywy",
+      "description": "Po raz pierwszy użyto Generatora Perspektyw.",
+      "rarity": "COMMON",
+      "criteria": {
+        "ai_tool_type": "GENERATOR_PERSPEKTYW",
+        "type": "count",
+        "threshold": 1
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 16,
+    "fields": {
+      "path": null,
+      "code_name": "PIONIER",
+      "display_name": "Pionier",
+      "description": "Pomyślnie ukończono proces onboardingu i wybrano pierwszą ścieżkę.",
+      "rarity": "UNCOMMON",
+      "criteria": { "type": "event", "action": "ONBOARDING_COMPLETE" },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.achievementbadge",
+    "pk": 17,
+    "fields": {
+      "path": null,
+      "code_name": "REGULARNOSC_3",
+      "display_name": "Nawyk Wyrabiany",
+      "description": "Odwiedzono aplikację przez 3 dni z rzędu.",
+      "rarity": "RARE",
+      "criteria": {
+        "type": "streak",
+        "action": "DASHBOARD_VISIT",
+        "threshold": 3
+      },
+      "created_at": "2025-09-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "gamification.storychapter",
+    "pk": 1,
+    "fields": {
+      "path": 1,
+      "chapter_number": 1,
+      "title": "Początek Podróży po Spokój",
+      "description": "Wkraczasz na ścieżkę Oazy Spokoju. Twoja przygoda w poszukiwaniu wewnętrznego balansu właśnie się rozpoczyna.",
+      "unlock_criteria": {}
+    }
+  },
+  {
+    "model": "gamification.storychapter",
+    "pk": 2,
+    "fields": {
+      "path": 1,
+      "chapter_number": 2,
+      "title": "Mapa Myśli",
+      "description": "Użycie Nawigatora Spokoju pozwala Ci lepiej zrozumieć swoje myśli. Zaczynasz dostrzegać ścieżki, którymi podążają.",
+      "unlock_criteria": { "ai_tool_type": "NAVIGATOR_SPOKOJU", "count": 1 }
+    }
+  },
+  {
+    "model": "gamification.storychapter",
+    "pk": 3,
+    "fields": {
+      "path": 1,
+      "chapter_number": 3,
+      "title": "Alchemia Zmartwień",
+      "description": "Dzięki Transformatorowi Zmartwień uczysz się, że nawet największy ciężar można przekuć w siłę do działania.",
+      "unlock_criteria": {
+        "ai_tool_type": "TRANSFORMATOR_ZMARTWIEN",
+        "count": 1
+      }
+    }
+  },
+  {
+    "model": "gamification.storychapter",
+    "pk": 4,
+    "fields": {
+      "path": 1,
+      "chapter_number": 4,
+      "title": "Ścieżka Wyciszonych Kroków",
+      "description": "Konsekwentna praca z narzędziami przynosi efekty. Piąta sesja z Nawigatorem utwierdza Cię w przekonaniu, że idziesz w dobrym kierunku.",
+      "unlock_criteria": { "ai_tool_type": "NAVIGATOR_SPOKOJU", "count": 5 }
+    }
+  },
+  {
+    "model": "gamification.storychapter",
+    "pk": 5,
+    "fields": {
+      "path": 2,
+      "chapter_number": 1,
+      "title": "Pierwszy Krok ku Pewności",
+      "description": "Rozpoczynasz podróż na ścieżce Pewnego Kroku. Czas odkryć i docenić siłę, która już w Tobie drzemie.",
+      "unlock_criteria": {}
+    }
+  },
+  {
+    "model": "gamification.storychapter",
+    "pk": 6,
+    "fields": {
+      "path": 2,
+      "chapter_number": 2,
+      "title": "Fundamenty Siły",
+      "description": "Docenienie swojego pierwszego sukcesu z pomocą Trenera Pewności pokazuje Ci, jak wiele już potrafisz. To pierwszy kamień Twojej twierdzy.",
+      "unlock_criteria": { "ai_tool_type": "TRENER_PEWNOSCI", "count": 1 }
+    }
+  },
+  {
+    "model": "gamification.storychapter",
+    "pk": 7,
+    "fields": {
+      "path": 2,
+      "chapter_number": 3,
+      "title": "Skarbiec Dowodów",
+      "description": "Zaczynasz gromadzić dowody swojej wartości. Skarbiec Dowodów to miejsce, gdzie Twoje małe zwycięstwa stają się nieśmiertelne.",
+      "unlock_criteria": { "ai_tool_type": "SKARBIEC_DOWODOW", "count": 1 }
+    }
+  },
+  {
+    "model": "gamification.storychapter",
+    "pk": 8,
+    "fields": {
+      "path": 2,
+      "chapter_number": 4,
+      "title": "Architekt Własnej Wartości",
+      "description": "Pięć przeanalizowanych sukcesów to solidny fundament. Zaczynasz świadomie budować swoje poczucie wartości, cegiełka po cegiełce.",
+      "unlock_criteria": { "ai_tool_type": "TRENER_PEWNOSCI", "count": 5 }
+    }
+  },
+  {
+    "model": "gamification.storychapter",
+    "pk": 9,
+    "fields": {
+      "path": 3,
+      "chapter_number": 1,
+      "title": "Zasiewanie Nadziei",
+      "description": "Wyruszasz w podróż po Sztukę Optymizmu. Każda, nawet najtrudniejsza sytuacja, może stać się żyzną glebą dla nadziei.",
+      "unlock_criteria": {}
+    }
+  },
+  {
+    "model": "gamification.storychapter",
+    "pk": 10,
+    "fields": {
+      "path": 3,
+      "chapter_number": 2,
+      "title": "Latarnia w Mroku",
+      "description": "Dzięki Kultywatorowi Nadziei uczysz się, że każda sytuacja ma w sobie ukrytą lekcję lub iskierkę dobra. Zapalasz pierwszą latarnię.",
+      "unlock_criteria": { "ai_tool_type": "KULTYWATOR_NADZIEI", "count": 1 }
+    }
+  },
+  {
+    "model": "gamification.storychapter",
+    "pk": 11,
+    "fields": {
+      "path": 3,
+      "chapter_number": 3,
+      "title": "Tęcza Perspektyw",
+      "description": "Generator Perspektyw pokazuje Ci, że jedna chmura może być widziana na wiele sposobów. Uczysz się dostrzegać całą tęczę możliwości.",
+      "unlock_criteria": { "ai_tool_type": "GENERATOR_PERSPEKTYW", "count": 1 }
+    }
+  },
+  {
+    "model": "gamification.storychapter",
+    "pk": 12,
+    "fields": {
+      "path": 3,
+      "chapter_number": 4,
+      "title": "Ogród Możliwości",
+      "description": "Pięć sesji z Kultywatorem Nadziei sprawia, że Twój wewnętrzny ogród zaczyna kwitnąć. Widzisz więcej kolorów i możliwości.",
+      "unlock_criteria": { "ai_tool_type": "KULTYWATOR_NADZIEI", "count": 5 }
+    }
+  }
+]
+</file>
+
+<file path="migrations/0001_initial.py">
+# Generated by Django 5.0.14 on 2025-09-15 15:47
+
+import django.db.models.deletion
+from django.conf import settings
+from django.db import migrations, models
+
+
+class Migration(migrations.Migration):
+
+    initial = True
+
+    dependencies = [
+        ('onboarding', '0004_enrich_presentations'),
+        migrations.swappable_dependency(settings.AUTH_USER_MODEL),
+    ]
+
+    operations = [
+        migrations.CreateModel(
+            name='ExperienceLevel',
+            fields=[
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('level_number', models.IntegerField(unique=True)),
+                ('required_xp', models.IntegerField()),
+                ('name', models.CharField(max_length=100)),
+                ('description', models.TextField(blank=True, null=True)),
+                ('icon_url', models.CharField(blank=True, max_length=500, null=True)),
+                ('rewards', models.JSONField(blank=True, null=True)),
+                ('created_at', models.DateTimeField(auto_now_add=True)),
+            ],
+        ),
+        migrations.CreateModel(
+            name='AchievementBadge',
+            fields=[
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('code_name', models.CharField(help_text='Unikalny kod odznaki, np. STRESS_JOURNAL_LVL1', max_length=100, unique=True)),
+                ('display_name', models.CharField(help_text='Nazwa odznaki wyświetlana użytkownikowi', max_length=150)),
+                ('description', models.TextField()),
+                ('rarity', models.CharField(choices=[('COMMON', 'Pospolita'), ('UNCOMMON', 'Niepospolita'), ('RARE', 'Rzadka'), ('EPIC', 'Epicka'), ('LEGENDARY', 'Legendarna')], default='COMMON', max_length=10)),
+                ('icon_url', models.URLField(blank=True, max_length=500, null=True)),
+                ('criteria', models.JSONField(help_text='Warunki zdobycia (opis, liczby, typ narzędzia itp.)')),
+                ('created_at', models.DateTimeField(auto_now_add=True)),
+                ('path', models.ForeignKey(blank=True, help_text='Ścieżka, do której przypisana jest ta odznaka. Może być pusta.', null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='badges', to='onboarding.path')),
+            ],
+        ),
+        migrations.CreateModel(
+            name='StoryChapter',
+            fields=[
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('chapter_number', models.PositiveIntegerField(help_text='Numer rozdziału')),
+                ('title', models.CharField(help_text='Tytuł rozdziału', max_length=200)),
+                ('description', models.TextField(help_text='Fabuła lub opis tego etapu podróży')),
+                ('unlock_criteria', models.JSONField(help_text='Warunki odblokowania rozdziału (np. zdobycie określonej liczby XP, ukończenie zadania itp.)')),
+                ('path', models.ForeignKey(help_text='Ścieżka, do której należy ten rozdział fabularny.', on_delete=django.db.models.deletion.CASCADE, related_name='story_chapters', to='onboarding.path')),
+            ],
+            options={
+                'verbose_name': 'Rozdział',
+                'verbose_name_plural': 'Rozdziały',
+                'ordering': ['chapter_number'],
+                'unique_together': {('path', 'chapter_number')},
+            },
+        ),
+        migrations.CreateModel(
+            name='UserExperience',
+            fields=[
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('total_xp', models.IntegerField(default=0)),
+                ('xp_to_next_level', models.IntegerField()),
+                ('last_xp_gained', models.DateTimeField(blank=True, null=True)),
+                ('updated_at', models.DateTimeField(auto_now=True)),
+                ('current_level', models.ForeignKey(default=1, on_delete=django.db.models.deletion.PROTECT, to='gamification.experiencelevel', to_field='level_number')),
+                ('user', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='experience', to=settings.AUTH_USER_MODEL)),
+            ],
+        ),
+        migrations.CreateModel(
+            name='UserStoryProgress',
+            fields=[
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('progress_in_chapter', models.JSONField(blank=True, default=dict, help_text='Progres w rozdziale (np. ukończone zadania, zdobyte przedmioty itp.)')),
+                ('updated_at', models.DateTimeField(auto_now=True)),
+                ('current_chapter', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='user_progress', to='gamification.storychapter')),
+                ('user', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='story_progress', to=settings.AUTH_USER_MODEL)),
+            ],
+        ),
+        migrations.CreateModel(
+            name='UserBadge',
+            fields=[
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('earned_at', models.DateTimeField(auto_now_add=True)),
+                ('progress_data', models.JSONField(blank=True, help_text='Progres do zdobycia odznaki', null=True)),
+                ('badge', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='user_badges', to='gamification.achievementbadge')),
+                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='badges', to=settings.AUTH_USER_MODEL)),
+            ],
+            options={
+                'unique_together': {('user', 'badge')},
+            },
+        ),
+    ]
+</file>
+
+<file path="tests/test_gamification_integration.py">
+from unittest.mock import patch
+
+from django.contrib.auth import get_user_model
+from rest_framework.test import APITestCase
+
+from gamification.models import (
+    ExperienceLevel,
+    UserExperience,
+    AchievementBadge,
+    UserBadge,
+    StoryChapter,
+    UserStoryProgress,
+)
+from gamification.services import ACTION_REWARDS
+from onboarding.models import (
+    GamificationVariant,
+    GamificationUserAssignment,
+    VariantType,
+    Path,
+    UserPathSelection
+)
+from analytics.models import ActivityType, UserActivity
+from django.db.models import Q
+
+
+API_URL = "/api/v1/tools/ai-journal/"
+
+
+class PointsAndLevelsVariantTest(APITestCase):
+    fixtures = ['onboarding/fixtures/initial_paths_variants.json']
+
+    def setUp(self):
+        User = get_user_model()
+        self.user = User.objects.create_user(
+            email="points@example.com", username="points_user", password="pass1234"
+        )
+
+        # Przypisanie użytkownika do ścieżki
+        self.path = Path.objects.get(code_name="OAZA_SPOKOJU")
+        UserPathSelection.objects.create(user=self.user, path=self.path)
+
+        # Poziomy XP: Poziom 1 (0 XP), Poziom 2 (50 XP)
+        self.level1 = ExperienceLevel.objects.create(
+            level_number=1, required_xp=0, name="Poziom 1"
+        )
+        self.level2 = ExperienceLevel.objects.create(
+            level_number=2, required_xp=50, name="Poziom 2"
+        )
+
+        # Wariant: Punkty i poziomy
+        variant = GamificationVariant.objects.get(
+            variant_type=VariantType.POINTS_AND_LEVELS
+        )
+        GamificationUserAssignment.objects.create(user=self.user, variant=variant)
+
+        # Autoryzacja API
+        self.client.force_authenticate(user=self.user)
+
+    def test_xp_award_for_different_tools_and_reflection_bonus(self):
+        navigator_config = ACTION_REWARDS["AI_TOOL_NAVIGATOR_SPOKOJU"]
+        trener_config = ACTION_REWARDS["AI_TOOL_TRENER_PEWNOSCI"]
+
+        with patch("tools.views.get_ai_response", return_value={"pytanie": "..."}):
+            first_response = self.client.post(
+                API_URL,
+                {"tool_type": "NAVIGATOR_SPOKOJU", "user_input": "krotki wpis"},
+                format="json",
+            )
+            self.assertEqual(first_response.status_code, 201)
+
+            experience = UserExperience.objects.get(user=self.user)
+            xp_after_first = experience.total_xp
+            self.assertEqual(xp_after_first, navigator_config["base_xp"])
+
+            long_reflection = "d" * 160
+            second_response = self.client.post(
+                API_URL,
+                {"tool_type": "TRENER_PEWNOSCI", "user_input": long_reflection},
+                format="json",
+            )
+            self.assertEqual(second_response.status_code, 201)
+
+            experience.refresh_from_db()
+            xp_after_second = experience.total_xp
+
+        expected_total = (
+            navigator_config["base_xp"]
+            + trener_config["base_xp"]
+            + trener_config.get("deep_reflection_bonus_xp", 0)
+        )
+        self.assertEqual(xp_after_second, expected_total)
+        self.assertEqual(
+            xp_after_second - xp_after_first,
+            trener_config["base_xp"] + trener_config.get("deep_reflection_bonus_xp", 0),
+        )
+
+    def test_xp_award_and_level_up(self):
+        prev_xp = 0
+        with patch("tools.views.get_ai_response", return_value={"pytanie": "..."}):
+            for i in range(5):
+                resp = self.client.post(
+                    API_URL,
+                    {"tool_type": "NAVIGATOR_SPOKOJU", "user_input": "krotki"},
+                    format="json",
+                )
+                self.assertEqual(resp.status_code, 201)
+
+                exp = UserExperience.objects.get(user=self.user)
+                self.assertGreater(exp.total_xp, prev_xp)
+                prev_xp = exp.total_xp
+
+        exp.refresh_from_db()
+        self.assertEqual(exp.current_level.level_number, 2)
+        self.assertTrue(
+            UserActivity.objects.filter(
+                user=self.user, activity_type=ActivityType.LEVEL_UP
+            ).exists()
+        )
+
+
+class BadgesVariantTest(APITestCase):
+    fixtures = ['onboarding/fixtures/initial_paths_variants.json']
+
+    def setUp(self):
+        User = get_user_model()
+        self.user = User.objects.create_user(
+            email="badges@example.com", username="badges_user", password="pass1234"
+        )
+
+        self.path = Path.objects.get(code_name="PEWNY_KROK") # Odznaka dotyczy Trenera Pewności
+        UserPathSelection.objects.create(user=self.user, path=self.path)
+
+        variant = GamificationVariant.objects.get(
+            variant_type=VariantType.BADGES_AND_ACHIEVEMENTS
+        )
+        GamificationUserAssignment.objects.create(user=self.user, variant=variant)
+
+        self.badge = AchievementBadge.objects.create(
+            path=self.path,
+            code_name="TRENER_PEWNOSCI_START",
+            display_name="Trener Pewności – start",
+            description="Za 2 wpisy w Trenerze Pewności",
+            criteria={"ai_tool_type": "TRENER_PEWNOSCI", "type": "count", "threshold": 2},
+        )
+
+        self.client.force_authenticate(user=self.user)
+
+    def test_badge_is_awarded(self):
+        self.assertFalse(UserBadge.objects.filter(user=self.user).exists())
+        self.assertFalse(
+            UserActivity.objects.filter(
+                user=self.user, activity_type=ActivityType.BADGE_EARNED
+            ).exists()
+        )
+
+        with patch("tools.views.get_ai_response", return_value={"pytanie": "..."}):
+            first_resp = self.client.post(
+                API_URL,
+                {"tool_type": "TRENER_PEWNOSCI", "user_input": "pierwszy wpis"},
+                format="json",
+            )
+            self.assertEqual(first_resp.status_code, 201)
+            self.assertFalse(
+                UserBadge.objects.filter(user=self.user, badge=self.badge).exists()
+            )
+            self.assertFalse(
+                UserActivity.objects.filter(
+                    user=self.user, activity_type=ActivityType.BADGE_EARNED
+                ).exists()
+            )
+
+            second_resp = self.client.post(
+                API_URL,
+                {"tool_type": "TRENER_PEWNOSCI", "user_input": "drugi wpis"},
+                format="json",
+            )
+            self.assertEqual(second_resp.status_code, 201)
+
+        self.assertTrue(
+            UserBadge.objects.filter(user=self.user, badge=self.badge).exists()
+        )
+        self.assertTrue(
+            UserActivity.objects.filter(
+                user=self.user, activity_type=ActivityType.BADGE_EARNED
+            ).exists()
+        )
+
+
+class NarrativeVariantTest(APITestCase):
+    fixtures = ['onboarding/fixtures/initial_paths_variants.json']
+
+    def setUp(self):
+        User = get_user_model()
+        self.user = User.objects.create_user(
+            email="narrative@example.com", username="narr_user", password="pass1234"
+        )
+
+        self.path = Path.objects.get(code_name="SZTUKA_OPTYMIZMU") 
+        UserPathSelection.objects.create(user=self.user, path=self.path)
+
+        variant = GamificationVariant.objects.get(
+            variant_type=VariantType.NARRATIVE_JOURNEY
+        )
+        GamificationUserAssignment.objects.create(user=self.user, variant=variant)
+
+        self.chapter1 = StoryChapter.objects.create(
+            path=self.path,
+            chapter_number=1,
+            title="Start",
+            description="Początek",
+            unlock_criteria={},
+        )
+        self.chapter2 = StoryChapter.objects.create(
+            path=self.path,
+            chapter_number=2,
+            title="Krok 2",
+            description="Drugi etap",
+            unlock_criteria={"ai_tool_type": "KULTYWATOR_NADZIEI", "count": 1},
+        )
+
+        UserStoryProgress.objects.create(user=self.user, current_chapter=self.chapter1)
+
+        self.client.force_authenticate(user=self.user)
+
+    def test_narrative_progress_is_made(self):
+        progress = UserStoryProgress.objects.get(user=self.user)
+        self.assertEqual(progress.current_chapter, self.chapter1)
+
+        with patch("tools.views.get_ai_response", return_value={"pytanie": "..."}):
+            first_resp = self.client.post(
+                API_URL,
+                {"tool_type": "TRANSFORMATOR_ZMARTWIEN", "user_input": "krotki"},
+                format="json",
+            )
+            self.assertEqual(first_resp.status_code, 201)
+
+            progress.refresh_from_db()
+            self.assertEqual(progress.current_chapter, self.chapter1)
+
+            second_resp = self.client.post(
+                API_URL,
+                {"tool_type": "KULTYWATOR_NADZIEI", "user_input": "krotki"},
+                format="json",
+            )
+            self.assertEqual(second_resp.status_code, 201)
+
+        progress.refresh_from_db()
+        self.assertEqual(progress.current_chapter, self.chapter2)
+        self.assertTrue(
+            UserActivity.objects.filter(
+                user=self.user, activity_type=ActivityType.STORY_PROGRESS
+            ).exists()
+        )
+</file>
+
+<file path="tests/test_process_activity.py">
+from types import SimpleNamespace
+
+from django.contrib.auth import get_user_model
+from django.test import TestCase
+
+from gamification.models import ExperienceLevel, UserExperience
+from gamification.services import ACTION_REWARDS, process_activity, add_experience
+from onboarding.models import GamificationVariant, GamificationUserAssignment, VariantType
+from analytics.models import ActivityType, UserActivity
+
+
+class ProcessActivityPointsVariantTest(TestCase):
+    def setUp(self):
+        self.User = get_user_model()
+        self.variant, _ = GamificationVariant.objects.get_or_create(
+            variant_type=VariantType.POINTS_AND_LEVELS,
+            defaults={
+                "display_name": "Points",
+                "description": "",
+                "config": {},
+                "is_active": True,
+            },
+        )
+        self.level1, _ = ExperienceLevel.objects.get_or_create(
+            level_number=1,
+            defaults={"required_xp": 0, "name": "Start"},
+        )
+        ExperienceLevel.objects.get_or_create(
+            level_number=2,
+            defaults={"required_xp": 50, "name": "Next"},
+        )
+
+    def create_user(self, suffix: str):
+        user = self.User.objects.create_user(
+            email=f"points_{suffix}@example.com",
+            username=f"points_{suffix}",
+            password="pass1234",
+        )
+        GamificationUserAssignment.objects.get_or_create(user=user, variant=self.variant)
+        return user
+
+    def test_ai_tool_awards_base_xp(self):
+        user = self.create_user("base")
+        instance = SimpleNamespace(user_input="krótki tekst")
+
+        result = process_activity(user, "AI_TOOL_NAVIGATOR_SPOKOJU", instance=instance)
+        xp_awarded = result.get('xp_awarded', 0)
+
+        self.assertEqual(xp_awarded, ACTION_REWARDS["AI_TOOL_NAVIGATOR_SPOKOJU"]["base_xp"])
+        experience = UserExperience.objects.get(user=user)
+        self.assertEqual(experience.total_xp, xp_awarded)
+
+    def test_deep_reflection_bonus_is_added(self):
+        user = self.create_user("deep")
+        base_config = ACTION_REWARDS["AI_TOOL_TRENER_PEWNOSCI"]
+        long_input = "*" * base_config["min_length_for_bonus"]
+        instance = SimpleNamespace(user_input=long_input)
+
+        result = process_activity(user, "AI_TOOL_TRENER_PEWNOSCI", instance=instance)
+        xp_awarded = result.get('xp_awarded', 0)
+
+        expected = base_config["base_xp"] + base_config["deep_reflection_bonus_xp"]
+        self.assertEqual(xp_awarded, expected)
+        experience = UserExperience.objects.get(user=user)
+        self.assertEqual(experience.total_xp, expected)
+
+    def test_feedback_action_awards_points(self):
+        user = self.create_user("feedback")
+
+        result = process_activity(user, "AI_FEEDBACK_GIVEN")
+        xp_awarded = result.get('xp_awarded', 0)
+
+        self.assertEqual(xp_awarded, ACTION_REWARDS["AI_FEEDBACK_GIVEN"]["base_xp"])
+        experience = UserExperience.objects.get(user=user)
+        self.assertEqual(experience.total_xp, xp_awarded)
+
+    def test_no_assignment_results_in_zero_xp(self):
+        user = self.User.objects.create_user(
+            email="noassign@example.com",
+            username="noassign",
+            password="pass1234",
+        )
+
+        result = process_activity(user, "AI_TOOL_NAVIGATOR_SPOKOJU")
+
+        self.assertEqual(result.get('xp_awarded', 0), 0)
+        self.assertFalse(UserExperience.objects.filter(user=user).exists())
+
+    def test_add_experience_logs_level_up(self):
+        user = self.create_user("levelup")
+        experience = UserExperience.objects.create(
+            user=user,
+            current_level=self.level1,
+            total_xp=0,
+            xp_to_next_level=50,
+        )
+
+        updated = add_experience(user, 60)
+
+        self.assertIsNotNone(updated)
+        self.assertGreaterEqual(updated.current_level.level_number, 2)
+        self.assertTrue(
+            UserActivity.objects.filter(
+                user=user,
+                activity_type=ActivityType.LEVEL_UP,
+            ).exists()
+        )
+</file>
+
+<file path="tests_legacy/test_badge_system.py">
+from django.test import TestCase
+from django.contrib.auth import get_user_model
+from rest_framework.test import APIClient
+from rest_framework import status
+
+from onboarding.models import GamificationVariant, GamificationUserAssignment
+from .models import AchievementBadge, UserBadge, BadgeRarity
+
+User = get_user_model()
+
+
+class BadgeSystemTestCase(TestCase):
+    fixtures = ['initial_paths_variants.json']
+    def setUp(self):
+        """Przygotowanie danych testowych przed każdym testem"""
+        self.client = APIClient()
+        self.user = User.objects.create_user(
+            email="badge_test@example.com",
+            username="badgeuser",
+            password="testpass123"
+        )
+        
+        # Logowanie użytkownika
+        self.client.force_authenticate(user=self.user)
+        
+        # Użyj wariantu odznak, aby testy przyznawania odznak działały deterministycznie
+        self.gamification_variant = GamificationVariant.objects.get(
+            variant_type="BADGES_AND_ACHIEVEMENTS"
+        )
+
+        # Przypisanie wariantu do użytkownika
+        GamificationUserAssignment.objects.create(
+            user=self.user,
+            variant=self.gamification_variant
+        )
+        
+        # Utworzenie odznak testowych
+        self.stress_badge = AchievementBadge.objects.create(
+            code_name="STRESS_JOURNAL_3",
+            display_name="Początkujący Dziennikarz Stresu",
+            description="Stwórz 3 wpisy w dzienniku stresu",
+            rarity=BadgeRarity.COMMON,
+            criteria={
+                "tool": "StressJournal",
+                "type": "count",
+                "threshold": 3
+            }
+        )
+        
+        self.confidence_badge = AchievementBadge.objects.create(
+            code_name="CONFIDENCE_BUILDER_2",
+            display_name="Budowniczy Pewności",
+            description="Stwórz 2 ćwiczenia budowania pewności siebie",
+            rarity=BadgeRarity.COMMON,
+            criteria={
+                "tool": "ConfidenceBuilder",
+                "type": "count",
+                "threshold": 2
+            }
+        )
+
+    def test_badge_awarded_via_stress_journal_api(self):
+        """Test: Odznaka jest przyznawana po utworzeniu wpisu przez API"""
+        # Sprawdzenie, że użytkownik nie ma żadnych odznak na początku
+        self.assertEqual(UserBadge.objects.filter(user=self.user).count(), 0)
+        
+        # Utworzenie 3 wpisów przez API
+        for i in range(3):
+            data = {
+                "situation_description": f"Stresująca sytuacja {i+1}",
+                "stress_level": "MEDIUM",
+                "coping_strategy": "Głębokie oddychanie",
+                "strategy_effectiveness": 7
+            }
+            response = self.client.post('/api/v1/tools/stressjournal/', data)
+            self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdzenie, że użytkownik otrzymał odznakę
+        user_badges = UserBadge.objects.filter(user=self.user)
+        self.assertEqual(user_badges.count(), 1)
+        self.assertEqual(user_badges.first().badge, self.stress_badge)
+
+    def test_badge_awarded_via_confidence_builder_api(self):
+        """Test: Odznaka jest przyznawana po utworzeniu ćwiczenia pewności siebie przez API"""
+        # Sprawdzenie, że użytkownik nie ma żadnych odznak na początku
+        self.assertEqual(UserBadge.objects.filter(user=self.user).count(), 0)
+        
+        # Utworzenie 2 ćwiczeń przez API
+        for i in range(2):
+            data = {
+                "success_title": f"Sukces {i+1}",
+                "success_description": "Opis mojego sukcesu",
+                "strengths_identified": "Moje mocne strony",
+                "confidence_boost": 8
+            }
+            response = self.client.post('/api/v1/tools/confidencebuilder/', data)
+            self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdzenie, że użytkownik otrzymał odznakę
+        user_badges = UserBadge.objects.filter(user=self.user)
+        self.assertEqual(user_badges.count(), 1)
+        self.assertEqual(user_badges.first().badge, self.confidence_badge)
+
+    def test_no_duplicate_badges_via_api(self):
+        """Test: Odznaka nie jest przyznawana drugi raz przez API"""
+        # Utworzenie 5 wpisów przez API (powyżej progu 3)
+        for i in range(5):
+            data = {
+                "situation_description": f"Sytuacja {i+1}",
+                "stress_level": "HIGH",
+                "coping_strategy": "Medytacja",
+                "strategy_effectiveness": 6
+            }
+            response = self.client.post('/api/v1/tools/stressjournal/', data)
+            self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdzenie, że użytkownik ma tylko jedną odznakę
+        user_badges = UserBadge.objects.filter(user=self.user, badge=self.stress_badge)
+        self.assertEqual(user_badges.count(), 1)
+
+    def test_multiple_tools_multiple_badges_via_api(self):
+        """Test: Użytkownik może zdobyć odznaki z różnych narzędzi przez API"""
+        # Utworzenie wpisów w dzienniku stresu
+        for i in range(3):
+            data = {
+                "situation_description": f"Stres {i+1}",
+                "stress_level": "LOW",
+                "coping_strategy": "Relaksacja",
+                "strategy_effectiveness": 7
+            }
+            response = self.client.post('/api/v1/tools/stressjournal/', data)
+            self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Utworzenie ćwiczeń budowania pewności siebie
+        for i in range(2):
+            data = {
+                "success_title": f"Osiągnięcie {i+1}",
+                "success_description": "Moje osiągnięcie",
+                "strengths_identified": "Determinacja",
+                "confidence_boost": 9
+            }
+            response = self.client.post('/api/v1/tools/confidencebuilder/', data)
+            self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdzenie, że użytkownik otrzymał obie odznaki
+        user_badges = UserBadge.objects.filter(user=self.user)
+        self.assertEqual(user_badges.count(), 2)
+        
+        badge_names = [ub.badge.display_name for ub in user_badges]
+        self.assertIn("Początkujący Dziennikarz Stresu", badge_names)
+        self.assertIn("Budowniczy Pewności", badge_names)
+</file>
+
+<file path="tests_legacy/test_narrative_system.py">
+from django.test import TestCase
+from django.contrib.auth import get_user_model
+from rest_framework.test import APIClient
+from rest_framework import status
+
+from onboarding.models import GamificationVariant, GamificationUserAssignment, VariantType
+from .models import StoryChapter, UserStoryProgress
+from tools.models import StressJournal, ConfidenceBuilder, InnerCriticReframer
+
+User = get_user_model()
+
+
+class NarrativeSystemTestCase(TestCase):
+    fixtures = ['initial_paths_variants.json']
+    def setUp(self):
+        """Przygotowanie danych testowych przed każdym testem"""
+        self.client = APIClient()
+        self.user = User.objects.create_user(
+            email="narrative_test@example.com",
+            username="narrativeuser",
+            password="testpass123"
+        )
+        
+        # Logowanie użytkownika
+        self.client.force_authenticate(user=self.user)
+
+        # Utworzenie wariantu gamifikacji punktowej dla testów porównawczych
+        self.points_variant = GamificationVariant.objects.get(
+            variant_type="POINTS_AND_LEVELS"
+        )
+
+    def test_narrative_journey_progression(self):
+        """Test: Sprawdza pełen cykl systemu narracji - od przypisania do wariantu po postęp w fabule."""
+        print("\n=== TEST SYSTEMU NARRACJI ===")
+        
+        # Krok 1: Pobranie lub utworzenie wariantu narracyjnego
+        narrative_variant, _ = GamificationVariant.objects.get_or_create(
+            variant_type=VariantType.NARRATIVE_JOURNEY,
+            defaults={
+                "display_name": "Narracyjna Podróż",
+                "description": "Wariant z fabułą i rozdziałami",
+                "config": {"theme": "personal_growth"},
+            },
+        )
+        
+        # Krok 2: Stworzenie rozdziałów fabularnych
+        chapter1 = StoryChapter.objects.create(
+            chapter_number=1,
+            title="Początek Podróży",
+            description="Pierwszy krok w kierunku rozwoju osobistego",
+            unlock_criteria={}  # Pierwszy rozdział dostępny od razu
+        )
+        
+        chapter2 = StoryChapter.objects.create(
+            chapter_number=2,
+            title="Poznanie Stresu",
+            description="Zrozumienie swoich reakcji na stres",
+            unlock_criteria={
+                "tool": "StressJournal",
+                "count": 2
+            }
+        )
+        
+        chapter3 = StoryChapter.objects.create(
+            chapter_number=3,
+            title="Budowanie Pewności",
+            description="Odkrywanie swoich mocnych stron",
+            unlock_criteria={
+                "tool": "ConfidenceBuilder", 
+                "count": 3
+            }
+        )
+        
+        chapter4 = StoryChapter.objects.create(
+            chapter_number=4,
+            title="Transformacja Myśli",
+            description="Przepisywanie negatywnych wzorców myślowych",
+            unlock_criteria={
+                "tool": "InnerCriticReframer",
+                "count": 2
+            }
+        )
+        
+        # Krok 3: Stworzenie nowego użytkownika dla testu narracji
+        narrative_user = User.objects.create_user(
+            email="narrative_test_user@example.com",
+            username="narrativetestuser",
+            password="testpass123"
+        )
+        
+        # Krok 4: Przypisanie wariantu narracyjnego do użytkownika
+        GamificationUserAssignment.objects.create(
+            user=narrative_user,
+            variant=narrative_variant
+        )
+        
+        # Krok 5: Sprawdzenie, że użytkownik zaczyna od pierwszego rozdziału
+        # (inicjalizacja powinna nastąpić automatycznie przez system)
+        client = APIClient()
+        client.force_authenticate(user=narrative_user)
+        
+        # Wykonanie pierwszej akcji, która powinna zainicjalizować postęp narracji
+        data = {
+            "situation_description": "Pierwsza sytuacja stresowa",
+            "stress_level": "MEDIUM",
+            "coping_strategy": "Oddychanie",
+            "strategy_effectiveness": 6
+        }
+        response = client.post('/api/v1/tools/stressjournal/', data)
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdzenie, czy postęp narracji został utworzony i użytkownik jest w rozdziale 1
+        story_progress = UserStoryProgress.objects.get(user=narrative_user)
+        self.assertEqual(story_progress.current_chapter.chapter_number, 1)
+        print(f"✓ Użytkownik rozpoczął podróż w rozdziale: {story_progress.current_chapter.title}")
+        
+        # Krok 6: Wykonanie drugiego wpisu w dzienniku stresu (łącznie 2)
+        data2 = {
+            "situation_description": "Druga sytuacja stresowa, znacznie bardziej skomplikowana",
+            "stress_level": "HIGH",
+            "coping_strategy": "Medytacja i głębokie oddychanie",
+            "strategy_effectiveness": 8
+        }
+        response2 = client.post('/api/v1/tools/stressjournal/', data2)
+        self.assertEqual(response2.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdzenie postępu - powinien przejść do rozdziału 2
+        story_progress.refresh_from_db()
+        self.assertEqual(story_progress.current_chapter.chapter_number, 2)
+        print(f"✓ Po 2 wpisach w dzienniku stresu, użytkownik przeszedł do: {story_progress.current_chapter.title}")
+        
+        # Krok 7: Sprawdzenie, że użytkownik nie przechodzi dalej bez spełnienia warunków
+        # Dodanie jednego wpisu ConfidenceBuilder (wymagane 3)
+        confidence_data = {
+            "success_title": "Pierwszy sukces",
+            "success_description": "Udało mi się coś osiągnąć",
+            "strengths_identified": "Determinacja",
+            "confidence_boost": 7
+        }
+        client.post('/api/v1/tools/confidencebuilder/', confidence_data)
+        
+        story_progress.refresh_from_db()
+        self.assertEqual(story_progress.current_chapter.chapter_number, 2)  # Nadal w rozdziale 2
+        print("✓ Po 1 wpisie ConfidenceBuilder - nadal w rozdziale 2 (wymagane 3)")
+        
+        # Krok 8: Dodanie pozostałych wpisów ConfidenceBuilder
+        for i in range(2):
+            confidence_data = {
+                "success_title": f"Sukces {i+2}",
+                "success_description": f"Kolejne osiągnięcie nr {i+2}",
+                "strengths_identified": "Wytrwałość i odwaga",
+                "confidence_boost": 8
+            }
+            client.post('/api/v1/tools/confidencebuilder/', confidence_data)
+        
+        # Sprawdzenie postępu - powinien przejść do rozdziału 3
+        story_progress.refresh_from_db()
+        self.assertEqual(story_progress.current_chapter.chapter_number, 3)
+        print(f"✓ Po 3 wpisach ConfidenceBuilder, użytkownik przeszedł do: {story_progress.current_chapter.title}")
+        
+        # Krok 9: Dodanie wpisów InnerCriticReframer (wymagane 2)
+        critic_data1 = {
+            "critic_statement": "Nie jestem wystarczająco dobry",
+            "user_reframed_narrative": "Każdy ma swoje tempo rozwoju i to jest normalne"
+        }
+        client.post('/api/v1/tools/innercriticreframer/', critic_data1)
+        
+        critic_data2 = {
+            "critic_statement": "Zawsze popełniam błędy",
+            "user_reframed_narrative": "Błędy to część procesu uczenia się i pozwalają mi rosnąć"
+        }
+        client.post('/api/v1/tools/innercriticreframer/', critic_data2)
+        
+        # Sprawdzenie postępu - powinien przejść do rozdziału 4
+        story_progress.refresh_from_db()
+        self.assertEqual(story_progress.current_chapter.chapter_number, 4)
+        print(f"✓ Po 2 wpisach InnerCriticReframer, użytkownik przeszedł do: {story_progress.current_chapter.title}")
+        
+        # Krok 10: Sprawdzenie, że użytkownik nie może przejść dalej (brak rozdziału 5)
+        # Dodanie dodatkowego wpisu - postęp nie powinien się zmienić
+        extra_data = {
+            "situation_description": "Dodatkowa sytuacja",
+            "stress_level": "LOW",
+            "coping_strategy": "Relaksacja",
+            "strategy_effectiveness": 9
+        }
+        client.post('/api/v1/tools/stressjournal/', extra_data)
+        
+        story_progress.refresh_from_db()
+        self.assertEqual(story_progress.current_chapter.chapter_number, 4)  # Nadal w rozdziale 4
+        print("✓ Brak kolejnego rozdziału - użytkownik pozostaje w rozdziale 4")
+        
+        # Krok 11: Sprawdzenie całkowitej liczby użytych narzędzi
+        stress_count = StressJournal.objects.filter(user=narrative_user).count()
+        confidence_count = ConfidenceBuilder.objects.filter(user=narrative_user).count()
+        critic_count = InnerCriticReframer.objects.filter(user=narrative_user).count()
+        
+        print(f"✓ Podsumowanie aktywności:")
+        print(f"  - Wpisy w dzienniku stresu: {stress_count}")
+        print(f"  - Wpisy budowania pewności: {confidence_count}")
+        print(f"  - Wpisy przepisywania krytyka: {critic_count}")
+        
+        # Weryfikacja końcowa
+        self.assertEqual(stress_count, 3)  # 2 wymagane + 1 dodatkowy
+        self.assertEqual(confidence_count, 3)  # dokładnie wymagane
+        self.assertEqual(critic_count, 2)  # dokładnie wymagane
+        
+        print("✓ Test systemu narracji zakończony sukcesem! Użytkownik przeszedł całą dostępną fabułę.")
+        print("=== KONIEC TESTU NARRACJI ===\n")
+
+    def test_narrative_edge_cases_and_mixed_variants(self):
+        """Test: Sprawdza edge case'y systemu narracji i mieszanie wariantów."""
+        print("\n=== TEST EDGE CASES NARRACJI ===")
+        
+        # Test 1: Użytkownik z wariantem POINTS_AND_LEVELS nie powinien mieć postępu narracji
+        points_user = User.objects.create_user(
+            email="points_user@example.com",
+            username="pointsuser",
+            password="testpass123"
+        )
+        
+        # Użycie istniejącego wariantu POINTS_AND_LEVELS z setUp
+        GamificationUserAssignment.objects.create(
+            user=points_user,
+            variant=self.points_variant
+        )
+        
+        client_points = APIClient()
+        client_points.force_authenticate(user=points_user)
+        
+        # Wykonanie akcji przez użytkownika z wariantem punktowym
+        data = {
+            "situation_description": "Test bez narracji",
+            "stress_level": "MEDIUM",
+            "coping_strategy": "Test",
+            "strategy_effectiveness": 7
+        }
+        response = client_points.post('/api/v1/tools/stressjournal/', data)
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdzenie, że nie został utworzony postęp narracji
+        story_progress_count = UserStoryProgress.objects.filter(user=points_user).count()
+        self.assertEqual(story_progress_count, 0)
+        print("✓ Użytkownik z wariantem POINTS_AND_LEVELS nie ma postępu narracji")
+        
+        # Test 2: Pobranie lub utworzenie wariantu narracyjnego dla testów
+        narrative_variant, _ = GamificationVariant.objects.get_or_create(
+            variant_type=VariantType.NARRATIVE_JOURNEY,
+            defaults={
+                "display_name": "Test Narracyjny",
+                "description": "Wariant testowy dla narracji",
+                "config": {},
+            },
+        )
+        
+        # Test 3: Sprawdzenie zachowania gdy brak rozdziałów dla użytkownika narracyjnego
+        narrative_user = User.objects.create_user(
+            email="narrative_user_empty@example.com",
+            username="narrativeuserempty",
+            password="testpass123"
+        )
+        
+        GamificationUserAssignment.objects.create(
+            user=narrative_user,
+            variant=narrative_variant
+        )
+        
+        # Sprawdzenie, że nie ma rozdziałów
+        chapter_count = StoryChapter.objects.count()
+        self.assertEqual(chapter_count, 0)
+        
+        client_narrative = APIClient()
+        client_narrative.force_authenticate(user=narrative_user)
+        
+        # Wykonanie akcji gdy brak rozdziałów
+        data_narrative = {
+            "situation_description": "Test bez rozdziałów",
+            "stress_level": "HIGH",
+            "coping_strategy": "Medytacja",
+            "strategy_effectiveness": 8
+        }
+        response_narrative = client_narrative.post('/api/v1/tools/stressjournal/', data_narrative)
+        self.assertEqual(response_narrative.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdzenie, że nie został utworzony postęp narracji gdy brak rozdziałów
+        story_progress_count_empty = UserStoryProgress.objects.filter(user=narrative_user).count()
+        self.assertEqual(story_progress_count_empty, 0)
+        print("✓ Brak postępu narracji gdy nie ma dostępnych rozdziałów")
+        
+        # Test 4: Dodanie rozdziałów i sprawdzenie nieznanych kryteriów
+        chapter_test = StoryChapter.objects.create(
+            chapter_number=1,
+            title="Test Chapter",
+            description="Test",
+            unlock_criteria={}
+        )
+        
+        chapter_unknown = StoryChapter.objects.create(
+            chapter_number=2,
+            title="Unknown Criteria",
+            description="Test nieznanych kryteriów",
+            unlock_criteria={
+                "tool": "UnknownTool",  # Nieistniejące narzędzie
+                "count": 1
+            }
+        )
+        
+        # Wykonanie akcji - system powinien zainicjalizować użytkownika w rozdziale 1
+        response_unknown = client_narrative.post('/api/v1/tools/stressjournal/', data_narrative)
+        self.assertEqual(response_unknown.status_code, status.HTTP_201_CREATED)
+        
+        story_progress = UserStoryProgress.objects.get(user=narrative_user)
+        self.assertEqual(story_progress.current_chapter.chapter_number, 1)
+        print("✓ Użytkownik rozpoczyna w rozdziale 1 i pozostaje tam przy nieznanych kryteriach")
+        
+        # Test 5: Sprawdzenie nieprawidłowych kryteriów
+        chapter_invalid = StoryChapter.objects.create(
+            chapter_number=3,
+            title="Invalid Criteria",
+            description="Test nieprawidłowych kryteriów",
+            unlock_criteria={
+                "invalid_key": "invalid_value",  # Nieprawidłowe klucze
+                "count": None  # Nieprawidłowy count
+            }
+        )
+        
+        # Ręczna aktualizacja do rozdziału 2 dla testu
+        story_progress.current_chapter = chapter_unknown
+        story_progress.save()
+        
+        # Wykonanie akcji - użytkownik powinien zostać w rozdziale 2
+        response_invalid = client_narrative.post('/api/v1/tools/stressjournal/', data_narrative)
+        self.assertEqual(response_invalid.status_code, status.HTTP_201_CREATED)
+        
+        story_progress.refresh_from_db()
+        self.assertEqual(story_progress.current_chapter.chapter_number, 2)
+        print("✓ Użytkownik pozostaje w rozdziale 2 przy nieprawidłowych kryteriach")
+        
+        # Test 6: Sprawdzenie użytkownika bez przypisania wariantu
+        no_variant_user = User.objects.create_user(
+            email="no_variant@example.com",
+            username="novariantuser",
+            password="testpass123"
+        )
+        
+        client_no_variant = APIClient()
+        client_no_variant.force_authenticate(user=no_variant_user)
+        
+        # Wykonanie akcji przez użytkownika bez wariantu
+        response_no_variant = client_no_variant.post('/api/v1/tools/stressjournal/', data_narrative)
+        self.assertEqual(response_no_variant.status_code, status.HTTP_201_CREATED)
+        
+        # Sprawdzenie, że nie ma postępu narracji
+        story_progress_no_variant = UserStoryProgress.objects.filter(user=no_variant_user).count()
+        self.assertEqual(story_progress_no_variant, 0)
+        print("✓ Użytkownik bez przypisanego wariantu nie ma postępu narracji")
+        
+        print("=== KONIEC TESTÓW EDGE CASES ===\n")
+</file>
+
+<file path="tests_legacy/test_xp_system.py">
+from django.test import TestCase
+from django.contrib.auth import get_user_model
+from rest_framework.test import APIClient
+from rest_framework import status
+
+from onboarding.models import GamificationVariant, GamificationUserAssignment
+from .models import ExperienceLevel, UserExperience
+from tools.models import RelaxationTechnique
+
+User = get_user_model()
+
+
+class XPSystemTestCase(TestCase):
+    fixtures = ['initial_paths_variants.json']
+    def setUp(self):
+        """Przygotowanie danych testowych przed każdym testem"""
+        self.client = APIClient()
+        self.user = User.objects.create_user(
+            email="xp_test@example.com",
+            username="xpuser",
+            password="testpass123"
+        )
+        
+        # Logowanie użytkownika
+        self.client.force_authenticate(user=self.user)
+        
+        # Utworzenie pierwszego poziomu doświadczenia
+        self.level1 = ExperienceLevel.objects.create(
+            level_number=1,
+            required_xp=0,
+            name="Nowicjusz",
+            description="Pierwszy poziom"
+        )
+
+        # Drugi poziom doświadczenia
+        self.level2 = ExperienceLevel.objects.create(
+            level_number=2,
+            required_xp=100,
+            name="Uczeń",
+            description="Drugi poziom"
+        )
+
+        # Utworzenie wariantu gamifikacji
+        self.gamification_variant = GamificationVariant.objects.get(
+            variant_type="POINTS_AND_LEVELS"
+        )
+
+        # Przypisanie wariantu do użytkownika
+        GamificationUserAssignment.objects.create(
+            user=self.user,
+            variant=self.gamification_variant
+        )
+
+    def test_xp_awarded_for_stress_journal_entry(self):
+        """Test: Punkty XP są przyznawane po utworzeniu wpisu w Dzienniku Stresu."""
+        # Za krótki opis użytkownik powinien dostać tylko punkty bazowe
+        data_short = {
+            "situation_description": "Krótki opis.",
+            "stress_level": "MEDIUM",
+            "coping_strategy": "Test",
+            "strategy_effectiveness": 5
+        }
+        response_short = self.client.post('/api/v1/tools/stressjournal/', data_short)
+        self.assertEqual(response_short.status_code, status.HTTP_201_CREATED)
+
+        experience = UserExperience.objects.get(user=self.user)
+        self.assertEqual(experience.total_xp, 10) # 10 punktów bazowych za wpis
+
+        # Długi opis powinien dać dodatkowe punkty
+        data_long = {
+            "situation_description": "To jest bardzo, bardzo długi i refleksyjny opis sytuacji stresowej. Musi on mieć ponad 150 znaków, aby system mógł poprawnie przyznać dodatkowe punkty za głęboką refleksję, co właśnie teraz testujemy.",
+            "stress_level": "HIGH",
+            "coping_strategy": "Test bonusu",
+            "strategy_effectiveness": 8
+        }
+        response_long = self.client.post('/api/v1/tools/stressjournal/', data_long)
+        self.assertEqual(response_long.status_code, status.HTTP_201_CREATED)
+
+        experience.refresh_from_db()
+        
+        # Oczekiwania: 10 (z pierwszej akcji) + 10 (baza za drugą) + 5 (bonus za drugą) = 25
+        self.assertEqual(experience.total_xp, 25)
+
+        print(f"\nTest przyznawania XP zakończony sukcesem! Końcowe XP: {experience.total_xp}")
+
+    def test_xp_awarded_for_confidence_builder_entry(self):
+        """Test: Punkty XP są przyznawane po utworzeniu wpisu w Pewnym Kroku."""
+        # Za krótki opis użytkownik powinien dostać tylko punkty bazowe (15 XP)
+        data_short = {
+            "success_title": "Krótki sukces",
+            "success_description": "Krótki opis.",
+            "strengths_identified": "Determinacja",
+            "confidence_boost": 7
+        }
+        response_short = self.client.post('/api/v1/tools/confidencebuilder/', data_short)
+        self.assertEqual(response_short.status_code, status.HTTP_201_CREATED)
+
+        experience = UserExperience.objects.get(user=self.user)
+        self.assertEqual(experience.total_xp, 15)  # 15 punktów bazowych za wpis
+
+        # Długi opis powinien dać dodatkowe punkty (15 + 5 = 20)
+        data_long = {
+            "success_title": "Wielki sukces w rozwoju osobistym",
+            "success_description": "To jest bardzo długi i szczegółowy opis mojego sukcesu. Opisuję tutaj dokładnie jak udało mi się przezwyciężyć trudności i osiągnąć swój cel. Ten opis ma ponad 150 znaków, co powinno zapewnić mi bonus za głęboką refleksję nad moimi osiągnięciami.",
+            "strengths_identified": "Wytrwałość, determinacja, umiejętność planowania",
+            "confidence_boost": 9
+        }
+        response_long = self.client.post('/api/v1/tools/confidencebuilder/', data_long)
+        self.assertEqual(response_long.status_code, status.HTTP_201_CREATED)
+
+        experience.refresh_from_db()
+        
+        # Oczekiwania: 15 (z pierwszej akcji) + 15 (baza za drugą) + 5 (bonus za drugą) = 35
+        self.assertEqual(experience.total_xp, 35)
+
+        print(f"\nTest przyznawania XP dla Confidence Builder zakończony sukcesem! Końcowe XP: {experience.total_xp}")
+
+    def test_xp_awarded_for_inner_critic_reframer_entry(self):
+        """Test: Punkty XP są przyznawane po utworzeniu wpisu w Odbudowa Wewnętrznego Krytyka."""
+        # Za krótkie przepisanie użytkownik powinien dostać tylko punkty bazowe (20 XP)
+        data_short = {
+            "critic_statement": "Nie potrafię nic zrobić dobrze",
+            "context": "Po nieudanej prezentacji",
+            "user_reframed_narrative": "Krótkie przepisanie."
+        }
+        response_short = self.client.post('/api/v1/tools/innercriticreframer/', data_short)
+        self.assertEqual(response_short.status_code, status.HTTP_201_CREATED)
+
+        experience = UserExperience.objects.get(user=self.user)
+        self.assertEqual(experience.total_xp, 20)  # 20 punktów bazowych za wpis
+
+        # Długie przepisanie powinno dać dodatkowe punkty (20 + 10 = 30)
+        data_long = {
+            "critic_statement": "Zawsze popełniam błędy i nigdy się nie nauczę",
+            "context": "Po błędzie w pracy",
+            "user_reframed_narrative": "Każdy popełnia błędy i to naturalna część procesu uczenia się. Moje błędy są cennym źródłem doświadczenia, które pozwala mi rosnąć i rozwijać się. Zamiast się obwiniać, mogę zastanowić się nad tym, czego się nauczyłem i jak mogę zastosować tę wiedzę w przyszłości. Jestem człowiekiem i mam prawo do popełniania błędów, a moja wartość nie zależy od perfekcji."
+        }
+        response_long = self.client.post('/api/v1/tools/innercriticreframer/', data_long)
+        self.assertEqual(response_long.status_code, status.HTTP_201_CREATED)
+
+        experience.refresh_from_db()
+        
+        # Oczekiwania: 20 (z pierwszej akcji) + 20 (baza za drugą) + 10 (bonus za drugą) = 50
+        self.assertEqual(experience.total_xp, 50)
+
+        print(f"\nTest przyznawania XP dla Inner Critic Reframer zakończony sukcesem! Końcowe XP: {experience.total_xp}")
+
+    def test_xp_awarded_for_positive_perspective_entry(self):
+        """Test: Punkty XP są przyznawane po utworzeniu wpisu w Sztuce Optymizmu."""
+        # Pierwszy wpis - sprawdzenie podstawowych punktów (15 XP)
+        data_first = {
+            "challenge_description": "Trudny dzień w pracy",
+            "reframed_perspective": "Mimo trudności, nauczyłem się czegoś nowego",
+            "optimism_level": 6
+        }
+        response_first = self.client.post('/api/v1/tools/positiveperspective/', data_first)
+        self.assertEqual(response_first.status_code, status.HTTP_201_CREATED)
+
+        experience = UserExperience.objects.get(user=self.user)
+        self.assertEqual(experience.total_xp, 15)  # 15 punktów bazowych za wpis
+
+        # Drugi wpis z długim przepisaniem perspektywy (ponad 150 znaków) - powinien dać bonus
+        data_second = {
+            "challenge_description": "Konflikt z przyjacielem",
+            "reframed_perspective": "Ten konflikt może być okazją do pogłębienia naszej relacji poprzez szczerą rozmowę i wzajemne zrozumienie. Choć teraz jest trudno, może to prowadzić do silniejszej więzi i lepszego zrozumienia się nawzajem. Każdy konflikt niesie w sobie potencjał rozwoju.",
+            "positive_aspects": "Mogę nauczyć się lepiej komunikować swoje potrzeby i być bardziej asertywny",
+            "optimism_level": 7
+        }
+        response_second = self.client.post('/api/v1/tools/positiveperspective/', data_second)
+        self.assertEqual(response_second.status_code, status.HTTP_201_CREATED)
+
+        experience.refresh_from_db()
+        
+        # Oczekiwania: 15 (z pierwszej akcji) + 15 (baza za drugą) + 5 (bonus za długie reframed_perspective) = 35
+        expected_xp = 35  # Z bonusem za długie przepisanie
+        self.assertEqual(experience.total_xp, expected_xp)
+
+        print(f"\nTest przyznawania XP dla Positive Perspective zakończony sukcesem! Końcowe XP: {experience.total_xp}")
+
+    def test_xp_awarded_for_relaxation_exercise(self):
+        """Test: Sprawdza czy API dla ćwiczeń relaksacyjnych działa poprawnie."""
+        technique = RelaxationTechnique.objects.create(
+            name="Głębokie oddychanie",
+            description="Proste ćwiczenie oddechowe",
+            instructions="Oddychaj głęboko przez 5 minut",
+            duration_minutes=5,
+            category="breathing",
+            difficulty_level=1
+        )
+
+        data = {
+            "technique": technique.id,
+            "stress_before": 8,
+            "stress_after": 4,
+            "notes": "Czułem się znacznie lepiej po ćwiczeniu"
+        }
+        response = self.client.post('/api/v1/tools/relaxationexercisehistory/', data)
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+
+        try:
+            experience = UserExperience.objects.get(user=self.user)
+            current_xp = experience.total_xp
+        except UserExperience.DoesNotExist:
+            current_xp = 0
+        
+        # Za ukończenie ćwiczenia relaksacyjnego przyznawane jest 10 XP
+        self.assertEqual(current_xp, 10)
+
+        print(f"\nTest API dla Relaxation Exercise zakończony sukcesem! XP: {current_xp}")
+
+    def test_combined_tools_xp_accumulation(self):
+        """Test: Sprawdza kumulację XP z różnych narzędzi."""
+        # Stress Journal - 10 XP
+        stress_data = {
+            "situation_description": "Stresowa sytuacja",
+            "stress_level": "MEDIUM",
+            "coping_strategy": "Medytacja",
+            "strategy_effectiveness": 7
+        }
+        self.client.post('/api/v1/tools/stressjournal/', stress_data)
+
+        # Confidence Builder - 15 XP
+        confidence_data = {
+            "success_title": "Małe zwycięstwo",
+            "success_description": "Udało mi się dziś",
+            "strengths_identified": "Wytrwałość",
+            "confidence_boost": 6
+        }
+        self.client.post('/api/v1/tools/confidencebuilder/', confidence_data)
+
+        # Inner Critic Reframer - 20 XP
+        critic_data = {
+            "critic_statement": "Jestem nieudacznikiem",
+            "user_reframed_narrative": "Uczę się i rozwijam"
+        }
+        self.client.post('/api/v1/tools/innercriticreframer/', critic_data)
+
+        # Positive Perspective - 15 XP (bez bonusu - krótkie przepisanie)
+        perspective_data = {
+            "challenge_description": "Trudny egzamin",
+            "reframed_perspective": "Okazja do nauki",
+            "optimism_level": 7
+        }
+        self.client.post('/api/v1/tools/positiveperspective/', perspective_data)
+
+        experience = UserExperience.objects.get(user=self.user)
+        
+        # Łączne oczekiwane XP: 10 + 15 + 20 + 15 = 60
+        expected_total = 60
+        self.assertEqual(experience.total_xp, expected_total)
+
+        print(f"\nTest kumulacji XP z różnych narzędzi zakończony sukcesem! Łączne XP: {experience.total_xp}")
+</file>
+
+<file path="admin.py">
+from django.contrib import admin
+from .models import (
+    ExperienceLevel, UserExperience,
+    AchievementBadge, UserBadge,
+    StoryChapter, UserStoryProgress
+)
+from onboarding.models import Path, GamificationVariant, UserPathSelection, GamificationUserAssignment
+
+
+# SYSTEM PUNKTÓW I POZIOMÓW (POINTS_AND_LEVELS)
+@admin.register(ExperienceLevel)
+class ExperienceLevelAdmin(admin.ModelAdmin):
+    list_display = ('level_number', 'name', 'required_xp', 'created_at', 'icon_url')
+    search_fields = ('name', 'description')
+    list_filter = ('created_at',)
+    ordering = ('level_number',)
+    readonly_fields = ('created_at',)
+
+
+@admin.register(UserExperience)
+class UserExperienceAdmin(admin.ModelAdmin):
+    list_display = ('user', 'total_xp', 'current_level', 'xp_to_next_level', 'last_xp_gained', 'updated_at')
+    search_fields = ('user__email', 'user__first_name', 'user__last_name')
+    list_filter = ('current_level', 'updated_at')
+    ordering = ('-total_xp',)
+    readonly_fields = ('updated_at',)
+
+
+# SYSTEM ODZNAK I OSIĄGNIĘĆ (BADGES_AND_ACHIEVEMENTS)
+@admin.register(AchievementBadge)
+class AchievementBadgeAdmin(admin.ModelAdmin):
+    list_display = ('display_name', 'rarity', 'created_at', 'icon_url')
+    search_fields = ('display_name', 'description')
+    list_filter = ('rarity', 'created_at')
+    ordering = ('rarity', 'display_name')
+    readonly_fields = ('created_at',)
+    
+    def get_queryset(self, request):
+        # Pokaż najpierw najrzadsze odznaki
+        return super().get_queryset(request).order_by('-rarity', 'display_name')
+
+
+@admin.register(UserBadge)
+class UserBadgeAdmin(admin.ModelAdmin):
+    list_display = ('user', 'badge', 'badge_rarity', 'earned_at')
+    search_fields = ('user__email', 'user__first_name', 'user__last_name', 'badge__display_name')
+    list_filter = ('badge__rarity', 'earned_at', 'badge')
+    ordering = ('-earned_at',)
+    readonly_fields = ('earned_at',)
+    
+    def badge_rarity(self, obj):
+        return obj.badge.get_rarity_display()
+    badge_rarity.short_description = 'Rzadkość odznaki'
+
+# SYSTEM NARRACYJNY (NARRATIVE_JOURNEY)
+@admin.register(StoryChapter)
+class StoryChapterAdmin(admin.ModelAdmin):
+    list_display = ('chapter_number', 'title', 'unlock_criteria_preview')
+    search_fields = ('title', 'description')
+    ordering = ('chapter_number',)
+    
+    def unlock_criteria_preview(self, obj):
+        if obj.unlock_criteria:
+            criteria_str = str(obj.unlock_criteria)
+            return criteria_str[:50] + "..." if len(criteria_str) > 50 else criteria_str
+        return "Brak warunków"
+    unlock_criteria_preview.short_description = 'Warunki odblokowania'
+
+
+@admin.register(UserStoryProgress)
+class UserStoryProgressAdmin(admin.ModelAdmin):
+    list_display = ('user', 'current_chapter', 'chapter_number', 'updated_at')
+    search_fields = ('user__email', 'user__first_name', 'user__last_name')
+    list_filter = ('current_chapter', 'updated_at')
+    ordering = ('user',)
+    readonly_fields = ('updated_at',)
+    
+    def chapter_number(self, obj):
+        return obj.current_chapter.chapter_number
+    chapter_number.short_description = 'Nr rozdziału'
+
+
+# MODELE ONBOARDING
+@admin.register(Path)
+class PathAdmin(admin.ModelAdmin):
+    list_display = ('code_name', 'display_name')
+    search_fields = ('code_name', 'display_name', 'description')
+    ordering = ('code_name',)
+
+
+@admin.register(GamificationVariant)
+class GamificationVariantAdmin(admin.ModelAdmin):
+    list_display = ('variant_type', 'display_name', 'is_active')
+    search_fields = ('display_name', 'description')
+    list_filter = ('variant_type', 'is_active')
+    ordering = ('variant_type',)
+
+
+@admin.register(UserPathSelection)
+class UserPathSelectionAdmin(admin.ModelAdmin):
+    list_display = ('user', 'path', 'completed_onboarding', 'selected_at')
+    search_fields = ('user__email', 'user__first_name', 'user__last_name')
+    list_filter = ('path', 'completed_onboarding', 'selected_at')
+    ordering = ('-selected_at',)
+    readonly_fields = ('selected_at',)
+
+
+@admin.register(GamificationUserAssignment)
+class GamificationUserAssignmentAdmin(admin.ModelAdmin):
+    list_display = ('user', 'variant', 'variant_type', 'assigned_at')
+    search_fields = ('user__email', 'user__first_name', 'user__last_name')
+    list_filter = ('variant', 'assigned_at')
+    ordering = ('-assigned_at',)
+    readonly_fields = ('assigned_at',)
+    
+    def variant_type(self, obj):
+        return obj.variant.get_variant_type_display()
+    variant_type.short_description = 'Typ wariantu'
+</file>
+
+<file path="apps.py">
+from django.apps import AppConfig
+
+
+class GamificationConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'gamification'
+</file>
+
+<file path="models.py">
+from django.db import models
+from users.models import CustomUser
+from onboarding.models import Path
+
+# --- XP ---
+class ExperienceLevel(models.Model):
+    level_number = models.IntegerField(unique=True)
+    required_xp = models.IntegerField()
+    name = models.CharField(max_length=100)
+    description = models.TextField(blank=True, null=True)
+    icon_url = models.CharField(max_length=500, blank=True, null=True)
+    rewards = models.JSONField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'Poziom {self.level_number} ({self.name})'
+
+class UserExperience(models.Model):
+    user = models.OneToOneField(CustomUser, on_delete=models.CASCADE, related_name='experience')
+    total_xp = models.IntegerField(default=0)
+    current_level = models.ForeignKey(ExperienceLevel, to_field='level_number', on_delete=models.PROTECT, default=1)
+    xp_to_next_level = models.IntegerField()
+    last_xp_gained = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f'{self.user.email} | XP: {self.total_xp} | Poziom: {self.current_level.level_number}'
+
+# --- ODZNAKI ---
+class BadgeRarity(models.TextChoices):
+    COMMON = 'COMMON', 'Pospolita'
+    UNCOMMON = 'UNCOMMON', 'Niepospolita'
+    RARE = 'RARE', 'Rzadka'
+    EPIC = 'EPIC', 'Epicka'
+    LEGENDARY = 'LEGENDARY', 'Legendarna'
+
+class AchievementBadge(models.Model):
+    path = models.ForeignKey(
+        Path,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='badges',
+        help_text="Ścieżka, do której przypisana jest ta odznaka. Może być pusta."
+    )
+    code_name = models.CharField(max_length=100, unique=True, help_text="Unikalny kod odznaki, np. STRESS_JOURNAL_LVL1")
+    display_name = models.CharField(max_length=150, help_text="Nazwa odznaki wyświetlana użytkownikowi")
+
+    description = models.TextField()
+    rarity = models.CharField(max_length=10, choices=BadgeRarity.choices, default=BadgeRarity.COMMON)
+    icon_url = models.URLField(max_length=500, blank=True, null=True)
+    criteria = models.JSONField(help_text="Warunki zdobycia (opis, liczby, typ narzędzia itp.)")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.display_name} ({self.get_rarity_display()})"
+
+class UserBadge(models.Model):
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='badges')
+    badge = models.ForeignKey(AchievementBadge, on_delete=models.CASCADE, related_name='user_badges')
+    earned_at = models.DateTimeField(auto_now_add=True)
+    progress_data = models.JSONField(blank=True, null=True, help_text="Progres do zdobycia odznaki")
+
+    class Meta:
+        unique_together = ('user', 'badge')
+
+    def __str__(self):
+        return f"{self.user.email} - {self.badge.name}"
+    
+# --- NARRACJA ---
+class StoryChapter(models.Model):
+    path = models.ForeignKey(
+        Path,
+        on_delete=models.CASCADE,
+        related_name='story_chapters',
+        help_text="Ścieżka, do której należy ten rozdział fabularny."
+    )
+
+    chapter_number = models.PositiveIntegerField(help_text="Numer rozdziału")
+    title = models.CharField(max_length=200, help_text="Tytuł rozdziału")
+    description = models.TextField(help_text="Fabuła lub opis tego etapu podróży")
+
+    unlock_criteria = models.JSONField(
+        help_text="Warunki odblokowania rozdziału (np. zdobycie określonej liczby XP, ukończenie zadania itp.)"
+    )
+
+    class Meta:
+        ordering = ['chapter_number']
+        verbose_name = "Rozdział"
+        verbose_name_plural = "Rozdziały"
+        unique_together = ('path', 'chapter_number')
+
+    def __str__(self):
+        return f"Rozdział {self.chapter_number}: {self.title}"
+    
+class UserStoryProgress(models.Model):
+    user = models.OneToOneField(CustomUser, on_delete=models.CASCADE, related_name='story_progress')
+    current_chapter = models.ForeignKey(StoryChapter, on_delete=models.PROTECT, related_name='user_progress')
+    progress_in_chapter = models.JSONField(
+        default=dict,
+        blank=True,
+        help_text="Progres w rozdziale (np. ukończone zadania, zdobyte przedmioty itp.)"
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Postęp narracji dla {self.user.email} - Rozdział {self.current_chapter.chapter_number}"
+</file>
+
+<file path="serializers.py">
+from rest_framework import serializers
+from .models import ExperienceLevel, UserExperience, AchievementBadge, UserBadge, UserStoryProgress, StoryChapter
+
+class ExperienceLevelSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ExperienceLevel
+        fields = '__all__'
+
+class UserExperienceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserExperience
+        fields = '__all__'
+        read_only_fields = ('user', 'last_xp_gained', 'updated_at')
+
+class AddExperienceSerializer(serializers.Serializer):
+    xp = serializers.IntegerField(min_value=1)
+
+class AchievementBadgeSerializer(serializers.ModelSerializer):
+    rarity_display = serializers.CharField(source='get_rarity_display', read_only=True)
+
+    class Meta:
+        model = AchievementBadge
+        fields = ['id', 'code_name', 'display_name', 'description', 'rarity', 'rarity_display', 'icon_url', 'criteria', 'created_at']
+
+class UserBadgeSerializer(serializers.ModelSerializer):
+    badge = AchievementBadgeSerializer(read_only=True)
+
+    class Meta:
+        model = UserBadge
+        fields = ['id', 'user', 'badge', 'earned_at', 'progress_data']
+        read_only_fields = ('user', 'earned_at')
+
+class StoryChapterSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = StoryChapter
+        fields = ['chapter_number', 'title', 'description']
+
+class UserStoryProgressSerializer(serializers.ModelSerializer):
+    current_chapter = StoryChapterSerializer(read_only=True)
+
+    class Meta:
+        model = UserStoryProgress
+        fields = ['current_chapter', 'progress_in_chapter', 'updated_at']
+</file>
+
+<file path="services.py">
+from django.utils import timezone
+from datetime import timedelta
+from tools.models import AIJournalEntry
+from .models import UserExperience, ExperienceLevel, AchievementBadge, UserBadge, UserStoryProgress, StoryChapter
+from onboarding.models import GamificationUserAssignment, VariantType
+from analytics.services import log_user_activity
+from analytics.models import ActivityType, UserActivity
+
+from abc import ABC, abstractmethod
+from openai import OpenAI
+from anthropic import Anthropic
+import os
+from django.db.models import Q
+
+# KONFIGURACJA NAGRÓD ZA AKTYWNOŚCI
+ACTION_REWARDS = {
+    # NAGRODY ZA AKTYWNOŚCI SYSTEMOWE
+    'USER_REGISTRATION': {
+        'base_xp': 25,
+    },
+    'FIRST_LOGIN': {
+        'base_xp': 15,
+    },
+    'COMPLETE_RELAXATION': {
+        'base_xp': 10,
+        'min_session_seconds': 60,
+    },
+
+    # NARZĘDZIA AI (AIJournalEntry)
+    'AI_TOOL_NAVIGATOR_SPOKOJU': {
+        'base_xp': 10,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_input',
+    },
+    'AI_TOOL_TRANSFORMATOR_ZMARTWIEN': {
+        'base_xp': 12,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_input',
+    },
+    'AI_TOOL_TRENER_PEWNOSCI': {
+        'base_xp': 12,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_input',
+    },
+    'AI_TOOL_SKARBIEC_DOWODOW': {
+        'base_xp': 12,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_input',
+    },
+    'AI_TOOL_KULTYWATOR_NADZIEI': {
+        'base_xp': 12,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_input',
+    },
+    'AI_TOOL_GENERATOR_PERSPEKTYW': {
+        'base_xp': 12,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_input',
+    },
+    'AI_TOOL_GENERIC_ENTRY': {
+        'base_xp': 10,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_input',
+    },
+    'AI_FEEDBACK_GIVEN': {
+        'base_xp': 5,
+    },
+    'AI_TOOL_SESSION_COMPLETED': {
+        'base_xp': 25,
+    },
+    'GRATITUDE_JOURNAL_ENTRY_CREATED': {
+        'base_xp': 10,
+        'deep_reflection_bonus_xp': 5,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'content',
+    },
+    'GRATITUDE_JOURNAL_ANSWER_RECORDED': {
+        'base_xp': 6,
+        'deep_reflection_bonus_xp': 4,
+        'min_length_for_bonus': 150,
+        'reflection_field_name': 'user_response_to_ai',
+    },
+    'MOOD_CHECKIN_RECORDED': {
+        'base_xp': 5,
+    },
+    'PATH_CHAT_SESSION_DISTILLED': {
+        'base_xp': 25,
+    },
+    'SUCCESS_VAULT_MANUAL_ADDED': {
+        'base_xp': 10,
+    },
+    'SUCCESS_VAULT_FAVORITED': {
+        'base_xp': 0,
+    },
+    'SUCCESS_VAULT_UNFAVORITED': {
+        'base_xp': 0,
+    },
+    'SUCCESS_VAULT_DELETED': {
+        'base_xp': 0,
+    },
+    'SUCCESS_VAULT_ACHIEVEMENT_RECORDED': {
+        'base_xp': 2,
+    },
+    'AFFIRMATIONS_GENERATED': {
+        'base_xp': 15,
+    },
+    'ACTION_PLAN_CREATED': {
+        'base_xp': 10,
+    },
+    'ACTION_STEP_COMPLETED': {
+        'base_xp': 5,
+    },
+}
+
+def process_activity(user, action_type, **kwargs):
+    """
+    Główna funkcja przetwarzająca aktywność użytkownika i przyznająca nagrody.
+    Zwraca słownik w formacie {'xp_awarded': int, 'extra_data': dict}.
+    """
+    result = {'xp_awarded': 0, 'extra_data': {}}
+
+    try:
+        assignment = user.gamification_assignment
+    except GamificationUserAssignment.DoesNotExist:
+        return result
+
+    variant_type = assignment.variant.variant_type
+
+    if variant_type == VariantType.POINTS_AND_LEVELS:
+        if action_type == 'DASHBOARD_VISIT':
+            today = timezone.localdate()
+            today_visit = (
+                UserActivity.objects
+                .filter(user=user, activity_type=ActivityType.DASHBOARD_VISIT, created_at__date=today)
+                .order_by('created_at')
+                .first()
+            )
+
+            if today_visit:
+                data = today_visit.activity_data or {}
+                try:
+                    streak = int(data.get('streak') or 1)
+                except Exception:
+                    streak = 1
+                result['extra_data'] = {'streak': streak, 'rewarded_xp': 0}
+                return result
+
+            last_visit = (
+                UserActivity.objects
+                .filter(user=user, activity_type=ActivityType.DASHBOARD_VISIT)
+                .order_by('-created_at')
+                .first()
+            )
+
+            yesterday = today - timedelta(days=1)
+            if last_visit and last_visit.created_at.date() == yesterday:
+                try:
+                    last_streak = int((last_visit.activity_data or {}).get('streak') or 1)
+                except Exception:
+                    last_streak = 1
+                streak = last_streak + 1
+            else:
+                streak = 1
+
+            xp_awarded = min(5 * streak, 50)
+            if xp_awarded > 0:
+                add_experience(user, xp_awarded)
+
+            result['xp_awarded'] = xp_awarded
+            result['extra_data'] = {'streak': streak, 'rewarded_xp': xp_awarded}
+            return result
+
+        config = ACTION_REWARDS.get(action_type)
+        if config:
+            total_xp = config.get('base_xp', 0)
+            min_session_seconds = config.get('min_session_seconds')
+            if min_session_seconds is not None:
+                session_seconds = kwargs.get('session_seconds')
+                try:
+                    session_seconds_value = float(session_seconds)
+                except (TypeError, ValueError):
+                    session_seconds_value = 0
+                if session_seconds_value < float(min_session_seconds):
+                    return result
+
+            instance = kwargs.get('instance')
+            reflection_field = config.get('reflection_field_name')
+            min_length = config.get('min_length_for_bonus')
+
+            if instance and reflection_field and min_length:
+                content = getattr(instance, reflection_field, "") or ""
+                if len(content) >= min_length:
+                    total_xp += config.get('deep_reflection_bonus_xp', 0)
+
+            if total_xp > 0:
+                add_experience(user, total_xp)
+                result['xp_awarded'] = total_xp
+
+    elif variant_type == VariantType.BADGES_AND_ACHIEVEMENTS:
+        check_and_award_badges(user)
+
+    elif variant_type == VariantType.NARRATIVE_JOURNEY:
+        check_and_update_narrative_progress(user)
+
+    return result
+
+
+def add_experience(user, xp_to_add):
+    """
+    Dodaje punkty doświadczenia (XP) do konta użytkownika,
+    sprawdza awans na wyższy poziom i aktualizuje postęp.
+    """
+    if xp_to_add <= 0:
+        return None
+
+    first_level = ExperienceLevel.objects.order_by('level_number').first()
+    if not first_level:
+        return None
+    
+    next_level_init = ExperienceLevel.objects.filter(level_number=first_level.level_number + 1).first()
+    init_xp_to_next_level = next_level_init.required_xp if next_level_init else 0
+
+    experience, created = UserExperience.objects.get_or_create(
+        user=user,
+        defaults={'current_level': first_level, 'total_xp': 0, 'xp_to_next_level': init_xp_to_next_level}
+    )
+
+    # Dodajemy punkty
+    experience.total_xp += xp_to_add
+    experience.last_xp_gained = timezone.now()
+
+    # Logika sprawdzania awansu na wyższy poziom
+    all_levels = ExperienceLevel.objects.order_by('level_number')
+    previous_level = experience.current_level
+    new_level = experience.current_level
+
+    for level in all_levels:
+        if experience.total_xp >= level.required_xp:
+            new_level = level
+        else:
+            break
+    
+    # Sprawdzenie czy nastąpił awans na nowy poziom
+    level_up_occurred = new_level.level_number > previous_level.level_number
+    
+    experience.current_level = new_level
+
+    # Obliczenie, ile XP brakuje do następnego poziomu
+    next_level = all_levels.filter(level_number=new_level.level_number + 1).first()
+    if next_level:
+        experience.xp_to_next_level = next_level.required_xp - experience.total_xp
+    else:
+        # Użytkownik osiągnął maksymalny poziom
+        experience.xp_to_next_level = 0
+    
+    experience.save()
+    
+    # Logowanie awansu na nowy poziom
+    if level_up_occurred:
+        log_user_activity(
+            user=user,
+            activity_type=ActivityType.LEVEL_UP,
+            activity_data={
+                'previous_level': previous_level.level_number,
+                'new_level': new_level.level_number,
+                'total_xp': experience.total_xp,
+                'xp_gained': xp_to_add
+            },
+            xp_earned=0  # XP już zostało przyznane wcześniej
+        )
+    
+    return experience
+
+def check_and_award_badges(user):
+    """
+    Sprawdza, czy użytkownik spełnia warunki do zdobycia odznak i przyznaje je.
+    """
+    awarded = []
+
+    # Pobierz ścieżkę użytkownika, aby zawęzić pulę sprawdzanych odznak
+    try:
+        user_path = user.path_selection.path
+    except UserPathSelection.DoesNotExist:
+        user_path = None # Użytkownik nie ma jeszcze ścieżki
+
+    # filtrowana lista odznak do sprawdzenia
+    badges_to_check_query = AchievementBadge.objects.exclude(user_badges__user=user)
+
+    if user_path:
+        path_query = Q(path=user_path) | Q(path__isnull=True)
+        badges_to_check = badges_to_check_query.filter(path_query)
+    else:
+        badges_to_check = badges_to_check_query.filter(path__isnull=True)
+
+    for badge in badges_to_check:
+        criteria = badge.criteria or {}
+        ctype = criteria.get("type")
+        threshold = criteria.get("threshold")
+
+        if not ctype or not threshold:
+            continue
+
+        ai_tool_type = criteria.get("ai_tool_type")
+        if ai_tool_type:
+            count = AIJournalEntry.objects.filter(user=user, tool_type=ai_tool_type).count()
+            if count >= threshold:
+                # Warunek spełniony - przyznaj odznakę
+                user_badge, created = UserBadge.objects.get_or_create(user=user, badge=badge)
+                if created:
+                    log_user_activity(
+                        user=user,
+                        activity_type=ActivityType.BADGE_EARNED,
+                        activity_data={
+                            "badge_id": badge.id,
+                            "badge_name": badge.display_name
+                        }
+                    )
+                    awarded.append(badge)
+
+    return awarded
+
+def check_and_update_narrative_progress(user):
+    """
+    Sprawdza postęp użytkownika w narracji i aktualizuje jego status jeśli spełnia warunki.
+    Logika jest teraz świadoma ścieżki wybranej przez użytkownika.
+    """
+    try:
+        assignment = user.gamification_assignment
+        if assignment.variant.variant_type != 'NARRATIVE_JOURNEY':
+            return None
+    except GamificationUserAssignment.DoesNotExist:
+        return None
+
+    # Pobranie ścieżki użytkownika
+    try:
+        user_path = user.path_selection.path
+    except UserPathSelection.DoesNotExist:
+        return None # Brak ścieżki = brak postępu w narracji
+
+    # Pobranie lub utworzenie postępu dla użytkownika
+    progress, created = UserStoryProgress.objects.get_or_create(user=user, defaults={
+        'current_chapter': StoryChapter.objects.filter(path=user_path).order_by('chapter_number').first()
+    })
+
+    if not progress.current_chapter:
+        return None # Brak rozdziałów dla tej ścieżki
+
+    # Znalezienie następnego rozdziału do odblokowania
+    next_chapter_number = progress.current_chapter.chapter_number + 1
+
+    next_chapter = StoryChapter.objects.filter(
+        path=user_path,
+        chapter_number=next_chapter_number
+    ).first()
+
+    if not next_chapter:
+        return None # Użytkownik ukończył wszystkie rozdziały na tej ścieżce
+
+    # Sprawdzanie kryteriów
+    criteria = next_chapter.unlock_criteria or {}
+    ai_tool_type = criteria.get("ai_tool_type")
+    required_count = criteria.get("count")
+
+    if not ai_tool_type or not required_count:
+        return None # Nieprawidłowe kryteria
+
+    # Sprawdzenie, czy warunki zostały spełnione
+    current_count = AIJournalEntry.objects.filter(user=user, tool_type=ai_tool_type).count()
+
+    if current_count >= required_count:
+        previous_chapter = progress.current_chapter
+        progress.current_chapter = next_chapter
+        progress.save()
+
+        # Logowanie postępu w narracji
+        log_user_activity(
+            user=user,
+            activity_type=ActivityType.STORY_PROGRESS,
+            activity_data={
+                "previous_chapter": previous_chapter.chapter_number,
+                "new_chapter": next_chapter.chapter_number,
+                "chapter_title": next_chapter.title
+            }
+        )
+        return {"unlocked_chapter": next_chapter}
+
+    return None
+
+# --- SERWISY AI ---
+
+class AIModelService(ABC):
+    """
+    Abstrakcyjna klasa bazowa dla usług AI
+    """
+    def __init__(self, api_key=None):
+        self.api_key = api_key or self._get_default_api_key()
+        if not self.api_key:
+            raise ValueError(f"Brak klucza API dla serwisu {self.__class__.__name__}")
+        self.client = self._initialize_client()
+    
+    @abstractmethod
+    def _get_default_api_key(self):
+        """
+        Metoda abstrakcyjna do pobrania domyślnego klucza API
+        """
+        pass
+
+    @abstractmethod
+    def _initialize_client(self):
+        """
+        Metoda abstrakcyjna do inicjalizacji klienta API
+        """
+        pass
+
+    @abstractmethod
+    def generate_response(self, system_prompt, user_prompt):
+        """
+        Główna metoda do generowania odpowiedzi na podstawie podanych promptów
+        """
+        pass
+
+
+class OpenAIService(AIModelService):
+    """
+    Serwis do komunikacji z OpenAI API
+    """
+    def _get_default_api_key(self):
+        return os.getenv('OPENAI_API_KEY', None)
+    
+    def _initialize_client(self):
+        return OpenAI(api_key=self.api_key)
+    
+    def generate_response(self, system_prompt, user_prompt):
+        try:
+            response = self.client.chat.completions.create(
+                model="gpt-4o",
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt}
+                ],
+                max_tokens=500,
+                temperature=0.7
+            )
+            return response.choices[0].message.content.strip()
+        except Exception as e:
+            print(f"Błąd API OpenAI: {e}")
+            return "Wystąpił problem z połączeniem z asystentem AI (OpenAI)."
+
+class DeepseekService(AIModelService):
+    """
+    Serwis do komunikacji z Deepseek API
+    """
+    def _get_default_api_key(self):
+        return os.getenv('DEEPESEEK_API_KEY', None)
+    
+    def _initialize_client(self):
+        return OpenAI(api_key=self.api_key, base_url="https://api.deepseek.com/v1")
+
+    
+    def generate_response(self, system_prompt, user_prompt):
+        try:
+            response = self.client.chat.completions.create(
+                model="deepseek-chat",
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt}
+                ],
+                max_tokens=500,
+                temperature=0.7
+            )
+            return response.choices[0].message.content.strip()
+        except Exception as e:
+            print(f"Błąd API Deepseek: {e}")
+            return "Wystąpił problem z połączeniem z asystentem AI (Deepseek)."
+        
+
+class ClaudeService(AIModelService):
+    """Konkretna implementacja serwisu dla modeli Anthropic (Claude)."""
+    def _get_default_api_key(self):
+        return os.getenv('ANTHROPIC_API_KEY')
+
+    def _initialize_client(self):
+        return Anthropic(api_key=self.api_key)
+
+    def generate_response(self, system_prompt, user_prompt):
+        try:
+            message = self.client.messages.create(
+                model="claude-3-sonnet-20240229",
+                max_tokens=500,
+                temperature=0.7,
+                system=system_prompt,
+                messages=[
+                    {"role": "user", "content": user_prompt}
+                ]
+            )
+            return message.content[0].text
+        except Exception as e:
+            print(f"Błąd API Anthropic: {e}")
+            return "Wystąpił problem z połączeniem z asystentem AI (Claude)."
+        
+
+class AIServiceFactory:
+    """
+    Fabryka do tworzenia instancji serwisów AI na podstawie preferencji użytkownika.
+    """
+    _services = {
+        "gpt": OpenAIService,
+        "deepseek": DeepseekService,
+        "claude": ClaudeService,
+    }
+
+    @staticmethod
+    def create_service(model_name):
+        """
+        Tworzy instancję serwisu AI na podstawie nazwy modelu.
+        """
+        service_class = AIServiceFactory._services.get(model_name)
+        if not service_class:
+            raise ValueError(f"Nieobsługiwany model AI: {model_name}")
+        return service_class()
+</file>
+
+<file path="urls.py">
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import (
+    ExperienceLevelViewSet, 
+    UserExperienceViewSet,
+    AddExperienceView, 
+    AchievementBadgeViewSet, 
+    UserBadgeViewSet, 
+    NarrativeStatusView
+)
+
+router = DefaultRouter()
+router.register(r'levels', ExperienceLevelViewSet, basename='experiencelevel')
+router.register(r'user-experience', UserExperienceViewSet, basename='userexperience')
+router.register(r'badges', AchievementBadgeViewSet, basename='achievementbadge')
+router.register(r'user-badges', UserBadgeViewSet, basename='userbadge')
+
+
+urlpatterns = [
+    path('', include(router.urls)),
+    path('add-experience/', AddExperienceView.as_view(), name='add-experience'),
+    
+    path('narrative/status/', NarrativeStatusView.as_view(), name='narrative-status'),
+]
+</file>
+
+<file path="views.py">
+from rest_framework import viewsets, permissions
+from .models import AchievementBadge, ExperienceLevel, UserBadge, UserExperience, UserStoryProgress, StoryChapter
+from .serializers import ExperienceLevelSerializer, UserExperienceSerializer, AddExperienceSerializer, AchievementBadgeSerializer, UserBadgeSerializer, UserStoryProgressSerializer
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework.generics import RetrieveAPIView
+from .services import add_experience, check_and_award_badges
+from onboarding.models import UserPathSelection
+from django.db.models import Q
+
+class ExperienceLevelViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = ExperienceLevel.objects.all().order_by('level_number')
+    serializer_class = ExperienceLevelSerializer
+    permission_classes = [permissions.AllowAny]
+
+class UserExperienceViewSet(viewsets.ModelViewSet):
+    serializer_class = UserExperienceSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return UserExperience.objects.filter(user=self.request.user)
+
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
+        # Sprawdź i przyznaj odznaki po utworzeniu doświadczenia użytkownika
+        check_and_award_badges(self.request.user)
+
+class AddExperienceView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        serializer = AddExperienceSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        xp = serializer.validated_data['xp']
+        user_experience = add_experience(request.user, xp)
+        if user_experience:
+            return Response(UserExperienceSerializer(user_experience).data, status=200)
+        return Response({"detail": "Invalid experience points."}, status=400)
+
+class AchievementBadgeViewSet(viewsets.ReadOnlyModelViewSet):
+    serializer_class = AchievementBadgeSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        user = self.request.user
+
+        try:
+            user_path_selection = UserPathSelection.objects.get(user=user)
+            user_path = user_path_selection.path
+        except UserPathSelection.DoesNotExist:
+            return AchievementBadge.objects.filter(path__isnull=True).order_by('id')
+        
+        query = Q(path=user_path) | Q(path__isnull=True)
+        return AchievementBadge.objects.filter(query).order_by('id')
+
+class UserBadgeViewSet(viewsets.ReadOnlyModelViewSet):
+    serializer_class = UserBadgeSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return UserBadge.objects.filter(user=self.request.user).select_related('badge').order_by('-earned_at')
+
+class NarrativeStatusView(RetrieveAPIView):
+    """
+    Zwraca aktualny postęp w narracji dla zalogowanego użytkownika.
+    Jeśli postęp nie istnieje, tworzy go, przypisując pierwszy rozdział.
+    """
+    serializer_class = UserStoryProgressSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_object(self):
+        user = self.request.user
+        
+        # Pobierz ścieżkę użytkownika, jest niezbędna do znalezienia pierwszego rozdziału
+        try:
+            user_path = user.path_selection.path
+        except UserPathSelection.DoesNotExist:
+            # To nie powinno się zdarzyć dla użytkownika w tym wariancie, ale zabezpieczamy
+            return None
+
+        # Znajdź pierwszy rozdział dla ścieżki użytkownika
+        first_chapter_for_path = StoryChapter.objects.filter(path=user_path).order_by('chapter_number').first()
+        
+        if not first_chapter_for_path:
+            # Jeśli dla danej ścieżki nie ma zdefiniowanych żadnych rozdziałów
+            return None
+
+        # Pobierz lub stwórz obiekt postępu dla użytkownika
+        progress, created = UserStoryProgress.objects.get_or_create(
+            user=user,
+            defaults={'current_chapter': first_chapter_for_path}
+        )
+        return progress
+</file>
+
+</files>
