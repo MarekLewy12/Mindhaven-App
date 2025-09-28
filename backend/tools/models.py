@@ -261,3 +261,52 @@ class PathChatSession(models.Model):
 
     def is_active(self) -> bool:
         return self.status == self.Status.ACTIVE
+
+
+class ActionPlan(models.Model):
+    class Status(models.TextChoices):
+        ACTIVE = 'ACTIVE', 'Aktywny'
+        COMPLETED = 'COMPLETED', 'Zakończony'
+        ARCHIVED = 'ARCHIVED', 'Zarchiwizowany'
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="action_plans"
+    )
+    title = models.CharField(max_length=120)
+    goal = models.TextField(blank=True)
+
+    status = models.CharField(
+        max_length=10,
+        choices=Status.choices,
+        default=Status.ACTIVE
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Plan Działania"
+        verbose_name_plural = "Plany Działania"
+
+    def __str__(self):
+        return f"{self.title} ({self.user})"
+
+
+class ActionStep(models.Model):
+    plan = models.ForeignKey(
+        ActionPlan, on_delete=models.CASCADE, related_name="steps"
+    )
+    content = models.TextField()
+    is_done = models.BooleanField(default=False)
+    done_at = models.DateTimeField(null=True, blank=True)
+    order = models.PositiveSmallIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def mark_done(self):
+        if not self.is_done:
+            self.is_done = True
+            self.done_at = timezone.now()

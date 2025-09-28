@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from tools.models import AIJournalEntry, PathChatSession
-from .models import AIMemoryFragment, GratitudeJournalEntry
+from .models import AIMemoryFragment, GratitudeJournalEntry, ActionPlan, ActionStep
 
 
 class AIJournalEntryCreateSerializer(serializers.ModelSerializer):
@@ -91,3 +91,38 @@ class SuccessVaultFragmentSerializer(serializers.ModelSerializer):
             'created_at',
             'is_favorite',
         ]
+
+class ActionPlanCreateSerializer(serializers.Serializer):
+    """
+    Przyjmuje cel od użytkownika w celu stworzenia nowego planu działania
+    """
+    goal = serializers.CharField(
+        write_only=True, 
+        max_length=500,
+        help_text="Cel lub intencja użytkownika, która zostanie rozbita na kroki."
+    )
+    title = serializers.CharField(
+        write_only=True,
+        max_length=120,
+        help_text="Tytuł planu, np. 'Mój plan na więcej spokoju'."
+    )
+
+
+class ActionStepSerializer(serializers.ModelSerializer):
+    """
+    Serializuje pojedynczy krok w planie działania
+    """
+    class Meta:
+        model = ActionStep
+        fields = ['id', 'description', 'is_completed', 'order']
+
+
+class ActionPlanDetailSerializer(serializers.ModelSerializer):
+    """
+    Serializuje cały plan działania wraz z jego krokami
+    """
+    steps = ActionStepSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = ActionPlan
+        fields = ['id', 'title', 'goal', 'status', 'created_at', 'steps']

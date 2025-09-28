@@ -9,6 +9,7 @@ from .views import (
     MoodCheckinView,
     SuccessVaultViewSet,
     AffirmationGeneratorView,
+    ActionPlanViewSet
 )
 
 router = DefaultRouter()
@@ -16,6 +17,7 @@ router.register(r'ai-journal', AIJournalEntryViewSet, basename='ai-journal')
 router.register(r'memory/fragments', AIMemoryFragmentViewSet, basename='memory-fragments')
 router.register(r'gratitude-journal', GratitudeJournalEntryViewSet, basename='gratitude-journal')
 router.register(r'success-vault', SuccessVaultViewSet, basename='success-vault')
+router.register(r'action-plans', ActionPlanViewSet, basename='action-plans')
 
 urlpatterns = [
     path('', include(router.urls)),

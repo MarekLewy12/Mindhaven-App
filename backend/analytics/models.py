@@ -46,6 +46,9 @@ class ActivityType(models.TextChoices):
 
     AFFIRMATIONS_GENERATED = 'AFFIRMATIONS_GENERATED', 'Wygenerowano afirmacje'
 
+    ACTION_PLAN_CREATED = 'ACTION_PLAN_CREATED', 'Utworzono plan działania'
+    ACTION_STEP_COMPLETED = 'ACTION_STEP_COMPLETED', 'Ukończono krok w planie działania'
+
 
 class UserActivity(models.Model):
     """

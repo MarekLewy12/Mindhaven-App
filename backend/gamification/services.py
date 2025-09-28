@@ -111,6 +111,12 @@ ACTION_REWARDS = {
     'AFFIRMATIONS_GENERATED': {
         'base_xp': 15,
     },
+    'ACTION_PLAN_CREATED': {
+        'base_xp': 10,
+    },
+    'ACTION_STEP_COMPLETED': {
+        'base_xp': 5,
+    },
 }
 
 def process_activity(user, action_type, **kwargs):

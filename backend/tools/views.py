@@ -22,6 +22,8 @@ from .models import (
     GratitudeJournalEntry,
     MoodChoices,
     PathChatSession,
+    ActionPlan,
+    ActionStep,
 )
 from .serializers import (
     AIJournalEntryCreateSerializer,
@@ -31,6 +33,8 @@ from .serializers import (
     PathChatSessionSerializer,
     EndChatSessionSerializer,
     SuccessVaultFragmentSerializer,
+    ActionPlanCreateSerializer,
+    ActionPlanDetailSerializer,
 )
 from .tasks import (
     distill_and_save_memory,
@@ -915,3 +919,85 @@ class AffirmationGeneratorView(APIView):
             'afirmacje': affirmations,
             'xp_awarded': xp_awarded,
         }, status=status.HTTP_200_OK)
+
+
+class ActionPlanViewSet(viewsets.ModelViewSet):
+    """
+    Generator kroków działania z wykorzystaniem AI
+    """
+    queryset = ActionPlan.objects.all()
+    serializer_class = ActionPlanDetailSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return ActionPlan.objects.filter(user=self.request.user)
+
+    def create(self, request, *args, **kwargs):
+        create_serializer = ActionPlanCreateSerializer(data=request.data)
+        create_serializer.is_valid(raise_exception=True)
+        
+        goal = create_serializer.validated_data['goal']
+        title = create_serializer.validated_data['title']
+
+        try:
+            # Komunikacja z AI w celu wygenerowania kroków
+            prompt = SYSTEM_PROMPTS.get('ACTION_PLAN_GENERATOR')
+            ai_service = AIServiceFactory.create_service("gpt")
+            response_str = ai_service.generate_response(prompt, goal)
+            
+            # Przetworzenie odpowiedzi AI
+            response_data = json.loads(response_str)
+            ai_generated_steps = response_data.get('steps', [])
+
+            if not ai_generated_steps or not isinstance(ai_generated_steps, list):
+                raise ValueError("AI nie zwróciło poprawnej listy kroków.")
+
+        except (json.JSONDecodeError, ValueError) as e:
+            logger.error(f"Błąd przetwarzania odpowiedzi AI dla planu działania: {e}")
+            return Response({"detail": "Otrzymano nieprawidłowy format odpowiedzi od AI."}, status=status.HTTP_502_BAD_GATEWAY)
+        except Exception as e:
+            logger.error(f"Błąd wywołania AI podczas tworzenia planu działania: {e}")
+            return Response({"detail": "Wystąpił błąd podczas komunikacji z serwisem AI."}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+
+        # Zapis planu i kroków do bazy danych
+        with transaction.atomic():
+            action_plan = ActionPlan.objects.create(user=request.user, title=title, goal=goal)
+            for i, step_content in enumerate(ai_generated_steps):
+                ActionStep.objects.create(plan=action_plan, content=step_content, order=i)
+        
+        # Grywalizacja i Analityka
+        xp_result = process_activity(user=request.user, action_type='ACTION_PLAN_CREATED')
+        xp_awarded = xp_result.get('xp_awarded', 0)
+        log_user_activity(
+            user=request.user,
+            activity_type=ActivityType.ACTION_PLAN_CREATED,
+            activity_data={'plan_id': action_plan.id, 'title': action_plan.title},
+            xp_earned=xp_awarded
+        )
+
+        # Zwrócenie nowo utworzonego planu
+        detail_serializer = self.get_serializer(action_plan)
+        return Response(detail_serializer.data, status=status.HTTP_201_CREATED)
+
+    @action(detail=True, methods=['post'], url_path='steps/(?P<step_pk>[^/.]+)/complete')
+    def complete_step(self, request, pk=None, step_pk=None):
+        action_plan = self.get_object()
+        step = get_object_or_404(ActionStep, pk=step_pk, plan=action_plan)
+
+        if not step.is_done:
+            step.is_done = True
+            step.done_at = timezone.now()
+            step.save(update_fields=['is_done', 'done_at'])
+
+            # Grywalizacja i Analityka za ukończenie kroku
+            xp_result = process_activity(user=request.user, action_type='ACTION_STEP_COMPLETED')
+            xp_awarded = xp_result.get('xp_awarded', 0)
+            log_user_activity(
+                user=request.user,
+                activity_type=ActivityType.ACTION_STEP_COMPLETED,
+                activity_data={'plan_id': action_plan.id, 'step_id': step.id},
+                xp_earned=xp_awarded
+            )
+        
+        detail_serializer = self.get_serializer(action_plan)
+        return Response(detail_serializer.data, status=status.HTTP_200_OK)
