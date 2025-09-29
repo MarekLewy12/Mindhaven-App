@@ -8,46 +8,36 @@ class ActivityType(models.TextChoices):
     FIRST_LOGIN_REWARDED = 'FIRST_LOGIN_REWARDED', 'Nagroda za pierwsze logowanie'
     DASHBOARD_VISIT = 'DASHBOARD_VISIT', 'Wizyta na dashboardzie'
 
-    # Aktywności związane z AI
+    # Aktywności związane z AI (sesje i feedback)
     AI_RESPONSE_GENERATED = 'AI_RESPONSE_GENERATED', 'Wygenerowano odpowiedź AI'
     AI_FEEDBACK_GIVEN = 'AI_FEEDBACK_GIVEN', 'Oceniono odpowiedź AI'
-
-    # Aktywności związane z narzędziami AI
-    AI_TOOL_SESSION_STARTED = 'AI_TOOL_SESSION_STARTED', 'Rozpoczęto sesję z narzędziem AI'
     AI_TOOL_SESSION_COMPLETED = 'AI_TOOL_SESSION_COMPLETED', 'Ukończono sesję z narzędziem AI'
-    AI_TOOL_ONE_SHOT_USED = 'AI_TOOL_ONE_SHOT_USED', 'Użyto narzędzia jednostrzałowego AI'
     MEMORY_FRAGMENT_CREATED = 'MEMORY_FRAGMENT_CREATED', 'Utworzono fragment pamięci AI'
+    
+    # Aktywności związane z czatem ścieżki
     PATH_CHAT_MESSAGE_SENT = 'PATH_CHAT_MESSAGE_SENT', 'Wysłano wiadomość na czacie ścieżki'
     PATH_CHAT_SESSION_STARTED = 'PATH_CHAT_SESSION_STARTED', 'Rozpoczęto sesję czatu ścieżki'
     PATH_CHAT_SESSION_ENDED = 'PATH_CHAT_SESSION_ENDED', 'Zamknięto sesję czatu ścieżki'
-    PATH_CHAT_SESSION_MARKED_FOR_DISTILLATION = 'PATH_CHAT_SESSION_MARKED_FOR_DISTILLATION', 'Sesję oznaczono do destylacji'
     PATH_CHAT_SESSION_DISTILLED = 'PATH_CHAT_SESSION_DISTILLED', 'Wydestylowano sesję czatu ścieżki'
-    PATH_CHAT_SESSION_AUTO_CLOSED = 'PATH_CHAT_SESSION_AUTO_CLOSED', 'Automatycznie zamknięto nieaktywną sesję czatu'
-
-    GRATITUDE_JOURNAL_ENTRY_CREATED = 'GRATITUDE_JOURNAL_ENTRY_CREATED', 'Dodano wpis dziennika wdzięczności'
-    GRATITUDE_JOURNAL_ANSWER_RECORDED = 'GRATITUDE_JOURNAL_ANSWER_RECORDED', 'Dodano odpowiedź w dzienniku wdzięczności'
 
     # Aktywności grywalizacyjne
     LEVEL_UP = 'LEVEL_UP', 'Zdobyto Nowy Poziom'
     BADGE_EARNED = 'BADGE_EARNED', 'Zdobyto Odznakę'
     STORY_PROGRESS = 'STORY_PROGRESS', 'Postęp w Fabule'
 
-    WELCOME_PANEL_VIEW = 'WELCOME_PANEL_VIEW', 'Wyświetlono panel powitalny'
-    WELCOME_TOOL_CLICK = 'WELCOME_TOOL_CLICK', 'Kliknięto narzędzie w panelu'
-
+    # --- NARZĘDZIA MVP+ ---
     MOOD_CHECKIN_RECORDED = 'MOOD_CHECKIN_RECORDED', 'Zapisano nastrój'
-
-    # Aktywności Sejfu Sukcesów
     SUCCESS_VAULT_MANUAL_ADDED = 'SUCCESS_VAULT_MANUAL_ADDED', 'Dodano sukces ręcznie'
+    SUCCESS_VAULT_ACHIEVEMENT_RECORDED = 'SUCCESS_VAULT_ACHIEVEMENT_RECORDED', 'Dodano osiągnięcie do Sejfu'
+    AFFIRMATIONS_GENERATED = 'AFFIRMATIONS_GENERATED', 'Wygenerowano afirmacje'
+    ACTION_PLAN_CREATED = 'ACTION_PLAN_CREATED', 'Utworzono plan działania'
+    ACTION_STEP_COMPLETED = 'ACTION_STEP_COMPLETED', 'Ukończono krok w planie działania'
+    ACTION_PLAN_COMPLETED = 'ACTION_PLAN_COMPLETED', 'Ukończono plan działania'
+
+    ONBOARDING_COMPLETE = 'ONBOARDING_COMPLETE', 'Ukończono onboarding'
     SUCCESS_VAULT_FAVORITED = 'SUCCESS_VAULT_FAVORITED', 'Dodano sukces do ulubionych'
     SUCCESS_VAULT_UNFAVORITED = 'SUCCESS_VAULT_UNFAVORITED', 'Usunięto sukces z ulubionych'
     SUCCESS_VAULT_DELETED = 'SUCCESS_VAULT_DELETED', 'Usunięto sukces z Sejfu'
-    SUCCESS_VAULT_ACHIEVEMENT_RECORDED = 'SUCCESS_VAULT_ACHIEVEMENT_RECORDED', 'Dodano osiągnięcie do Sejfu'
-
-    AFFIRMATIONS_GENERATED = 'AFFIRMATIONS_GENERATED', 'Wygenerowano afirmacje'
-
-    ACTION_PLAN_CREATED = 'ACTION_PLAN_CREATED', 'Utworzono plan działania'
-    ACTION_STEP_COMPLETED = 'ACTION_STEP_COMPLETED', 'Ukończono krok w planie działania'
 
 
 class UserActivity(models.Model):

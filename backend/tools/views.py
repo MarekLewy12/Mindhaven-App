@@ -699,28 +699,53 @@ class MoodCheckinView(APIView):
         ).order_by("-created_at").first()
 
         award_xp = last_entry_in_window is None
-
-        entry = AIJournalEntry.objects.create(
-            user=request.user,
-            tool_type=AIJournalEntry.ToolType.MOOD_COMPASS,
-            user_input=note,
-            session_metadata={
-                "mood": mood,
-                "source": source,
-                "cooldown_minutes": cooldown_minutes,
-                "cooldown_active": not award_xp,
-            },
-        )
-
         xp_awarded = 0
+
         if award_xp:
             xp_result = process_activity(user=request.user, action_type='MOOD_CHECKIN_RECORDED')
             xp_awarded = xp_result.get('xp_awarded', 0)
 
+
+        today = now().date()
+        
+        todays_first_checkin_activity = UserActivity.objects.filter(
+            user=request.user,
+            activity_type=ActivityType.MOOD_CHECKIN_RECORDED,
+            created_at__date=today
+        ).first()
+
+        current_streak = 1
+        # Jeśli dziś nie było jeszcze logowanego check-inu -> nowy streak
+        if not todays_first_checkin_activity:
+            last_checkin_activity = UserActivity.objects.filter(
+                user=request.user,
+                activity_type=ActivityType.MOOD_CHECKIN_RECORDED
+            ).order_by('-created_at').first()
+            
+            yesterday = today - timedelta(days=1)
+            if last_checkin_activity and last_checkin_activity.created_at.date() == yesterday:
+                last_streak = (last_checkin_activity.activity_data or {}).get('streak', 1)
+                current_streak = last_streak + 1
+        else:
+            # Jeśli to kolejny check-in tego samego dnia
+            current_streak = (todays_first_checkin_activity.activity_data or {}).get('streak', 1)
+
+        entry = AIJournalEntry.objects.create(
+                user=request.user,
+                tool_type=AIJournalEntry.ToolType.MOOD_COMPASS,
+                user_input=note,
+                session_metadata={
+                    "mood": mood,
+                    "source": source,
+                    "cooldown_active": not award_xp, # cooldown
+                    "streak": current_streak,        # streak
+                },
+            )
+
         log_user_activity(
             user=request.user,
             activity_type=ActivityType.MOOD_CHECKIN_RECORDED,
-            activity_data={"mood": mood, "entry_id": entry.id, "is_update": not award_xp},
+            activity_data={"mood": mood, "entry_id": entry.id, "streak": current_streak},
             xp_earned=xp_awarded,
         )
 
@@ -885,6 +910,18 @@ class AffirmationGeneratorView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
+        today = now().date()
+        last_affirmation_activity = UserActivity.objects.filter(
+            user=request.user, 
+            activity_type=ActivityType.AFFIRMATIONS_GENERATED
+        ).order_by('-created_at').first()
+
+        yesterday = today - timedelta(days=1)
+        current_streak = 1
+        if last_affirmation_activity and last_affirmation_activity.created_at.date() == yesterday:
+            last_streak = (last_affirmation_activity.activity_data or {}).get('streak', 1)
+            current_streak = last_streak + 1
+
         success_list = [f"- {frag.summary}" for frag in user_fragments]
         context_for_ai = "\n".join(success_list)
 
@@ -918,6 +955,7 @@ class AffirmationGeneratorView(APIView):
                 'used_fragment_ids': [f.id for f in user_fragments],
                 'num_fragments_used': user_fragments.count(),
                 'num_affirmations_generated': len(affirmations),
+                'streak': current_streak,
             },
             xp_earned=xp_awarded,
         )
@@ -925,6 +963,7 @@ class AffirmationGeneratorView(APIView):
         return Response({
             'afirmacje': affirmations,
             'xp_awarded': xp_awarded,
+            'streak': current_streak,
         }, status=status.HTTP_200_OK)
 
 
@@ -1025,6 +1064,36 @@ class ActionPlanViewSet(viewsets.ModelViewSet):
                 activity_data={'plan_id': action_plan.id, 'step_id': step.id},
                 xp_earned=xp_awarded
             )
-        
+
+            # Sprawdzenie czy cały plan został ukończony
+            all_steps_done = not action_plan.steps.filter(is_done=False).exists()
+            if all_steps_done and action_plan.status == ActionPlan.Status.ACTIVE:
+                action_plan.status = ActionPlan.Status.COMPLETED
+                action_plan.save(update_fields=['status'])
+
+                steps_count = action_plan.steps.count()
+
+                activity_data_plan = {
+                    'plan_id': action_plan.id,
+                    'title': action_plan.title,
+                    'total_steps': steps_count
+                }
+
+                # Grywalizacja za ukończenie całego planu
+                xp_result_plan = process_activity(
+                    user=request.user, 
+                    action_type='ACTION_PLAN_COMPLETED',
+                    activity_data=activity_data_plan 
+                )
+                xp_awarded_plan = xp_result_plan.get('xp_awarded', 0)
+
+                log_user_activity(
+                    user=request.user,
+                    activity_type=ActivityType.ACTION_PLAN_COMPLETED,
+                    activity_data={'plan_id': action_plan.id,'title': action_plan.title, 'total_steps': steps_count},
+                    xp_earned=xp_awarded_plan
+                )
+
+
         detail_serializer = self.get_serializer(action_plan)
         return Response(detail_serializer.data, status=status.HTTP_200_OK)

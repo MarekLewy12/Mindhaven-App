@@ -1,6 +1,6 @@
 from django.utils import timezone
 from datetime import timedelta
-from tools.models import AIJournalEntry
+from tools.models import AIJournalEntry, AIMemoryFragment
 from .models import UserExperience, ExperienceLevel, AchievementBadge, UserBadge, UserStoryProgress, StoryChapter
 from onboarding.models import GamificationUserAssignment, VariantType
 from analytics.services import log_user_activity
@@ -11,6 +11,71 @@ from openai import OpenAI
 from anthropic import Anthropic
 import os
 from django.db.models import Q
+
+
+def _check_ai_tool_count(user, criteria):
+    """Sprawdza liczbę użyć narzędzia AI (AIJournalEntry)."""
+    tool_type = criteria.get("ai_tool_type")
+    threshold = criteria.get("threshold")
+    if not tool_type or threshold is None:
+        return False
+
+    # sejf sukcesów liczy wszystkie typy wpisów
+    if tool_type == "SKARBIEC_DOWODOW":
+ 
+        return AIMemoryFragment.objects.filter(
+            user=user,
+            memory_type__in=[AIMemoryFragment.MemoryType.SUCCESS, AIMemoryFragment.MemoryType.ACHIEVEMENT]
+        ).count() >= threshold
+
+    return AIJournalEntry.objects.filter(user=user, tool_type=tool_type).count() >= threshold
+
+def _check_activity_count(user, criteria):
+    """Sprawdza liczbę wystąpień danej aktywności (UserActivity)."""
+    action = criteria.get("action")
+    threshold = criteria.get("threshold")
+    if not action or threshold is None:
+        return False
+        
+    if action == "ACTION_PLAN_COMPLETED" and criteria.get("steps_gte"):
+        steps_threshold = criteria.get("steps_gte")
+        return UserActivity.objects.filter(
+            user=user, 
+            activity_type=action,
+            activity_data__total_steps__gte=steps_threshold
+        ).count() >= threshold
+
+    return UserActivity.objects.filter(user=user, activity_type=action).count() >= threshold
+
+def _check_streak(user, criteria):
+    """Sprawdza, czy użytkownik ma aktywną serię o wymaganej długości."""
+    action = criteria.get("action")
+    threshold = criteria.get("threshold")
+    if not action or threshold is None:
+        return False
+    
+    last_activity = UserActivity.objects.filter(user=user, activity_type=action).order_by('-created_at').first()
+    if not last_activity or not isinstance(last_activity.activity_data, dict):
+        return False
+        
+    current_streak = last_activity.activity_data.get('streak', 0)
+    return current_streak >= threshold
+
+CRITERIA_CHECKERS = {
+    'count': {
+        'ai_tool_type': _check_ai_tool_count,
+        'action': _check_activity_count,
+    },
+    'streak': {
+        'action': _check_streak,
+    },
+    'event': {
+        'action': lambda user, criteria: _check_activity_count(user, {**criteria, 'threshold': 1}),
+    },
+}
+
+
+
 
 # KONFIGURACJA NAGRÓD ZA AKTYWNOŚCI
 ACTION_REWARDS = {
@@ -117,6 +182,11 @@ ACTION_REWARDS = {
     'ACTION_STEP_COMPLETED': {
         'base_xp': 5,
     },
+    'ACTION_PLAN_COMPLETED': {
+        'base_xp': 50,
+        'min_steps_for_bonus': 5,
+        'bonus_xp': 25,
+    },
 }
 
 def process_activity(user, action_type, **kwargs):
@@ -180,6 +250,16 @@ def process_activity(user, action_type, **kwargs):
         config = ACTION_REWARDS.get(action_type)
         if config:
             total_xp = config.get('base_xp', 0)
+
+            if action_type == 'ACTION_PLAN_COMPLETED':
+                activity_data = kwargs.get('activity_data', {})
+                steps_count = activity_data.get('total_steps', 0)
+                min_steps = config.get('min_steps_for_bonus')
+                
+                if min_steps and steps_count >= min_steps:
+                    total_xp += config.get('bonus_xp', 0)
+
+
             min_session_seconds = config.get('min_session_seconds')
             if min_session_seconds is not None:
                 session_seconds = kwargs.get('session_seconds')
@@ -283,103 +363,84 @@ def check_and_award_badges(user):
     Sprawdza, czy użytkownik spełnia warunki do zdobycia odznak i przyznaje je.
     """
     awarded = []
-
-    # Pobierz ścieżkę użytkownika, aby zawęzić pulę sprawdzanych odznak
     try:
         user_path = user.path_selection.path
     except UserPathSelection.DoesNotExist:
-        user_path = None # Użytkownik nie ma jeszcze ścieżki
+        user_path = None
 
-    # filtrowana lista odznak do sprawdzenia
     badges_to_check_query = AchievementBadge.objects.exclude(user_badges__user=user)
-
-    if user_path:
-        path_query = Q(path=user_path) | Q(path__isnull=True)
-        badges_to_check = badges_to_check_query.filter(path_query)
-    else:
-        badges_to_check = badges_to_check_query.filter(path__isnull=True)
+    path_query = Q(path=user_path) | Q(path__isnull=True)
+    badges_to_check = badges_to_check_query.filter(path_query)
 
     for badge in badges_to_check:
         criteria = badge.criteria or {}
-        ctype = criteria.get("type")
-        threshold = criteria.get("threshold")
-
-        if not ctype or not threshold:
+        criteria_type = criteria.get("type") # Np. 'count', 'streak'
+        
+        # główny słownik "sprawdzaczy"
+        main_checker = CRITERIA_CHECKERS.get(criteria_type)
+        if not main_checker:
             continue
 
-        ai_tool_type = criteria.get("ai_tool_type")
-        if ai_tool_type:
-            count = AIJournalEntry.objects.filter(user=user, tool_type=ai_tool_type).count()
-            if count >= threshold:
-                # Warunek spełniony - przyznaj odznakę
-                user_badge, created = UserBadge.objects.get_or_create(user=user, badge=badge)
-                if created:
-                    log_user_activity(
-                        user=user,
-                        activity_type=ActivityType.BADGE_EARNED,
-                        activity_data={
-                            "badge_id": badge.id,
-                            "badge_name": badge.display_name
-                        }
-                    )
-                    awarded.append(badge)
+        # wybierana jest funkcja sprawdzająca na podstawie kryteriów (np. 'ai_tool_type' lub 'action')
+        checker_function = None
+        if "ai_tool_type" in criteria:
+            checker_function = main_checker.get('ai_tool_type')
+        elif "action" in criteria:
+            checker_function = main_checker.get('action')
+
+        if checker_function and checker_function(user, criteria):
+            # Warunek spełniony!
+            user_badge, created = UserBadge.objects.get_or_create(user=user, badge=badge)
+            if created:
+                log_user_activity(
+                    user=user,
+                    activity_type=ActivityType.BADGE_EARNED,
+                    activity_data={"badge_id": badge.id, "badge_name": badge.display_name}
+                )
+                awarded.append(badge)
 
     return awarded
 
 def check_and_update_narrative_progress(user):
     """
-    Sprawdza postęp użytkownika w narracji i aktualizuje jego status jeśli spełnia warunki.
-    Logika jest teraz świadoma ścieżki wybranej przez użytkownika.
+    Sprawdza postęp użytkownika w narracji i aktualizuje jego status.
     """
     try:
         assignment = user.gamification_assignment
-        if assignment.variant.variant_type != 'NARRATIVE_JOURNEY':
+        if assignment.variant.variant_type != VariantType.NARRATIVE_JOURNEY:
             return None
-    except GamificationUserAssignment.DoesNotExist:
+        user_path = user.path_selection.path
+    except (GamificationUserAssignment.DoesNotExist, UserPathSelection.DoesNotExist):
         return None
 
-    # Pobranie ścieżki użytkownika
-    try:
-        user_path = user.path_selection.path
-    except UserPathSelection.DoesNotExist:
-        return None # Brak ścieżki = brak postępu w narracji
-
-    # Pobranie lub utworzenie postępu dla użytkownika
     progress, created = UserStoryProgress.objects.get_or_create(user=user, defaults={
         'current_chapter': StoryChapter.objects.filter(path=user_path).order_by('chapter_number').first()
     })
 
     if not progress.current_chapter:
-        return None # Brak rozdziałów dla tej ścieżki
-
-    # Znalezienie następnego rozdziału do odblokowania
-    next_chapter_number = progress.current_chapter.chapter_number + 1
+        return None
 
     next_chapter = StoryChapter.objects.filter(
         path=user_path,
-        chapter_number=next_chapter_number
+        chapter_number=progress.current_chapter.chapter_number + 1
     ).first()
 
     if not next_chapter:
-        return None # Użytkownik ukończył wszystkie rozdziały na tej ścieżce
+        return None # Ukończono wszystkie rozdziały
 
-    # Sprawdzanie kryteriów
     criteria = next_chapter.unlock_criteria or {}
-    ai_tool_type = criteria.get("ai_tool_type")
-    required_count = criteria.get("count")
+    
+    is_unlocked = False
+    if "ai_tool_type" in criteria:
+        is_unlocked = _check_ai_tool_count(user, {**criteria, 'threshold': criteria.get('count')})
+    elif "action" in criteria:
+        is_unlocked = _check_activity_count(user, {**criteria, 'threshold': criteria.get('count')})
 
-    if not ai_tool_type or not required_count:
-        return None # Nieprawidłowe kryteria
-
-    # Sprawdzenie, czy warunki zostały spełnione
-    current_count = AIJournalEntry.objects.filter(user=user, tool_type=ai_tool_type).count()
-
-    if current_count >= required_count:
+    if is_unlocked:
         previous_chapter = progress.current_chapter
         progress.current_chapter = next_chapter
         progress.save()
 
-        # Logowanie postępu w narracji
         log_user_activity(
             user=user,
             activity_type=ActivityType.STORY_PROGRESS,

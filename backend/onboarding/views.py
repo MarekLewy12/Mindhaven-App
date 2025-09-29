@@ -6,6 +6,8 @@ from rest_framework.views import APIView
 from .serializers import PathSelectSerializer, PathStatusSerializer, PathListSerializer
 from .models import Path
 from users.models import UserProfile
+from analytics.services import log_user_activity
+from analytics.models import ActivityType
 
 class PathSelectView(CreateAPIView):
     serializer_class = PathSelectSerializer
@@ -26,6 +28,13 @@ class PathSelectView(CreateAPIView):
             profile.save(update_fields=["has_seen_welcome_panel"])
 
         headers = self.get_success_headers(serializer.data)
+
+        log_user_activity(
+            user=request.user,
+            activity_type=ActivityType.ONBOARDING_COMPLETE,
+            activity_data={'path_code_name': selection.path.code_name}
+        )
+
         return Response(
             {
                 "onboarding_completed": True,
