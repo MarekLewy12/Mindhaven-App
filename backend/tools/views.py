@@ -11,6 +11,7 @@ from analytics.models import ActivityType
 from analytics.services import log_user_activity
 from analytics.utils import get_user_path_code
 from gamification.services import process_activity, AIServiceFactory
+from gamification.models import UserActivity
 
 from .ai_services import get_ai_response
 from .conversation_services import AIConversationManager
