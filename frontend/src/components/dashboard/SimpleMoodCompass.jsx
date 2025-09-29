@@ -58,23 +58,23 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
 
       // Pokaż notyfikację zależnie od wariantu
       if (variantType === "POINTS_AND_LEVELS") {
-        addNotification({
-          type: "success",
-          message: `Nastrój zapisany! Zdobyłeś/aś XP za refleksję nad nastrojem.`,
-          duration: 4000,
-        });
+        addNotification(
+          `Nastrój zapisany! Zdobyłeś/aś XP za refleksję nad nastrojem.`,
+          "success",
+          4000
+        );
       } else if (variantType === "BADGES_AND_ACHIEVEMENTS") {
-        addNotification({
-          type: "success",
-          message: `Nastrój zapisany! Każda refleksja przybliża Cię do kolejnych osiągnięć.`,
-          duration: 4000,
-        });
+        addNotification(
+          `Nastrój zapisany! Każda refleksja przybliża Cię do kolejnych osiągnięć.`,
+          "success",
+          4000
+        );
       } else if (variantType === "NARRATIVE_JOURNEY") {
-        addNotification({
-          type: "success",
-          message: `Nastrój zapisany! Twoja podróż ku równowadze emocjonalnej trwa dalej.`,
-          duration: 4000,
-        });
+        addNotification(
+          `Nastrój zapisany! Twoja podróż ku równowadze emocjonalnej trwa dalej.`,
+          "success",
+          4000
+        );
       }
 
       // Odśwież dashboard

@@ -7,7 +7,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from analytics.models import ActivityType
+from analytics.models import ActivityType, UserActivity
 from analytics.services import log_user_activity
 from analytics.utils import get_user_path_code
 from gamification.services import process_activity, AIServiceFactory
