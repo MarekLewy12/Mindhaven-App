@@ -2,6 +2,70 @@
 
 from django.db import migrations
 
+# Poprawne dane narzędzi zgodne z rzeczywistą implementacją aplikacji
+CORRECTED_TOOL_DESCRIPTIONS = {
+    "OAZA_SPOKOJU": {
+        "tools_in_path": [
+            {"name": "Navigator Spokoju (AI)", "desc": "Krokowy proces restrukturyzacji myśli lękowych. AI pomoże Ci zidentyfikować zniekształcenia poznawcze i stworzy spersonalizowany zestaw narzędzi."},
+            {"name": "Transformator Zmartwień", "desc": "Szybkie narzędzie, które przekształci Twoje zmartwienie w mantrę, mały krok do działania i pytanie do głębszej refleksji."}
+        ]
+    },
+    "PEWNY_KROK": {
+        "tools_in_path": [
+            {"name": "Trener Pewności", "desc": "Interaktywny proces analizy Twoich sukcesów i mocnych stron. AI pomoże Ci zidentyfikować dowody Twojej kompetencji."},
+            {"name": "Skarbiec Dowodów", "desc": "Przekształć małe, codzienne sukcesy w mocne afirmacje własnej wartości i pytania wzmacniające poczucie pewności siebie."}
+        ]
+    },
+    "SZTUKA_OPTYMIZMU": {
+        "tools_in_path": [
+            {"name": "Kultywator Nadziei", "desc": "Krokowy proces znajdowania pozytywów i nauki w trudnych sytuacjach. AI pomoże Ci zidentyfikować i przezwyciężyć filtr negatywności."},
+            {"name": "Generator Perspektyw", "desc": "Transformuj negatywne myśli w trzy alternatywne, bardziej zrównoważone perspektywy. Odkryj nowe spojrzenia na wyzwania."}
+        ]
+    }
+}
+
+def fix_tool_descriptions(apps, schema_editor):
+    """
+    Poprawia błędne opisy narzędzi z migracji 0004 na właściwe zgodne z rzeczywistą implementacją.
+    """
+    PathPresentation = apps.get_model('onboarding', 'PathPresentation')
+    for code_name, data in CORRECTED_TOOL_DESCRIPTIONS.items():
+        PathPresentation.objects.filter(path__code_name=code_name).update(
+            tools_in_path=data.get("tools_in_path", [])
+        )
+
+def reverse_fix_tool_descriptions(apps, schema_editor):
+    """
+    Przywraca poprzednie (błędne) opisy narzędzi z migracji 0004.
+    """
+    # Dane z oryginalnej migracji 0004 (błędne, ale potrzebne do rollback)
+    ORIGINAL_INCORRECT_DATA = {
+        "OAZA_SPOKOJU": {
+            "tools_in_path": [
+                {"name": "Dziennik Stresu (AI Journal)", "desc": "Narzędzie do identyfikacji źródeł stresu i analizy wzorców myślowych, z opcjonalnym wsparciem AI, które pomoże Ci spojrzeć na sytuację z innej perspektywy."},
+                {"name": "Kieszonkowy Trener Relaksu", "desc": "Baza prowadzonych ćwiczeń oddechowych i relaksacyjnych, które pomogą Ci szybko obniżyć napięcie w dowolnym miejscu i czasie."}
+            ]
+        },
+        "PEWNY_KROK": {
+            "tools_in_path": [
+                {"name": "Konstruktor Pewności Siebie", "desc": "Miejsce do zapisywania swoich sukcesów, tych małych i dużych, oraz analizowania, jakie Twoje mocne strony doprowadziły do ich osiągnięcia."},
+                {"name": "Rozbrajacz Wewnętrznego Krytyka", "desc": "Narzędzie, które pomoże Ci zidentyfikować, zrozumieć i przeformułować negatywne, krytyczne myśli na bardziej konstruktywne i wspierające."}
+            ]
+        },
+        "SZTUKA_OPTYMIZMU": {
+            "tools_in_path": [
+                {"name": "Pozytywna Perspektywa", "desc": "Narzędzie do ćwiczenia zmiany perspektywy – przekształcania trudnych sytuacji i negatywnych myśli w okazje do nauki i rozwoju."},
+                {"name": "Dziennik Dobrych Chwil", "desc": "Twoja osobista kolekcja 'iskierek nadziei' – małych i dużych momentów, które przyniosły Ci radość, inspirację lub poczucie wdzięczności."}
+            ]
+        }
+    }
+    
+    PathPresentation = apps.get_model('onboarding', 'PathPresentation')
+    for code_name, data in ORIGINAL_INCORRECT_DATA.items():
+        PathPresentation.objects.filter(path__code_name=code_name).update(
+            tools_in_path=data.get("tools_in_path", [])
+        )
+
 
 class Migration(migrations.Migration):
 
@@ -10,4 +74,5 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
+        migrations.RunPython(fix_tool_descriptions, reverse_code=reverse_fix_tool_descriptions),
     ]

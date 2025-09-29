@@ -6,6 +6,7 @@ from pathlib import Path
 import environ
 from celery.schedules import crontab
 import os
+import environ
 
 # Initialize environment variables
 env = environ.Env(
@@ -13,6 +14,8 @@ env = environ.Env(
     SECRET_KEY=(str, ''),
     DB_PORT=(int, 5432),
     CORS_ALLOWED_ORIGINS=(list, []),
+    DJANGO_ALLOWED_HOSTS=(list, []),
+    CSRF_TRUSTED_ORIGINS=(list, []),
 )
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -24,7 +27,17 @@ environ.Env.read_env(BASE_DIR / '.env')
 SECRET_KEY = env('SECRET_KEY')
 DEBUG = env('DEBUG')
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'backend']
+if not DEBUG:
+    ALLOWED_HOSTS = env.list('DJANGO_ALLOWED_HOSTS')
+    # zabezpieczenia
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS')
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+else:
+    ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'backend'] # Lokalny default
+
 
 # Application definition
 INSTALLED_APPS = [
@@ -118,6 +131,8 @@ USE_TZ = True
 # Static files
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'users/static']
+
+STATIC_ROOT = BASE_DIR / 'staticfiles' 
 
 
 # Default primary key field type

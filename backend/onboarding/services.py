@@ -1,3 +1,4 @@
+import random
 from django.db import transaction
 from .models import GamificationVariant, GamificationUserAssignment
 
@@ -5,7 +6,7 @@ from .models import GamificationVariant, GamificationUserAssignment
 def assign_variant(user):
     """
     Przypisuje wariant grywalizacji do użytkownika.
-    Na potrzeby testów: zawsze przypisuje POINTS_AND_LEVELS (XP) jeśli dostępny.
+    Losowo wybiera jeden z dostępnych aktywnych wariantów dla A/B/C testingu.
     """
     try:
         return user.gamification_assignment  # już przypisany
@@ -17,11 +18,8 @@ def assign_variant(user):
         if not active:
             raise RuntimeError("Brak aktywnych wariantów grywalizacji!")
 
-        # Na potrzeby testów - zawsze przypisuj POINTS_AND_LEVELS jeśli dostępny
-        variant = next((v for v in active if v.variant_type == 'POINTS_AND_LEVELS'), None)
-        if not variant:
-            # Fallback do pierwszego dostępnego jeśli POINTS_AND_LEVELS nie jest aktywny
-            variant = active[0]
+        # Losowy wybór wariantu dla A/B/C testingu
+        variant = random.choice(active)
             
         assignment = GamificationUserAssignment.objects.create(user=user, variant=variant)
         
