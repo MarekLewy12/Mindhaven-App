@@ -1264,10 +1264,10 @@ class ActionPlanViewSetTestCase(APITestCase):
         response = self.client.get(self.list_url)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        # Response ma paginację DRF - plany są w 'results'
-        self.assertEqual(len(response.data['results']), 1)
-        self.assertEqual(response.data['results'][0]['id'], my_plan.id)
-        self.assertEqual(response.data['results'][0]['title'], "Mój plan")
+        
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]['id'], my_plan.id)
+        self.assertEqual(response.data[0]['title'], "Mój plan")
 
     def test_requires_authentication(self):
         """Test: Sprawdzenie że endpoint wymaga uwierzytelnienia."""

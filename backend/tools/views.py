@@ -769,7 +769,7 @@ class MoodCheckinView(APIView):
         data = {
             "entry_id": entry.id,
             "xp_awarded": xp_awarded,
-            "streak_days": 1,  # TODO: realny streak
+            "streak_days": current_streak,
             "micro_intervention": intervention,
             "cooldown": {
                 "active": not award_xp,
@@ -1028,72 +1028,79 @@ class ActionPlanViewSet(viewsets.ModelViewSet):
 
     @action(detail=True, methods=['post'], url_path='steps/(?P<step_pk>[^/.]+)/complete')
     def complete_step(self, request, pk=None, step_pk=None):
-        action_plan = self.get_object()
-        step = get_object_or_404(ActionStep, pk=step_pk, plan=action_plan)
+        """
+        Oznacza krok w planie jako ukończony.
+        Zabezpieczone transakcją atomową i blokadą wierszy, aby uniknąć race conditions.
+        """
+        try:
+            with transaction.atomic():
+                action_plan = ActionPlan.objects.select_for_update().get(pk=pk, user=request.user)
+                step = ActionStep.objects.select_for_update().get(pk=step_pk, plan=action_plan)
 
-        if not step.is_done:
-            step.is_done = True
-            step.done_at = timezone.now()
-            step.save(update_fields=['is_done', 'done_at'])
+                if step.is_done:
+                    serializer = self.get_serializer(action_plan)
+                    return Response(serializer.data, status=status.HTTP_200_OK)
 
-            # Zapisz osiągnięcie w Sejfie Sukcesów
-            achievement_summary = f"Ukończono krok: {step.content[:60]}" + ("..." if len(step.content) > 60 else "")
-            try:
-                record_achievement(
-                    user=request.user,
-                    summary=achievement_summary,
-                    source_tool='GENERATOR_KROKOW',
-                    path_code=get_user_path_code(request.user),
-                    payload={
-                        'plan_id': action_plan.id,
-                        'plan_title': action_plan.title,
-                        'step_id': step.id,
-                        'step_content': step.content
-                    },
-                    log_activity=False  # Nie podwójnie loguj aktywności
-                )
-            except Exception as e:
-                logger.error(f"Nie udało się zapisać osiągnięcia do Sejfu: {e}")
+                step.is_done = True
+                step.done_at = timezone.now()
+                step.save(update_fields=['is_done', 'done_at'])
 
-            # Grywalizacja i Analityka za ukończenie kroku
-            xp_result = process_activity(user=request.user, action_type='ACTION_STEP_COMPLETED')
-            xp_awarded = xp_result.get('xp_awarded', 0)
-            log_user_activity(
-                user=request.user,
-                activity_type=ActivityType.ACTION_STEP_COMPLETED,
-                activity_data={'plan_id': action_plan.id, 'step_id': step.id},
-                xp_earned=xp_awarded
-            )
+                achievement_summary = f"Ukończono krok: {step.content[:60]}" + ("..." if len(step.content) > 60 else "")
+                try:
+                    record_achievement(
+                        user=request.user,
+                        summary=achievement_summary,
+                        source_tool='GENERATOR_KROKOW',
+                        path_code=get_user_path_code(request.user),
+                        payload={
+                            'plan_id': action_plan.id,
+                            'plan_title': action_plan.title,
+                            'step_id': step.id,
+                            'step_content': step.content
+                        },
+                        log_activity=False
+                    )
+                except Exception as e:
+                    logger.error(f"Nie udało się zapisać osiągnięcia do Sejfu dla kroku {step.id}: {e}")
 
-            # Sprawdzenie czy cały plan został ukończony
-            all_steps_done = not action_plan.steps.filter(is_done=False).exists()
-            if all_steps_done and action_plan.status == ActionPlan.Status.ACTIVE:
-                action_plan.status = ActionPlan.Status.COMPLETED
-                action_plan.save(update_fields=['status'])
-
-                steps_count = action_plan.steps.count()
-
-                activity_data_plan = {
-                    'plan_id': action_plan.id,
-                    'title': action_plan.title,
-                    'total_steps': steps_count
-                }
-
-                # Grywalizacja za ukończenie całego planu
-                xp_result_plan = process_activity(
-                    user=request.user, 
-                    action_type='ACTION_PLAN_COMPLETED',
-                    activity_data=activity_data_plan 
-                )
-                xp_awarded_plan = xp_result_plan.get('xp_awarded', 0)
-
+                xp_result = process_activity(user=request.user, action_type='ACTION_STEP_COMPLETED')
+                xp_awarded = xp_result.get('xp_awarded', 0)
                 log_user_activity(
                     user=request.user,
-                    activity_type=ActivityType.ACTION_PLAN_COMPLETED,
-                    activity_data={'plan_id': action_plan.id,'title': action_plan.title, 'total_steps': steps_count},
-                    xp_earned=xp_awarded_plan
+                    activity_type=ActivityType.ACTION_STEP_COMPLETED,
+                    activity_data={'plan_id': action_plan.id, 'step_id': step.id},
+                    xp_earned=xp_awarded
                 )
 
+                all_steps_done = not action_plan.steps.filter(is_done=False).exists()
+                if all_steps_done and action_plan.status == ActionPlan.Status.ACTIVE:
+                    action_plan.status = ActionPlan.Status.COMPLETED
+                    action_plan.save(update_fields=['status'])
 
-        detail_serializer = self.get_serializer(action_plan)
-        return Response(detail_serializer.data, status=status.HTTP_200_OK)
+                    steps_count = action_plan.steps.count()
+                    activity_data_plan = {
+                        'plan_id': action_plan.id,
+                        'title': action_plan.title,
+                        'total_steps': steps_count
+                    }
+
+                    xp_result_plan = process_activity(
+                        user=request.user, 
+                        action_type='ACTION_PLAN_COMPLETED',
+                        activity_data=activity_data_plan 
+                    )
+                    xp_awarded_plan = xp_result_plan.get('xp_awarded', 0)
+
+                    log_user_activity(
+                        user=request.user,
+                        activity_type=ActivityType.ACTION_PLAN_COMPLETED,
+                        activity_data=activity_data_plan,
+                        xp_earned=xp_awarded_plan
+                    )
+
+            action_plan.refresh_from_db()
+            serializer = self.get_serializer(action_plan)
+            return Response(serializer.data, status=status.HTTP_200_OK)
+
+        except (ActionPlan.DoesNotExist, ActionStep.DoesNotExist):
+            return Response({"detail": "Nie znaleziono planu lub kroku."}, status=status.HTTP_404_NOT_FOUND)
