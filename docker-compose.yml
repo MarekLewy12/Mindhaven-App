@@ -20,7 +20,7 @@ services:
       - "8000"
     working_dir: /app
     volumes:
-      - staticfiles:/app/staticfiles
+      - staticfiles:/vol/static
     env_file:
       - ./.env
     depends_on:
@@ -39,7 +39,7 @@ services:
     volumes:
       - ./frontend/build:/usr/share/nginx/html:ro
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-      - staticfiles:/usr/share/nginx/html/static:ro
+      - staticfiles:/vol/static:ro
       - certs:/etc/letsencrypt:ro
     depends_on:
       - backend # Nginx czeka, aż backend ruszy

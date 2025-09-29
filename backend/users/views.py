@@ -8,6 +8,8 @@ from .serializers import RegisterSerializer, CustomTokenObtainPairSerializer, Us
 from gamification.services import process_activity
 from .models import CustomUser, UserProfile
 from rest_framework.permissions import AllowAny
+from django.templatetags.static import static
+
 
 
 class RegisterView(generics.CreateAPIView):
@@ -58,10 +60,10 @@ class AvatarListView(APIView):
 
         response_data = []
         for avatar in avatars_config:
-            static_path = f"static/avatars/{avatar['filename']}"
+            url_path = static(f"avatars/{avatar['filename']}")
             response_data.append({
                 "id": avatar["id"],
-                "url": request.build_absolute_uri(f'/{static_path}'),
+                "url": request.build_absolute_uri(url_path),
                 "label": avatar["label"]
             })
 
