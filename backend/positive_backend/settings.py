@@ -25,6 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 environ.Env.read_env(BASE_DIR / '.env')
 
 SECRET_KEY = env('SECRET_KEY')
+FERNET_KEYS = [env('FERNET_KEY')]
 DEBUG = env('DEBUG')
 
 if not DEBUG:
