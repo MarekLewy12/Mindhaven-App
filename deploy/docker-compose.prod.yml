@@ -1,4 +1,9 @@
-version: "3.8"
+networks:
+  app_net: {}
+
+volumes:
+  db_data: {}
+  staticfiles: {}
 
 services:
   db:
@@ -10,59 +15,39 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - db_data:/var/lib/postgresql/data
-    networks:
-      - app_net
-
-  backend:
-    build:
-      context: ./backend
-    expose:
-      - "8000"
-    working_dir: /app
-    volumes:
-      - staticfiles:/vol/static
-    env_file:
-      - ./.env
-    depends_on:
-      - db
-    networks:
-      - app_net
-    restart: unless-stopped
-    command:
-      - sh
-      - -lc
-      - |
-        python manage.py migrate &&
-        exec gunicorn positive_backend.wsgi:application \
-          --bind 0.0.0.0:8000 \
-          --workers 2 \
-          --threads 4 \
-          --timeout 120 \
-          --access-logfile - \
-          --error-logfile - \
-          --capture-output \
-          --log-level debug
-  nginx:
-    image: nginx:1.25-alpine
-    restart: always
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./frontend/build:/usr/share/nginx/html:ro
-      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-      - staticfiles:/vol/static:ro
-      - /etc/letsencrypt:/etc/letsencrypt:ro
-    depends_on:
-      - backend
-    networks:
-      - app_net
+    networks: [app_net]
 
   redis:
     image: redis:7-alpine
     restart: unless-stopped
-    networks:
-      - app_net
+    networks: [app_net]
+
+  backend:
+    build:
+      context: ./backend
+    working_dir: /app
+    restart: unless-stopped
+    depends_on: [db, redis]
+    env_file:
+      - ./.env
+    command: >
+      sh -lc "
+      python manage.py migrate &&
+      exec gunicorn positive_backend.wsgi:application
+      --bind 0.0.0.0:8000
+      --workers 2
+      --threads 4
+      --timeout 120
+      --access-logfile -
+      --error-logfile -
+      --capture-output
+      --log-level debug
+      "
+    networks: [app_net]
+    expose:
+      - "8000"
+    volumes:
+      - staticfiles:/vol/static
 
   worker:
     build:
@@ -71,11 +56,8 @@ services:
     command: celery -A positive_backend worker --loglevel=info
     env_file:
       - ./.env
-    depends_on:
-      - backend
-      - redis
-    networks:
-      - app_net
+    depends_on: [backend, redis]
+    networks: [app_net]
     restart: unless-stopped
 
   beat:
@@ -85,18 +67,20 @@ services:
     command: celery -A positive_backend beat --loglevel=info --scheduler django_celery_beat.schedulers:DatabaseScheduler
     env_file:
       - ./.env
-    depends_on:
-      - backend
-      - redis
-      - db
-    networks:
-      - app_net
+    depends_on: [backend, redis, db]
+    networks: [app_net]
     restart: unless-stopped
 
-volumes:
-  db_data:
-  staticfiles:
-
-networks:
-  app_net:
-    driver: bridge
+  nginx:
+    image: nginx:1.25-alpine
+    restart: always
+    depends_on: [backend]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./frontend/build:/usr/share/nginx/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - staticfiles:/vol/static:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    networks: [app_net]
