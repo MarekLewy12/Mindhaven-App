@@ -2,43 +2,52 @@ name: Deploy MindHaven (PROD)
 
 on:
   push:
-    branches: ["release/prod-v1"]
+    branches:
+      - release/prod-v1
   workflow_dispatch:
-
-concurrency:
-  group: deploy-prod
-  cancel-in-progress: true
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    env:
-      PROJECT_DIR: /root/mindhaven-app
-      SERVICES: "db redis backend worker beat nginx"
 
     steps:
-      - name: Checkout repository
+      # 1. Repo
+      - name: Checkout Code
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
 
-      - name: Set up Node.js
+      # 2. Node do builda frontu
+      - name: Set up Node.js for Frontend Build
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
-          cache-dependency-path: "frontend/package-lock.json"
 
-      - name: Build frontend (production)
+      # 3. Build frontu (produkcyjny)
+      - name: Build Frontend (Build Statics)
         env:
+          CI: false
           REACT_APP_API_URL: "/api/v1"
-          CI: "false"
         run: |
-          npm ci --prefix frontend
-          npm run build --prefix frontend
+          if [ -d frontend ]; then
+            npm ci --prefix frontend
+            npm run build --prefix frontend
+          else
+            echo "frontend/ not found, skipping build."
+          fi
 
-      # ====== KOPIOWANIE NA VPS ======
-      - name: Copy code & build to VPS (SCP)
+      # (cięższe)
+      # - name: Copy project files to VPS
+      #   uses: appleboy/scp-action@v0.1.7
+      #   with:
+      #     host: ${{ secrets.DEPLOY_HOST }}
+      #     username: ${{ secrets.DEPLOY_USER }}
+      #     key: ${{ secrets.DEPLOY_SSH_KEY }}
+      #     rm: true               # wyczyść katalog docelowy na VPS
+      #     overwrite: true
+      #     source: "./"
+      #     target: "/root/mindhaven-prod-new"
+      #     strip_components: 0
+
+      - name: Copy needed files to VPS (lean)
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.DEPLOY_HOST }}
@@ -46,16 +55,19 @@ jobs:
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           rm: true
           overwrite: true
-          strip_components: 0
           source: |
+            README.md
             docker-compose.yml
+            docker-compose.prod.yml
+            deploy/**
             backend/**
             nginx/**
             frontend/build/**
-          target: ${{ env.PROJECT_DIR }}/
+          target: "/root/mindhaven-prod-new"
+          strip_components: 0
 
-      # ====== KONFIGURACJA .ENV NA VPS ======
-      - name: Create/Update .env on server
+      # 5. Wdrożenie na VPS
+      - name: Deploy on VPS
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.DEPLOY_HOST }}
@@ -63,50 +75,33 @@ jobs:
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           script: |
             set -e
-            cd "${{ env.PROJECT_DIR }}"
-            echo "Writing .env ..."
+            PROJECT_DIR="/root/mindhaven-prod-new"
+            cd "$PROJECT_DIR"
+
+            echo "Creating/Updating .env file on server..."
             cat > .env <<'EOF'
             ${{ secrets.PROD_ENV_VARS }}
             EOF
             chmod 600 .env
-            echo ".env updated."
 
-      # ====== PRE-FLIGHT: sprawdzenie Dockera/Compose v2 ======
-      - name: Preflight check (Docker & Compose)
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USER }}
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
-          script: |
-            set -e
-            docker --version
-            docker compose version
+            # wybór pliku compose: deploy/docker-compose.yml > docker-compose.prod.yml > docker-compose.yml
+            if [ -f deploy/docker-compose.yml ]; then
+              COMPOSE_FILE="deploy/docker-compose.yml"
+            elif [ -f docker-compose.prod.yml ]; then
+              COMPOSE_FILE="docker-compose.prod.yml"
+            else
+              COMPOSE_FILE="docker-compose.yml"
+            fi
+            echo "Using compose file: $COMPOSE_FILE"
 
-      # ====== URUCHOMIENIE KONTENERÓW + MIGRACJE + STATIC ======
-      - name: Run containers & migrate
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USER }}
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
-          script: |
-            set -e
-            cd "${{ env.PROJECT_DIR }}"
-            echo "Starting services: ${{ env.SERVICES }}"
-            docker compose up -d --build --force-recreate --no-deps ${{ env.SERVICES }}
+            echo "Building and starting Docker containers..."
+            docker compose -f "$COMPOSE_FILE" up -d --build --force-recreate
 
             echo "Running database migrations..."
-            docker compose exec -T backend python manage.py migrate --noinput
+            docker compose -f "$COMPOSE_FILE" exec -T backend python manage.py migrate --noinput
 
-            echo "Collecting static files..."
-            docker compose exec -T backend python manage.py collectstatic --noinput
+            echo "Running collectstatic..."
+            docker compose -f "$COMPOSE_FILE" exec -T backend python manage.py collectstatic --noinput
 
-            # (opcjonalnie) Załaduj fixtures, jeśli masz:
-            # docker compose exec -T backend python manage.py loaddata gamification/fixtures/mindhaven_fixtures.json
-
-      # ====== PROSTY HEALTHCHECK ======
-      - name: Post-deploy healthcheck (optional)
-        continue-on-error: true
-        run: |
-          curl -I --max-time 10 https://mindhaven.dev/ || true
+      - name: Success Message
+        run: echo "Deployment to mindhaven.dev completed successfully!"
