@@ -11,33 +11,46 @@ import environ
 # Initialize environment variables
 env = environ.Env(
     DEBUG=(bool, False),
-    SECRET_KEY=(str, ''),
+    SECRET_KEY=(str, ""),
     DB_PORT=(int, 5432),
-    CORS_ALLOWED_ORIGINS=(list, []),
-    DJANGO_ALLOWED_HOSTS=(list, []),
-    CSRF_TRUSTED_ORIGINS=(list, []),
 )
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Take environment variables from .env file
-environ.Env.read_env(BASE_DIR / '.env')
 
-SECRET_KEY = env('SECRET_KEY')
-FERNET_KEYS = [env('FERNET_KEY')]
-DEBUG = env('DEBUG')
+ENV_FILE = os.getenv("ENV_FILE")
+if ENV_FILE and Path(ENV_FILE).exists():
+    environ.Env.read_env(ENV_FILE)
+elif (BASE_DIR / ".env.dev").exists():
+    environ.Env.read_env(BASE_DIR / ".env.dev")
+elif (BASE_DIR / ".env").exists():
+    environ.Env.read_env(BASE_DIR / ".env")
 
-if not DEBUG:
-    ALLOWED_HOSTS = env.list('DJANGO_ALLOWED_HOSTS')
-    # zabezpieczenia
-    SECURE_SSL_REDIRECT = True
+
+DEBUG = env.bool("DEBUG", default=False)
+SECRET_KEY = env("SECRET_KEY")
+SALT_KEY = env('SALT_KEY')
+
+def _csv(name, default=""):
+    raw = os.getenv(name, default)
+    return [x.strip() for x in raw.split(",") if x.strip()]
+
+if DEBUG:
+    ALLOWED_HOSTS = _csv("DJANGO_ALLOWED_HOSTS") or _csv("ALLOWED_HOSTS") or ["localhost", "127.0.0.1", "backend"]
+    CORS_ALLOWED_ORIGINS = _csv("CORS_ALLOWED_ORIGINS", "http://localhost:3000")
+    CSRF_TRUSTED_ORIGINS = _csv("CSRF_TRUSTED_ORIGINS", "http://localhost:3000")
+else:
+    # PROD
+    ALLOWED_HOSTS = _csv("DJANGO_ALLOWED_HOSTS") or _csv("ALLOWED_HOSTS")
+    CORS_ALLOWED_ORIGINS = _csv("CORS_ALLOWED_ORIGINS")
+    CSRF_TRUSTED_ORIGINS = _csv("CSRF_TRUSTED_ORIGINS")
+
+    # Bezpieczniki
+    SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", "1") == "1"
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS')
-    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-else:
-    ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'backend'] # Lokalny default
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 
 # Application definition
@@ -198,7 +211,7 @@ SIMPLE_JWT = {
     'UPDATE_LAST_LOGIN': True,
 }
 
-SALT_KEY = env('SALT_KEY')
+
 
 # Automatyczne zbieranie danych analitycznych
 CELERY_BEAT_SCHEDULE = {
