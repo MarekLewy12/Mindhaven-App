@@ -86,7 +86,8 @@ jobs:
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           source: "${{ env.BUNDLE_NAME }}"
-          target: "/tmp"
+          target: "~"
+          rm: true
           overwrite: true
 
       # 7) Wdrożenie na VPS z paczki
@@ -99,7 +100,7 @@ jobs:
           script: |
             set -e
             PROJECT_DIR="${{ env.PROJECT_DIR }}"
-            BUNDLE="/tmp/${{ env.BUNDLE_NAME }}"
+            BUNDLE="$HOME/${{ env.BUNDLE_NAME }}"
 
             echo "Preparing project dir: $PROJECT_DIR"
             mkdir -p "$PROJECT_DIR"
