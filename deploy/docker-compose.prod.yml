@@ -1,5 +1,12 @@
 version: "3.8"
 
+networks:
+  app_net: {}
+
+volumes:
+  db_data: {}
+  staticfiles: {}
+
 services:
   db:
     image: postgres:16-alpine
