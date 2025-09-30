@@ -2,78 +2,111 @@ name: Deploy MindHaven (PROD)
 
 on:
   push:
-    branches:
-      - release/prod-v1
+    branches: ["release/prod-v1"]
   workflow_dispatch:
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: true
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      PROJECT_DIR: /root/mindhaven-app
+      SERVICES: "db redis backend worker beat nginx"
 
-    # 1. Konfiguracja środowiska
     steps:
-      - name: Checkout Code
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          # Checkout do katalogu docelowego na serwerze
-          path: mindhaven-app
+          fetch-depth: 1
 
-      - name: Set up Node.js for Frontend Build
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+          cache: "npm"
+          cache-dependency-path: "frontend/package-lock.json"
 
-      # 2. Build Frontendu (Automatyzacja: npm run build)
-      - name: Build Frontend (Build Statics)
+      - name: Build frontend (production)
         env:
-          CI: false
+          REACT_APP_API_URL: "/api/v1"
+          CI: "false"
         run: |
-          npm ci --prefix mindhaven-app/frontend
-          REACT_APP_API_URL="/api/v1" npm run build --prefix mindhaven-app/frontend
+          npm ci --prefix frontend
+          npm run build --prefix frontend
 
-      # 3. Wdrożenie na VPS przez SSH
-      - name: Deploy to VPS via SSH
+      # ====== KOPIOWANIE NA VPS ======
+      - name: Copy code & build to VPS (SCP)
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          rm: true
+          overwrite: true
+          strip_components: 0
+          source: |
+            docker-compose.yml
+            backend/**
+            nginx/**
+            frontend/build/**
+          target: ${{ env.PROJECT_DIR }}/
+
+      # ====== KONFIGURACJA .ENV NA VPS ======
+      - name: Create/Update .env on server
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           script: |
-            PROJECT_DIR="/root/mindhaven-prod-new"
+            set -e
+            cd "${{ env.PROJECT_DIR }}"
+            echo "Writing .env ..."
+            cat > .env <<'EOF'
+            ${{ secrets.PROD_ENV_VARS }}
+            EOF
+            chmod 600 .env
+            echo ".env updated."
 
-            # 3a. Tworzenie katalogu projektu (jeśli nie istnieje)
-            if [ ! -d "$PROJECT_DIR" ]; then
-              echo "Creating project directory..."
-              mkdir -p $PROJECT_DIR
-            fi
+      # ====== PRE-FLIGHT: sprawdzenie Dockera/Compose v2 ======
+      - name: Preflight check (Docker & Compose)
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            set -e
+            docker --version
+            docker compose version
 
-            # 3b. Wklejenie zmiennych środowiskowych PROD
-            echo "Creating/Updating .env file on server..."
-            echo "${{ secrets.PROD_ENV_VARS }}" > $PROJECT_DIR/.env
+      # ====== URUCHOMIENIE KONTENERÓW + MIGRACJE + STATIC ======
+      - name: Run containers & migrate
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            set -e
+            cd "${{ env.PROJECT_DIR }}"
+            echo "Starting services: ${{ env.SERVICES }}"
+            docker compose up -d --build --force-recreate --no-deps ${{ env.SERVICES }}
 
-            # 3c. Kopiowanie skompilowanego frontendu (SCP)
-            echo "Copying frontend build via SCP..."
-            rsync -avz --delete mindhaven-app/frontend/build/ $PROJECT_DIR/frontend/build/
+            echo "Running database migrations..."
+            docker compose exec -T backend python manage.py migrate --noinput
 
-            # 3d. Pobranie najnowszego kodu (docker-compose, settings.py, backend)
-            echo "Pulling latest code and building Docker images..."
-            cd $PROJECT_DIR
-            git pull origin release/prod-v1
+            echo "Collecting static files..."
+            docker compose exec -T backend python manage.py collectstatic --noinput
 
-            # 3e. Wymuszenie builda i uruchomienie (up)
-            docker-compose up -d --build --force-recreate --no-deps backend nginx worker beat db redis
+            # (opcjonalnie) Załaduj fixtures, jeśli masz:
+            # docker compose exec -T backend python manage.py loaddata gamification/fixtures/mindhaven_fixtures.json
 
-            # 3f. Migracje
-            echo "Running database migrations and loading fixtures..."
-            docker-compose exec backend python manage.py migrate --noinput
-
-            # 3g. Ładowanie Fixtures
-            # W prawdziwym CI/CD ten krok wykonuje się tylko przy pierwszym deployu
-            docker-compose exec backend python manage.py loaddata gamification/fixtures/mindhaven_fixtures.json
-
-            # 3h. Collectstatic
-            echo "Running collectstatic..."
-            docker-compose exec backend python manage.py collectstatic --noinput
-
-      - name: Success Message
-        run: echo "Deployment to mindhaven.dev completed successfully! Check the website."
+      # ====== PROSTY HEALTHCHECK ======
+      - name: Post-deploy healthcheck (optional)
+        continue-on-error: true
+        run: |
+          curl -I --max-time 10 https://mindhaven.dev/ || true
