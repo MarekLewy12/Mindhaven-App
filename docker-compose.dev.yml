@@ -5,36 +5,35 @@ services:
     image: postgres:16
     restart: always
     environment:
-      POSTGRES_USER: marek
-      POSTGRES_PASSWORD: maropostgres
-      POSTGRES_DB: positive
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
     ports:
       - "5432:5432"
     volumes:
       - ./dbdata:/var/lib/postgresql/data
+    networks:
+      - default
 
   redis:
     image: redis:7-alpine
     restart: always
     ports:
       - "6379:6379"
+    networks:
+      - default
 
   backend:
     build:
       context: ./backend
     working_dir: /app
+    networks:
+      - default
     command: python manage.py runserver 0.0.0.0:8000
     volumes:
       - ./backend:/app
     env_file:
-      - ./backend/.env.dev
-    environment:
-      DEBUG: "1"
-      ALLOWED_HOSTS: "localhost,127.0.0.1"
-      CORS_ALLOWED_ORIGINS: "http://localhost:3000"
-      CSRF_TRUSTED_ORIGINS: "http://localhost:3000"
-      DB_HOST: "db"
-      DB_PORT: "5432"
+      - ./.env.dev
     depends_on:
       - db
       - redis
@@ -50,12 +49,14 @@ services:
     volumes:
       - ./backend:/app
     env_file:
-      - ./backend/.env.dev
+      - ./.env.dev
     depends_on:
       - backend
       - redis
       - db
     restart: unless-stopped
+    networks:
+      - default
 
   beat:
     build:
@@ -65,12 +66,14 @@ services:
     volumes:
       - ./backend:/app
     env_file:
-      - ./backend/.env.dev
+      - ./.env.dev
     depends_on:
       - backend
       - redis
       - db
     restart: unless-stopped
+    networks:
+      - default
 
   frontend:
     image: node:20-alpine
@@ -85,3 +88,9 @@ services:
     depends_on:
       - backend
     restart: unless-stopped
+    networks:
+      - default
+
+networks:
+  default:
+    driver: bridge

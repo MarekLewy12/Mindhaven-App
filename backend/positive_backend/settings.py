@@ -158,7 +158,7 @@ USE_TZ = True
 
 # Static files
 STATIC_URL = "/static/"
-STATIC_ROOT = Path("/vol/static")
+STATIC_ROOT = Path("/app/staticfiles")
 STATICFILES_DIRS = [ BASE_DIR / "users" / "static" ]
 
 

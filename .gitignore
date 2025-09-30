@@ -3,8 +3,7 @@ __pycache__/
 *.pyc
 db.sqlite3
 .env
-backend/.env
-backend/.env.*
+.env.*
 !backend/.env.dev.example
 !backend/.env.prod.example
 
