@@ -10,19 +10,35 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
 
+    env:
+      PROJECT_DIR: /root/mindhaven-prod-new
+      BUNDLE_NAME: mindhaven-bundle.tar.gz
+
     steps:
-      # 1. Repo
+      # 1) Repo
       - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
-      # 2. Node do builda frontu
+      # 2) Podgląd, co jest w workspace (diagnostyka)
+      - name: Debug workspace tree
+        run: |
+          echo "PWD: $(pwd)"
+          ls -la
+          echo "Dirs first level:"
+          find . -maxdepth 1 -type d -print
+          [ -d deploy ] && { echo "deploy/:"; find deploy -maxdepth 2 -print; } || true
+          [ -d frontend ] && { echo "frontend/:"; find frontend -maxdepth 2 -print; } || true
+
+      # 3) Node do builda frontu
       - name: Set up Node.js for Frontend Build
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      # 3. Build frontu (produkcyjny)
-      - name: Build Frontend (Build Statics)
+      # 4) Build frontendu (jeśli jest katalog frontend/)
+      - name: Build Frontend (production)
         env:
           CI: false
           REACT_APP_API_URL: "/api/v1"
@@ -34,39 +50,46 @@ jobs:
             echo "frontend/ not found, skipping build."
           fi
 
-      # (cięższe)
-      # - name: Copy project files to VPS
-      #   uses: appleboy/scp-action@v0.1.7
-      #   with:
-      #     host: ${{ secrets.DEPLOY_HOST }}
-      #     username: ${{ secrets.DEPLOY_USER }}
-      #     key: ${{ secrets.DEPLOY_SSH_KEY }}
-      #     rm: true               # wyczyść katalog docelowy na VPS
-      #     overwrite: true
-      #     source: "./"
-      #     target: "/root/mindhaven-prod-new"
-      #     strip_components: 0
+      # 5) Zbuduj PAKIET do wdrożenia (zawsze niepusty)
+      - name: Create deployment bundle
+        run: |
+          set -e
+          BUNDLE_DIR=".deploy_bundle"
+          rm -rf "$BUNDLE_DIR"
+          mkdir -p "$BUNDLE_DIR"
 
-      - name: Copy needed files to VPS (lean)
+          # Zawsze dodaj marker, by paczka nigdy nie była pusta
+          echo "MindHaven bundle $(date -u '+%Y-%m-%dT%H:%M:%SZ')" > "$BUNDLE_DIR/_bundle_marker.txt"
+
+          # Kopiujemy tylko to, co potrzebne (jeśli istnieje)
+          [ -f docker-compose.yml ] && cp docker-compose.yml "$BUNDLE_DIR"/ || true
+          [ -f docker-compose.prod.yml ] && cp docker-compose.prod.yml "$BUNDLE_DIR"/ || true
+          [ -d deploy ] && cp -r deploy "$BUNDLE_DIR"/ || true
+          [ -d backend ] && cp -r backend "$BUNDLE_DIR"/ || true
+          [ -d nginx ] && cp -r nginx "$BUNDLE_DIR"/ || true
+          if [ -d frontend/build ]; then
+            mkdir -p "$BUNDLE_DIR/frontend"
+            cp -r frontend/build "$BUNDLE_DIR/frontend"/
+          fi
+          [ -f README.md ] && cp README.md "$BUNDLE_DIR"/ || true
+
+          # Zbuduj tar.gz
+          tar -czf "${{ env.BUNDLE_NAME }}" -C "$BUNDLE_DIR" .
+          echo "Bundle created: ${{ env.BUNDLE_NAME }}"
+          tar -tzf "${{ env.BUNDLE_NAME }}" | head -n 50
+
+      # 6) Skopiuj paczkę na VPS
+      - name: Upload bundle to VPS
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          rm: true
+          source: "${{ env.BUNDLE_NAME }}"
+          target: "/tmp"
           overwrite: true
-          source: |
-            README.md
-            docker-compose.yml
-            docker-compose.prod.yml
-            deploy/**
-            backend/**
-            nginx/**
-            frontend/build/**
-          target: "/root/mindhaven-prod-new"
-          strip_components: 0
 
-      # 5. Wdrożenie na VPS
+      # 7) Wdrożenie na VPS z paczki
       - name: Deploy on VPS
         uses: appleboy/ssh-action@v1.0.3
         with:
@@ -75,14 +98,24 @@ jobs:
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           script: |
             set -e
-            PROJECT_DIR="/root/mindhaven-prod-new"
-            cd "$PROJECT_DIR"
+            PROJECT_DIR="${{ env.PROJECT_DIR }}"
+            BUNDLE="/tmp/${{ env.BUNDLE_NAME }}"
 
-            echo "Creating/Updating .env file on server..."
-            cat > .env <<'EOF'
+            echo "Preparing project dir: $PROJECT_DIR"
+            mkdir -p "$PROJECT_DIR"
+            # Czyścimy stary stan (żeby nie wisiały nieużywane pliki)
+            rm -rf "$PROJECT_DIR"/*
+
+            echo "Unpacking bundle..."
+            tar -xzf "$BUNDLE" -C "$PROJECT_DIR"
+
+            echo "Writing .env ..."
+            cat > "$PROJECT_DIR/.env" <<'EOF'
             ${{ secrets.PROD_ENV_VARS }}
             EOF
-            chmod 600 .env
+            chmod 600 "$PROJECT_DIR/.env"
+
+            cd "$PROJECT_DIR"
 
             # wybór pliku compose: deploy/docker-compose.yml > docker-compose.prod.yml > docker-compose.yml
             if [ -f deploy/docker-compose.yml ]; then
@@ -94,14 +127,23 @@ jobs:
             fi
             echo "Using compose file: $COMPOSE_FILE"
 
-            echo "Building and starting Docker containers..."
+            echo "Docker/Compose versions:"
+            docker --version
+            docker compose version
+
+            echo "Starting services..."
             docker compose -f "$COMPOSE_FILE" up -d --build --force-recreate
 
-            echo "Running database migrations..."
+            echo "Sleeping a bit to let DB start..."
+            sleep 5
+
+            echo "Running migrations..."
             docker compose -f "$COMPOSE_FILE" exec -T backend python manage.py migrate --noinput
 
-            echo "Running collectstatic..."
+            echo "Collecting static..."
             docker compose -f "$COMPOSE_FILE" exec -T backend python manage.py collectstatic --noinput
+
+            echo "OK."
 
       - name: Success Message
         run: echo "Deployment to mindhaven.dev completed successfully!"
