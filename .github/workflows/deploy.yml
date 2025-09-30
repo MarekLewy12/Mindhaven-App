@@ -61,7 +61,7 @@ jobs:
             git pull origin release/prod-v1
 
             # 3e. Wymuszenie builda i uruchomienie (up)
-            docker-compose up -d --build
+            docker-compose up -d --build --force-recreate --no-deps backend nginx worker beat db redis
 
             # 3f. Migracje
             echo "Running database migrations and loading fixtures..."
