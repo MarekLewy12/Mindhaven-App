@@ -15,3 +15,4 @@ freezegun
 cron-descriptor==1.4.5
 django-fernet-encrypted-fields>=0.1
 cryptography>=42
+gunicorn

@@ -12,6 +12,7 @@ from analytics.services import log_user_activity
 from analytics.utils import get_user_path_code
 from gamification.services import process_activity, AIServiceFactory
 
+
 from .ai_services import get_ai_response
 from .conversation_services import AIConversationManager
 from .prompts import PATH_CHAT_SYSTEM_PROMPT, SYSTEM_PROMPTS
