@@ -78,6 +78,14 @@ jobs:
           echo "Bundle created: ${{ env.BUNDLE_NAME }}"
           tar -tzf "${{ env.BUNDLE_NAME }}" | head -n 50
 
+      - name: Test SSH connectivity
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: "echo OK && whoami && echo $HOME && ls -ld $HOME"
+
       # 6) Skopiuj paczkę na VPS
       - name: Upload bundle to VPS
         uses: appleboy/scp-action@v0.1.7
@@ -86,7 +94,7 @@ jobs:
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           source: "${{ env.BUNDLE_NAME }}"
-          target: "~"
+          target: "/root/mh-upload"
           rm: true
           overwrite: true
 
@@ -100,7 +108,7 @@ jobs:
           script: |
             set -e
             PROJECT_DIR="${{ env.PROJECT_DIR }}"
-            BUNDLE="$HOME/${{ env.BUNDLE_NAME }}"
+            BUNDLE="/root/mh-upload/${{ env.BUNDLE_NAME }}"
 
             echo "Preparing project dir: $PROJECT_DIR"
             mkdir -p "$PROJECT_DIR"
