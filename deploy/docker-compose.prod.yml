@@ -26,12 +26,12 @@ services:
 
   backend:
     build:
-      context: ../backend
+      context: ./backend
     working_dir: /app
     restart: unless-stopped
     depends_on: [db, redis]
     env_file:
-      - ../.env
+      - ./.env
     command: >
       sh -lc "
       python manage.py migrate &&
@@ -59,6 +59,6 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - ../nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
       - staticfiles:/vol/static:ro
     networks: [app_net]
