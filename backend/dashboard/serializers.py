@@ -91,6 +91,20 @@ class DashboardSerializer(serializers.Serializer):
             data['recent_badges'] = [
                 {'name': b.badge.display_name, 'icon_url': b.badge.icon_url} for b in badges
             ]
+            
+            from gamification.models import AchievementBadge
+            from onboarding.models import UserPathSelection
+            from django.db.models import Q
+            
+            try:
+                user_path_selection = UserPathSelection.objects.get(user=obj['user'])
+                user_path = user_path_selection.path
+                path_query = Q(path=user_path) | Q(path__isnull=True)
+            except UserPathSelection.DoesNotExist:
+                path_query = Q(path__isnull=True)
+            
+            total_available_badges = AchievementBadge.objects.filter(path_query).count()
+            data['total_badges'] = total_available_badges
 
         elif variant_type == VariantType.NARRATIVE_JOURNEY:
             progress = obj.get('story_progress')
