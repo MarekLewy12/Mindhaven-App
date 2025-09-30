@@ -1,12 +1,10 @@
-# .github/workflows/deploy.yml
 name: Deploy MindHaven (PROD)
 
-# Uruchom workflow na PUSH do gałęzi release/prod-v1
 on:
   push:
     branches:
       - release/prod-v1
-  workflow_dispatch: # Opcjonalnie: Umożliwia ręczne uruchomienie z panelu GitHub
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -17,28 +15,29 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
         with:
-          # Checkout do katalogu docelowego na serwerze - mindhaven-prod-new
+          # Checkout do katalogu docelowego na serwerze
           path: mindhaven-app
 
       - name: Set up Node.js for Frontend Build
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: "20"
 
-    # 2. Build Frontendu (Automatyzacja: npm run build)
+      # 2. Build Frontendu (Automatyzacja: npm run build)
       - name: Build Frontend (Build Statics)
+        env:
+          CI: false
         run: |
           npm ci --prefix mindhaven-app/frontend
           REACT_APP_API_URL="/api/v1" npm run build --prefix mindhaven-app/frontend
 
-    # 3. Wdrożenie na VPS przez SSH
+      # 3. Wdrożenie na VPS przez SSH
       - name: Deploy to VPS via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          # SCIEZKA_PROJEKTU na serwerze to /root/mindhaven-prod-new
           script: |
             PROJECT_DIR="/root/mindhaven-prod-new"
 
@@ -64,15 +63,15 @@ jobs:
             # 3e. Wymuszenie builda i uruchomienie (up)
             docker-compose up -d --build
 
-            # 3f. Migracje (Krytyczne!)
+            # 3f. Migracje
             echo "Running database migrations and loading fixtures..."
             docker-compose exec backend python manage.py migrate --noinput
 
-            # 3g. Ładowanie Fixtures (Musisz to zrobić tylko raz, ale zostawiamy w skrypcie na wszelki wypadek)
+            # 3g. Ładowanie Fixtures
             # W prawdziwym CI/CD ten krok wykonuje się tylko przy pierwszym deployu
             docker-compose exec backend python manage.py loaddata gamification/fixtures/mindhaven_fixtures.json
 
-            # 3h. Collectstatic (Krytyczne dla statycznych plików Django)
+            # 3h. Collectstatic
             echo "Running collectstatic..."
             docker-compose exec backend python manage.py collectstatic --noinput
 
