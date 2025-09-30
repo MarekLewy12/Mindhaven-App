@@ -9,7 +9,6 @@ class ActivityType(models.TextChoices):
     DASHBOARD_VISIT = 'DASHBOARD_VISIT', 'Wizyta na dashboardzie'
     WELCOME_PANEL_VIEW = 'WELCOME_PANEL_VIEW', 'Wyświetlono panel powitalny'
 
-
     # Aktywności związane z AI (sesje i feedback)
     AI_RESPONSE_GENERATED = 'AI_RESPONSE_GENERATED', 'Wygenerowano odpowiedź AI'
     AI_FEEDBACK_GIVEN = 'AI_FEEDBACK_GIVEN', 'Oceniono odpowiedź AI'
