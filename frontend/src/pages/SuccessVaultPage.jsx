@@ -342,7 +342,6 @@ const SuccessVaultPage = () => {
               <div
                 className="success-entry-icon"
                 style={{
-                  backgroundColor: `${meta.accent}1A`,
                   color: meta.accent,
                 }}
                 aria-hidden

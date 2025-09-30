@@ -1785,91 +1785,6 @@ a:hover {
   }
 }
 
-/* UpdatesButton */
-.updates-button {
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
-  z-index: 1000;
-  padding: 0.75rem 1.6rem;
-  border-radius: 999px;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-  background: linear-gradient(135deg, #6b78ff, #64d0ff);
-  color: #ffffff !important;
-  border: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  box-shadow: 0 16px 34px rgba(102, 120, 255, 0.28);
-  font-weight: 600;
-}
-
-.updates-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 22px 44px rgba(102, 120, 255, 0.32);
-}
-
-.updates-button span[role="img"] {
-  margin-right: 6px;
-}
-
-/* AppUpdatesModal */
-.updates-modal .modal-content {
-  border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  border: none;
-}
-
-.updates-modal .modal-header {
-  background-color: #f8f9fa;
-  border-bottom: none;
-  padding: 1.5rem;
-}
-
-.updates-modal .modal-title {
-  font-weight: bold;
-  color: #343a40;
-}
-
-.updates-modal .modal-body {
-  padding: 1.5rem;
-  max-height: 70vh;
-  overflow-y: auto;
-}
-
-.updates-modal .update-card {
-  background-color: #ffffff;
-  border: 1px solid #e9ecef;
-  border-radius: 10px;
-  transition:
-    transform 0.2s ease-in-out,
-    box-shadow 0.2s ease-in-out;
-}
-
-.updates-modal .update-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-}
-
-.updates-modal .update-icon {
-  font-size: 1.5rem;
-}
-
-.updates-modal .changes-list ul {
-  padding-left: 0;
-}
-
-.updates-modal .changes-list li {
-  color: #495057;
-}
-
-.updates-modal .modal-footer {
-  border-top: none;
-  padding: 1.5rem;
-}
-
 .page-layout .container {
   display: flex;
   flex-direction: column;
@@ -3910,14 +3825,10 @@ body {
 }
 
 .success-entry-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(15, 118, 110, 0.12);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #0f766e;
+  border: none;
 }
 
 .success-entry-card h6 {
