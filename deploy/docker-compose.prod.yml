@@ -2,9 +2,10 @@ version: "3.8"
 
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:16
     restart: always
     environment:
+<<<<<<<< HEAD:deploy/docker-compose.prod.yml
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
@@ -12,19 +13,41 @@ services:
       - db_data:/var/lib/postgresql/data
     networks:
       - app_net
+========
+      POSTGRES_USER: marek
+      POSTGRES_PASSWORD: maropostgres
+      POSTGRES_DB: positive
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./dbdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: always
+    ports:
+      - "6379:6379"
+>>>>>>>> origin/MindHaven-MVP:docker-compose.yml
 
   backend:
     build:
       context: ./backend
-    expose:
-      - "8000"
     working_dir: /app
+    command: python manage.py runserver 0.0.0.0:8000
     volumes:
-      - staticfiles:/vol/static
+      - ./backend:/app
     env_file:
-      - ./.env
+      - ./backend/.env.dev
+    environment:
+      DEBUG: "1"
+      ALLOWED_HOSTS: "localhost,127.0.0.1"
+      CORS_ALLOWED_ORIGINS: "http://localhost:3000"
+      CSRF_TRUSTED_ORIGINS: "http://localhost:3000"
+      DB_HOST: "db"
+      DB_PORT: "5432"
     depends_on:
       - db
+<<<<<<<< HEAD:deploy/docker-compose.prod.yml
     networks:
       - app_net
     restart: unless-stopped
@@ -60,22 +83,26 @@ services:
 
   redis:
     image: redis:7-alpine
+========
+      - redis
+    ports:
+      - "8000:8000"
+>>>>>>>> origin/MindHaven-MVP:docker-compose.yml
     restart: unless-stopped
-    networks:
-      - app_net
 
   worker:
     build:
       context: ./backend
     working_dir: /app
-    command: celery -A positive_backend worker --loglevel=info
+    command: celery -A positive_backend worker -l info
+    volumes:
+      - ./backend:/app
     env_file:
-      - ./.env
+      - ./backend/.env.dev
     depends_on:
       - backend
       - redis
-    networks:
-      - app_net
+      - db
     restart: unless-stopped
 
   beat:
@@ -83,16 +110,17 @@ services:
       context: ./backend
     working_dir: /app
     command: celery -A positive_backend beat --loglevel=info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    volumes:
+      - ./backend:/app
     env_file:
-      - ./.env
+      - ./backend/.env.dev
     depends_on:
       - backend
       - redis
       - db
-    networks:
-      - app_net
     restart: unless-stopped
 
+<<<<<<<< HEAD:deploy/docker-compose.prod.yml
 volumes:
   db_data:
   staticfiles:
@@ -100,3 +128,18 @@ volumes:
 networks:
   app_net:
     driver: bridge
+========
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm start"
+    volumes:
+      - ./frontend:/app
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+>>>>>>>> origin/MindHaven-MVP:docker-compose.yml
