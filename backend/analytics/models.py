@@ -7,6 +7,8 @@ class ActivityType(models.TextChoices):
     USER_REGISTERED = 'USER_REGISTERED', 'Zarejestrowano użytkownika'
     FIRST_LOGIN_REWARDED = 'FIRST_LOGIN_REWARDED', 'Nagroda za pierwsze logowanie'
     DASHBOARD_VISIT = 'DASHBOARD_VISIT', 'Wizyta na dashboardzie'
+    WELCOME_PANEL_VIEW = 'WELCOME_PANEL_VIEW', 'Wyświetlono panel powitalny'
+
 
     # Aktywności związane z AI (sesje i feedback)
     AI_RESPONSE_GENERATED = 'AI_RESPONSE_GENERATED', 'Wygenerowano odpowiedź AI'
@@ -18,7 +20,13 @@ class ActivityType(models.TextChoices):
     PATH_CHAT_MESSAGE_SENT = 'PATH_CHAT_MESSAGE_SENT', 'Wysłano wiadomość na czacie ścieżki'
     PATH_CHAT_SESSION_STARTED = 'PATH_CHAT_SESSION_STARTED', 'Rozpoczęto sesję czatu ścieżki'
     PATH_CHAT_SESSION_ENDED = 'PATH_CHAT_SESSION_ENDED', 'Zamknięto sesję czatu ścieżki'
+    PATH_CHAT_SESSION_MARKED_FOR_DISTILLATION = 'PATH_CHAT_SESSION_MARKED_FOR_DISTILLATION', 'Sesję oznaczono do destylacji'
     PATH_CHAT_SESSION_DISTILLED = 'PATH_CHAT_SESSION_DISTILLED', 'Wydestylowano sesję czatu ścieżki'
+    PATH_CHAT_SESSION_AUTO_CLOSED = 'PATH_CHAT_SESSION_AUTO_CLOSED', 'Automatycznie zamknięto nieaktywną sesję czatu'
+
+    # Aktywności związane z dziennikiem wdzięczności
+    GRATITUDE_JOURNAL_ENTRY_CREATED = 'GRATITUDE_JOURNAL_ENTRY_CREATED', 'Dodano wpis dziennika wdzięczności'
+    GRATITUDE_JOURNAL_ANSWER_RECORDED = 'GRATITUDE_JOURNAL_ANSWER_RECORDED', 'Dodano odpowiedź w dzienniku wdzięczności'
 
     # Aktywności grywalizacyjne
     LEVEL_UP = 'LEVEL_UP', 'Zdobyto Nowy Poziom'
