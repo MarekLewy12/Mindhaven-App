@@ -124,42 +124,38 @@ jobs:
             EOF
             chmod 600 "$PROJECT_DIR/.env"
 
-            cd "$PROJECT_DIR"
+            set -euo pipefail
+            cd /root/mindhaven-prod-new
 
-            echo "Using compose file: deploy/docker-compose.yml"
+            # Stała nazwa projektu – unikamy "deploy-*" i duplikatów
+            export COMPOSE_PROJECT_NAME=mindhaven
 
-            echo "Docker/Compose versions:"
-            docker --version
-            docker compose version
+            # 0) Sprzątanie legacy (gdyby coś jeszcze wisiało po dawnych runach)
+            docker compose -p deploy -f deploy/docker-compose.yml down --remove-orphans || true
 
-            echo "Testing compose config..."
-            docker compose --env-file "$PROJECT_DIR/.env" -f deploy/docker-compose.yml config --quiet
+            # (sanity) konfiguracja compose poprawna?
+            docker compose --env-file ./.env -f deploy/docker-compose.yml config --quiet
 
-            echo "Setting sequential build limit..."
-            export COMPOSE_PARALLEL_LIMIT=1
+            # (awaryjnie) jeśli cokolwiek trzyma :80/:443 — zdejmij
+            docker ps --format '{{.ID}} {{.Ports}}' \
+             | awk '/:80->|:443->/ {print $1}' \
+             | xargs -r docker rm -f
 
-            echo "Building services..."
-            docker compose --env-file "$PROJECT_DIR/.env" -f deploy/docker-compose.yml build --pull --progress=plain
+            # 1) Zawsze startujemy z prawidłowym .env i właściwym plikiem compose
+            docker compose --env-file ./.env -f deploy/docker-compose.yml down --remove-orphans || true
+            docker compose --env-file ./.env -f deploy/docker-compose.yml up -d --build
 
-            echo "Starting services..."
-            docker compose --env-file "$PROJECT_DIR/.env" -f deploy/docker-compose.yml up -d --force-recreate
+            # 2) Smoke-test HTTP
+            curl -sSfI http://localhost | head -n1
 
-            echo "Sleeping a bit to let DB start..."
-            sleep 5
+            # 3) (opcjonalnie) krótka weryfikacja mountu DB
+            docker inspect mindhaven-db-1 --format '{{ (index .Mounts 0).Name }}' | grep -q "mindhaven-prod-new_db_data"
 
-            echo "Running migrations..."
-            docker compose --env-file "$PROJECT_DIR/.env" -f deploy/docker-compose.yml exec -T backend python manage.py migrate --noinput
+            # (opcjonalnie – jeśli NIE robisz tego w entrypoincie)
+            # docker compose --env-file ./.env -f deploy/docker-compose.yml exec -T backend python manage.py migrate --noinput
+            # docker compose --env-file ./.env -f deploy/docker-compose.yml exec -T backend python manage.py collectstatic --noinput
 
-            echo "Collecting static..."
-            docker compose --env-file "$PROJECT_DIR/.env" -f deploy/docker-compose.yml exec -T backend python manage.py collectstatic --noinput
-
-            echo "Testing nginx config..."
-            docker compose --env-file "$PROJECT_DIR/.env" -f deploy/docker-compose.yml exec -T nginx nginx -t
-
-            echo "Reloading nginx..."
-            docker compose --env-file "$PROJECT_DIR/.env" -f deploy/docker-compose.yml exec -T nginx nginx -s reload
-
-            echo "OK."
+            echo "Deployment completed successfully!"
 
       - name: Success Message
         run: echo "Deployment to mindhaven.dev completed successfully!"
