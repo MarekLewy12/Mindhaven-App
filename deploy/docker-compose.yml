@@ -2,7 +2,9 @@ networks:
   app_net: {}
 
 volumes:
-  db_data: {}
+  db_data:
+    external: true
+    name: mindhaven-prod-new_db_data
   django_static: {}
 
 services:
