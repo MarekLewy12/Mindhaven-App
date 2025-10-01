@@ -44,7 +44,7 @@ services:
       - "8000" # Wystawiony tylko dla Nginx
 
     volumes:
-      - staticfiles:/app/staticfiles # Wolumen na statyczne pliki Django (zgodnie z STATIC_ROOT)
+      - django_static:/app/staticfiles
 
   # 4. FRONTEND/PROXY (NGINX)
   nginx:
@@ -52,13 +52,13 @@ services:
     restart: always
     depends_on: [backend]
     ports:
-      - "80:80"   # HTTP -> HTTPS Redirect + Certbot
+      - "80:80" # HTTP -> HTTPS Redirect + Certbot
       - "443:443" # HTTPS Główny ruch
     volumes:
-      - ./frontend/build:/usr/share/nginx/html:ro             # Wbudowany frontend (build)
+      - ./frontend/build:/usr/share/nginx/html:ro # Wbudowany frontend (build)
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro # Konfiguracja Nginx
-      - staticfiles:/app/staticfiles:ro                         # Statyczne pliki Django (np. admin)
-      - /etc/letsencrypt:/etc/letsencrypt:ro                   # Certyfikaty SSL (Z hosta do kontenera)
+      - django_static:/usr/share/nginx/backend-static:ro # Statyczne pliki Django (Z kontenera backend do Nginx)
+      - /etc/letsencrypt:/etc/letsencrypt:ro # Certyfikaty SSL (Z hosta do kontenera)
     networks:
       - app_net
 

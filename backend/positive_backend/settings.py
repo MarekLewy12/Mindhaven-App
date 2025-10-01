@@ -157,8 +157,8 @@ USE_I18N = True
 USE_TZ = True
 
 # Static files
-STATIC_URL = "/static/"
-STATIC_ROOT = Path("/app/staticfiles")
+STATIC_URL = "/backend-static/"
+STATIC_ROOT = "/app/staticfiles"
 STATICFILES_DIRS = [ BASE_DIR / "users" / "static" ]
 
 
