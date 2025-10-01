@@ -1,11 +1,9 @@
-version: "3.8"
-
 networks:
   app_net: {}
 
 volumes:
   db_data: {}
-  staticfiles: {}
+  django_static: {}
 
 services:
   # 1. BAZA DANYCH (PostgreSQL)
