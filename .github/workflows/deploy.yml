@@ -126,31 +126,38 @@ jobs:
 
             cd "$PROJECT_DIR"
 
-            # wybór pliku compose: deploy/docker-compose.yml > docker-compose.prod.yml > docker-compose.yml
-            if [ -f deploy/docker-compose.yml ]; then
-              COMPOSE_FILE="deploy/docker-compose.yml"
-            elif [ -f docker-compose.prod.yml ]; then
-              COMPOSE_FILE="docker-compose.prod.yml"
-            else
-              COMPOSE_FILE="docker-compose.yml"
-            fi
-            echo "Using compose file: $COMPOSE_FILE"
+            echo "Using compose file: deploy/docker-compose.yml"
 
             echo "Docker/Compose versions:"
             docker --version
             docker compose version
 
+            echo "Testing compose config..."
+            docker compose --env-file "$PROJECT_DIR/.env" -f deploy/docker-compose.yml config --quiet
+
+            echo "Setting sequential build limit..."
+            export COMPOSE_PARALLEL_LIMIT=1
+
+            echo "Building services..."
+            docker compose --env-file "$PROJECT_DIR/.env" -f deploy/docker-compose.yml build --pull --progress=plain
+
             echo "Starting services..."
-            docker compose -f "$COMPOSE_FILE" up -d --build --force-recreate
+            docker compose --env-file "$PROJECT_DIR/.env" -f deploy/docker-compose.yml up -d --force-recreate
 
             echo "Sleeping a bit to let DB start..."
             sleep 5
 
             echo "Running migrations..."
-            docker compose -f "$COMPOSE_FILE" exec -T backend python manage.py migrate --noinput
+            docker compose --env-file "$PROJECT_DIR/.env" -f deploy/docker-compose.yml exec -T backend python manage.py migrate --noinput
 
             echo "Collecting static..."
-            docker compose -f "$COMPOSE_FILE" exec -T backend python manage.py collectstatic --noinput
+            docker compose --env-file "$PROJECT_DIR/.env" -f deploy/docker-compose.yml exec -T backend python manage.py collectstatic --noinput
+
+            echo "Testing nginx config..."
+            docker compose --env-file "$PROJECT_DIR/.env" -f deploy/docker-compose.yml exec -T nginx nginx -t
+
+            echo "Reloading nginx..."
+            docker compose --env-file "$PROJECT_DIR/.env" -f deploy/docker-compose.yml exec -T nginx nginx -s reload
 
             echo "OK."
 
