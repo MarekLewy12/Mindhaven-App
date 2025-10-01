@@ -130,10 +130,10 @@ jobs:
             # Stała nazwa projektu – unikamy "deploy-*" i duplikatów
             export COMPOSE_PROJECT_NAME=mindhaven
 
-            # 0) Sprzątanie legacy (gdyby coś jeszcze wisiało po dawnych runach)
-            docker compose -p deploy -f deploy/docker-compose.yml down --remove-orphans || true
+            # 0) Sprzątanie legacy 'deploy' (z .env, żeby nie było WARN o DB_*)
+            docker compose --env-file ./.env -p deploy -f deploy/docker-compose.yml down --remove-orphans || true
 
-            # (sanity) konfiguracja compose poprawna?
+            # (sanity) składnia compose poprawna z właściwym .env
             docker compose --env-file ./.env -f deploy/docker-compose.yml config --quiet
 
             # (awaryjnie) jeśli cokolwiek trzyma :80/:443 — zdejmij
@@ -145,8 +145,22 @@ jobs:
             docker compose --env-file ./.env -f deploy/docker-compose.yml down --remove-orphans || true
             docker compose --env-file ./.env -f deploy/docker-compose.yml up -d --build
 
-            # 2) Smoke-test HTTP
-            curl -sSfI http://localhost | head -n1
+            # 2) Smoke-test HTTP (do 60 s na start)
+            echo "== Smoke test (capping at 60s)"
+            ok=0
+            for i in {1..30}; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost/healthz || true)
+              if [[ "$code" =~ ^(200|301|302)$ ]]; then
+                echo "HTTP $code OK"
+                ok=1; break
+              fi
+              sleep 2
+            done
+            if [ "$ok" -ne 1 ]; then
+              echo "HTTP check failed, last code: ${code:-none}"
+              docker compose --env-file ./.env -f deploy/docker-compose.yml logs --tail=100 nginx || true
+              exit 1
+            fi
 
             # 3) (opcjonalnie) krótka weryfikacja mountu DB
             docker inspect mindhaven-db-1 --format '{{ (index .Mounts 0).Name }}' | grep -q "mindhaven-prod-new_db_data"
