@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import UserProfileWidget from "../dashboard/UserProfileWidget";
+import { BADGE_PLACEHOLDER_SRC } from "../../utils/badgeAssets";
 
 const navigationItems = [
   {
@@ -258,7 +259,7 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat, onNavigate }) => {
                         {recentBadges.map((b, i) => (
                           <img
                             key={i}
-                            src={b.icon_url}
+                            src={b.icon_url || BADGE_PLACEHOLDER_SRC}
                             alt={b.name}
                             title={b.name}
                             className="sidebar-badge-icon"

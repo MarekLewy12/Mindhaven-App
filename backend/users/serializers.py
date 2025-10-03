@@ -1,4 +1,6 @@
 from rest_framework import serializers
+from django.templatetags.static import static
+
 from .models import CustomUser, UserProfile
 from onboarding.models import GamificationUserAssignment, UserPathSelection
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
@@ -35,8 +37,8 @@ class RegisterSerializer(serializers.ModelSerializer):
         )  # Tworzenie profilu dla nowego użytkownika
 
         if avatar_id:
-            profile.avatar_url = f'/static/avatars/avatar_{avatar_id}.png'
-            profile.save()
+            profile.avatar_url = static(f"avatars/avatar_{avatar_id}.png")
+            profile.save(update_fields=["avatar_url"])
 
         xp_result = process_activity(
             user=user,

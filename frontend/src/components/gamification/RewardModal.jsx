@@ -3,6 +3,7 @@ import { Modal, Button, ProgressBar, Spinner, Badge } from "react-bootstrap";
 import { Trophy, Star, BookOpen } from "lucide-react";
 import axiosInstance from "../../api/axiosInstance";
 import { useAuth } from "../../context/AuthContext";
+import { BADGE_PLACEHOLDER_SRC } from "../../utils/badgeAssets";
 
 const RewardModal = ({
   show,
@@ -96,6 +97,7 @@ const RewardModal = ({
 
   const renderBadgesVariant = () => {
     const latestBadge = gamification?.recent_badges?.[0] || null;
+    const badgeIcon = latestBadge?.icon_url || BADGE_PLACEHOLDER_SRC;
     return (
       <>
         <div className="d-flex align-items-center mb-2">
@@ -104,15 +106,13 @@ const RewardModal = ({
         </div>
         {latestBadge ? (
           <div className="d-flex align-items-center">
-            {latestBadge.icon_url && (
-              <img
-                src={latestBadge.icon_url}
-                alt={latestBadge.name}
-                width={40}
-                height={40}
-                className="me-2"
-              />
-            )}
+            <img
+              src={badgeIcon}
+              alt={latestBadge.name}
+              width={40}
+              height={40}
+              className="me-2"
+            />
             <div>
               <div className="fw-semibold">
                 Najnowsza odznaka: {latestBadge.name}

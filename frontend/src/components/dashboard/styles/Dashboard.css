@@ -1367,15 +1367,20 @@
 /* ===== Daily Rituals Section ===== */
 .daily-rituals-grid {
   display: grid;
-  grid-template-columns: 1fr;
   gap: 16px;
   margin-top: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1400px) {
   .daily-rituals-grid {
-    grid-template-columns: 1fr 1fr;
     gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .daily-rituals-grid {
+    grid-template-columns: 1fr;
   }
 }
 

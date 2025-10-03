@@ -1,6 +1,6 @@
 import React from "react";
-import { Award } from "lucide-react";
 import "./BadgeCard.css";
+import { BADGE_PLACEHOLDER_SRC } from "../../utils/badgeAssets";
 
 const TOOL_NAME_MAP = {
   NAVIGATOR_SPOKOJU: "Nawigator Spokoju",
@@ -92,14 +92,12 @@ const BadgeCard = ({ badge }) => {
   const rarity = badge?.rarity || "COMMON";
   const rarityDisplay = badge?.rarity_display || "Pospolita";
 
+  const iconSrc = badge?.icon_url || BADGE_PLACEHOLDER_SRC;
+
   return (
     <div className={`badge-card ${isEarned ? "earned" : ""}`}>
       <div className="badge-card__icon">
-        {badge?.icon_url ? (
-          <img src={badge.icon_url} alt={badge.display_name || "Odznaka"} />
-        ) : (
-          <Award size={28} />
-        )}
+        <img src={iconSrc} alt={badge?.display_name || "Odznaka"} />
       </div>
 
       <div className="badge-card__content">
@@ -121,4 +119,3 @@ const BadgeCard = ({ badge }) => {
 };
 
 export default BadgeCard;
-
