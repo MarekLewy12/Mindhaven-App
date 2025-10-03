@@ -4,6 +4,7 @@ import {
   Route,
   Routes,
   useLocation,
+  Navigate,
 } from "react-router-dom";
 import { CSSTransition, SwitchTransition } from "react-transition-group";
 import Navbar from "./components/Navbar";
@@ -37,10 +38,12 @@ import AnimatedOutlet from "./components/layout/AnimatedOutlet";
 import NotificationContainer from "./components/notifications/NotificationContainer";
 import ScrollToTop from "./components/layout/ScrollToTop";
 import "./App.css";
+import { useAuth } from "./context/AuthContext";
 
 function AppContent() {
   const location = useLocation();
   const [activeSection, setActiveSection] = useState(null);
+  const { authTokens, onboardingCompleted } = useAuth();
 
   useEffect(() => {
     if (location.pathname !== "/" || !location.hash) return;
@@ -74,16 +77,30 @@ function AppContent() {
     location.pathname.startsWith(path)
   );
 
+  const LandingRoute = () => {
+    if (authTokens) {
+      if (onboardingCompleted === null) {
+        return (
+          <div className="app-loading-placeholder">
+            Trwa ładowanie Twojego konta…
+          </div>
+        );
+      }
+
+      const targetPath = onboardingCompleted ? "/dashboard" : "/onboarding";
+      return <Navigate to={targetPath} replace />;
+    }
+
+    return <MainPage setActiveSection={setActiveSection} />;
+  };
+
   return (
     <div className="App">
       <ScrollToTop />
       {shouldShowNavbar && <Navbar activeSection={activeSection} />}
       <NotificationContainer />
       <Routes>
-        <Route
-          path="/"
-          element={<MainPage setActiveSection={setActiveSection} />}
-        />
+        <Route path="/" element={<LandingRoute />} />
 
         <Route element={<Layout />}>
           <Route path="/login" element={<LoginPage />} />
