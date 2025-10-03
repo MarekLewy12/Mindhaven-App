@@ -384,8 +384,8 @@ class OnboardingServicesTestCase(TestCase):
         
         self.assertIn("Brak aktywnych wariantów grywalizacji", str(context.exception))
 
-    def test_assign_variant_randomness_with_multiple_variants(self):
-        """Test: assign_variant losowo wybiera z dostępnych aktywnych wariantów"""
+    def test_assign_variant_balances_between_multiple_variants(self):
+        """Test: assign_variant równoważy liczbę przypisań między aktywnymi wariantami"""
         variant1 = GamificationVariant.objects.get(variant_type=VariantType.POINTS_AND_LEVELS)
         variant2 = GamificationVariant.objects.get(variant_type=VariantType.BADGES_AND_ACHIEVEMENTS)
         # Aktywne będą tylko te dwa
@@ -394,9 +394,9 @@ class OnboardingServicesTestCase(TestCase):
         variant2.is_active = True
         variant1.save(update_fields=["is_active"])
         variant2.save(update_fields=["is_active"])
-        
-        # Test z wieloma użytkownikami aby sprawdzić losowość
-        assigned_variants = set()
+        assignments_count = {variant1.id: 0, variant2.id: 0}
+
+        # Test z wieloma użytkownikami aby sprawdzić równoważenie przypisań
         for i in range(20):
             user = User.objects.create_user(
                 email=f"test{i}@example.com",
@@ -404,13 +404,16 @@ class OnboardingServicesTestCase(TestCase):
                 password="testpass123"
             )
             assignment = assign_variant(user)
-            assigned_variants.add(assignment.variant.id)
-        
-        self.assertGreaterEqual(len(assigned_variants), 1)  # Minimum jeden wariant
-        
-        # Wszystkie przypisania powinny być do aktywnych (dwóch) wariantów
-        for variant_id in assigned_variants:
-            self.assertIn(variant_id, [variant1.id, variant2.id])
+            assignments_count[assignment.variant.id] += 1
+
+        # Oba warianty powinny mieć co najmniej jedno przypisanie
+        self.assertTrue(all(count > 0 for count in assignments_count.values()))
+
+        # Różnica między najbardziej i najmniej obciążonym wariantem nie powinna przekraczać 1
+        self.assertLessEqual(
+            max(assignments_count.values()) - min(assignments_count.values()),
+            1,
+        )
 
 
 class OnboardingConcurrencyTestCase(TransactionTestCase):
