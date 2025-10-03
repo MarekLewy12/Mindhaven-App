@@ -24,3 +24,4 @@ db-backup/
 *.log
 
 app-docs
+AGENTS.md
