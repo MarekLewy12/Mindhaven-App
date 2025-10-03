@@ -136,16 +136,20 @@ jobs:
             # (sanity) składnia compose poprawna z właściwym .env
             docker compose --env-file ./.env -f deploy/docker-compose.yml config --quiet
 
-            # (awaryjnie) jeśli cokolwiek trzyma :80/:443 — zdejmij
-            docker ps --format '{{.ID}} {{.Ports}}' \
+            # (awaryjnie) zabij tylko nginx tego projektu jeśli trzyma :80/:443
+            docker ps --filter "name=mindhaven-nginx" --format '{{.ID}} {{.Ports}}' \
              | awk '/:80->|:443->/ {print $1}' \
              | xargs -r docker rm -f
 
-            # 1) Zawsze startujemy z prawidłowym .env i właściwym plikiem compose
+            # 1) Pull najnowsze obrazy przed startem
+            echo "== Pulling latest images"
+            docker compose --env-file ./.env -f deploy/docker-compose.yml pull
+
+            # 2) Zawsze startujemy z prawidłowym .env i właściwym plikiem compose
             docker compose --env-file ./.env -f deploy/docker-compose.yml down --remove-orphans || true
             docker compose --env-file ./.env -f deploy/docker-compose.yml up -d --build
 
-            # 2) Smoke-test HTTP (do 60 s na start)
+            # 3) Smoke-test HTTP (do 60 s na start)
             echo "== Smoke test (capping at 60s)"
             ok=0
             for i in {1..30}; do
@@ -162,12 +166,17 @@ jobs:
               exit 1
             fi
 
-            # 3) (opcjonalnie) krótka weryfikacja mountu DB
+            # 4) (opcjonalnie) krótka weryfikacja mountu DB
             docker inspect mindhaven-db-1 --format '{{ (index .Mounts 0).Name }}' | grep -q "mindhaven-prod-new_db_data"
 
-            # (opcjonalnie – jeśli NIE robisz tego w entrypoincie)
-            # docker compose --env-file ./.env -f deploy/docker-compose.yml exec -T backend python manage.py migrate --noinput
-            # docker compose --env-file ./.env -f deploy/docker-compose.yml exec -T backend python manage.py collectstatic --noinput
+            # 5) Uruchom migracje i zbierz statyki
+            echo "== Running migrations and collecting static files"
+            docker compose --env-file ./.env -f deploy/docker-compose.yml exec -T backend python manage.py migrate --noinput
+            docker compose --env-file ./.env -f deploy/docker-compose.yml exec -T backend python manage.py collectstatic --noinput
+
+            # 6) Restart nginx po collect static
+            echo "== Restarting nginx after collectstatic"
+            docker compose --env-file ./.env -f deploy/docker-compose.yml restart nginx
 
             echo "Deployment completed successfully!"
 
