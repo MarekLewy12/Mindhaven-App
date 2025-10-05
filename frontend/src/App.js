@@ -40,6 +40,27 @@ import ScrollToTop from "./components/layout/ScrollToTop";
 import "./App.css";
 import { useAuth } from "./context/AuthContext";
 
+const LandingRoute = ({
+  authTokens,
+  onboardingCompleted,
+  setActiveSection,
+}) => {
+  if (authTokens) {
+    if (onboardingCompleted === null) {
+      return (
+        <div className="app-loading-placeholder">
+          Trwa ładowanie Twojego konta…
+        </div>
+      );
+    }
+
+    const targetPath = onboardingCompleted ? "/dashboard" : "/onboarding";
+    return <Navigate to={targetPath} replace />;
+  }
+
+  return <MainPage setActiveSection={setActiveSection} />;
+};
+
 function AppContent() {
   const location = useLocation();
   const [activeSection, setActiveSection] = useState(null);
@@ -77,30 +98,22 @@ function AppContent() {
     location.pathname.startsWith(path)
   );
 
-  const LandingRoute = () => {
-    if (authTokens) {
-      if (onboardingCompleted === null) {
-        return (
-          <div className="app-loading-placeholder">
-            Trwa ładowanie Twojego konta…
-          </div>
-        );
-      }
-
-      const targetPath = onboardingCompleted ? "/dashboard" : "/onboarding";
-      return <Navigate to={targetPath} replace />;
-    }
-
-    return <MainPage setActiveSection={setActiveSection} />;
-  };
-
   return (
     <div className="App">
       <ScrollToTop />
       {shouldShowNavbar && <Navbar activeSection={activeSection} />}
       <NotificationContainer />
       <Routes>
-        <Route path="/" element={<LandingRoute />} />
+        <Route
+          path="/"
+          element={
+            <LandingRoute
+              authTokens={authTokens}
+              onboardingCompleted={onboardingCompleted}
+              setActiveSection={setActiveSection}
+            />
+          }
+        />
 
         <Route element={<Layout />}>
           <Route path="/login" element={<LoginPage />} />
