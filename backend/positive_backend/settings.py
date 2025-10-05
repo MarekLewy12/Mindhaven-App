@@ -185,8 +185,8 @@ REST_FRAMEWORK = {
 
 # drf-spectacular settings
 SPECTACULAR_SETTINGS = {
-    'TITLE': 'Positive App API',
-    'DESCRIPTION': 'API documentation for Positive App - mental health and wellbeing platform',
+    'TITLE': 'MindHaven API',
+    'DESCRIPTION': 'API documentation for MindHaven - mental health and wellbeing platform',
     'VERSION': '2.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
     'SCHEMA_PATH_PREFIX': '/api/v1/',
