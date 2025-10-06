@@ -1280,20 +1280,6 @@
   gap: 20px;
 }
 
-/* Sticky behavior dla prawej kolumny na większych ekranach - usunięto scrollbar */
-@media (min-width: 992px) {
-  .dashboard-right-column {
-    align-self: flex-start;
-    /* Usunięto max-height i overflow-y które powodowały scrollbar */
-  }
-
-  /* Sticky behavior tylko dla RecentActivityWidget */
-  .dashboard-right-column .recent-activity-sticky {
-    position: sticky;
-    top: calc(var(--header-offset, 64px) + 24px);
-  }
-}
-
 /* Dostosowanie odstępów na mobilnych */
 
 /* ===== MVP Tools Placeholders ===== */
@@ -1372,15 +1358,15 @@
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 
-@media (min-width: 1400px) {
+@media (max-width: 1200px) {
   .daily-rituals-grid {
-    gap: 20px;
+    grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 640px) {
+@media (min-width: 1400px) {
   .daily-rituals-grid {
-    grid-template-columns: 1fr;
+    gap: 20px;
   }
 }
 
