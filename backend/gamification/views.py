@@ -40,6 +40,7 @@ class AddExperienceView(APIView):
 class AchievementBadgeViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = AchievementBadgeSerializer
     permission_classes = [permissions.IsAuthenticated]
+    pagination_class = None
 
     def get_queryset(self):
         user = self.request.user

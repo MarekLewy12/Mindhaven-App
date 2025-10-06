@@ -91,30 +91,32 @@ const BadgeCard = ({ badge }) => {
   const isEarned = Boolean(badge?.isEarned);
   const rarity = badge?.rarity || "COMMON";
   const rarityDisplay = badge?.rarity_display || "Pospolita";
-
   const iconSrc = badge?.icon_url || BADGE_PLACEHOLDER_SRC;
 
+  const criteriaText = parseCriteria(badge?.criteria);
+  const shouldShowCriteria = !badge?.description && criteriaText;
+
   return (
-    <div className={`badge-card ${isEarned ? "earned" : ""}`}>
-      <div className="badge-card__icon">
-        <img src={iconSrc} alt={badge?.display_name || "Odznaka"} />
+    <article className={`badge-card ${isEarned ? "earned" : ""}`}>
+      <div className="badge-card__icon" aria-hidden="true">
+        <img src={iconSrc} alt="" />
       </div>
 
       <div className="badge-card__content">
         <div className="badge-card__header">
-          <div className="badge-card__title">{badge?.display_name || "Odznaka"}</div>
+          <h3 className="badge-card__title">{badge?.display_name || "Odznaka"}</h3>
           <span className={`rarity-pill ${rarity}`}>{rarityDisplay}</span>
         </div>
 
         {badge?.description && (
-          <div className="badge-card__desc">{badge.description}</div>
+          <p className="badge-card__desc">{badge.description}</p>
         )}
 
-        <div className="badge-card__criteria">
-          <span className="label">Jak zdobyć:</span> {parseCriteria(badge?.criteria)}
-        </div>
+        {shouldShowCriteria && (
+          <p className="badge-card__hint">{criteriaText}</p>
+        )}
       </div>
-    </div>
+    </article>
   );
 };
 

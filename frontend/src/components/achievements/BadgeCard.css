@@ -1,43 +1,41 @@
 .badge-card {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
   background: var(--badge-card-bg, #ffffff);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(16, 24, 40, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
   transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease, opacity 160ms ease;
+  height: 100%;
 }
 
 .badge-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 16px rgba(16, 24, 40, 0.12);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
 }
 
-/* Wersja zdobyta: żywsze kolory, brak filtrów */
 .badge-card.earned {
-  border-left: 4px solid #ffc107; /* akcent złoty */
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  box-shadow: 0 10px 32px rgba(250, 204, 21, 0.18);
   filter: none;
   opacity: 1;
 }
 
-/* Wersja niezdobyta: przygaszona i wyszarzona */
 .badge-card:not(.earned) {
-  filter: grayscale(1);
-  opacity: 0.8;
+  filter: grayscale(0.8);
+  opacity: 0.88;
 }
 
 .badge-card__icon {
-  width: 56px;
-  height: 56px;
-  min-width: 56px;
-  display: inline-flex;
+  width: 72px;
+  height: 72px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  background: #f8f9fa;
-  color: #6c757d;
+  border-radius: 18px;
+  background: rgba(15, 118, 110, 0.08);
   overflow: hidden;
 }
 
@@ -50,47 +48,48 @@
 .badge-card__content {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-width: 0; /* pozwala ellipsis na tekstach */
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
 }
 
 .badge-card__header {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
 }
 
 .badge-card__title {
   font-weight: 600;
-  font-size: 1rem;
-  color: #1f2937;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 1.05rem;
+  color: #0f172a;
+  margin: 0;
 }
 
 .badge-card__desc {
-  color: #6b7280;
-  font-size: 0.925rem;
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0;
+  flex: 1;
 }
 
-.badge-card__criteria {
-  color: #374151;
+.badge-card__hint {
+  color: #4b5563;
   font-size: 0.9rem;
-}
-
-.badge-card__criteria .label {
-  color: #6b7280;
-  margin-right: 6px;
+  line-height: 1.4;
+  margin: 0;
+  margin-top: auto;
 }
 
 /* Układ siatki dla listy osiągnięć */
 .achievements-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: stretch;
 }
 
 /* Rzadkość odznaki – pigułki kolorów */
