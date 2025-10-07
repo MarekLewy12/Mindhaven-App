@@ -11,6 +11,7 @@ import DailyRitualsSection from "../components/dashboard/DailyRitualsSection";
 import SimpleMoodCompass from "../components/dashboard/SimpleMoodCompass";
 import ProgressHighlightCard from "../components/dashboard/ProgressHighlightCard";
 import "../components/dashboard/styles/Dashboard.css";
+import { logActivity } from "../api/analytics";
 
 const DashboardPage = () => {
   const navigate = useNavigate();
@@ -22,7 +23,10 @@ const DashboardPage = () => {
     isDashboardLoading,
     dashboardError,
     refetchDashboardData,
+    refetchDashboardDataSilent,
   } = outlet || {};
+
+  const hasLoggedVisitRef = React.useRef(false);
 
   React.useEffect(() => {
     if (welcomePanelSeen === false) {
@@ -35,6 +39,50 @@ const DashboardPage = () => {
       });
     }
   }, [welcomePanelSeen, navigate, dashboardData]);
+
+  React.useEffect(() => {
+    if (hasLoggedVisitRef.current) {
+      return;
+    }
+    if (!dashboardData?.user) {
+      return;
+    }
+
+    const storageKey = "mindhaven.dashboard.lastVisit";
+    let lastVisitValue = null;
+    try {
+      lastVisitValue = window.localStorage.getItem(storageKey);
+    } catch (storageError) {
+      lastVisitValue = null;
+    }
+
+    const todayKey = new Date().toLocaleDateString("en-CA");
+    if (lastVisitValue === todayKey) {
+      hasLoggedVisitRef.current = true;
+      return;
+    }
+
+    hasLoggedVisitRef.current = true;
+    logActivity("DASHBOARD_VISIT")
+      .then(() => {
+        try {
+          window.localStorage.setItem(storageKey, todayKey);
+        } catch (storageError) {
+          /* ignorujemy problemy z localStorage */
+        }
+        if (typeof refetchDashboardDataSilent === "function") {
+          refetchDashboardDataSilent();
+        }
+      })
+      .catch(() => {
+        try {
+          window.localStorage.removeItem(storageKey);
+        } catch (storageError) {
+          /* noop */
+        }
+        hasLoggedVisitRef.current = false;
+      });
+  }, [dashboardData?.user, refetchDashboardDataSilent]);
 
   const themeClassName = dashboardData?.user?.path_code_name
     ? `theme-${dashboardData.user.path_code_name.toLowerCase()}`

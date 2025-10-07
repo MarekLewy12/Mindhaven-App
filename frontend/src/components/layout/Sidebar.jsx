@@ -53,9 +53,17 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat, onNavigate }) => {
   const story = gam?.story_progress;
 
   // Mini-odznaki
-  const recentBadges = Array.isArray(gam?.recent_badges)
-    ? gam.recent_badges.slice(0, 3)
+  const allRecentBadges = Array.isArray(gam?.recent_badges)
+    ? gam.recent_badges
     : [];
+  const recentBadges = allRecentBadges.slice(0, 3);
+  const totalBadgesEarned = Number(
+    dashboardData?.stats?.badges_earned ?? allRecentBadges.length
+  );
+  const hiddenBadgesCount = Math.max(
+    0,
+    totalBadgesEarned - recentBadges.length
+  );
 
   const getGamificationNavItem = () => {
     const variantType = dashboardData?.gamification?.variant_type;
@@ -244,7 +252,7 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat, onNavigate }) => {
                   )}
 
                   {/* Badges Section - osobno */}
-                  {recentBadges.length > 0 && (
+                  {(recentBadges.length > 0 || totalBadgesEarned > 0) && (
                     <div className="sidebar-badges-section">
                       <div className="d-flex justify-content-between align-items-center mb-2">
                         <small className="level-name">Odznaki</small>
@@ -255,7 +263,7 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat, onNavigate }) => {
                           <small>Pokaż wszystkie</small>
                         </NavLink>
                       </div>
-                      <div className="d-flex gap-2">
+                      <div className="d-flex gap-2 align-items-center">
                         {recentBadges.map((b, i) => (
                           <img
                             key={i}
@@ -266,6 +274,15 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat, onNavigate }) => {
                             style={{ width: 28, height: 28, borderRadius: 6 }}
                           />
                         ))}
+                        {hiddenBadgesCount > 0 && (
+                          <span
+                            className="sidebar-badge-more text-muted"
+                            title={`Pozostałe odznaki: ${hiddenBadgesCount}`}
+                            style={{ fontSize: 12 }}
+                          >
+                            +{hiddenBadgesCount}
+                          </span>
+                        )}
                       </div>
                     </div>
                   )}
