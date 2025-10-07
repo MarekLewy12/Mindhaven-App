@@ -7,6 +7,7 @@ import {
   Heart,
   Target,
   Sparkles,
+  Crown,
 } from "lucide-react";
 import {
   postPathChat,
@@ -72,6 +73,8 @@ export default function ChatDrawer({
   const [showEndModal, setShowEndModal] = React.useState(false);
   const [endingSession, setEndingSession] = React.useState(false);
   const [cooldownRemaining, setCooldownRemaining] = React.useState(null);
+  const [premiumMode, setPremiumMode] = React.useState(false);
+  const [premiumIntent, setPremiumIntent] = React.useState(null);
   const scrollRef = React.useRef(null);
 
   const normalizedPathCode = React.useMemo(() => {
@@ -85,8 +88,16 @@ export default function ChatDrawer({
   React.useEffect(() => {
     if (!open) {
       setShowEndModal(false);
+      setPremiumMode(false);
+      setPremiumIntent(null);
     }
   }, [open]);
+
+  React.useEffect(() => {
+    if (!premiumMode) {
+      setPremiumIntent(null);
+    }
+  }, [premiumMode]);
 
   React.useEffect(() => {
     if (cooldownRemaining === null) {
@@ -168,6 +179,7 @@ export default function ChatDrawer({
 
   const send = async () => {
     if (!input.trim()) return;
+    if (premiumMode && !premiumIntent) return;
     if (!normalizedPathCode) {
       return;
     }
@@ -330,128 +342,255 @@ export default function ChatDrawer({
 
   const canEndSession = sessionState?.id; // Sesja może być zakończona jeśli ma ID
 
+  const togglePremiumMode = () => {
+    setPremiumMode((prev) => !prev);
+  };
+
+  const premiumIntents = React.useMemo(
+    () => [
+      {
+        key: "strategic",
+        emoji: "🎯",
+        title: "Strategia",
+        description: "Planowanie wartości i długofalowych celów",
+      },
+      {
+        key: "breakthrough",
+        emoji: "💥",
+        title: "Przełom",
+        description: "Odblokuj stagnację i znajdź nowe perspektywy",
+      },
+      {
+        key: "celebration",
+        emoji: "🎉",
+        title: "Celebracja",
+        description: "Doceń swój postęp i wzmocnij swoje zasoby",
+      },
+      {
+        key: "crisis",
+        emoji: "💬",
+        title: "Kryzys",
+        description: "Znajdź spokój i wsparcie w trudnym momencie",
+      },
+    ],
+    []
+  );
+
+  const handlePremiumIntentSelect = (intentKey) => {
+    setPremiumIntent((prev) => {
+      if (prev === intentKey) {
+        return prev;
+      }
+      return intentKey;
+    });
+
+    const selected = premiumIntents.find((intent) => intent.key === intentKey);
+    if (selected) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `premium-${intentKey}-${Date.now()}`,
+          role: "ai",
+          text: `Świetnie, skupmy się dziś na sesji ${selected.title.toLowerCase()}. Zacznijmy od krótkiej refleksji: co jest dla Ciebie najważniejsze w tym obszarze teraz?`,
+          usedMemory: false,
+        },
+      ]);
+    }
+  };
+
+  const shouldShowMessages = !premiumMode || Boolean(premiumIntent);
+
   return (
     <div
-      className={`aj-drawer chat-drawer ${open ? "open" : ""}`}
+      className={`aj-drawer chat-drawer ${open ? "open" : ""} ${premiumMode ? "premium-mode" : ""}`.trim()}
       role="dialog"
       aria-label="Twoja Przestrzeń Rozmowy"
     >
-      <div className="aj-drawer-header">
+      <div className={`aj-drawer-header ${premiumMode ? "premium" : ""}`}>
         <div className="aj-drawer-left">
           <div className="aj-drawer-title">
-            <MessageSquareHeart size={16} /> Twoja Przestrzeń Rozmowy
+            {premiumMode ? (
+              <>
+                <Crown size={16} /> Tryb Premium aktywny
+              </>
+            ) : (
+              <>
+                <MessageSquareHeart size={16} /> Twoja Przestrzeń Rozmowy
+              </>
+            )}
           </div>
           <div className="aj-drawer-hint" aria-live="polite">
-            🧠 oznacza odpowiedź bazującą na Twoich zapisanych wglądach
+            {premiumMode
+              ? "Rozszerzona przestrzeń rozmowy z pełnym kontekstem"
+              : "🧠 oznacza odpowiedź bazującą na Twoich zapisanych wglądach"}
           </div>
         </div>
-        <button
-          className="aj-drawer-close"
-          onClick={onClose}
-          aria-label="Zamknij"
-        >
-          <X size={18} />
-        </button>
-      </div>
-      <div className="aj-drawer-content" ref={scrollRef}>
-        <div className="pc-chat" style={{ padding: 0 }}>
-          {messages.map((m) => (
-            <div key={m.id} className={`pc-msg ${m.role}`}>
-              <div className="pc-bubble">
-                <span className="pc-text">{m.text}</span>
-                {m.role === "ai" && m.usedMemory && (
-                  <span
-                    className="pc-memory"
-                    title="Ta odpowiedź została spersonalizowana na podstawie Twojej Pamięci."
-                  >
-                    🧠
-                  </span>
-                )}
-              </div>
-            </div>
-          ))}
-          {typing && (
-            <div className="pc-msg ai">
-              <div className="pc-bubble">
-                <TypingDots />
-              </div>
-            </div>
-          )}
+        <div className="chat-drawer-actions">
+          <button
+            type="button"
+            className={`chat-premium-toggle ${premiumMode ? "active" : ""}`}
+            onClick={togglePremiumMode}
+            aria-pressed={premiumMode}
+          >
+            <Crown size={16} aria-hidden />
+            TRYB PREMIUM
+          </button>
+          <button
+            className="aj-drawer-close"
+            onClick={onClose}
+            aria-label="Zamknij"
+          >
+            <X size={18} />
+          </button>
         </div>
+      </div>
+      <div
+        className={`aj-drawer-content ${
+          premiumMode ? "premium-mode" : ""
+        } ${premiumMode && !premiumIntent ? "premium-intent-center" : ""}`.trim()}
+        ref={scrollRef}
+      >
+        {premiumMode && (
+          <div className="premium-intent-section">
+            <h3>Wybierz, jak chcesz dziś poprowadzić sesję z Mentorem:</h3>
+            <div className="premium-intent-grid">
+              {premiumIntents.map((intent) => (
+                <button
+                  key={intent.key}
+                  type="button"
+                  className={`premium-intent-btn ${
+                    premiumIntent === intent.key ? "selected" : ""
+                  }`}
+                  onClick={() => handlePremiumIntentSelect(intent.key)}
+                >
+                  <span className="intent-emoji" aria-hidden>
+                    {intent.emoji}
+                  </span>
+                  <div className="intent-details">
+                    <span className="intent-title">{intent.title}</span>
+                    <span className="intent-description">
+                      {intent.description}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+            {premiumIntent && (
+              <div className="premium-intent-selected" role="status">
+                Sesja w trybie: {premiumIntents.find((i) => i.key === premiumIntent)?.title}
+              </div>
+            )}
+          </div>
+        )}
+
+        {shouldShowMessages && (
+          <div className="pc-chat" style={{ padding: 0 }}>
+            {messages.map((m) => (
+              <div key={m.id} className={`pc-msg ${m.role}`}>
+                <div className="pc-bubble">
+                  <span className="pc-text">{m.text}</span>
+                  {m.role === "ai" && m.usedMemory && (
+                    <span
+                      className="pc-memory"
+                      title="Ta odpowiedź została spersonalizowana na podstawie Twojej Pamięci."
+                    >
+                      🧠
+                    </span>
+                  )}
+                </div>
+              </div>
+            ))}
+            {typing && (
+              <div className="pc-msg ai">
+                <div className="pc-bubble">
+                  <TypingDots />
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
       <div className="chat-input-footer">
-        <div className="pc-session-meta" role="status">
-          <div className="pc-session-head">
-            <span className={`pc-session-pill ${sessionToneClass}`}>
-              <span>{sessionStatusMeta?.label}</span>
-            </span>
-            {sessionStatusMeta?.description && (
-              <span className="pc-session-description-inline">
-                {sessionStatusMeta.description}
+        {!premiumMode && (
+          <div className="pc-session-meta" role="status">
+            <div className="pc-session-head">
+              <span className={`pc-session-pill ${sessionToneClass}`}>
+                <span>{sessionStatusMeta?.label}</span>
               </span>
-            )}
-            {canEndSession && (
-              <button
-                type="button"
-                className="pc-end-session"
-                onClick={() => setShowEndModal(true)}
-                disabled={endingSession}
-              >
-                <Sparkles size={14} aria-hidden />
-                <span>Zakończ i podsumuj</span>
-              </button>
-            )}
+              {sessionStatusMeta?.description && (
+                <span className="pc-session-description-inline">
+                  {sessionStatusMeta.description}
+                </span>
+              )}
+              {canEndSession && (
+                <button
+                  type="button"
+                  className="pc-end-session"
+                  onClick={() => setShowEndModal(true)}
+                  disabled={endingSession}
+                >
+                  <Sparkles size={14} aria-hidden />
+                  <span>Zakończ i podsumuj</span>
+                </button>
+              )}
+            </div>
+            {extraStatusNotes.map((note, idx) => (
+              <p className="pc-session-note" key={`session-note-${idx}`}>
+                {note}
+              </p>
+            ))}
           </div>
-          {extraStatusNotes.map((note, idx) => (
-            <p className="pc-session-note" key={`session-note-${idx}`}>
-              {note}
-            </p>
-          ))}
-        </div>
+        )}
 
-        <div className="pc-modes" role="tablist" aria-label="Tryb rozmowy">
-          <button
-            type="button"
-            className={`pc-mode ${mode === "analyst" ? "active" : ""}`}
-            onClick={() => setMode("analyst")}
-            role="tab"
-            aria-selected={mode === "analyst"}
-          >
-            <span className="pc-mode-icon" aria-hidden>
-              <Brain size={12} />
-            </span>
-            <span> Analityk</span>
-          </button>
-          <button
-            type="button"
-            className={`pc-mode ${mode === "mentor" ? "active" : ""}`}
-            onClick={() => setMode("mentor")}
-            role="tab"
-            aria-selected={mode === "mentor"}
-          >
-            <span className="pc-mode-icon" aria-hidden>
-              <Heart size={12} />
-            </span>
-            <span> Mentor</span>
-          </button>
-          <button
-            type="button"
-            className={`pc-mode ${mode === "pragmatist" ? "active" : ""}`}
-            onClick={() => setMode("pragmatist")}
-            role="tab"
-            aria-selected={mode === "pragmatist"}
-          >
-            <span className="pc-mode-icon" aria-hidden>
-              <Target size={12} />
-            </span>
-            <span> Pragmatyk</span>
-          </button>
-        </div>
+        {!premiumMode && (
+          <div className="pc-modes" role="tablist" aria-label="Tryb rozmowy">
+            <button
+              type="button"
+              className={`pc-mode ${mode === "analyst" ? "active" : ""}`}
+              onClick={() => setMode("analyst")}
+              role="tab"
+              aria-selected={mode === "analyst"}
+            >
+              <span className="pc-mode-icon" aria-hidden>
+                <Brain size={12} />
+              </span>
+              <span> Analityk</span>
+            </button>
+            <button
+              type="button"
+              className={`pc-mode ${mode === "mentor" ? "active" : ""}`}
+              onClick={() => setMode("mentor")}
+              role="tab"
+              aria-selected={mode === "mentor"}
+            >
+              <span className="pc-mode-icon" aria-hidden>
+                <Heart size={12} />
+              </span>
+              <span> Mentor</span>
+            </button>
+            <button
+              type="button"
+              className={`pc-mode ${mode === "pragmatist" ? "active" : ""}`}
+              onClick={() => setMode("pragmatist")}
+              role="tab"
+              aria-selected={mode === "pragmatist"}
+            >
+              <span className="pc-mode-icon" aria-hidden>
+                <Target size={12} />
+              </span>
+              <span> Pragmatyk</span>
+            </button>
+          </div>
+        )}
         <div className="pc-input">
           <textarea
             className="pc-textarea"
             rows={3}
-            placeholder="Napisz wiadomość…"
+            placeholder={
+              premiumMode && !premiumIntent
+                ? "Wybierz najpierw intencję sesji Premium"
+                : "Napisz wiadomość…"
+            }
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
@@ -459,7 +598,11 @@ export default function ChatDrawer({
           <button
             className="pc-send"
             onClick={send}
-            disabled={!input.trim() || typing}
+            disabled={
+              !input.trim() ||
+              typing ||
+              (premiumMode && !premiumIntent)
+            }
           >
             Wyślij
           </button>
