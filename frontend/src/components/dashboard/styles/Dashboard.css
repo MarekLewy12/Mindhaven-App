@@ -244,30 +244,10 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(
-      900px circle at -10% -20%,
-      rgba(59, 130, 246, 0.08),
-      transparent 60%
-    ),
-    radial-gradient(
-      600px circle at 120% -30%,
-      rgba(96, 165, 250, 0.06),
-      transparent 60%
-    ),
-    linear-gradient(160deg, #f8fafc 0%, #eff6ff 100%);
+  background: linear-gradient(160deg, #ffffff 0%, #f5f8ff 100%);
 }
 .theme-pewny_krok .chat-hero-card .chat-hero-bg {
-  background: radial-gradient(
-      900px circle at -10% -20%,
-      rgba(16, 185, 129, 0.12),
-      transparent 60%
-    ),
-    radial-gradient(
-      600px circle at 120% -30%,
-      rgba(153, 246, 228, 0.1),
-      transparent 60%
-    ),
-    linear-gradient(160deg, #f0fff7 0%, #ecfdf5 100%);
+  background: linear-gradient(160deg, #ffffff 0%, #f7fffb 100%);
 }
 .theme-sztuka_optymizmu .chat-hero-card .chat-hero-bg {
   background: var(--theme-bg);
@@ -598,49 +578,19 @@
   position: relative;
   margin: calc(-1.25rem) -1rem 0.25rem -1rem;
   padding: 28px 1.25rem 16px;
-  background: radial-gradient(
-      900px circle at -10% -20%,
-      rgba(59, 130, 246, 0.08),
-      transparent 60%
-    ),
-    radial-gradient(
-      600px circle at 120% -30%,
-      rgba(96, 165, 250, 0.06),
-      transparent 60%
-    ),
-    linear-gradient(160deg, #f8fafc 0%, #eff6ff 100%);
-  border-bottom: 2px solid var(--theme-card-border, rgba(59, 130, 246, 0.15));
+  background: linear-gradient(160deg, #ffffff 0%, #f5f8ff 100%);
+  border-bottom: 2px solid var(--theme-card-border, rgba(59, 130, 246, 0.12));
 }
 
 /* Wariant tła nagłówka dla ścieżki Pewny Krok */
 .theme-pewny_krok .dashboard-hero-full {
-  background: radial-gradient(
-      900px circle at -10% -20%,
-      rgba(45, 212, 191, 0.12),
-      transparent 60%
-    ),
-    radial-gradient(
-      600px circle at 120% -30%,
-      rgba(153, 246, 228, 0.1),
-      transparent 60%
-    ),
-    linear-gradient(160deg, #f0fff7 0%, #ecfdf5 100%);
-  border-bottom: 2px solid var(--theme-card-border, rgba(153, 246, 228, 0.9));
+  background: linear-gradient(160deg, #ffffff 0%, #f2fdf7 100%);
+  border-bottom: 2px solid var(--theme-card-border, rgba(16, 185, 129, 0.18));
 }
 
 /* Wariant tła nagłówka dla ścieżki Sztuka Optymizmu */
 .theme-sztuka_optymizmu .dashboard-hero-full {
-  background: radial-gradient(
-      900px circle at -10% -20%,
-      rgba(244, 161, 97, 0.12),
-      transparent 60%
-    ),
-    radial-gradient(
-      600px circle at 120% -30%,
-      rgba(246, 189, 96, 0.1),
-      transparent 60%
-    ),
-    linear-gradient(160deg, #ffffff 0%, #f4f7ff 100%);
+  background: linear-gradient(160deg, #ffffff 0%, #fff7ef 100%);
   border-bottom: 2px solid var(--theme-card-border, rgba(244, 161, 97, 0.18));
 }
 
@@ -2380,7 +2330,7 @@
 /* Motyw Oaza Spokoju – zmienne i tło tylko na dashboardzie */
 .theme-oaza_spokoju {
   /* ZMIANA: Profesjonalne, subtelne tło z jasnymi odcieniami */
-  --theme-bg: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+  --theme-bg: linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%);
   --theme-primary-text: #1e293b; /* Profesjonalny ciemny slate */
   --theme-secondary-text: #64748b; /* Neutralny slate dla tekstów pomocniczych */
   --theme-card-bg: #ffffff; /* Czysta biel dla kart */
@@ -2450,14 +2400,8 @@
 
 /* Motyw Pewny Krok – zmienne i tło tylko na dashboardzie */
 .theme-pewny_krok {
-  /* Delikatny, miętowo‑zielony gradient (więcej bieli, mniejsza intensywność) */
-  --theme-bg: radial-gradient(
-      1100px circle at 18% 0%,
-      #f2fffd 0%,
-      #ecfdf5 36%,
-      transparent 62%
-    ),
-    linear-gradient(160deg, #ecfdf5 0%, #f2fffd 52%, #f7fffb 100%);
+  /* Delikatny, miętowo‑zielony akcent na białym tle */
+  --theme-bg: linear-gradient(180deg, #ffffff 0%, #f3fef7 100%);
   --theme-primary-text: #1e293b; /* neutralny slate */
   --theme-secondary-text: #64748b; /* neutralny slate */
   --theme-card-bg: #ffffff; /* więcej bieli */
@@ -2480,12 +2424,7 @@
 
 /* Motyw Sztuka Optymizmu – zmienne i tło tylko na dashboardzie (jaśniej, więcej bieli) */
 .theme-sztuka_optymizmu {
-  --theme-bg: radial-gradient(
-      1100px circle at 20% -10%,
-      rgba(244, 161, 97, 0.12),
-      transparent 62%
-    ),
-    linear-gradient(160deg, #ffffff 0%, #fff9f3 52%, #fff4ec 100%);
+  --theme-bg: linear-gradient(180deg, #ffffff 0%, #fff7ef 100%);
   --theme-primary-text: #1e293b; /* neutralny slate */
   --theme-secondary-text: #6b7280; /* neutralny slate */
   --theme-card-bg: #ffffff; /* czysta biel */
