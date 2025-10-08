@@ -203,15 +203,7 @@ const SimpleMoodCompass = ({ userName = "użytkowniku", variant = "card" }) => {
           )}
 
           {result && (
-            <div
-              className="mt-3 p-3 rounded-3"
-              style={{
-                background: "#f6fff9",
-                border: "1px solid #d8f3dc",
-                maxWidth: 520,
-                margin: "0 auto",
-              }}
-            >
+            <div className="mt-3 mood-result-banner">
               <div className="mb-1">
                 <strong>Zapisane.</strong>{" "}
                 {Number(result?.xp_awarded) > 0 && (

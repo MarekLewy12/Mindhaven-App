@@ -14,8 +14,11 @@ import {
   Brain,
   MessageSquareHeart,
   MessageSquare,
+  Moon,
+  Sun,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import UserProfileWidget from "../dashboard/UserProfileWidget";
 import { BADGE_PLACEHOLDER_SRC } from "../../utils/badgeAssets";
 
@@ -34,6 +37,7 @@ const navigationItems = [
 
 const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat, onNavigate }) => {
   const { logoutUser } = useAuth();
+  const { isDarkMode, toggleDarkMode } = useTheme();
   const navigate = useNavigate();
 
   // --- dane gamifikacji do pasków i narracji ---
@@ -138,6 +142,19 @@ const Sidebar = ({ dashboardData, onOpenMemory, onOpenChat, onNavigate }) => {
   return (
     <div className="sidebar">
       <div className="sidebar-content">
+        {/* Dark Mode Toggle */}
+        <div className="sidebar-theme-toggle">
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={toggleDarkMode}
+            aria-label={isDarkMode ? "Włącz tryb jasny" : "Włącz tryb ciemny"}
+            title={isDarkMode ? "Tryb jasny" : "Tryb ciemny"}
+          >
+            {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+        </div>
+
         <div className="sidebar-profile-section">
           {dashboardData?.user && (
             <div className="mb-3">

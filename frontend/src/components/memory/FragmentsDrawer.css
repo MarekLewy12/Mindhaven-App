@@ -96,3 +96,39 @@
   background: rgba(239, 68, 68, 0.2);
   color: #b91c1c;
 }
+
+body.dark-mode.theme-pewny_krok .aj-fragment-item,
+body.dark-mode .theme-pewny_krok .aj-fragment-item {
+  background: linear-gradient(155deg, rgba(26, 34, 50, 0.94), rgba(17, 24, 39, 0.98));
+  border-color: rgba(94, 234, 212, 0.24);
+  box-shadow: 0 18px 38px rgba(5, 14, 24, 0.5);
+}
+
+body.dark-mode.theme-pewny_krok .aj-fragment-item:hover,
+body.dark-mode .theme-pewny_krok .aj-fragment-item:hover {
+  border-color: rgba(94, 234, 212, 0.36);
+  box-shadow: 0 24px 52px rgba(5, 14, 24, 0.58);
+}
+
+body.dark-mode.theme-pewny_krok .aj-fragment-title,
+body.dark-mode .theme-pewny_krok .aj-fragment-title {
+  color: rgba(236, 244, 255, 0.9);
+}
+
+body.dark-mode.theme-pewny_krok .aj-fragment-meta,
+body.dark-mode .theme-pewny_krok .aj-fragment-meta {
+  color: rgba(203, 213, 225, 0.72);
+}
+
+body.dark-mode.theme-pewny_krok .aj-fragment-delete,
+body.dark-mode .theme-pewny_krok .aj-fragment-delete {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.24);
+}
+
+body.dark-mode.theme-pewny_krok .aj-fragment-delete:hover,
+body.dark-mode .theme-pewny_krok .aj-fragment-delete:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fecaca;
+}
