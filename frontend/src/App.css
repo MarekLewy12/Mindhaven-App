@@ -3767,24 +3767,7 @@ body {
 .success-grid {
   display: grid;
   gap: 1.4rem;
-}
-
-@media (min-width: 992px) {
-  .success-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 768px) and (max-width: 991.98px) {
-  .success-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 767.98px) {
-  .success-grid {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-  }
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 
 .success-entry-card {
@@ -3822,6 +3805,18 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.success-entry-header > .d-flex:last-child {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.success-entry-header > .d-flex:last-child .btn {
+  flex: 0 1 140px;
 }
 
 .success-entry-icon {
@@ -4179,6 +4174,15 @@ body {
   .success-entry-header {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .success-entry-header > .d-flex:last-child {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .success-entry-header > .d-flex:last-child .btn {
+    flex: 1 1 160px;
   }
 
   .pinned-item {
