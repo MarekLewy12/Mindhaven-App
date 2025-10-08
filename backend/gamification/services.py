@@ -203,25 +203,25 @@ def process_activity(user, action_type, **kwargs):
 
     variant_type = assignment.variant.variant_type
 
-    if variant_type == VariantType.POINTS_AND_LEVELS:
-        if action_type == 'DASHBOARD_VISIT':
-            today = timezone.localdate()
-            today_visit = (
-                UserActivity.objects
-                .filter(user=user, activity_type=ActivityType.DASHBOARD_VISIT, created_at__date=today)
-                .order_by('created_at')
-                .first()
-            )
+    if action_type == 'DASHBOARD_VISIT':
+        today = timezone.localdate()
+        today_visit = (
+            UserActivity.objects
+            .filter(user=user, activity_type=ActivityType.DASHBOARD_VISIT, created_at__date=today)
+            .order_by('created_at')
+            .first()
+        )
 
-            if today_visit:
-                data = today_visit.activity_data or {}
-                try:
-                    streak = int(data.get('streak') or 1)
-                except Exception:
-                    streak = 1
-                result['extra_data'] = {'streak': streak, 'rewarded_xp': 0}
-                return result
+        xp_awarded = 0
+        streak = 1
 
+        if today_visit:
+            data = today_visit.activity_data or {}
+            try:
+                streak = int(data.get('streak') or 1)
+            except Exception:
+                streak = 1
+        else:
             last_visit = (
                 UserActivity.objects
                 .filter(user=user, activity_type=ActivityType.DASHBOARD_VISIT)
@@ -239,14 +239,18 @@ def process_activity(user, action_type, **kwargs):
             else:
                 streak = 1
 
-            xp_awarded = min(5 * streak, 50)
-            if xp_awarded > 0:
-                add_experience(user, xp_awarded)
+            if variant_type == VariantType.POINTS_AND_LEVELS:
+                xp_awarded = min(5 * streak, 50)
+                if xp_awarded > 0:
+                    add_experience(user, xp_awarded)
 
-            result['xp_awarded'] = xp_awarded
-            result['extra_data'] = {'streak': streak, 'rewarded_xp': xp_awarded}
+        result['xp_awarded'] = xp_awarded
+        result['extra_data'] = {'streak': streak, 'rewarded_xp': xp_awarded}
+
+        if variant_type == VariantType.POINTS_AND_LEVELS:
             return result
 
+    if variant_type == VariantType.POINTS_AND_LEVELS:
         config = ACTION_REWARDS.get(action_type)
         if config:
             total_xp = config.get('base_xp', 0)

@@ -198,5 +198,9 @@ class DashboardSerializer(serializers.Serializer):
 
     def get_recent_activities(self, obj):
         # Pobiera 5 ostatnich aktywności użytkownika
-        activities = UserActivity.objects.filter(user=obj['user'])[:5]
+        activities = (
+            UserActivity.objects
+            .filter(user=obj['user'])
+            .exclude(activity_type=ActivityType.DASHBOARD_VISIT)
+        )[:5]
         return SimpleActivitySerializer(activities, many=True).data

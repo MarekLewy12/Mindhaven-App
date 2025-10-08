@@ -48,38 +48,14 @@ const DashboardPage = () => {
       return;
     }
 
-    const storageKey = "mindhaven.dashboard.lastVisit";
-    let lastVisitValue = null;
-    try {
-      lastVisitValue = window.localStorage.getItem(storageKey);
-    } catch (storageError) {
-      lastVisitValue = null;
-    }
-
-    const todayKey = new Date().toLocaleDateString("en-CA");
-    if (lastVisitValue === todayKey) {
-      hasLoggedVisitRef.current = true;
-      return;
-    }
-
     hasLoggedVisitRef.current = true;
     logActivity("DASHBOARD_VISIT")
       .then(() => {
-        try {
-          window.localStorage.setItem(storageKey, todayKey);
-        } catch (storageError) {
-          /* ignorujemy problemy z localStorage */
-        }
         if (typeof refetchDashboardDataSilent === "function") {
           refetchDashboardDataSilent();
         }
       })
       .catch(() => {
-        try {
-          window.localStorage.removeItem(storageKey);
-        } catch (storageError) {
-          /* noop */
-        }
         hasLoggedVisitRef.current = false;
       });
   }, [dashboardData?.user, refetchDashboardDataSilent]);
