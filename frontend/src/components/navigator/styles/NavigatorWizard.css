@@ -1,11 +1,13 @@
 /* Wersja osadzona w karcie (bez własnego kontenera) */
-.nw-wizard { padding: 12px 12px 8px; }
+.nw-wizard {
+  padding: 12px 12px 8px;
+}
 
 .nw-stepper {
   display: flex;
   gap: 8px;
   padding: 12px 16px;
-  border-bottom: 1px solid rgba(0,0,0,0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .nw-step-pill {
@@ -18,9 +20,18 @@
   background: #f5f6fb;
   color: #4b5563;
 }
-.nw-step-pill.active { background: #e6f6fb; color: #0e7490; }
-.nw-step-pill.done { background: #eaf7f2; color: #146c43; }
-.nw-step-icon { display: grid; place-items: center; }
+.nw-step-pill.active {
+  background: #e6f6fb;
+  color: #0e7490;
+}
+.nw-step-pill.done {
+  background: #eaf7f2;
+  color: #146c43;
+}
+.nw-step-icon {
+  display: grid;
+  place-items: center;
+}
 .nw-step-label {
   display: inline-flex;
   align-items: center;
@@ -30,8 +41,15 @@
   font-weight: 700;
 }
 
-.nw-content { padding: 14px 2px 8px; }
-.nw-stage-title { font-weight: 900; color: #0f172a; margin: 2px 0 10px; font-size: 1.2rem; }
+.nw-content {
+  padding: 14px 2px 8px;
+}
+.nw-stage-title {
+  font-weight: 900;
+  color: #0f172a;
+  margin: 2px 0 10px;
+  font-size: 1.2rem;
+}
 .nw-actionbar {
   display: flex;
   justify-content: flex-end;
@@ -52,17 +70,46 @@
   justify-content: center;
   text-align: center;
 }
-.nw-btn.primary { background: linear-gradient(180deg, #4f9bb6, #3b8ea7); color: #fff; box-shadow: 0 6px 16px rgba(59, 142, 167, .25); }
-.nw-btn.primary:hover { filter: brightness(1.03); box-shadow: 0 8px 18px rgba(59, 142, 167, .32); }
-.nw-btn.primary:disabled { background: #95cdda; cursor: not-allowed; box-shadow: none; }
-.nw-btn.ghost { background: transparent; color: #6b7280; border: 1px solid #e5e7eb; }
-.nw-btn.link { background: transparent; color: #4958f1; text-decoration: underline; }
+.nw-btn.primary {
+  background: linear-gradient(180deg, #4f9bb6, #3b8ea7);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(59, 142, 167, 0.25);
+}
+.nw-btn.primary:hover {
+  filter: brightness(1.03);
+  box-shadow: 0 8px 18px rgba(59, 142, 167, 0.32);
+}
+.nw-btn.primary:disabled {
+  background: #95cdda;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.nw-btn.ghost {
+  background: transparent;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+}
+.nw-btn.link {
+  background: transparent;
+  color: #4958f1;
+  text-decoration: underline;
+}
 
-.nw-intro { margin-bottom: 12px; }
-.nw-title { margin: 0 0 6px; font-size: 1.4rem; }
-.nw-subtext { color: #6b7280; margin: 0; }
+.nw-intro {
+  margin-bottom: 12px;
+}
+.nw-title {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+}
+.nw-subtext {
+  color: #6b7280;
+  margin: 0;
+}
 
-.nw-input-wrap { margin-top: 12px; }
+.nw-input-wrap {
+  margin-top: 12px;
+}
 .nw-textarea {
   width: 100%;
   border-radius: 12px;
@@ -72,10 +119,23 @@
   font-size: 1rem;
 }
 
-.nw-section { margin: 10px 0 14px; }
-.nw-section-header { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 8px; }
-.nw-paragraph { color: #374151; }
-.nw-list { margin: 0; padding-left: 20px; }
+.nw-section {
+  margin: 10px 0 14px;
+}
+.nw-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.nw-paragraph {
+  color: #374151;
+}
+.nw-list {
+  margin: 0;
+  padding-left: 20px;
+}
 .nw-diagnosis-code {
   display: inline-block;
   background: #f4f5ff;
@@ -93,9 +153,18 @@
 }
 
 /* Step 3 — dodatkowe odstępy dla kart pomocy */
-.nw-step3 { padding-top: 6px; }
-.nw-step3 .nw-subtext { margin-top: 4px; margin-bottom: 12px; }
-.nw-step3 .nw-grid { margin-top: 10px; gap: 16px; padding-top: 4px; }
+.nw-step3 {
+  padding-top: 6px;
+}
+.nw-step3 .nw-subtext {
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+.nw-step3 .nw-grid {
+  margin-top: 10px;
+  gap: 16px;
+  padding-top: 4px;
+}
 .nw-card {
   width: 100%;
   text-align: left;
@@ -103,24 +172,71 @@
   background: #fff;
   border-radius: 12px;
   padding: 14px;
-  transition: border-color .2s ease, box-shadow .2s ease, transform .08s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.08s ease;
 }
-.nw-card:hover { border-color: rgba(14,116,144,.45); box-shadow: 0 10px 22px rgba(14,116,144,.12); transform: translateY(-1px); }
-.nw-card:active { transform: translateY(0); }
-.nw-card.active { border-color: rgba(14,116,144,.65); box-shadow: 0 0 0 3px rgba(14,116,144,.18); }
-.nw-card-title { font-weight: 600; color: #1f2937; }
+.nw-card:hover {
+  border-color: rgba(14, 116, 144, 0.45);
+  box-shadow: 0 10px 22px rgba(14, 116, 144, 0.12);
+  transform: translateY(-1px);
+}
+.nw-card:active {
+  transform: translateY(0);
+}
+.nw-card.active {
+  border-color: rgba(14, 116, 144, 0.65);
+  box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.18);
+}
+.nw-card-title {
+  font-weight: 600;
+  color: #1f2937;
+}
 
 /* Wariant dla kart pomocy (krok 3) – mocny, tematyzowalny border */
-.nw-step3 .nw-card { border-width: 2px; border-color: var(--navigator-accent); }
-.nw-step3 .nw-card:hover { border-color: var(--navigator-accent); box-shadow: 0 10px 22px var(--navigator-accent-24); }
-.nw-step3 .nw-card.active { border-color: var(--navigator-accent); box-shadow: 0 0 0 3px var(--navigator-accent-24); }
+.nw-step3 .nw-card {
+  border-width: 2px;
+  border-color: var(--navigator-accent);
+}
+.nw-step3 .nw-card:hover {
+  border-color: var(--navigator-accent);
+  box-shadow: 0 10px 22px var(--navigator-accent-24);
+}
+.nw-step3 .nw-card.active {
+  border-color: var(--navigator-accent);
+  box-shadow: 0 0 0 3px var(--navigator-accent-24);
+}
 
-.nw-toolkit { display: grid; gap: 10px; }
-.nw-tk-item { border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; background: #fbfbfe; }
-.nw-tk-label { display: flex; align-items: center; gap: 6px; font-weight: 700; margin-bottom: 6px; }
-.nw-tk-text { color: #374151; }
+.nw-toolkit {
+  display: grid;
+  gap: 10px;
+}
+.nw-tk-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px;
+  background: #fbfbfe;
+}
+.nw-tk-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.nw-tk-text {
+  color: #374151;
+}
 
-.nw-error { background: #fef2f2; color: #991b1b; border: 1px solid #fee2e2; padding: 8px 12px; border-radius: 8px; margin-top: 8px; }
+.nw-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fee2e2;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
 
 .nw-final-actions {
   display: flex;
@@ -129,51 +245,181 @@
 }
 
 /* Sekcja: Jak to działa */
-.nw-how { margin-bottom: 10px; }
-.nw-how-title { font-weight: 800; color: #0f172a; margin-bottom: 8px; }
-.nw-how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-.nw-how-card { border: 1px solid rgba(17,24,39,.08); background: #fff; border-radius: 12px; padding: 12px; }
-.nw-how-card .title { font-weight: 700; margin-bottom: 4px; color: #111827; }
-.nw-how-card .text { color: #475569; font-size: .95rem; }
-
-/* Theming — Oaza Spokoju */
-.theme-oaza_spokoju .nw-header-icon { background: rgba(14,116,144,.12); color: #0e7490; }
-.theme-oaza_spokoju .nw-card { border-color: rgba(14,116,144,.18); box-shadow: 0 12px 28px rgba(14,116,144,.1); }
-.theme-oaza_spokoju .nw-step-pill.active { background: rgba(14,116,144,.12); color: #0e7490; }
-.theme-oaza_spokoju .nw-btn.primary { background: linear-gradient(180deg, #1592b0, #0e7490); box-shadow: 0 8px 18px rgba(14,116,144,.28); }
-.theme-oaza_spokoju .nw-btn.primary:hover { box-shadow: 0 10px 22px rgba(14,116,144,.34); }
-.theme-oaza_spokoju .nw-card .nw-how-card { border-color: rgba(14,116,144,.18); }
-.theme-oaza_spokoju .nw-memory-note { background: rgba(14,116,144,.06); border-color: rgba(14,116,144,.18); color: #0e7490; }
-
-/* --- Krok 4: Plan działania --- */
-.nw-stage-meta { margin-bottom: 10px; }
-.nw-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--navigator-accent); color: var(--navigator-accent); font-weight: 800; font-size: .85rem; }
-
-.nw-action-layout { display: grid; gap: 14px; }
-@media (min-width: 992px) {
-  .nw-action-layout { grid-template-columns: 1.2fr 0.8fr; }
+.nw-how {
+  margin-bottom: 10px;
+}
+.nw-how-title {
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+.nw-how-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+.nw-how-card {
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+}
+.nw-how-card .title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #111827;
+}
+.nw-how-card .text {
+  color: #475569;
+  font-size: 0.95rem;
 }
 
-.nw-hero-card { border: 2px solid rgba(17,24,39,.1); border-radius: 14px; padding: 14px; background: #fff; box-shadow: 0 10px 22px rgba(16,24,40,.06); }
-.nw-hero-title { font-weight: 900; font-size: 1.1rem; margin-bottom: 8px; color: #0f172a; }
-.nw-hero-tech .label { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #334155; margin-right: 8px; }
-.nw-hero-tech .text { color: #374151; }
-.nw-hero-exp { margin-top: 8px; }
-.nw-hero-exp .label { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #0e7490; }
-.nw-hero-exp .text { color: #0f172a; font-weight: 600; margin-top: 4px; }
-.nw-hero-steps { margin-top: 10px; }
-.nw-steps-list { margin: 6px 0 0 18px; }
-.nw-hero-note { margin-top: 10px; color: #334155; display: inline-flex; align-items: center; gap: 6px; }
+/* Theming — Oaza Spokoju */
+.theme-oaza_spokoju .nw-header-icon {
+  background: rgba(14, 116, 144, 0.12);
+  color: #0e7490;
+}
+.theme-oaza_spokoju .nw-card {
+  border-color: rgba(14, 116, 144, 0.18);
+  box-shadow: 0 12px 28px rgba(14, 116, 144, 0.1);
+}
+.theme-oaza_spokoju .nw-step-pill.active {
+  background: rgba(14, 116, 144, 0.12);
+  color: #0e7490;
+}
+.theme-oaza_spokoju .nw-btn.primary {
+  background: linear-gradient(180deg, #1592b0, #0e7490);
+  box-shadow: 0 8px 18px rgba(14, 116, 144, 0.28);
+}
+.theme-oaza_spokoju .nw-btn.primary:hover {
+  box-shadow: 0 10px 22px rgba(14, 116, 144, 0.34);
+}
+.theme-oaza_spokoju .nw-card .nw-how-card {
+  border-color: rgba(14, 116, 144, 0.18);
+}
+.theme-oaza_spokoju .nw-memory-note {
+  background: rgba(14, 116, 144, 0.06);
+  border-color: rgba(14, 116, 144, 0.18);
+  color: #0e7490;
+}
 
-.nw-support-cards { display: grid; gap: 12px; }
-.nw-support-card { border: 2px dashed rgba(17,24,39,.12); border-radius: 14px; padding: 12px; background: #fcfefd; }
-.nw-support-label { font-weight: 800; color: #0f172a; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px; }
-.nw-support-text { color: #334155; }
+/* --- Krok 4: Plan działania --- */
+.nw-stage-meta {
+  margin-bottom: 10px;
+}
+.nw-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--navigator-accent);
+  color: var(--navigator-accent);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.nw-action-layout {
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 992px) {
+  .nw-action-layout {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.nw-hero-card {
+  border: 2px solid rgba(17, 24, 39, 0.1);
+  border-radius: 14px;
+  padding: 14px;
+  background: #fff;
+  box-shadow: 0 10px 22px rgba(16, 24, 40, 0.06);
+}
+.nw-hero-title {
+  font-weight: 900;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #0f172a;
+}
+.nw-hero-tech .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  color: #334155;
+  margin-right: 8px;
+}
+.nw-hero-tech .text {
+  color: #374151;
+}
+.nw-hero-exp {
+  margin-top: 8px;
+}
+.nw-hero-exp .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  color: #0e7490;
+}
+.nw-hero-exp .text {
+  color: #0f172a;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.nw-hero-steps {
+  margin-top: 10px;
+}
+.nw-steps-list {
+  margin: 6px 0 0 18px;
+}
+.nw-hero-note {
+  margin-top: 10px;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nw-support-cards {
+  display: grid;
+  gap: 12px;
+}
+.nw-support-card {
+  border: 2px dashed rgba(17, 24, 39, 0.12);
+  border-radius: 14px;
+  padding: 12px;
+  background: #fcfefd;
+}
+.nw-support-label {
+  font-weight: 800;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.nw-support-text {
+  color: #334155;
+}
 
 /* CTA warianty */
-.nw-btn.ghost { background: transparent; color: var(--navigator-accent); border: 2px solid var(--navigator-accent); }
-.nw-btn.ghost:hover { background: rgba(37,99,235,.06); }
-.nw-btn.text { background: transparent; border: none; color: #6b7280; font-weight: 600; padding: 8px 10px; }
+.nw-btn.ghost {
+  background: transparent;
+  color: var(--navigator-accent);
+  border: 2px solid var(--navigator-accent);
+}
+.nw-btn.ghost:hover {
+  background: rgba(37, 99, 235, 0.06);
+}
+.nw-btn.text {
+  background: transparent;
+  border: none;
+  color: #6b7280;
+  font-weight: 600;
+  padding: 8px 10px;
+}
 
 @media (max-width: 768px) {
   .nw-wizard {
@@ -236,4 +482,176 @@
   .nw-btn {
     padding: 9px 16px;
   }
+}
+
+/* Dark mode support for Pewny Krok theme */
+body.dark-mode.theme-pewny_krok .nw-stepper {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode.theme-pewny_krok .nw-step-pill {
+  background: rgba(94, 234, 212, 0.08);
+  color: rgba(236, 244, 255, 0.7);
+}
+
+body.dark-mode.theme-pewny_krok .nw-step-pill.active {
+  background: rgba(94, 234, 212, 0.15);
+  color: #5eead4;
+}
+
+body.dark-mode.theme-pewny_krok .nw-step-pill.done {
+  background: rgba(52, 211, 153, 0.12);
+  color: #34d399;
+}
+
+body.dark-mode.theme-pewny_krok .nw-stage-title {
+  color: rgba(236, 244, 255, 0.95);
+}
+
+body.dark-mode.theme-pewny_krok .nw-subtext {
+  color: rgba(203, 213, 225, 0.75);
+}
+
+body.dark-mode.theme-pewny_krok .nw-btn.ghost {
+  background: transparent;
+  color: rgba(203, 213, 225, 0.8);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body.dark-mode.theme-pewny_krok .nw-btn.ghost:hover {
+  background: rgba(94, 234, 212, 0.08);
+  border-color: rgba(94, 234, 212, 0.3);
+}
+
+body.dark-mode.theme-pewny_krok .nw-btn.link {
+  color: #5eead4;
+}
+
+body.dark-mode.theme-pewny_krok .nw-btn.primary {
+  background: linear-gradient(180deg, #14b8a6, #0d9488);
+  box-shadow: 0 6px 16px rgba(20, 184, 166, 0.3);
+}
+
+body.dark-mode.theme-pewny_krok .nw-btn.primary:hover {
+  box-shadow: 0 8px 18px rgba(20, 184, 166, 0.4);
+}
+
+body.dark-mode.theme-pewny_krok .nw-textarea {
+  background: rgba(15, 23, 42, 0.6);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(236, 244, 255, 0.92);
+}
+
+body.dark-mode.theme-pewny_krok .nw-textarea:focus {
+  border-color: rgba(94, 234, 212, 0.5);
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.15);
+}
+
+body.dark-mode.theme-pewny_krok .nw-paragraph {
+  color: rgba(203, 213, 225, 0.85);
+}
+
+body.dark-mode.theme-pewny_krok .nw-diagnosis-code {
+  background: rgba(94, 234, 212, 0.12);
+  color: #5eead4;
+  border-color: rgba(94, 234, 212, 0.25);
+}
+
+body.dark-mode.theme-pewny_krok .nw-card {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(36, 41, 56, 0.8);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode.theme-pewny_krok .nw-card:hover {
+  border-color: rgba(94, 234, 212, 0.4);
+  box-shadow: 0 10px 22px rgba(94, 234, 212, 0.15);
+}
+
+body.dark-mode.theme-pewny_krok .nw-card.active {
+  border-color: rgba(94, 234, 212, 0.6);
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.2);
+}
+
+body.dark-mode.theme-pewny_krok .nw-card-title {
+  color: rgba(236, 244, 255, 0.95);
+}
+
+body.dark-mode.theme-pewny_krok .nw-tk-item {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(36, 41, 56, 0.6);
+}
+
+body.dark-mode.theme-pewny_krok .nw-tk-text {
+  color: rgba(203, 213, 225, 0.85);
+}
+
+body.dark-mode.theme-pewny_krok .nw-error {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+body.dark-mode.theme-pewny_krok .nw-how-card {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(36, 41, 56, 0.7);
+}
+
+body.dark-mode.theme-pewny_krok .nw-how-card .title {
+  color: rgba(236, 244, 255, 0.95);
+}
+
+body.dark-mode.theme-pewny_krok .nw-how-card .text {
+  color: rgba(203, 213, 225, 0.8);
+}
+
+body.dark-mode.theme-pewny_krok .nw-hero-card {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(36, 41, 56, 0.8);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+
+body.dark-mode.theme-pewny_krok .nw-hero-title {
+  color: rgba(236, 244, 255, 0.95);
+}
+
+body.dark-mode.theme-pewny_krok .nw-hero-tech .label {
+  color: rgba(236, 244, 255, 0.9);
+}
+
+body.dark-mode.theme-pewny_krok .nw-hero-tech .text {
+  color: rgba(203, 213, 225, 0.85);
+}
+
+body.dark-mode.theme-pewny_krok .nw-hero-exp .label {
+  color: #5eead4;
+}
+
+body.dark-mode.theme-pewny_krok .nw-hero-exp .text {
+  color: rgba(236, 244, 255, 0.92);
+}
+
+body.dark-mode.theme-pewny_krok .nw-hero-note {
+  color: rgba(203, 213, 225, 0.8);
+}
+
+body.dark-mode.theme-pewny_krok .nw-support-card {
+  border-color: rgba(94, 234, 212, 0.2);
+  background: rgba(36, 41, 56, 0.5);
+}
+
+body.dark-mode.theme-pewny_krok .nw-support-label {
+  color: rgba(236, 244, 255, 0.95);
+}
+
+body.dark-mode.theme-pewny_krok .nw-support-text {
+  color: rgba(203, 213, 225, 0.85);
+}
+
+body.dark-mode.theme-pewny_krok .nw-btn.text {
+  color: rgba(203, 213, 225, 0.75);
+}
+
+body.dark-mode.theme-pewny_krok .nw-btn.text:hover {
+  color: rgba(236, 244, 255, 0.9);
 }

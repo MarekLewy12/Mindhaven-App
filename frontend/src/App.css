@@ -4331,6 +4331,124 @@ body.dark-mode .theme-pewny_krok {
   letter-spacing: 0.2px;
 }
 
+/* Dark mode support for Success Vault - Pewny Krok theme */
+body.dark-mode.theme-pewny_krok .success-entry-card {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(36, 41, 56, 0.85);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-mode.theme-pewny_krok .success-entry-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.dark-mode.theme-pewny_krok .theme-pewny_krok .success-entry-card {
+  border-top-color: #5eead4;
+}
+
+body.dark-mode.theme-pewny_krok .success-entry-card h6 {
+  color: rgba(236, 244, 255, 0.95);
+}
+
+body.dark-mode.theme-pewny_krok .success-entry-card .entry-meta {
+  color: rgba(203, 213, 225, 0.75);
+}
+
+body.dark-mode.theme-pewny_krok .success-section {
+  background: rgba(94, 234, 212, 0.1);
+}
+
+body.dark-mode.theme-pewny_krok .success-section.section-affirmation {
+  background: rgba(139, 92, 246, 0.15);
+}
+
+body.dark-mode.theme-pewny_krok .success-section.section-micro {
+  background: rgba(249, 115, 22, 0.15);
+}
+
+body.dark-mode.theme-pewny_krok .success-section.section-question {
+  background: rgba(94, 234, 212, 0.12);
+}
+
+body.dark-mode.theme-pewny_krok .success-section .section-header {
+  color: rgba(236, 244, 255, 0.85);
+}
+
+body.dark-mode.theme-pewny_krok .success-section p {
+  color: rgba(236, 244, 255, 0.92);
+}
+
+body.dark-mode.theme-pewny_krok .empty-state-card {
+  background: linear-gradient(
+    135deg,
+    rgba(36, 41, 56, 0.9) 0%,
+    rgba(26, 31, 46, 0.95) 100%
+  );
+  border-color: rgba(94, 234, 212, 0.25);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-mode.theme-pewny_krok .success-form-card {
+  background: rgba(36, 41, 56, 0.9);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35) !important;
+}
+
+body.dark-mode.theme-pewny_krok .success-form-header h2 {
+  color: rgba(236, 244, 255, 0.95);
+}
+
+body.dark-mode.theme-pewny_krok .success-textarea {
+  border-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(15, 23, 42, 0.6);
+  color: rgba(236, 244, 255, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(94, 234, 212, 0.08);
+}
+
+body.dark-mode.theme-pewny_krok .success-textarea:focus {
+  border-color: rgba(94, 234, 212, 0.6);
+  box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.15);
+}
+
+body.dark-mode.theme-pewny_krok .success-textarea::placeholder {
+  color: rgba(203, 213, 225, 0.5);
+}
+
+body.dark-mode.theme-pewny_krok .placeholder-hint {
+  color: rgba(94, 234, 212, 0.85);
+}
+
+body.dark-mode.theme-pewny_krok .success-form-card .btn-success {
+  background-color: #14b8a6;
+  border-color: #14b8a6;
+  box-shadow: 0 10px 24px rgba(20, 184, 166, 0.3);
+}
+
+body.dark-mode.theme-pewny_krok
+  .success-form-card
+  .btn-success:not(:disabled):hover {
+  background-color: #0d9488;
+  border-color: #0d9488;
+  box-shadow: 0 16px 38px rgba(20, 184, 166, 0.4);
+}
+
+body.dark-mode.theme-pewny_krok .success-vault-page .text-success {
+  color: #5eead4 !important;
+}
+
+body.dark-mode.theme-pewny_krok .success-vault-page .hero-full-tagline {
+  color: rgba(236, 244, 255, 0.92);
+}
+
+body.dark-mode.theme-pewny_krok .monthly-group h5 {
+  color: #5eead4;
+}
+
+body.dark-mode.theme-pewny_krok .monthly-group .text-muted {
+  color: rgba(203, 213, 225, 0.7) !important;
+}
+
 /*--------------------------------------------------------------
 # Action Plan Page Styles
 --------------------------------------------------------------*/
@@ -4480,6 +4598,104 @@ body.dark-mode .theme-pewny_krok {
 
 .theme-sztuka_optymizmu .action-plan-page .primary-button {
   background: linear-gradient(135deg, #f6bd60, #f4a261) !important;
+}
+
+/* Dark mode support for Action Plan Page - Pewny Krok theme */
+body.dark-mode.theme-pewny_krok .action-plan-page .action-form-card {
+  background: rgba(36, 41, 56, 0.9);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .action-textarea,
+body.dark-mode.theme-pewny_krok .action-plan-page .action-input {
+  background: rgba(15, 23, 42, 0.6);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(236, 244, 255, 0.92);
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .action-textarea:focus,
+body.dark-mode.theme-pewny_krok .action-plan-page .action-input:focus {
+  border-color: rgba(94, 234, 212, 0.6) !important;
+  box-shadow: 0 0 0 0.2rem rgba(94, 234, 212, 0.2) !important;
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .action-textarea::placeholder,
+body.dark-mode.theme-pewny_krok .action-plan-page .action-input::placeholder {
+  color: rgba(203, 213, 225, 0.5);
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .action-plan-card {
+  background: rgba(36, 41, 56, 0.85);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .action-plan-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .action-plan-card h5 {
+  color: rgba(236, 244, 255, 0.95);
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .step-item {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .step-checkbox {
+  color: rgba(203, 213, 225, 0.7);
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .step-checkbox:hover {
+  color: #5eead4 !important;
+}
+
+body.dark-mode.theme-pewny_krok
+  .action-plan-page
+  .step-checkbox.step-completed {
+  color: #34d399;
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .step-done-text {
+  color: rgba(203, 213, 225, 0.6);
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .step-text {
+  color: rgba(236, 244, 255, 0.92);
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .completion-stats .progress {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode.theme-pewny_krok
+  .action-plan-page
+  .completion-stats
+  .progress-bar {
+  background: linear-gradient(135deg, #14b8a6, #5eead4) !important;
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .primary-button {
+  background: linear-gradient(135deg, #14b8a6, #5eead4) !important;
+  box-shadow: 0 8px 20px rgba(20, 184, 166, 0.3);
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .primary-button:hover {
+  box-shadow: 0 12px 28px rgba(20, 184, 166, 0.4);
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .btn-outline-secondary {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(203, 213, 225, 0.85);
+}
+
+body.dark-mode.theme-pewny_krok .action-plan-page .btn-outline-secondary:hover {
+  background: rgba(94, 234, 212, 0.1);
+  border-color: rgba(94, 234, 212, 0.4);
+  color: #5eead4;
 }
 
 /* Generator Afirmacji Styles */

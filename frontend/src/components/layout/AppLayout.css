@@ -1,3 +1,9 @@
+/* Bezpiecznik przeciw przeciekaniu elementów fixed po bokach */
+html,
+body {
+  overflow-x: clip;
+}
+
 .app-layout {
   display: flex;
   min-height: 100vh;
@@ -126,14 +132,23 @@ body.dark-mode.theme-pewny_krok .app-layout {
 
 /* Dark Mode Sidebar */
 body.dark-mode .sidebar-wrapper {
-  background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-tertiary) 50%, var(--bg-secondary) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--bg-secondary) 0%,
+    var(--bg-tertiary) 50%,
+    var(--bg-secondary) 100%
+  );
   border-right-color: var(--border-color);
   box-shadow: 2px 0 12px rgba(0, 0, 0, 0.4);
 }
 
 body.dark-mode.theme-pewny_krok .sidebar-wrapper,
 body.dark-mode .theme-pewny_krok .sidebar-wrapper {
-  background: linear-gradient(165deg, rgba(27, 36, 52, 0.92), rgba(17, 24, 39, 0.98));
+  background: linear-gradient(
+    165deg,
+    rgba(27, 36, 52, 0.92),
+    rgba(17, 24, 39, 0.98)
+  );
   border-right-color: var(--pk-border-subtle);
   box-shadow: 6px 0 24px rgba(5, 14, 24, 0.5);
 }
@@ -211,7 +226,11 @@ body.dark-mode .theme-pewny_krok .sidebar-nav-item.active::before {
 
 /* Dark Mode Mobile Sidebar */
 body.dark-mode .mobile-sidebar {
-  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--bg-primary) 0%,
+    var(--bg-secondary) 100%
+  );
   border-right-color: var(--border-color);
 }
 
@@ -707,7 +726,6 @@ body.dark-mode .mobile-overlay {
   max-width: none;
 }
 
-
 /* Pełnoekranowy layout dla Strefy Detoksu – tło ma być poza contentem */
 .content-wrapper:has(.detox-zone-page) {
   max-width: none;
@@ -732,7 +750,7 @@ body.dark-mode .mobile-overlay {
   padding: 0;
 }
 
-/* Global drawer (Pamięć) – współdzielone style */
+/* Global drawer (Pamięć) – stan zamknięty w pełni poza viewportem */
 .aj-drawer {
   position: fixed;
   top: 0;
@@ -742,10 +760,13 @@ body.dark-mode .mobile-overlay {
   width: 380px;
   max-width: 92vw;
   background: #fff;
-  border-left: 1px solid rgba(17, 24, 39, 0.08);
-  box-shadow: -12px 0 28px rgba(16, 24, 40, 0.12);
-  transform: translateX(100%);
-  transition: transform 0.25s ease;
+  box-shadow: none; /* brak cienia gdy zamknięty */
+  transform: translateX(
+    calc(100% + 32px)
+  ); /* było 100% - teraz poza viewport */
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.2s ease;
   z-index: 2000;
   display: grid;
   grid-template-rows: auto 1fr;
@@ -759,136 +780,7 @@ body.dark-mode .mobile-overlay {
 }
 .aj-drawer.open {
   transform: translateX(0);
-}
-.aj-drawer-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(17, 24, 39, 0.42);
-  backdrop-filter: blur(1px);
-  z-index: 1900;
-}
-.aj-drawer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 12px;
-  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
-}
-.aj-drawer-title {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  font-weight: 900;
-  color: #111827;
-}
-.aj-drawer-close {
-  border: 1px solid rgba(17, 24, 39, 0.08);
-  background: #fff;
-  padding: 6px;
-  border-radius: 8px;
-}
-.aj-drawer-content {
-  overflow: auto;
-  padding: 12px;
-  display: grid;
-  gap: 14px;
-}
-.aj-drawer-action {
-  border: 2px solid rgba(17, 24, 39, 0.2);
-  background: #fff;
-  padding: 6px 10px;
-  border-radius: 999px;
-  font-weight: 800;
-  color: #374151;
-}
-.aj-drawer-action:hover {
-  background: #f3f4f6;
-}
-.aj-mem-list {
-  display: grid;
-  gap: 10px;
-}
-.aj-mem-item-row {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 10px;
-  align-items: center;
-}
-.aj-mem-type-dot {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  box-shadow: 0 6px 14px rgba(16, 24, 40, 0.12);
-}
-.aj-mem-type-dot.type-insight {
-  background: linear-gradient(180deg, #fbbf24, #f59e0b);
-}
-.aj-mem-type-dot.type-worry {
-  background: linear-gradient(180deg, #9ca3af, #6b7280);
-}
-.aj-mem-type-dot.type-mantra {
-  background: linear-gradient(180deg, #10b981, #059669);
-}
-.aj-mem-type-dot.type-success {
-  background: linear-gradient(180deg, #3b82f6, #8c4f28);
-}
-.aj-mem-type-dot.type-achievement {
-  background: linear-gradient(180deg, #8b5cf6, #7c3aed);
-}
-.aj-mem-type-dot.type-mood_log {
-  background: linear-gradient(180deg, #f97316, #ea580c);
-}
-.aj-mem-type-dot.type-generic {
-  background: linear-gradient(180deg, #64748b, #475569);
-}
-.aj-mem-item {
-  text-align: left;
-  border: 2px solid rgba(17, 24, 39, 0.08);
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: #fff;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.aj-mem-item:hover {
-  box-shadow: 0 8px 18px rgba(16, 24, 40, 0.08);
-  border-color: rgba(17, 24, 39, 0.14);
-}
-.aj-mem-item .title {
-  font-weight: 900;
-  color: #111827;
-  margin-bottom: 2px;
-  letter-spacing: 0.1px;
-}
-.aj-mem-item .meta {
-  font-size: 0.9rem;
-  color: #475569;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.aj-drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  height: 100vh;
-  width: 380px;
-  max-width: 92vw;
-  background: #fff;
-  border-left: 1px solid rgba(17, 24, 39, 0.08);
   box-shadow: -12px 0 28px rgba(16, 24, 40, 0.12);
-  transform: translateX(100%);
-  transition: transform 0.25s ease;
-  z-index: 2000;
-  display: grid;
-  grid-template-rows: auto 1fr;
-}
-.aj-drawer.open {
-  transform: translateX(0);
 }
 .aj-drawer-overlay {
   position: fixed;
@@ -910,16 +802,6 @@ body.dark-mode .mobile-overlay {
   align-items: center;
   font-weight: 900;
   color: #111827;
-}
-.aj-drawer-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.aj-drawer-hint {
-  font-size: 0.85rem;
-  color: #64748b;
 }
 .aj-drawer-close {
   border: 1px solid rgba(17, 24, 39, 0.08);
@@ -1011,6 +893,19 @@ body.dark-mode .mobile-overlay {
   align-items: center;
   gap: 6px;
 }
+
+/* Duplikat .aj-drawer został usunięty - definicja jest wyżej */
+
+.aj-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.42);
+  backdrop-filter: blur(1px);
+  z-index: 1900;
+}
+
+/* Duplikaty elementów .aj-drawer-* zostały usunięte - definicje są wyżej */
+
 /* Delikatny akcent kolorystyczny dla rodzaju pamięci */
 .aj-mem-item.type-insight {
   border-color: rgba(245, 158, 11, 0.55);
@@ -1038,8 +933,7 @@ body.dark-mode .mobile-overlay {
 
 /* Theming dla drawer: oaza */
 .theme-oaza_spokoju .aj-drawer {
-  border-left-color: rgba(59, 130, 246, 0.15);
-  box-shadow: -12px 0 28px rgba(59, 130, 246, 0.08);
+  /* box-shadow: -12px 0 28px rgba(59, 130, 246, 0.08); */
   background: #fff;
 }
 .theme-oaza_spokoju .aj-drawer-header {
@@ -1144,8 +1038,6 @@ body.dark-mode .mobile-overlay {
 
 /* Theming dla drawer: pewny krok — jaśniej, więcej bieli */
 .theme-pewny_krok .aj-drawer {
-  border-left-color: rgba(16, 185, 129, 0.15);
-  box-shadow: -12px 0 28px rgba(16, 185, 129, 0.08);
   background: #fff;
 }
 .theme-pewny_krok .aj-drawer-header {
@@ -1172,9 +1064,12 @@ body.dark-mode .mobile-overlay {
 
 body.dark-mode.theme-pewny_krok .aj-drawer,
 body.dark-mode .theme-pewny_krok .aj-drawer {
-  background: linear-gradient(155deg, rgba(26, 34, 50, 0.96), rgba(17, 24, 39, 0.98));
+  background: linear-gradient(
+    155deg,
+    rgba(26, 34, 50, 0.96),
+    rgba(17, 24, 39, 0.98)
+  );
   border-left-color: rgba(94, 234, 212, 0.28);
-  box-shadow: -18px 0 42px rgba(5, 14, 24, 0.52);
 }
 
 body.dark-mode.theme-pewny_krok .aj-drawer-header,
@@ -1356,8 +1251,7 @@ body.dark-mode .theme-pewny_krok .mood-history-date {
 
 /* Theming dla drawer: sztuka optymizmu */
 .theme-sztuka_optymizmu .aj-drawer {
-  border-left-color: rgba(244, 161, 97, 0.15);
-  box-shadow: -12px 0 28px rgba(244, 161, 97, 0.08);
+  /* box-shadow: -12px 0 28px rgba(244, 161, 97, 0.08); */
   background: #fff;
 }
 .theme-sztuka_optymizmu .aj-drawer-header {
@@ -1678,7 +1572,6 @@ body.dark-mode .theme-pewny_krok .mood-history-date {
   border: 1px solid rgba(244, 161, 97, 0.12);
 }
 
-
 /* =====================================================
    DARK MODE - SIDEBAR & LAYOUT EXTENDED STYLES
    ===================================================== */
@@ -1781,7 +1674,7 @@ body.dark-mode .logout-btn {
 
 body.dark-mode .logout-btn:hover {
   background-color: rgba(239, 68, 68, 0.1);
-  color: #ef4444);
+  color: #ef4444;
 }
 
 /* Mobile Header */
