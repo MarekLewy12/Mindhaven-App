@@ -3,8 +3,8 @@
   min-height: 100vh;
   background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
   /* Domyślne akcenty dla wizarda (można nadpisać w motywach ścieżek) */
-  --navigator-accent: #2563eb; /* niebieski */
-  --navigator-accent-24: rgba(37, 99, 235, 0.24);
+  --navigator-accent: #3b82f6; /* niebieski */
+  --navigator-accent-24: rgba(59, 130, 246, 0.24);
 }
 
 .mobile-header {
@@ -251,14 +251,14 @@
 }
 
 .theme-sztuka_optymizmu .sidebar-memory-btn {
-  border-color: rgba(124, 45, 18, 0.35);
-  background: rgba(124, 45, 18, 0.06);
-  color: #7c2d12;
+  border-color: rgba(244, 161, 97, 0.35);
+  background: rgba(244, 161, 97, 0.06);
+  color: #8c4f28;
 }
 .theme-sztuka_optymizmu .sidebar-memory-btn:hover {
-  background: rgba(124, 45, 18, 0.1);
-  border-color: rgba(124, 45, 18, 0.5);
-  box-shadow: 0 10px 22px rgba(124, 45, 18, 0.15);
+  background: rgba(244, 161, 97, 0.1);
+  border-color: rgba(244, 161, 97, 0.5);
+  box-shadow: 0 10px 22px rgba(244, 161, 97, 0.15);
 }
 
 .path-emoji {
@@ -407,13 +407,13 @@
 }
 
 .theme-sztuka_optymizmu .narrative-continue-btn {
-  background: linear-gradient(135deg, #f59e0b, #fb923c);
-  box-shadow: 0 2px 8px rgba(251, 146, 60, 0.2);
+  background: linear-gradient(135deg, #f6bd60, #f4a261);
+  box-shadow: 0 2px 8px rgba(244, 161, 97, 0.2);
 }
 
 .theme-sztuka_optymizmu .narrative-continue-btn:hover {
-  background: linear-gradient(135deg, #d97706, #f59e0b);
-  box-shadow: 0 4px 12px rgba(251, 146, 60, 0.3);
+  background: linear-gradient(135deg, #e98b42, #f4a261);
+  box-shadow: 0 4px 12px rgba(244, 161, 97, 0.3);
 }
 
 .theme-pewny_krok .sidebar-narrative-progress {
@@ -445,31 +445,31 @@
 }
 
 .theme-sztuka_optymizmu .sidebar-narrative-progress {
-  border-color: rgba(251, 146, 60, 0.3);
+  border-color: rgba(244, 161, 97, 0.24);
   background: linear-gradient(
     135deg,
-    rgba(251, 146, 60, 0.08),
+    rgba(244, 161, 97, 0.08),
     rgba(255, 255, 255, 0.6)
   );
 }
 
 .theme-sztuka_optymizmu .narrative-icon,
 .theme-sztuka_optymizmu .level-name {
-  color: #f59e0b;
+  color: #f4a261;
 }
 
 .theme-sztuka_optymizmu .narrative-progress-fill {
-  background: linear-gradient(90deg, #f59e0b, #fb923c);
+  background: linear-gradient(90deg, #f4a261, #f6bd60);
 }
 
 .theme-sztuka_optymizmu .narrative-continue-btn {
-  background: linear-gradient(135deg, #f59e0b, #fb923c);
-  box-shadow: 0 4px 12px rgba(251, 146, 60, 0.25);
+  background: linear-gradient(135deg, #f6bd60, #f4a261);
+  box-shadow: 0 4px 12px rgba(244, 161, 97, 0.25);
 }
 
 .theme-sztuka_optymizmu .narrative-continue-btn:hover {
-  background: linear-gradient(135deg, #d97706, #f59e0b);
-  box-shadow: 0 6px 16px rgba(251, 146, 60, 0.35);
+  background: linear-gradient(135deg, #e98b42, #f4a261);
+  box-shadow: 0 6px 16px rgba(244, 161, 97, 0.35);
 }
 
 .xp-info {
@@ -695,7 +695,7 @@
   background: linear-gradient(180deg, #10b981, #059669);
 }
 .aj-mem-type-dot.type-success {
-  background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+  background: linear-gradient(180deg, #3b82f6, #8c4f28);
 }
 .aj-mem-type-dot.type-achievement {
   background: linear-gradient(180deg, #8b5cf6, #7c3aed);
@@ -835,7 +835,7 @@
   background: linear-gradient(180deg, #10b981, #059669);
 }
 .aj-mem-type-dot.type-success {
-  background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+  background: linear-gradient(180deg, #3b82f6, #8c4f28);
 }
 .aj-mem-type-dot.type-achievement {
   background: linear-gradient(180deg, #8b5cf6, #7c3aed);
@@ -1000,8 +1000,8 @@
   --navigator-accent-24: rgba(16, 185, 129, 0.24);
 }
 .theme-sztuka_optymizmu {
-  --navigator-accent: #fb923c;
-  --navigator-accent-24: rgba(251, 146, 60, 0.24);
+  --navigator-accent: #f4a261;
+  --navigator-accent-24: rgba(244, 161, 97, 0.24);
 }
 
 /* Theming dla drawer: pewny krok — jaśniej, więcej bieli */
@@ -1116,7 +1116,7 @@
 .mood-history-btn:hover {
   background: rgba(59, 130, 246, 0.05);
   border-color: rgba(59, 130, 246, 0.3);
-  color: var(--path-primary-color, #2563eb);
+  color: var(--path-primary-color, #f4a261);
 }
 .theme-pewny_krok .aj-inline-action:hover {
   background: rgba(16, 185, 129, 0.05);
@@ -1129,38 +1129,38 @@
 
 /* Theming dla drawer: sztuka optymizmu */
 .theme-sztuka_optymizmu .aj-drawer {
-  border-left-color: rgba(255, 122, 89, 0.15);
-  box-shadow: -12px 0 28px rgba(255, 122, 89, 0.08);
+  border-left-color: rgba(244, 161, 97, 0.15);
+  box-shadow: -12px 0 28px rgba(244, 161, 97, 0.08);
   background: #fff;
 }
 .theme-sztuka_optymizmu .aj-drawer-header {
-  border-bottom-color: rgba(255, 122, 89, 0.15);
+  border-bottom-color: rgba(244, 161, 97, 0.15);
 }
 .theme-sztuka_optymizmu .aj-drawer-title {
-  color: #7c2d12;
+  color: #8c4f28;
 }
 .theme-sztuka_optymizmu .aj-drawer-action {
-  border-color: rgba(255, 122, 89, 0.25);
-  color: #7c2d12;
+  border-color: rgba(244, 161, 97, 0.25);
+  color: #8c4f28;
 }
 .theme-sztuka_optymizmu .aj-mem-item {
-  border-color: rgba(255, 122, 89, 0.15);
+  border-color: rgba(244, 161, 97, 0.15);
 }
 .theme-sztuka_optymizmu .aj-mem-item:hover {
-  box-shadow: 0 10px 22px rgba(255, 122, 89, 0.12);
-  border-color: rgba(255, 122, 89, 0.25);
+  box-shadow: 0 10px 22px rgba(244, 161, 97, 0.12);
+  border-color: rgba(244, 161, 97, 0.25);
 }
 .theme-sztuka_optymizmu .aj-inline-action {
-  border-color: rgba(255, 122, 89, 0.2);
-  color: #7c2d12;
+  border-color: rgba(244, 161, 97, 0.2);
+  color: #8c4f28;
 }
 .theme-sztuka_optymizmu .aj-inline-action:hover {
-  background: rgba(255, 122, 89, 0.05);
+  background: rgba(244, 161, 97, 0.05);
 }
 .theme-sztuka_optymizmu .aj-mem-item .aj-badge {
-  background: rgba(255, 122, 89, 0.08);
-  color: #7c2d12;
-  border-color: rgba(255, 122, 89, 0.2);
+  background: rgba(244, 161, 97, 0.08);
+  color: #8c4f28;
+  border-color: rgba(244, 161, 97, 0.2);
 }
 
 .app-layout-loading {
@@ -1298,52 +1298,52 @@
 }
 
 .theme-sztuka_optymizmu {
-  background: linear-gradient(135deg, #fffaf5 0%, #fff5f0 100%);
+  background: linear-gradient(135deg, #f7f9ff 0%, #ffffff 100%);
 }
 
 .theme-sztuka_optymizmu .sidebar-wrapper,
 .theme-sztuka_optymizmu .mobile-sidebar {
-  background: linear-gradient(180deg, #ffffff 0%, #fff8f1 50%, #fffaf5 100%);
-  box-shadow: 2px 0 15px rgba(255, 122, 89, 0.08);
-  border-right: 2px solid rgba(255, 122, 89, 0.15);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8ff 55%, #f1f6ff 100%);
+  box-shadow: 2px 0 15px rgba(244, 161, 97, 0.08);
+  border-right: 2px solid rgba(244, 161, 97, 0.15);
 }
 
 .theme-sztuka_optymizmu .sidebar-path-badge {
-  background: rgba(255, 122, 89, 0.08);
-  color: #7c2d12;
+  background: rgba(244, 161, 97, 0.08);
+  color: #8c4f28;
 }
 
 .theme-sztuka_optymizmu .sidebar-nav-item:hover {
-  color: #7c2d12;
-  background-color: rgba(255, 122, 89, 0.06) !important;
+  color: #8c4f28;
+  background-color: rgba(244, 161, 97, 0.06) !important;
 }
 
 .theme-sztuka_optymizmu .sidebar-nav-item.active {
-  color: #7c2d12;
+  color: #8c4f28;
   background: linear-gradient(
     135deg,
-    rgba(255, 122, 89, 0.1) 0%,
-    rgba(255, 183, 3, 0.06) 100%
+    rgba(244, 161, 97, 0.1) 0%,
+    rgba(246, 189, 96, 0.08) 100%
   ) !important;
 }
 
 .theme-sztuka_optymizmu .sidebar-nav-item.active::before {
-  background: linear-gradient(180deg, #ff7a59, #ffb703);
+  background: linear-gradient(180deg, #f4a261, #f6bd60);
 }
 
 .theme-sztuka_optymizmu .progress-fill {
-  background: linear-gradient(90deg, #ff7a59, #ffb703);
+  background: linear-gradient(90deg, #f4a261, #f6bd60);
 }
 
 .theme-sztuka_optymizmu .sidebar-xp-progress {
-  border: 1px solid rgba(255, 183, 3, 0.1);
+  border: 1px solid rgba(244, 161, 97, 0.12);
 }
 
 /* Chips (promo-badge) w temacie sztuka optymizmu */
 .theme-sztuka_optymizmu .promo-badge {
-  background: rgba(255, 122, 89, 0.08);
-  color: #7c2d12;
-  border-color: rgba(255, 122, 89, 0.2);
+  background: rgba(244, 161, 97, 0.08);
+  color: #8c4f28;
+  border-color: rgba(244, 161, 97, 0.2);
 }
 
 @media (max-width: 1199.98px) {
@@ -1410,43 +1410,43 @@
 
 /* MOTYW: SZTUKA OPTYMIZMU – ciepłe akcenty (rozjaśnione, więcej bieli) */
 .theme-sztuka_optymizmu {
-  background: linear-gradient(135deg, #fffaf5 0%, #fff5f0 100%);
+  background: linear-gradient(135deg, #f7f9ff 0%, #ffffff 100%);
 }
 
 .theme-sztuka_optymizmu .sidebar-wrapper,
 .theme-sztuka_optymizmu .mobile-sidebar {
-  background: linear-gradient(180deg, #ffffff 0%, #fff8f1 50%, #fffaf5 100%);
-  box-shadow: 2px 0 15px rgba(255, 122, 89, 0.08);
-  border-right: 2px solid rgba(255, 122, 89, 0.15);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8ff 55%, #f1f6ff 100%);
+  box-shadow: 2px 0 15px rgba(244, 161, 97, 0.08);
+  border-right: 2px solid rgba(244, 161, 97, 0.15);
 }
 
 .theme-sztuka_optymizmu .sidebar-path-badge {
-  background: rgba(255, 122, 89, 0.08);
-  color: #7c2d12;
+  background: rgba(244, 161, 97, 0.08);
+  color: #8c4f28;
 }
 
 .theme-sztuka_optymizmu .sidebar-nav-item:hover {
-  color: #7c2d12;
-  background-color: rgba(255, 122, 89, 0.06) !important;
+  color: #8c4f28;
+  background-color: rgba(244, 161, 97, 0.06) !important;
 }
 
 .theme-sztuka_optymizmu .sidebar-nav-item.active {
-  color: #7c2d12;
+  color: #8c4f28;
   background: linear-gradient(
     135deg,
-    rgba(255, 122, 89, 0.1) 0%,
-    rgba(255, 183, 3, 0.06) 100%
+    rgba(244, 161, 97, 0.1) 0%,
+    rgba(246, 189, 96, 0.08) 100%
   ) !important;
 }
 
 .theme-sztuka_optymizmu .sidebar-nav-item.active::before {
-  background: linear-gradient(180deg, #ff7a59, #ffb703);
+  background: linear-gradient(180deg, #f4a261, #f6bd60);
 }
 
 .theme-sztuka_optymizmu .progress-fill {
-  background: linear-gradient(90deg, #ff7a59, #ffb703);
+  background: linear-gradient(90deg, #f4a261, #f6bd60);
 }
 
 .theme-sztuka_optymizmu .sidebar-xp-progress {
-  border: 1px solid rgba(255, 183, 3, 0.1);
+  border: 1px solid rgba(244, 161, 97, 0.12);
 }

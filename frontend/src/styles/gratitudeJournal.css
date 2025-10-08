@@ -894,16 +894,16 @@
 .theme-sztuka_optymizmu .gratitude-steps .s-num,
 .theme-sztuka_optymizmu .motivation-icon,
 .theme-sztuka_optymizmu .stat-icon {
-  background: linear-gradient(135deg, #fb923c, #f59e0b);
+  background: linear-gradient(135deg, #f6bd60, #f4a261);
 }
 
 .theme-sztuka_optymizmu .gratitude-submit-btn,
 .theme-sztuka_optymizmu .answer-submit-btn {
-  background: linear-gradient(135deg, #fb923c, #f59e0b);
-  box-shadow: 0 4px 12px rgba(251, 146, 60, 0.25);
+  background: linear-gradient(135deg, #f6bd60, #f4a261);
+  box-shadow: 0 4px 12px rgba(244, 161, 97, 0.25);
 }
 
 .theme-sztuka_optymizmu .gratitude-submit-btn:hover:not(:disabled),
 .theme-sztuka_optymizmu .answer-submit-btn:hover:not(:disabled) {
-  box-shadow: 0 8px 20px rgba(251, 146, 60, 0.35);
+  box-shadow: 0 8px 20px rgba(244, 161, 97, 0.35);
 }

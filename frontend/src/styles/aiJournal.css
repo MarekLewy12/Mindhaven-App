@@ -31,11 +31,11 @@
   --aj-bg: linear-gradient(135deg, #f0fff7 0%, #f7fee7 100%);
 }
 .theme-sztuka_optymizmu .aj-page {
-  --aj-primary: #fb923c;
-  --aj-primary-600: #f97316;
-  --aj-start-grad-from: #f59e0b;
-  --aj-start-grad-to: #fb923c;
-  --aj-bg: linear-gradient(135deg, #fff7ed 0%, #fff1f2 100%);
+  --aj-primary: #f4a261;
+  --aj-primary-600: #dd7d32;
+  --aj-start-grad-from: #f6bd60;
+  --aj-start-grad-to: #f4a261;
+  --aj-bg: linear-gradient(135deg, #fff7ee 0%, #fffaf5 100%);
 }
 .aj-hero {
   padding: 56px 0 24px;

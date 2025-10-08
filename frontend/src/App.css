@@ -41,7 +41,7 @@
 }
 
 body {
-  font-family: "Nunito", sans-serif;
+  font-family: "Lato", "Nunito", sans-serif;
   color: #444444;
   margin: 0;
   box-sizing: border-box;
@@ -3631,13 +3631,13 @@ body {
 }
 
 .theme-sztuka_optymizmu {
-  --tool-accent-color: #ff7a59;
-  --tool-accent-light: rgba(255, 183, 3, 0.14);
-  --tool-accent-gradient: linear-gradient(135deg, #ffb703, #ff7a59);
-  --tool-icon-bg: rgba(255, 183, 3, 0.1);
-  --tool-shadow: rgba(255, 122, 89, 0.24);
-  --tool-shadow-hover: rgba(255, 122, 89, 0.32);
-  --bg-input: #fffaf7;
+  --tool-accent-color: #f4a261;
+  --tool-accent-light: rgba(244, 161, 97, 0.16);
+  --tool-accent-gradient: linear-gradient(135deg, #f6bd60, #f4a261);
+  --tool-icon-bg: rgba(244, 161, 97, 0.12);
+  --tool-shadow: rgba(244, 161, 97, 0.22);
+  --tool-shadow-hover: rgba(244, 161, 97, 0.3);
+  --bg-input: #fff9f3;
 }
 
 /* Default theme for fallback */
@@ -3725,9 +3725,9 @@ body {
 }
 
 .theme-sztuka_optymizmu {
-  --gratitude-btn-gradient: linear-gradient(135deg, #ffb703, #ff7a59);
-  --gratitude-btn-shadow: rgba(255, 122, 89, 0.26);
-  --gratitude-btn-shadow-hover: rgba(255, 122, 89, 0.34);
+  --gratitude-btn-gradient: linear-gradient(135deg, #f6bd60, #f4a261);
+  --gratitude-btn-shadow: rgba(244, 161, 97, 0.26);
+  --gratitude-btn-shadow-hover: rgba(244, 161, 97, 0.34);
 }
 
 .btn-outline-secondary:focus,
@@ -3797,7 +3797,7 @@ body {
 }
 
 .theme-sztuka_optymizmu .success-entry-card {
-  border-top-color: #f59e0b;
+  border-top-color: #f4a261;
 }
 
 .success-entry-header {
@@ -3963,8 +3963,8 @@ body {
 }
 
 .theme-sztuka_optymizmu .empty-state-card {
-  background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
-  border: 1px solid rgba(245, 158, 11, 0.2);
+  background: linear-gradient(135deg, #fffaf4 0%, #ffffff 100%);
+  border: 1px solid rgba(244, 161, 97, 0.2);
 }
 
 .success-form-card {
@@ -4019,8 +4019,8 @@ body {
 }
 
 .theme-sztuka_optymizmu .success-textarea:focus {
-  border-color: #ff7a59;
-  box-shadow: 0 0 0 4px rgba(255, 122, 89, 0.2);
+  border-color: #f4a261;
+  box-shadow: 0 0 0 4px rgba(244, 161, 97, 0.2);
 }
 
 .success-textarea.placeholder-off {
@@ -4054,7 +4054,7 @@ body {
 }
 
 .theme-sztuka_optymizmu .placeholder-hint {
-  color: rgba(255, 122, 89, 0.85);
+  color: rgba(244, 161, 97, 0.85);
 }
 
 .placeholder-hint.hint-on {
@@ -4087,9 +4087,9 @@ body {
 }
 
 .theme-sztuka_optymizmu .success-form-card .btn-success {
-  background-color: #d97706;
-  border-color: #d97706;
-  box-shadow: 0 10px 24px rgba(255, 122, 89, 0.25);
+  background-color: #f4a261;
+  border-color: #f4a261;
+  box-shadow: 0 10px 24px rgba(244, 161, 97, 0.25);
 }
 
 .success-form-card .btn-success:disabled {
@@ -4114,9 +4114,9 @@ body {
 }
 
 .theme-sztuka_optymizmu .success-form-card .btn-success:not(:disabled):hover {
-  background-color: #f59e0b;
-  border-color: #f59e0b;
-  box-shadow: 0 16px 38px rgba(255, 122, 89, 0.4);
+  background-color: #e98b42;
+  border-color: #e98b42;
+  box-shadow: 0 16px 38px rgba(244, 161, 97, 0.35);
 }
 
 /* Tematyczne kolory dla elementów success w Success Vault */
@@ -4129,7 +4129,7 @@ body {
 }
 
 .theme-sztuka_optymizmu .success-vault-page .text-success {
-  color: #f59e0b !important;
+  color: #f4a261 !important;
 }
 
 .success-vault-page .hero-full-tagline {
@@ -4166,8 +4166,8 @@ body {
 }
 
 .theme-sztuka_optymizmu .monthly-group h5 {
-  color: #d97706;
-  border-color: rgba(245, 158, 11, 0.25);
+  color: #f4a261;
+  border-color: rgba(244, 161, 97, 0.25);
 }
 
 @media (max-width: 768px) {
@@ -4328,20 +4328,20 @@ body {
 
 .theme-sztuka_optymizmu .action-plan-page .action-textarea:focus,
 .theme-sztuka_optymizmu .action-plan-page .action-input:focus {
-  border-color: #fb923c !important;
-  box-shadow: 0 0 0 0.2rem rgba(251, 146, 60, 0.25) !important;
+  border-color: #f4a261 !important;
+  box-shadow: 0 0 0 0.2rem rgba(244, 161, 97, 0.25) !important;
 }
 
 .theme-sztuka_optymizmu .action-plan-page .completion-stats .progress-bar {
-  background: linear-gradient(135deg, #fb923c, #f97316) !important;
+  background: linear-gradient(135deg, #f6bd60, #f4a261) !important;
 }
 
 .theme-sztuka_optymizmu .action-plan-page .step-checkbox:hover {
-  color: #fb923c !important;
+  color: #f4a261 !important;
 }
 
 .theme-sztuka_optymizmu .action-plan-page .primary-button {
-  background: linear-gradient(135deg, #fb923c, #f97316) !important;
+  background: linear-gradient(135deg, #f6bd60, #f4a261) !important;
 }
 
 /* Generator Afirmacji Styles */
@@ -4468,21 +4468,21 @@ body {
 }
 
 .theme-sztuka_optymizmu .affirmation-generator-page .generator-main-button {
-  background: linear-gradient(135deg, #fb923c, #f97316) !important;
+  background: linear-gradient(135deg, #f6bd60, #f4a261) !important;
 }
 
 .theme-sztuka_optymizmu
   .affirmation-generator-page
   .generator-main-button:hover {
-  box-shadow: 0 8px 25px rgba(251, 146, 60, 0.3) !important;
+  box-shadow: 0 8px 25px rgba(244, 161, 97, 0.3) !important;
 }
 
 .theme-sztuka_optymizmu .affirmation-generator-page .affirmation-card::before {
-  background: linear-gradient(135deg, #fb923c, #f97316) !important;
+  background: linear-gradient(135deg, #f6bd60, #f4a261) !important;
 }
 
 .theme-sztuka_optymizmu .affirmation-generator-page .affirmation-icon {
-  color: #fb923c !important;
+  color: #f4a261 !important;
 }
 
 .action-plan-page .step-count {
@@ -4690,9 +4690,9 @@ body {
 }
 
 .theme-sztuka_optymizmu .mvp-tool-placeholder {
-  border-color: rgba(255, 122, 89, 0.2);
+  border-color: rgba(244, 161, 97, 0.18);
   box-shadow:
-    0 4px 20px rgba(255, 122, 89, 0.08),
+    0 4px 20px rgba(244, 161, 97, 0.08),
     0 1px 3px rgba(0, 0, 0, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
@@ -4701,16 +4701,16 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 122, 89, 0.4),
+    rgba(244, 161, 97, 0.35),
     transparent
   );
 }
 
 .theme-sztuka_optymizmu .mvp-tool-placeholder:hover {
-  border-color: rgba(255, 122, 89, 0.4);
+  border-color: rgba(244, 161, 97, 0.35);
   box-shadow:
-    0 20px 50px rgba(255, 122, 89, 0.15),
-    0 4px 12px rgba(255, 122, 89, 0.1),
+    0 20px 50px rgba(244, 161, 97, 0.15),
+    0 4px 12px rgba(244, 161, 97, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
@@ -4718,7 +4718,7 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 122, 89, 0.7),
+    rgba(244, 161, 97, 0.7),
     transparent
   );
 }
