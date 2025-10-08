@@ -6,7 +6,7 @@ import axiosInstance from "../../api/axiosInstance";
 import { useOutletContext } from "react-router-dom";
 import { useNotification } from "../../context/NotificationContext";
 
-const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
+const SimpleMoodCompass = ({ userName = "użytkowniku", variant = "card" }) => {
   const [selected, setSelected] = useState(null);
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -88,16 +88,13 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
     }
   };
 
+  const isHero = variant === "hero";
+
   return (
     <Card
-      className="simple-mood-compass shadow-sm"
-      style={{
-        border: `4px solid var(--path-primary-color)`,
-        boxShadow: `0 0 0 1px var(--path-primary-color, rgba(0,0,0,0.08))`,
-        borderRadius: "12px",
-      }}
+      className={`simple-mood-compass shadow-sm ${isHero ? "simple-mood-compass--hero" : ""}`}
     >
-      <Card.Body className="p-3">
+      <Card.Body className={isHero ? "p-4" : "p-3"}>
         <div className="mood-compass-header">
           <SectionHeader title="🧭 Jak się czujesz?" Icon={Compass} />
           <button
@@ -110,6 +107,13 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
             Historia
           </button>
         </div>
+
+        {isHero && (
+          <p className="mood-hero-subtitle text-muted">
+            Krótki check-in każdego dnia pozwoli Ci lepiej zrozumieć swoje stany
+            emocjonalne na przestrzeni czasu. Warto!
+          </p>
+        )}
 
         <div className="text-center mb-3">
           <p className="mb-3 text-muted" style={{ fontSize: "0.9rem" }}>

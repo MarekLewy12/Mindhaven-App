@@ -3,13 +3,11 @@ import { Alert } from "react-bootstrap";
 import { useOutletContext, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
-import ToolsShortcutWidget from "../components/dashboard/ToolsShortcutWidget";
 import RecentActivityWidget from "../components/dashboard/RecentActivityWidget";
 import DashboardSkeleton from "../components/dashboard/DashboardSkeleton";
-import MVPToolsPlaceholders from "../components/dashboard/MVPToolsPlaceholders";
-import DailyRitualsSection from "../components/dashboard/DailyRitualsSection";
 import SimpleMoodCompass from "../components/dashboard/SimpleMoodCompass";
 import ProgressHighlightCard from "../components/dashboard/ProgressHighlightCard";
+import DashboardToolsPanel from "../components/dashboard/DashboardToolsPanel";
 import "../components/dashboard/styles/Dashboard.css";
 import { logActivity } from "../api/analytics";
 
@@ -120,25 +118,24 @@ const DashboardPage = () => {
 
         {/* Układ dwóch kolumn */}
         <div className="dashboard-two-column-layout">
-          {/* Lewa kolumna - główne centrum działania */}
+          {/* Lewa kolumna - najważniejsze działania */}
           <div className="dashboard-left-column">
+            <div className="dashboard-action-hero">
+              <SimpleMoodCompass
+                userName={dashboardData?.user?.display_name}
+                variant="hero"
+              />
+            </div>
+
+            <DashboardToolsPanel pathTools={dashboardData?.tools} />
+          </div>
+
+          {/* Prawa kolumna - kokpit postępu */}
+          <div className="dashboard-right-column">
             <ProgressHighlightCard
               stats={dashboardData?.stats}
               gamification={dashboardData?.gamification}
             />
-
-            {/* Narzędzia MVP+ - placeholdery */}
-            <MVPToolsPlaceholders />
-
-            {/* Rytuały Codzienne - zgrupowane DetoxPromo + GratitudePromo */}
-            <DailyRitualsSection />
-          </div>
-
-          {/* Prawa kolumna - informacje w pigułce */}
-          <div className="dashboard-right-column">
-            <SimpleMoodCompass userName={dashboardData?.user?.display_name} />
-
-            <ToolsShortcutWidget tools={dashboardData?.tools} />
 
             <div className="recent-activity-sticky">
               <RecentActivityWidget
