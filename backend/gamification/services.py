@@ -487,7 +487,14 @@ class AIModelService(ABC):
     @abstractmethod
     def generate_response(self, system_prompt, user_prompt):
         """
-        Główna metoda do generowania odpowiedzi na podstawie podanych promptów
+        Główna metoda do generowania odpowiedzi tekstowej (czat, konwersacja)
+        """
+        pass
+    
+    @abstractmethod
+    def generate_json_response(self, system_prompt, user_prompt):
+        """
+        Metoda do generowania odpowiedzi w formacie JSON (narzędzia, generatory)
         """
         pass
 
@@ -503,6 +510,7 @@ class OpenAIService(AIModelService):
         return OpenAI(api_key=self.api_key)
     
     def generate_response(self, system_prompt, user_prompt):
+        """Generuje odpowiedź tekstową (dla czatów, konwersacji)"""
         try:
             response = self.client.chat.completions.create(
                 model="gpt-4o",
@@ -510,13 +518,33 @@ class OpenAIService(AIModelService):
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt}
                 ],
-                max_tokens=500,
-                temperature=0.7
+                max_tokens=800,
+                temperature=0.7,
+                timeout=60  # 60 sekund timeout
             )
             return response.choices[0].message.content.strip()
         except Exception as e:
             print(f"Błąd API OpenAI: {e}")
-            return "Wystąpił problem z połączeniem z asystentem AI (OpenAI)."
+            raise Exception(f"Wystąpił problem z połączeniem z asystentem AI (OpenAI): {str(e)}")
+    
+    def generate_json_response(self, system_prompt, user_prompt):
+        """Generuje odpowiedź w formacie JSON (dla narzędzi, generatorów)"""
+        try:
+            response = self.client.chat.completions.create(
+                model="gpt-4o",
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt}
+                ],
+                max_tokens=800,
+                temperature=0.7,
+                timeout=60,  # 60 sekund timeout
+                response_format={"type": "json_object"}  # Wymuszenie formatu JSON
+            )
+            return response.choices[0].message.content.strip()
+        except Exception as e:
+            print(f"Błąd API OpenAI: {e}")
+            raise Exception(f"Wystąpił problem z połączeniem z asystentem AI (OpenAI): {str(e)}")
 
 class DeepseekService(AIModelService):
     """
@@ -530,6 +558,7 @@ class DeepseekService(AIModelService):
 
     
     def generate_response(self, system_prompt, user_prompt):
+        """Generuje odpowiedź tekstową (dla czatów, konwersacji)"""
         try:
             response = self.client.chat.completions.create(
                 model="deepseek-chat",
@@ -537,13 +566,33 @@ class DeepseekService(AIModelService):
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt}
                 ],
-                max_tokens=500,
-                temperature=0.7
+                max_tokens=800,
+                temperature=0.7,
+                timeout=60  # 60 sekund timeout
             )
             return response.choices[0].message.content.strip()
         except Exception as e:
             print(f"Błąd API Deepseek: {e}")
-            return "Wystąpił problem z połączeniem z asystentem AI (Deepseek)."
+            raise Exception(f"Wystąpił problem z połączeniem z asystentem AI (Deepseek): {str(e)}")
+    
+    def generate_json_response(self, system_prompt, user_prompt):
+        """Generuje odpowiedź w formacie JSON (dla narzędzi, generatorów)"""
+        try:
+            response = self.client.chat.completions.create(
+                model="deepseek-chat",
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt}
+                ],
+                max_tokens=800,
+                temperature=0.7,
+                timeout=60,  # 60 sekund timeout
+                response_format={"type": "json_object"}  # Wymuszenie formatu JSON
+            )
+            return response.choices[0].message.content.strip()
+        except Exception as e:
+            print(f"Błąd API Deepseek: {e}")
+            raise Exception(f"Wystąpił problem z połączeniem z asystentem AI (Deepseek): {str(e)}")
         
 
 class ClaudeService(AIModelService):
@@ -555,11 +604,13 @@ class ClaudeService(AIModelService):
         return Anthropic(api_key=self.api_key)
 
     def generate_response(self, system_prompt, user_prompt):
+        """Generuje odpowiedź tekstową (dla czatów, konwersacji)"""
         try:
             message = self.client.messages.create(
                 model="claude-3-sonnet-20240229",
-                max_tokens=500,
+                max_tokens=800,
                 temperature=0.7,
+                timeout=60,  # 60 sekund timeout
                 system=system_prompt,
                 messages=[
                     {"role": "user", "content": user_prompt}
@@ -568,7 +619,25 @@ class ClaudeService(AIModelService):
             return message.content[0].text
         except Exception as e:
             print(f"Błąd API Anthropic: {e}")
-            return "Wystąpił problem z połączeniem z asystentem AI (Claude)."
+            raise Exception(f"Wystąpił problem z połączeniem z asystentem AI (Claude): {str(e)}")
+    
+    def generate_json_response(self, system_prompt, user_prompt):
+        """Generuje odpowiedź w formacie JSON (dla narzędzi, generatorów)"""
+        try:
+            message = self.client.messages.create(
+                model="claude-3-sonnet-20240229",
+                max_tokens=800,
+                temperature=0.7,
+                timeout=60,  # 60 sekund timeout
+                system=system_prompt,
+                messages=[
+                    {"role": "user", "content": user_prompt}
+                ]
+            )
+            return message.content[0].text
+        except Exception as e:
+            print(f"Błąd API Anthropic: {e}")
+            raise Exception(f"Wystąpił problem z połączeniem z asystentem AI (Claude): {str(e)}")
         
 
 class AIServiceFactory:

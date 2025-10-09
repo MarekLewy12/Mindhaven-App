@@ -42,7 +42,7 @@ def distill_and_save_memory(self, entry_id: int):
         preference = getattr(getattr(user, "profile", None), "ai_model_preference", None)
         alias = {"gpt-4o": "gpt", "deepseek": "deepseek", "claude-3-sonnet": "claude"}.get(preference, "gpt")
         ai_service = AIServiceFactory.create_service(alias)
-        response_text = ai_service.generate_response(MEMORY_DISTILLER_PROMPT, session_text)
+        response_text = ai_service.generate_json_response(MEMORY_DISTILLER_PROMPT, session_text)
 
         fragments = _parse_fragment_response(response_text)
 
@@ -227,7 +227,7 @@ def distill_chat_session_memory(self, session_id: str):
 
     try:
         ai_service = AIServiceFactory.create_service(alias)
-        response_text = ai_service.generate_response(CHAT_MEMORY_DISTILLER_PROMPT, session_text)
+        response_text = ai_service.generate_json_response(CHAT_MEMORY_DISTILLER_PROMPT, session_text)
     except Exception as exc:
         logger.error("Błąd AI podczas destylacji sesji %s: %s", session_id, exc)
         raise self.retry(exc=exc)
