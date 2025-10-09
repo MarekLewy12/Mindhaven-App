@@ -98,6 +98,8 @@ const SuccessVaultPage = () => {
   const [placeholderActive, setPlaceholderActive] = useState(true);
   const [celebrating, setCelebrating] = useState(false);
 
+  const variantType = user?.gamification_variant || null;
+
   const refreshDashboard = () => {
     if (typeof refetchDashboardDataSilent === "function") {
       refetchDashboardDataSilent();
@@ -185,11 +187,28 @@ const SuccessVaultPage = () => {
       const created = await addSuccessVaultEntry(trimmed);
       setEntries((prev) => [created, ...prev]);
       setFormValue("");
-      addNotification("Dodano sukces do Sejfu! +10 XP", "success");
+
+      // Notyfikacja dostosowana do wariantu grywalizacji
+      if (variantType === "POINTS_AND_LEVELS") {
+        addNotification("Sukces dodany do Sejfu! +10 XP 🎉", "success");
+      } else if (variantType === "BADGES_AND_ACHIEVEMENTS") {
+        addNotification(
+          "Sukces dodany do Sejfu! Sprawdź swoje odznaki 🎉",
+          "success"
+        );
+      } else if (variantType === "NARRATIVE_JOURNEY") {
+        addNotification(
+          "Sukces dodany do Sejfu! Twoja historia się rozwija 🎉",
+          "success"
+        );
+      } else {
+        addNotification("Sukces dodany do Sejfu! 🎉", "success");
+      }
+
       setCelebrating(true);
       setTimeout(() => setCelebrating(false), 1500);
 
-      // Odśwież sidebar po otrzymaniu XP
+      // Odśwież sidebar po otrzymaniu nagrody
       refreshDashboard();
     } catch (e) {
       addNotification("Nie udało się dodać sukcesu.", "error");

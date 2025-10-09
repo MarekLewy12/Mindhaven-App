@@ -924,13 +924,19 @@ class AffirmationGeneratorView(APIView):
             current_streak = last_streak + 1
 
         success_list = [f"- {frag.summary}" for frag in user_fragments]
-        context_for_ai = "\n".join(success_list)
+        success_list_text = "\n".join(success_list)
+        
+        # Jasny user prompt z kontekstem
+        context_for_ai = f"Oto moje osobiste sukcesy i osiągnięcia:\n\n{success_list_text}\n\nWygeneruj dla mnie spersonalizowane afirmacje na ich podstawie."
 
         try:
             system_prompt = SYSTEM_PROMPTS.get('AFFIRMATION_GENERATOR')
 
             ai_service = AIServiceFactory.create_service("gpt")
-            ai_response_str = ai_service.generate_response(system_prompt, context_for_ai)
+            ai_response_str = ai_service.generate_json_response(system_prompt, context_for_ai)
+            
+            # Logowanie odpowiedzi AI dla debugowania
+            logger.debug(f"AI response for affirmations (user {request.user.id}): {ai_response_str[:200]}")
 
             response_data = json.loads(ai_response_str)
             affirmations = response_data.get('afirmacje', [])
@@ -940,11 +946,19 @@ class AffirmationGeneratorView(APIView):
 
         except (ValueError, json.JSONDecodeError) as e:
             # Błąd, jeśli AI zwróciło coś w złym formacie
-            return Response({"detail": f"Wystąpił błąd podczas przetwarzania odpowiedzi AI: {e}"}, status=status.HTTP_502_BAD_GATEWAY)
+            logger.error(f"Błąd parsowania odpowiedzi AI dla afirmacji: {e}")
+            return Response(
+                {"detail": "Asystent AI zwrócił odpowiedź w niepoprawnym formacie. Spróbuj ponownie za chwilę."}, 
+                status=status.HTTP_502_BAD_GATEWAY
+            )
          
         except Exception as e:
-            # Ogólny błąd serwisu AI
-            return Response({"detail": f"Wystąpił błąd komunikacji z serwisem AI: {e}"}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+            # Ogólny błąd serwisu AI (timeout, connection error, etc.)
+            logger.error(f"Błąd komunikacji z AI dla generatora afirmacji: {e}")
+            return Response(
+                {"detail": "Nie udało się połączyć z asystentem AI. Sprawdź połączenie i spróbuj ponownie."}, 
+                status=status.HTTP_503_SERVICE_UNAVAILABLE
+            )
 
         xp_result = process_activity(user=request.user, action_type='AFFIRMATIONS_GENERATED')
         xp_awarded = xp_result.get('xp_awarded', 0)
@@ -991,7 +1005,7 @@ class ActionPlanViewSet(viewsets.ModelViewSet):
             # Komunikacja z AI w celu wygenerowania kroków
             prompt = SYSTEM_PROMPTS.get('ACTION_PLAN_GENERATOR')
             ai_service = AIServiceFactory.create_service("gpt")
-            response_str = ai_service.generate_response(prompt, goal)
+            response_str = ai_service.generate_json_response(prompt, goal)
             
             # Przetworzenie odpowiedzi AI
             response_data = json.loads(response_str)

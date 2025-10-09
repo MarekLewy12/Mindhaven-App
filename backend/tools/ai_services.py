@@ -50,7 +50,7 @@ def get_ai_response(tool_type: str, user_input: str, user, stage: str = 'main'):
         service_alias = alias_map.get(preference, "gpt")
 
         ai_service = AIServiceFactory.create_service(service_alias)
-        response_text = ai_service.generate_response(selected_system_prompt, user_prompt)
+        response_text = ai_service.generate_json_response(selected_system_prompt, user_prompt)
 
         # Parsowanie do JSON
         parsed = None
