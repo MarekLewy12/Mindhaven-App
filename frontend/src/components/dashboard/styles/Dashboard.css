@@ -1216,8 +1216,9 @@
 }
 
 .simple-mood-compass {
-  background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: var(--theme-card-bg, #ffffff);
+  border: 1px solid var(--theme-card-border, rgba(15, 23, 42, 0.08));
+  color: var(--theme-primary-text, #0f172a);
   border-radius: 18px;
   transition:
     box-shadow 0.2s ease,
@@ -1261,6 +1262,7 @@
 .mood-hero-subtitle {
   font-size: 0.95rem;
   margin-bottom: clamp(16px, 3vw, 24px);
+  color: var(--theme-secondary-text, #475569);
 }
 
 .dashboard-tools-panel {
@@ -1295,11 +1297,15 @@
   flex-direction: column;
   gap: 8px;
   text-decoration: none;
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--theme-card-border, rgba(15, 23, 42, 0.08));
   border-radius: 16px;
   padding: 16px 18px;
-  background: linear-gradient(140deg, #ffffff 0%, #f9fbff 100%);
-  color: #0f172a;
+  background: linear-gradient(
+    140deg,
+    var(--theme-card-bg, #ffffff) 0%,
+    var(--theme-background-secondary, #f9fbff) 100%
+  );
+  color: var(--theme-primary-text, #0f172a);
   transition:
     transform 0.15s ease,
     box-shadow 0.2s ease,
@@ -1325,11 +1331,12 @@
 .tools-panel-card__title {
   font-size: 1rem;
   font-weight: 700;
+  color: var(--theme-primary-text, #374151);
 }
 
 .tools-panel-card__desc {
   font-size: 0.88rem;
-  color: #64748b;
+  color: var(--theme-secondary-text, #64748b);
 }
 
 .tools-panel-card__badge {
@@ -1792,240 +1799,6 @@
   }
 }
 
-/* ===== Progress Highlight Card ===== */
-.progress-highlight-card {
-  background: linear-gradient(
-      140deg,
-      rgba(255, 255, 255, 0.96),
-      rgba(239, 246, 255, 0.92)
-    ),
-    radial-gradient(
-      120% 140% at 0% -20%,
-      rgba(125, 211, 252, 0.25),
-      transparent
-    );
-  border: 2px solid rgba(99, 102, 241, 0.22) !important;
-  border-radius: 20px !important;
-  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12) !important;
-  overflow: hidden;
-}
-
-.progress-highlight-card--badges {
-  background: linear-gradient(
-      140deg,
-      rgba(255, 247, 237, 0.95),
-      rgba(255, 251, 235, 0.9)
-    ),
-    radial-gradient(
-      120% 140% at 0% -20%,
-      rgba(253, 186, 116, 0.28),
-      transparent
-    );
-  border-color: rgba(249, 115, 22, 0.28) !important;
-}
-
-.progress-highlight-card--badges .progress-highlight-badge {
-  background: rgba(249, 115, 22, 0.18);
-  color: #c2410c;
-  box-shadow: 0 12px 28px rgba(249, 115, 22, 0.24);
-}
-
-.progress-highlight-card--badges .progress-pill__icon {
-  background: rgba(253, 186, 116, 0.16);
-  color: #c2410c;
-}
-
-.progress-highlight-card--badges .progress-level-label,
-.progress-highlight-card--badges .progress-level-xp {
-  color: #c2410c;
-}
-
-.theme-sztuka_optymizmu .progress-highlight-card--badges {
-  background: linear-gradient(
-      140deg,
-      rgba(240, 248, 255, 0.95),
-      rgba(247, 250, 255, 0.9)
-    ),
-    radial-gradient(120% 140% at 0% -20%, rgba(244, 161, 97, 0.2), transparent);
-  border-color: rgba(244, 161, 97, 0.24) !important;
-}
-.theme-sztuka_optymizmu
-  .progress-highlight-card--badges
-  .progress-highlight-badge {
-  background: rgba(244, 161, 97, 0.15);
-  color: var(--theme-accent-contrast, #8c4f28);
-  box-shadow: 0 12px 28px rgba(244, 161, 97, 0.22);
-}
-.theme-sztuka_optymizmu .progress-highlight-card--badges .progress-pill__icon {
-  background: rgba(244, 161, 97, 0.14);
-  color: var(--theme-accent-contrast, #8c4f28);
-}
-.theme-sztuka_optymizmu .progress-highlight-card--badges .progress-level-label,
-.theme-sztuka_optymizmu .progress-highlight-card--badges .progress-level-xp {
-  color: var(--theme-accent-contrast, #8c4f28);
-}
-
-.progress-highlight-card--narrative {
-  background: linear-gradient(
-      140deg,
-      rgba(239, 246, 255, 0.95),
-      rgba(255, 255, 255, 0.92)
-    ),
-    radial-gradient(
-      150% 170% at 0% -30%,
-      rgba(129, 140, 248, 0.25),
-      transparent
-    );
-  border-color: rgba(99, 102, 241, 0.22) !important;
-}
-
-.progress-highlight-card--narrative .progress-highlight-badge {
-  background: rgba(99, 102, 241, 0.16);
-  color: #3730a3;
-  box-shadow: 0 12px 28px rgba(99, 102, 241, 0.22);
-}
-
-.progress-highlight-card--narrative .progress-pill__icon {
-  background: rgba(129, 140, 248, 0.16);
-  color: #312e81;
-}
-
-.progress-highlight-header {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-bottom: 1rem;
-}
-
-.progress-highlight-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  background: rgba(99, 102, 241, 0.12);
-  color: #4338ca;
-  box-shadow: 0 10px 26px rgba(99, 102, 241, 0.18);
-}
-
-.progress-highlight-header h5 {
-  font-weight: 800;
-  letter-spacing: 0.01em;
-}
-
-.progress-highlight-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 1.1rem;
-}
-
-.progress-pill {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1.5px solid rgba(148, 163, 235, 0.35);
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 0.9rem;
-  box-shadow: 0 12px 26px rgba(148, 163, 235, 0.18);
-}
-
-.progress-pill__icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  background: rgba(99, 102, 241, 0.08);
-  color: #3730a3;
-}
-
-.progress-pill__value {
-  font-weight: 800;
-  font-size: 1rem;
-  line-height: 1.2;
-}
-
-.progress-pill__label {
-  margin: 0;
-  font-size: 0.75rem;
-  color: #6b7280;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.progress-highlight-level {
-  margin-bottom: 1.2rem;
-}
-
-.progress-level-label {
-  font-weight: 700;
-  color: #312e81;
-}
-
-.progress-level-xp {
-  font-size: 0.8rem;
-  color: #4c51bf;
-  font-weight: 600;
-}
-
-.progress-highlight-bar .progress-bar {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-}
-
-.progress-highlight-insight {
-  background: rgba(255, 255, 255, 0.95);
-  border: 1.5px solid rgba(148, 163, 235, 0.32);
-  border-radius: 18px;
-  padding: 0.95rem 1rem;
-  margin-bottom: 1.2rem;
-  box-shadow: 0 14px 28px rgba(148, 163, 235, 0.22);
-}
-
-.progress-highlight-insight__label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #6366f1;
-  font-weight: 700;
-  margin-bottom: 0.55rem;
-}
-
-.progress-highlight-insight__text {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: #374151;
-}
-
-@media (max-width: 575.98px) {
-  .progress-highlight-card {
-    border-radius: 18px !important;
-  }
-
-  .progress-highlight-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-  }
-
-  .progress-pill {
-    padding: 0.65rem 0.75rem;
-    gap: 0.6rem;
-  }
-
-  .progress-pill__value {
-    font-size: 0.95rem;
-  }
-
-  .progress-pill__label {
-    font-size: 0.7rem;
-  }
-}
-
 /* Karta sceny Nawigatora – więcej oddechu */
 .navigator-stage-card .card-body {
   padding: 22px 28px 20px;
@@ -2126,6 +1899,10 @@
   justify-content: center;
   gap: 10px;
 }
+
+.hero-full-title h1 {
+  color: var(--theme-primary-text, #1f2937);
+}
 .hero-full-title .day-icon {
   width: 34px;
   height: 34px;
@@ -2133,7 +1910,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: var(--theme-accent-contrast, #ffffff);
   background: var(
     --theme-progress-bar-bg,
     linear-gradient(135deg, #6a93f8, #b88ffd)
@@ -2496,23 +2273,6 @@
 /* Motyw Oaza Spokoju – zmienne i tło tylko na dashboardzie */
 .theme-oaza_spokoju {
   /* ZMIANA: Profesjonalne, subtelne tło z jasnymi odcieniami */
-  --theme-bg: linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%);
-  --theme-primary-text: #1e293b; /* Profesjonalny ciemny slate */
-  --theme-secondary-text: #64748b; /* Neutralny slate dla tekstów pomocniczych */
-  --theme-card-bg: #ffffff; /* Czysta biel dla kart */
-  --theme-card-border: rgba(59, 130, 246, 0.2); /* Subtelny niebieski border */
-  --theme-card-shadow: rgba(59, 130, 246, 0.08);
-  --theme-accent-color: #3b82f6; /* Główny niebieski akcent */
-  --theme-progress-bar-bg: linear-gradient(
-    90deg,
-    #3b82f6 0%,
-    #60a5fa 100%
-  ); /* Profesjonalny niebieski gradient */
-  --theme-accent-soft-bg: rgba(59, 130, 246, 0.1);
-  --theme-accent-border-strong: rgba(59, 130, 246, 0.28);
-  --theme-accent-shadow: rgba(59, 130, 246, 0.16);
-  --theme-accent-gradient: linear-gradient(135deg, #a5c9ff, #3b82f6);
-  --theme-accent-contrast: #1e3a8a;
 }
 
 .theme-oaza_spokoju .dashboard-page-wrapper {
@@ -2567,19 +2327,6 @@
 /* Motyw Pewny Krok – zmienne i tło tylko na dashboardzie */
 .theme-pewny_krok {
   /* Delikatny, miętowo‑zielony akcent na białym tle */
-  --theme-bg: linear-gradient(180deg, #ffffff 0%, #f3fef7 100%);
-  --theme-primary-text: #1e293b; /* neutralny slate */
-  --theme-secondary-text: #64748b; /* neutralny slate */
-  --theme-card-bg: #ffffff; /* więcej bieli */
-  --theme-card-border: rgba(16, 185, 129, 0.2); /* subtelniejszy akcent */
-  --theme-card-shadow: rgba(16, 185, 129, 0.08);
-  --theme-accent-color: #10b981;
-  --theme-progress-bar-bg: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
-  --theme-accent-soft-bg: rgba(16, 185, 129, 0.12);
-  --theme-accent-border-strong: rgba(16, 185, 129, 0.3);
-  --theme-accent-shadow: rgba(16, 185, 129, 0.16);
-  --theme-accent-gradient: linear-gradient(135deg, #6ee7b7, #10b981);
-  --theme-accent-contrast: #065f46;
 }
 
 .theme-pewny_krok .dashboard-page-wrapper {
@@ -2590,19 +2337,6 @@
 
 /* Motyw Sztuka Optymizmu – zmienne i tło tylko na dashboardzie (jaśniej, więcej bieli) */
 .theme-sztuka_optymizmu {
-  --theme-bg: linear-gradient(180deg, #ffffff 0%, #fff7ef 100%);
-  --theme-primary-text: #1e293b; /* neutralny slate */
-  --theme-secondary-text: #6b7280; /* neutralny slate */
-  --theme-card-bg: #ffffff; /* czysta biel */
-  --theme-card-border: rgba(244, 161, 97, 0.18); /* subtelny akcent */
-  --theme-card-shadow: rgba(244, 161, 97, 0.1);
-  --theme-accent-color: #f4a261;
-  --theme-progress-bar-bg: linear-gradient(90deg, #f4a261 0%, #f6bd60 100%);
-  --theme-accent-soft-bg: rgba(244, 161, 97, 0.12);
-  --theme-accent-border-strong: rgba(244, 161, 97, 0.32);
-  --theme-accent-shadow: rgba(244, 161, 97, 0.18);
-  --theme-accent-gradient: linear-gradient(135deg, #f6bd60, #f4a261);
-  --theme-accent-contrast: #8c4f28;
 }
 
 .theme-sztuka_optymizmu .dashboard-page-wrapper {
@@ -4183,35 +3917,6 @@ body.dark-mode .dh-chip {
   border-color: var(--accent);
 }
 
-/* ProgressHighlightCard - "Twój Poziom i Postęp" */
-body.dark-mode .progress-highlight-card {
-  background-color: var(--bg-card);
-  border-color: var(--border-color);
-  box-shadow: var(--shadow-md);
-}
-
-body.dark-mode .progress-highlight-card .card-body {
-  background-color: var(--bg-card);
-}
-
-body.dark-mode .level-name,
-body.dark-mode .xp-info {
-  color: var(--text-primary);
-}
-
-body.dark-mode .xp-numbers {
-  color: var(--text-secondary);
-}
-
-body.dark-mode .sidebar-progress-bar,
-body.dark-mode .progress-bar-bg {
-  background-color: var(--bg-tertiary);
-}
-
-body.dark-mode .progress-fill {
-  background: var(--accent-gradient);
-}
-
 /* RecentActivityWidget - "Ostatnia aktywność" */
 body.dark-mode .recent-activity-widget {
   background-color: var(--bg-card);
@@ -4770,68 +4475,6 @@ body.dark-mode.theme-pewny_krok .dh-chip {
   background: rgba(94, 234, 212, 0.16);
   color: var(--accent);
   border-color: var(--accent);
-}
-
-/* Progress highlight */
-body.dark-mode.theme-pewny_krok .progress-highlight-card {
-  background: linear-gradient(
-    150deg,
-    var(--pk-surface-2),
-    rgba(17, 25, 39, 0.95)
-  );
-  border: 1px solid var(--pk-border-subtle);
-  box-shadow: var(--pk-shadow-soft);
-}
-
-body.dark-mode.theme-pewny_krok .progress-pill {
-  background: linear-gradient(
-    150deg,
-    var(--pk-surface-3),
-    rgba(17, 24, 39, 0.88)
-  );
-  border: 1px solid var(--pk-border-subtle);
-  box-shadow: 0 12px 28px rgba(8, 12, 18, 0.45);
-  color: var(--text-primary);
-}
-
-body.dark-mode.theme-pewny_krok .progress-pill__icon {
-  background: rgba(94, 234, 212, 0.16);
-  color: var(--accent);
-}
-
-body.dark-mode.theme-pewny_krok .progress-pill__label {
-  color: rgba(203, 213, 225, 0.7);
-}
-
-body.dark-mode.theme-pewny_krok .progress-level-label {
-  color: rgba(248, 250, 252, 0.92);
-}
-
-body.dark-mode.theme-pewny_krok .progress-highlight-header h5 {
-  color: rgba(236, 244, 255, 0.92);
-}
-
-body.dark-mode.theme-pewny_krok .progress-highlight-header p {
-  color: rgba(203, 213, 225, 0.7) !important;
-}
-
-body.dark-mode.theme-pewny_krok .progress-highlight-badge {
-  background: rgba(94, 234, 212, 0.18);
-  color: var(--accent);
-  box-shadow: 0 10px 26px rgba(5, 14, 24, 0.48);
-}
-
-body.dark-mode.theme-pewny_krok .progress-level-xp {
-  color: rgba(148, 163, 184, 0.75);
-}
-
-body.dark-mode.theme-pewny_krok .progress-highlight-bar .progress-bar {
-  background: var(--accent-gradient);
-  box-shadow: 0 10px 24px rgba(94, 234, 212, 0.24);
-}
-
-body.dark-mode.theme-pewny_krok .progress-highlight-card .text-muted {
-  color: rgba(203, 213, 225, 0.7) !important;
 }
 
 /* Recent activity */
