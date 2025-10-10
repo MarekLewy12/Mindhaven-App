@@ -1594,34 +1594,7 @@
   color: var(--theme-secondary-text, #667085);
   font-size: 1.05rem;
 }
-.hero-full-meta {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.meta-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(59, 130, 246, 0.08);
-  color: #1e40af;
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  font-weight: 700;
-  font-size: 0.82rem;
-}
-.theme-pewny_krok .meta-chip {
-  background: rgba(153, 246, 228, 0.12);
-  color: #065f46;
-  border-color: rgba(153, 246, 228, 0.45);
-}
-.theme-sztuka_optymizmu .meta-chip {
-  background: rgba(244, 161, 97, 0.12);
-  color: var(--theme-accent-contrast, #8c4f28);
-  border-color: rgba(244, 161, 97, 0.45);
-}
+/* .hero-full-meta i .meta-chip przeniesione do DashboardHeader.styles.js */
 .hero-full-bg {
   position: absolute;
   inset: 0;
@@ -3428,11 +3401,7 @@ body.dark-mode .hero-full-tagline {
   color: var(--text-secondary);
 }
 
-body.dark-mode .meta-chip {
-  background-color: var(--bg-tertiary);
-  color: var(--text-secondary);
-  border-color: var(--border-color);
-}
+/* body.dark-mode .meta-chip przeniesione do GlobalStyles.js */
 /* DashboardToolsPanel - "Twoje narzędzia" */
 body.dark-mode .dashboard-tools-panel {
   background-color: var(--bg-card);
@@ -3762,21 +3731,7 @@ body.dark-mode.theme-pewny_krok .hero-full-tagline {
   text-shadow: 0 6px 12px rgba(5, 10, 20, 0.45);
 }
 
-body.dark-mode.theme-pewny_krok .hero-full-meta {
-  margin-top: 12px;
-  gap: 8px;
-}
-
-body.dark-mode.theme-pewny_krok .meta-chip {
-  background: var(--pk-chip-bg);
-  border: 1px solid var(--pk-chip-border);
-  color: var(--pk-chip-text);
-  box-shadow: 0 10px 24px rgba(12, 20, 28, 0.38);
-}
-
-body.dark-mode.theme-pewny_krok .meta-chip svg {
-  stroke: currentColor;
-}
+/* body.dark-mode.theme-pewny_krok .hero-full-meta i .meta-chip przeniesione do GlobalStyles.js */
 
 body.dark-mode.theme-pewny_krok .bg-oasis-icon {
   color: rgba(94, 234, 212, 0.35);

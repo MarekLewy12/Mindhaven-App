@@ -1,5 +1,15 @@
 import React from "react";
 import { Sun, Moon, Leaf, Sparkles, Award, TrendingUp } from "lucide-react";
+import {
+  HeroSection,
+  HeroInner,
+  TitleRow,
+  DayIcon,
+  UserName,
+  Tagline,
+  Meta,
+  MetaChip,
+} from "./DashboardHeader.styles";
 
 const DashboardHeader = ({ userName, gamificationData, pathCodeName }) => {
   // Logika dla dynamicznego powitania zależnego od pory dnia
@@ -100,7 +110,7 @@ const DashboardHeader = ({ userName, gamificationData, pathCodeName }) => {
 
   return (
     <section className="dashboard-welcome-section">
-      <div className="dashboard-hero-full">
+      <HeroSection>
         <div className="hero-full-bg" aria-hidden>
           <span className="bg-oasis-icon bg-oasis-icon--left">
             <Leaf size={56} />
@@ -109,37 +119,32 @@ const DashboardHeader = ({ userName, gamificationData, pathCodeName }) => {
             <Sparkles size={40} />
           </span>
         </div>
-        <div className="hero-full-inner">
-          <div className="hero-full-title">
-            <span className="day-icon" aria-hidden>
+        <HeroInner>
+          <TitleRow>
+            <DayIcon aria-hidden>
               {isNight ? <Moon size={18} /> : <Sun size={18} />}
-            </span>
+            </DayIcon>
             <h1 className="fw-bold mb-1">
               {greeting},{" "}
-              {displayName ? (
-                <span className="user-name-highlight">{displayName}</span>
-              ) : (
-                displayName
-              )}
-              !
+              {displayName ? <UserName>{displayName}</UserName> : displayName}!
             </h1>
-          </div>
-          <p className="hero-full-tagline mb-2">
+          </TitleRow>
+          <Tagline className="mb-2">
             {getPathTagline()} {dynamicSubtitle}
-          </p>
-          <div className="hero-full-meta">
+          </Tagline>
+          <Meta>
             {/* Wyświetlanie meta informacji zależnie od wariantu gamifikacji */}
             {gamificationData?.variant_type === "POINTS_AND_LEVELS" && (
               <>
                 {typeof current_level === "number" && (
-                  <span className="meta-chip">
+                  <MetaChip>
                     <Award size={14} /> Poziom {current_level}
-                  </span>
+                  </MetaChip>
                 )}
                 {xpToNext > 0 && (
-                  <span className="meta-chip">
+                  <MetaChip>
                     <TrendingUp size={14} /> {xpToNext} XP do następnego poziomu
-                  </span>
+                  </MetaChip>
                 )}
               </>
             )}
@@ -148,24 +153,24 @@ const DashboardHeader = ({ userName, gamificationData, pathCodeName }) => {
               <>
                 {gamificationData.story_progress?.current_chapter
                   ?.chapter_number > 0 && (
-                  <span className="meta-chip">
+                  <MetaChip>
                     📖 Rozdział{" "}
                     {
                       gamificationData.story_progress.current_chapter
                         .chapter_number
                     }
-                  </span>
+                  </MetaChip>
                 )}
                 {gamificationData.story_progress?.progress_in_chapter?.percent >
                   0 && (
-                  <span className="meta-chip">
+                  <MetaChip>
                     ⏳{" "}
                     {Math.round(
                       gamificationData.story_progress.progress_in_chapter
                         .percent
                     )}
                     % rozdziału
-                  </span>
+                  </MetaChip>
                 )}
               </>
             )}
@@ -174,22 +179,20 @@ const DashboardHeader = ({ userName, gamificationData, pathCodeName }) => {
               <>
                 {gamificationData.recent_badges &&
                   gamificationData.recent_badges.length > 0 && (
-                    <span className="meta-chip">
+                    <MetaChip>
                       🏅 Ostatnia odznaka:{" "}
                       {gamificationData.recent_badges[0].name}
-                    </span>
+                    </MetaChip>
                   )}
                 {(!gamificationData.recent_badges ||
                   gamificationData.recent_badges.length === 0) && (
-                  <span className="meta-chip">
-                    🎯 Zdobądź swoją pierwszą odznakę!
-                  </span>
+                  <MetaChip>🎯 Zdobądź swoją pierwszą odznakę!</MetaChip>
                 )}
               </>
             )}
-          </div>
-        </div>
-      </div>
+          </Meta>
+        </HeroInner>
+      </HeroSection>
     </section>
   );
 };
