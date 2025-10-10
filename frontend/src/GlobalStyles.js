@@ -216,43 +216,6 @@ const GlobalStyles = createGlobalStyle`
     border-color: var(--border-color);
   }
 
-  body.dark-mode .simple-mood-compass {
-    background-color: var(--bg-card);
-    border-color: var(--border-color);
-  }
-
-  body.dark-mode .mood-emoji-container {
-    background-color: var(--bg-tertiary);
-    border-color: var(--border-color);
-  }
-
-  body.dark-mode .mood-emoji-container:hover {
-    background-color: var(--bg-card-hover);
-    border-color: var(--accent);
-  }
-
-  body.dark-mode .mood-emoji-container.selected {
-    background-color: var(--accent-light);
-    border-color: var(--accent);
-  }
-
-  body.dark-mode .mood-note-input {
-    background-color: var(--bg-input);
-    border-color: var(--border-color);
-    color: var(--text-primary);
-  }
-
-  body.dark-mode .mood-action-btn--save {
-    background: var(--accent-gradient);
-    color: #1f2937;
-  }
-
-  body.dark-mode .mood-action-btn--cancel {
-    background-color: var(--bg-tertiary);
-    color: var(--text-secondary);
-    border-color: var(--border-color);
-  }
-
   body.dark-mode .tool-card {
     background-color: var(--bg-card);
     border-color: var(--border-color);
