@@ -15,14 +15,20 @@ const GlobalStyles = createGlobalStyle`
 
   /* Dynamiczne tło body na podstawie motywu */
   body {
-    background: ${({ theme }) => theme.colors.background};
-    color: ${({ theme }) => theme.colors.textSecondary};
+    background-color: ${({ theme }) => theme.colors.background};
+    background-image: ${({ theme }) => theme.colors.backgroundGradient};
+    background-size: cover;
+    background-attachment: fixed;
+    color: ${({ theme }) => theme.colors.textPrimary};
     font-family: ${({ theme }) => theme.fonts.body};
-    transition: background-color ${({ theme }) => theme.transitions.normal};
+    transition:
+      background-color ${({ theme }) => theme.transitions.normal},
+      color ${({ theme }) => theme.transitions.normal},
+      background-image ${({ theme }) => theme.transitions.slow};
     
     /* Gradient tło dla dashboardu (opcjonalne) */
     &.dashboard-page {
-      background: ${({ theme }) => theme.colors.backgroundGradient};
+      background-image: ${({ theme }) => theme.colors.backgroundGradient};
     }
   }
 
@@ -33,7 +39,7 @@ const GlobalStyles = createGlobalStyle`
   }
 
   ::-webkit-scrollbar-track {
-    background: ${({ theme }) => theme.colors.background};
+    background: ${({ theme }) => theme.colors.backgroundSubtle};
   }
 
   ::-webkit-scrollbar-thumb {

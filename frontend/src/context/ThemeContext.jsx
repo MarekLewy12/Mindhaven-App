@@ -6,7 +6,11 @@ import React, {
   useMemo,
 } from "react";
 import { ThemeProvider as StyledThemeProvider } from "styled-components";
-import { getThemeByPathCode, defaultTheme } from "../theme";
+import {
+  availableThemeModes,
+  defaultTheme,
+  getThemeVariantsByPathCode,
+} from "../theme";
 import { useAuth } from "./AuthContext";
 
 /**
@@ -56,27 +60,57 @@ export const ThemeProvider = ({ children }) => {
     setIsDarkMode((prev) => !prev);
   };
 
-  // motyw na podstawie ścieżki użytkownika
-  const theme = useMemo(() => {
-    const pathCode = profile?.path_code_name;
-    const selectedTheme = getThemeByPathCode(pathCode);
+  const pathCode = profile?.path_code_name;
 
-    // dark mode do motywu
-    return {
-      ...selectedTheme,
+  const themeVariants = useMemo(
+    () => getThemeVariantsByPathCode(pathCode),
+    [pathCode]
+  );
+
+  const mode = isDarkMode ? "dark" : "light";
+
+  const selectedVariant = themeVariants[mode] ?? defaultTheme;
+
+  const theme = useMemo(
+    () => ({
+      ...selectedVariant,
+      mode,
       isDarkMode,
+    }),
+    [selectedVariant, mode, isDarkMode]
+  );
+
+  useEffect(() => {
+    const target = document.body;
+    const vars = theme.cssVariables ?? {};
+    const appliedKeys = Object.keys(vars);
+
+    appliedKeys.forEach((key) => {
+      target.style.setProperty(key, vars[key]);
+    });
+
+    target.dataset.themeMode = mode;
+
+    return () => {
+      appliedKeys.forEach((key) => {
+        target.style.removeProperty(key);
+      });
+      delete target.dataset.themeMode;
     };
-  }, [profile?.path_code_name, isDarkMode]);
+  }, [theme, mode]);
 
   // Wartość kontekstu
   const contextValue = useMemo(
     () => ({
       currentTheme: theme.name,
       theme,
+      variants: themeVariants,
+      mode,
+      modes: availableThemeModes,
       isDarkMode,
       toggleDarkMode,
     }),
-    [theme, isDarkMode]
+    [theme, themeVariants, mode, isDarkMode]
   );
 
   return (

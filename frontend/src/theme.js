@@ -3,7 +3,7 @@
  *
  * System tematów oparty na styled-components ThemeProvider.
  * Każda ścieżka (Oaza Spokoju, Pewny Krok, Sztuka Optymizmu)
- * ma dedykowany zestaw kolorów i stylów.
+ * ma dedykowany zestaw kolorów i stylów w wariantach jasnym i ciemnym.
  */
 
 const baseTheme = {
@@ -65,200 +65,7 @@ const baseTheme = {
   },
 };
 
-/**
- * Motyw: Oaza Spokoju (niebieski)
- * Dla ścieżki OAZA_SPOKOJU
- */
-export const oazaSpokojuTheme = {
-  ...baseTheme,
-  name: "oaza_spokoju",
-  colors: {
-    // Główne kolory
-    primary: "#3b82f6",
-    primaryDark: "#2563eb",
-    primaryLight: "#60a5fa",
-    accent: "#60a5fa",
-    accentLight: "#93c5fd",
-
-    // Tła
-    background: "#ffffff",
-    backgroundGradient: "linear-gradient(180deg, #f5f8ff 0%, #ffffff 100%)",
-    backgroundSubtle: "#f5f8ff",
-
-    // Karty
-    cardBackground: "#ffffff",
-    cardBorder: "rgba(59, 130, 246, 0.2)",
-    cardBorderHover: "rgba(59, 130, 246, 0.4)",
-    cardShadow: "0 1px 3px rgba(59, 130, 246, 0.1)",
-    cardShadowHover: "0 4px 12px rgba(59, 130, 246, 0.15)",
-
-    // Teksty
-    textPrimary: "#1e40af",
-    textSecondary: "#475569",
-    textMuted: "rgba(30, 64, 175, 0.65)",
-    textLight: "#94a3b8",
-    textOnPrimary: "#ffffff",
-
-    // Stany
-    success: "#10b981",
-    warning: "#f59e0b",
-    error: "#ef4444",
-    info: "#3b82f6",
-
-    // Overlaye i dividers
-    overlay: "rgba(0, 0, 0, 0.5)",
-    divider: "rgba(59, 130, 246, 0.1)",
-
-    // Interaktywne elementy
-    hover: "rgba(59, 130, 246, 0.08)",
-    active: "rgba(59, 130, 246, 0.16)",
-    focus: "rgba(59, 130, 246, 0.24)",
-
-    // Progress i gamifikacja
-    xpBar: "#60a5fa",
-    levelBadge: "#3b82f6",
-    achievementGold: "#fbbf24",
-  },
-};
-
-/**
- * Motyw: Pewny Krok (zielony/miętowy)
- * Dla ścieżki PEWNY_KROK
- */
-export const pewnyKrokTheme = {
-  ...baseTheme,
-  name: "pewny_krok",
-  colors: {
-    // Główne kolory
-    primary: "#10b981",
-    primaryDark: "#059669",
-    primaryLight: "#34d399",
-    accent: "#2dd4bf",
-    accentLight: "#5eead4",
-
-    // Tła
-    background: "#ffffff",
-    backgroundGradient: "linear-gradient(180deg, #f3fef7 0%, #ffffff 100%)",
-    backgroundSubtle: "#f3fef7",
-
-    // Karty
-    cardBackground: "#ffffff",
-    cardBorder: "rgba(16, 185, 129, 0.2)",
-    cardBorderHover: "rgba(16, 185, 129, 0.4)",
-    cardShadow: "0 1px 3px rgba(16, 185, 129, 0.1)",
-    cardShadowHover: "0 4px 12px rgba(16, 185, 129, 0.15)",
-
-    // Teksty
-    textPrimary: "#065f46",
-    textSecondary: "#475569",
-    textMuted: "rgba(6, 95, 70, 0.65)",
-    textLight: "#94a3b8",
-    textOnPrimary: "#ffffff",
-
-    // Stany
-    success: "#10b981",
-    warning: "#f59e0b",
-    error: "#ef4444",
-    info: "#06b6d4",
-
-    // Overlaye i dividers
-    overlay: "rgba(0, 0, 0, 0.5)",
-    divider: "rgba(16, 185, 129, 0.1)",
-
-    // Interaktywne elementy
-    hover: "rgba(16, 185, 129, 0.08)",
-    active: "rgba(16, 185, 129, 0.16)",
-    focus: "rgba(16, 185, 129, 0.24)",
-
-    // Progress i gamifikacja
-    xpBar: "#34d399",
-    levelBadge: "#10b981",
-    achievementGold: "#fbbf24",
-  },
-};
-
-/**
- * Motyw: Sztuka Optymizmu (pomarańczowy)
- * Dla ścieżki SZTUKA_OPTYMIZMU
- */
-export const sztukaOptymizmuTheme = {
-  ...baseTheme,
-  name: "sztuka_optymizmu",
-  colors: {
-    // Główne kolory
-    primary: "#f97316",
-    primaryDark: "#ea580c",
-    primaryLight: "#fb923c",
-    accent: "#fb923c",
-    accentLight: "#fdba74",
-
-    // Tła
-    background: "#ffffff",
-    backgroundGradient: "linear-gradient(180deg, #fff7ed 0%, #ffffff 100%)",
-    backgroundSubtle: "#fff7ed",
-
-    // Karty
-    cardBackground: "#ffffff",
-    cardBorder: "rgba(249, 115, 22, 0.2)",
-    cardBorderHover: "rgba(249, 115, 22, 0.4)",
-    cardShadow: "0 1px 3px rgba(249, 115, 22, 0.1)",
-    cardShadowHover: "0 4px 12px rgba(249, 115, 22, 0.15)",
-
-    // Teksty
-    textPrimary: "#9a3412",
-    textSecondary: "#475569",
-    textMuted: "rgba(154, 52, 18, 0.65)",
-    textLight: "#94a3b8",
-    textOnPrimary: "#ffffff",
-
-    // Stany
-    success: "#10b981",
-    warning: "#f59e0b",
-    error: "#ef4444",
-    info: "#f97316",
-
-    // Overlaye i dividers
-    overlay: "rgba(0, 0, 0, 0.5)",
-    divider: "rgba(249, 115, 22, 0.1)",
-
-    // Interaktywne elementy
-    hover: "rgba(249, 115, 22, 0.08)",
-    active: "rgba(249, 115, 22, 0.16)",
-    focus: "rgba(249, 115, 22, 0.24)",
-
-    // Progress i gamifikacja
-    xpBar: "#fb923c",
-    levelBadge: "#f97316",
-    achievementGold: "#fbbf24",
-  },
-};
-
-/**
- * Domyślny motyw (fallback gdy użytkownik nie wybrał ścieżki)
- */
-export const defaultTheme = oazaSpokojuTheme;
-
-/**
- * Mapowanie nazw ścieżek na motywy
- */
-export const getThemeByPathCode = (pathCodeName) => {
-  if (!pathCodeName) return defaultTheme;
-
-  const normalizedPath = pathCodeName.toUpperCase();
-
-  switch (normalizedPath) {
-    case "OAZA_SPOKOJU":
-      return oazaSpokojuTheme;
-    case "PEWNY_KROK":
-      return pewnyKrokTheme;
-    case "SZTUKA_OPTYMIZMU":
-      return sztukaOptymizmuTheme;
-    default:
-      return defaultTheme;
-  }
-};
-
-export const media = {
+const mediaBreakpoints = {
   xs: `@media (min-width: ${baseTheme.breakpoints.xs})`,
   sm: `@media (min-width: ${baseTheme.breakpoints.sm})`,
   md: `@media (min-width: ${baseTheme.breakpoints.md})`,
@@ -267,7 +74,532 @@ export const media = {
   xxl: `@media (min-width: ${baseTheme.breakpoints.xxl})`,
 };
 
-oazaSpokojuTheme.media = media;
-pewnyKrokTheme.media = media;
-sztukaOptymizmuTheme.media = media;
-defaultTheme.media = media;
+const createThemeVariant = (pathName, mode, config) => {
+  const variant = {
+    ...baseTheme,
+    name: pathName,
+    mode,
+    colors: config.colors,
+    cssVariables: config.cssVariables ?? {},
+  };
+
+  variant.media = mediaBreakpoints;
+  return variant;
+};
+
+const buildPathThemes = (pathName, variants) => ({
+  light: createThemeVariant(pathName, "light", variants.light),
+  dark: createThemeVariant(pathName, "dark", variants.dark),
+});
+
+// Oaza Spokoju ---------------------------------------------------
+const oazaSpokojuThemes = buildPathThemes("oaza_spokoju", {
+  light: {
+    colors: {
+      primary: "#3b82f6",
+      primaryDark: "#2563eb",
+      primaryLight: "#60a5fa",
+      accent: "#60a5fa",
+      accentLight: "#93c5fd",
+      background: "#ffffff",
+      backgroundGradient: "linear-gradient(180deg, #f5f8ff 0%, #ffffff 100%)",
+      backgroundSubtle: "#f5f8ff",
+      cardBackground: "#ffffff",
+      cardBorder: "rgba(59, 130, 246, 0.2)",
+      cardBorderHover: "rgba(59, 130, 246, 0.4)",
+      cardShadow: "0 1px 3px rgba(59, 130, 246, 0.1)",
+      cardShadowHover: "0 4px 12px rgba(59, 130, 246, 0.15)",
+      textPrimary: "#1e40af",
+      textSecondary: "#475569",
+      textMuted: "rgba(30, 64, 175, 0.65)",
+      textLight: "#94a3b8",
+      textOnPrimary: "#ffffff",
+      success: "#10b981",
+      warning: "#f59e0b",
+      error: "#ef4444",
+      info: "#3b82f6",
+      overlay: "rgba(0, 0, 0, 0.5)",
+      divider: "rgba(59, 130, 246, 0.1)",
+      hover: "rgba(59, 130, 246, 0.08)",
+      active: "rgba(59, 130, 246, 0.16)",
+      focus: "rgba(59, 130, 246, 0.24)",
+      xpBar: "#60a5fa",
+      levelBadge: "#3b82f6",
+      achievementGold: "#fbbf24",
+    },
+    cssVariables: {
+      "--bg-primary": "#ffffff",
+      "--bg-secondary": "#f5f8ff",
+      "--bg-tertiary": "#eef4ff",
+      "--bg-card": "#ffffff",
+      "--bg-card-hover": "#f8faff",
+      "--bg-page": "radial-gradient(circle at 15% -10%, rgba(123, 150, 255, 0.28), transparent 55%), radial-gradient(circle at 85% 0%, rgba(116, 226, 255, 0.25), transparent 60%), linear-gradient(135deg, #eef2ff 0%, #f6f7ff 55%, #f1fbff 100%)",
+      "--text-primary": "#1e3a8a",
+      "--text-secondary": "#475569",
+      "--text-muted": "#94a3b8",
+      "--border-color": "rgba(59, 130, 246, 0.18)",
+      "--border-color-hover": "rgba(59, 130, 246, 0.28)",
+      "--accent": "#3b82f6",
+      "--accent-hover": "#2563eb",
+      "--accent-light": "rgba(59, 130, 246, 0.12)",
+      "--accent-gradient": "linear-gradient(135deg, #60a5fa, #2563eb)",
+      "--shadow-sm": "0 1px 3px rgba(30, 64, 175, 0.08)",
+      "--shadow-md": "0 8px 20px rgba(37, 99, 235, 0.12)",
+      "--shadow-lg": "0 18px 32px rgba(30, 64, 175, 0.14)",
+      "--tool-accent-color": "#2563eb",
+      "--tool-accent-light": "rgba(37, 99, 235, 0.08)",
+      "--tool-accent-gradient": "linear-gradient(135deg, #3b82f6, #2563eb)",
+      "--tool-icon-bg": "rgba(37, 99, 235, 0.12)",
+      "--tool-shadow": "rgba(37, 99, 235, 0.24)",
+      "--tool-shadow-hover": "rgba(37, 99, 235, 0.32)",
+      "--bg-input": "#f8faff",
+      "--theme-card-bg": "#ffffff",
+      "--theme-card-border": "rgba(59, 130, 246, 0.16)",
+      "--theme-card-shadow": "0 10px 24px rgba(30, 64, 175, 0.12)",
+      "--theme-primary-text": "#1e40af",
+      "--theme-secondary-text": "#475569",
+      "--theme-accent-color": "#3b82f6",
+      "--theme-progress-bar-bg": "linear-gradient(135deg, #60a5fa, #2563eb)",
+      "--theme-accent-gradient": "linear-gradient(135deg, #60a5fa, #2563eb)",
+      "--theme-accent-soft-bg": "rgba(59, 130, 246, 0.12)",
+      "--theme-accent-border-strong": "rgba(59, 130, 246, 0.4)",
+      "--theme-accent-shadow": "0 12px 26px rgba(37, 99, 235, 0.22)",
+      "--navigator-accent": "#3b82f6",
+      "--navigator-accent-24": "rgba(59, 130, 246, 0.24)",
+    },
+  },
+  dark: {
+    colors: {
+      primary: "#60a5fa",
+      primaryDark: "#2563eb",
+      primaryLight: "#93c5fd",
+      accent: "#60a5fa",
+      accentLight: "rgba(96, 165, 250, 0.3)",
+      background: "#0f172a",
+      backgroundGradient: "linear-gradient(185deg, #0b1324 0%, #111c32 45%, #0b1220 100%)",
+      backgroundSubtle: "#141f36",
+      cardBackground: "#152238",
+      cardBorder: "rgba(96, 165, 250, 0.24)",
+      cardBorderHover: "rgba(96, 165, 250, 0.4)",
+      cardShadow: "0 18px 36px rgba(4, 9, 20, 0.45)",
+      cardShadowHover: "0 26px 62px rgba(4, 9, 20, 0.6)",
+      textPrimary: "#e2e8f0",
+      textSecondary: "#94a3b8",
+      textMuted: "rgba(148, 163, 184, 0.75)",
+      textLight: "#a5b4fc",
+      textOnPrimary: "#0b1220",
+      success: "#34d399",
+      warning: "#fbbf24",
+      error: "#f87171",
+      info: "#60a5fa",
+      overlay: "rgba(2, 6, 15, 0.65)",
+      divider: "rgba(96, 165, 250, 0.16)",
+      hover: "rgba(96, 165, 250, 0.16)",
+      active: "rgba(96, 165, 250, 0.24)",
+      focus: "rgba(96, 165, 250, 0.35)",
+      xpBar: "#60a5fa",
+      levelBadge: "#2563eb",
+      achievementGold: "#fbbf24",
+    },
+    cssVariables: {
+      "--bg-primary": "#0f172a",
+      "--bg-secondary": "#111c32",
+      "--bg-tertiary": "#152238",
+      "--bg-card": "#152238",
+      "--bg-card-hover": "#1d2f4a",
+      "--bg-page": "linear-gradient(185deg, #0b1324 0%, #111c32 45%, #0b1220 100%)",
+      "--text-primary": "#e2e8f0",
+      "--text-secondary": "#94a3b8",
+      "--text-muted": "#64748b",
+      "--border-color": "rgba(96, 165, 250, 0.24)",
+      "--border-color-hover": "rgba(96, 165, 250, 0.4)",
+      "--accent": "#60a5fa",
+      "--accent-hover": "#93c5fd",
+      "--accent-light": "rgba(96, 165, 250, 0.18)",
+      "--accent-gradient": "linear-gradient(135deg, #2563eb, #60a5fa)",
+      "--shadow-sm": "0 10px 24px rgba(8, 13, 24, 0.35)",
+      "--shadow-md": "0 18px 36px rgba(8, 13, 24, 0.45)",
+      "--shadow-lg": "0 30px 58px rgba(8, 13, 24, 0.55)",
+      "--tool-accent-color": "#60a5fa",
+      "--tool-accent-light": "rgba(96, 165, 250, 0.16)",
+      "--tool-accent-gradient": "linear-gradient(135deg, #2563eb, #60a5fa)",
+      "--tool-icon-bg": "rgba(96, 165, 250, 0.12)",
+      "--tool-shadow": "rgba(25, 40, 76, 0.4)",
+      "--tool-shadow-hover": "rgba(37, 64, 125, 0.55)",
+      "--bg-input": "#1b2b47",
+      "--theme-card-bg": "#152238",
+      "--theme-card-border": "rgba(96, 165, 250, 0.24)",
+      "--theme-card-shadow": "0 22px 48px rgba(13, 21, 40, 0.55)",
+      "--theme-primary-text": "#e2e8f0",
+      "--theme-secondary-text": "#94a3b8",
+      "--theme-accent-color": "#60a5fa",
+      "--theme-progress-bar-bg": "linear-gradient(135deg, #2563eb, #60a5fa)",
+      "--theme-accent-gradient": "linear-gradient(135deg, #2563eb, #60a5fa)",
+      "--theme-accent-soft-bg": "rgba(96, 165, 250, 0.16)",
+      "--theme-accent-border-strong": "rgba(96, 165, 250, 0.32)",
+      "--theme-accent-shadow": "0 20px 48px rgba(13, 21, 40, 0.55)",
+      "--navigator-accent": "#60a5fa",
+      "--navigator-accent-24": "rgba(96, 165, 250, 0.24)",
+    },
+  },
+});
+
+// Pewny Krok -----------------------------------------------------
+const pewnyKrokThemes = buildPathThemes("pewny_krok", {
+  light: {
+    colors: {
+      primary: "#10b981",
+      primaryDark: "#059669",
+      primaryLight: "#34d399",
+      accent: "#2dd4bf",
+      accentLight: "#5eead4",
+      background: "#ffffff",
+      backgroundGradient: "linear-gradient(180deg, #f3fef7 0%, #ffffff 100%)",
+      backgroundSubtle: "#f3fef7",
+      cardBackground: "#ffffff",
+      cardBorder: "rgba(16, 185, 129, 0.2)",
+      cardBorderHover: "rgba(16, 185, 129, 0.4)",
+      cardShadow: "0 1px 3px rgba(16, 185, 129, 0.1)",
+      cardShadowHover: "0 4px 12px rgba(16, 185, 129, 0.15)",
+      textPrimary: "#065f46",
+      textSecondary: "#475569",
+      textMuted: "rgba(6, 95, 70, 0.65)",
+      textLight: "#94a3b8",
+      textOnPrimary: "#ffffff",
+      success: "#10b981",
+      warning: "#f59e0b",
+      error: "#ef4444",
+      info: "#06b6d4",
+      overlay: "rgba(0, 0, 0, 0.5)",
+      divider: "rgba(16, 185, 129, 0.1)",
+      hover: "rgba(16, 185, 129, 0.08)",
+      active: "rgba(16, 185, 129, 0.16)",
+      focus: "rgba(16, 185, 129, 0.24)",
+      xpBar: "#34d399",
+      levelBadge: "#10b981",
+      achievementGold: "#fbbf24",
+    },
+    cssVariables: {
+      "--bg-primary": "#ffffff",
+      "--bg-secondary": "#f3fef7",
+      "--bg-tertiary": "#e9fbf1",
+      "--bg-card": "#ffffff",
+      "--bg-card-hover": "#ecfdf5",
+      "--bg-page": "linear-gradient(180deg, #f3fef7 0%, #ffffff 100%)",
+      "--text-primary": "#065f46",
+      "--text-secondary": "#475569",
+      "--text-muted": "#64748b",
+      "--border-color": "rgba(16, 185, 129, 0.18)",
+      "--border-color-hover": "rgba(16, 185, 129, 0.28)",
+      "--accent": "#10b981",
+      "--accent-hover": "#059669",
+      "--accent-light": "rgba(16, 185, 129, 0.12)",
+      "--accent-gradient": "linear-gradient(135deg, #34d399, #10b981)",
+      "--shadow-sm": "0 1px 3px rgba(15, 118, 110, 0.08)",
+      "--shadow-md": "0 8px 20px rgba(16, 185, 129, 0.12)",
+      "--shadow-lg": "0 18px 32px rgba(13, 148, 136, 0.16)",
+      "--tool-accent-color": "#0f766e",
+      "--tool-accent-light": "rgba(15, 118, 110, 0.08)",
+      "--tool-accent-gradient": "linear-gradient(135deg, #34d399, #0f766e)",
+      "--tool-icon-bg": "rgba(13, 148, 136, 0.12)",
+      "--tool-shadow": "rgba(13, 148, 136, 0.24)",
+      "--tool-shadow-hover": "rgba(13, 148, 136, 0.32)",
+      "--bg-input": "#f0fdf4",
+      "--theme-card-bg": "#ffffff",
+      "--theme-card-border": "rgba(16, 185, 129, 0.16)",
+      "--theme-card-shadow": "0 12px 24px rgba(15, 118, 110, 0.12)",
+      "--theme-primary-text": "#065f46",
+      "--theme-secondary-text": "#475569",
+      "--theme-accent-color": "#10b981",
+      "--theme-progress-bar-bg": "linear-gradient(135deg, #34d399, #10b981)",
+      "--theme-accent-gradient": "linear-gradient(135deg, #34d399, #10b981)",
+      "--theme-accent-soft-bg": "rgba(16, 185, 129, 0.12)",
+      "--theme-accent-border-strong": "rgba(16, 185, 129, 0.35)",
+      "--theme-accent-shadow": "0 16px 34px rgba(12, 99, 88, 0.2)",
+      "--navigator-accent": "#10b981",
+      "--navigator-accent-24": "rgba(16, 185, 129, 0.24)",
+    },
+  },
+  dark: {
+    colors: {
+      primary: "#5eead4",
+      primaryDark: "#2dd4bf",
+      primaryLight: "#a7f3d0",
+      accent: "#5eead4",
+      accentLight: "rgba(94, 234, 212, 0.4)",
+      background: "#1a1f2e",
+      backgroundGradient: "linear-gradient(150deg, #1a1f2e 0%, #151b2b 70%, #0f1419 100%)",
+      backgroundSubtle: "#242938",
+      cardBackground: "#242938",
+      cardBorder: "rgba(94, 234, 212, 0.28)",
+      cardBorderHover: "rgba(94, 234, 212, 0.4)",
+      cardShadow: "0 18px 36px rgba(5, 12, 22, 0.5)",
+      cardShadowHover: "0 28px 60px rgba(5, 12, 22, 0.6)",
+      textPrimary: "rgba(236, 244, 255, 0.92)",
+      textSecondary: "rgba(203, 213, 225, 0.72)",
+      textMuted: "rgba(148, 163, 184, 0.65)",
+      textLight: "#b8fdea",
+      textOnPrimary: "#04211d",
+      success: "#34d399",
+      warning: "#facc15",
+      error: "#f97316",
+      info: "#22d3ee",
+      overlay: "rgba(4, 9, 18, 0.65)",
+      divider: "rgba(94, 234, 212, 0.2)",
+      hover: "rgba(94, 234, 212, 0.16)",
+      active: "rgba(94, 234, 212, 0.24)",
+      focus: "rgba(94, 234, 212, 0.35)",
+      xpBar: "#5eead4",
+      levelBadge: "#34d399",
+      achievementGold: "#fbbf24",
+    },
+    cssVariables: {
+      "--bg-primary": "#1a1f2e",
+      "--bg-secondary": "#242938",
+      "--bg-tertiary": "#2d3348",
+      "--bg-card": "#242938",
+      "--bg-card-hover": "#2d3348",
+      "--bg-page": "linear-gradient(150deg, #1a1f2e 0%, #151b2b 70%, #0f1419 100%)",
+      "--text-primary": "rgba(236, 244, 255, 0.92)",
+      "--text-secondary": "rgba(203, 213, 225, 0.72)",
+      "--text-muted": "rgba(148, 163, 184, 0.65)",
+      "--border-color": "#374151",
+      "--border-color-hover": "#4b5563",
+      "--accent": "#5eead4",
+      "--accent-hover": "#2dd4bf",
+      "--accent-light": "rgba(94, 234, 212, 0.18)",
+      "--accent-gradient": "linear-gradient(135deg, #34d399, #5eead4)",
+      "--shadow-sm": "0 10px 24px rgba(5, 12, 22, 0.35)",
+      "--shadow-md": "0 20px 38px rgba(5, 12, 22, 0.5)",
+      "--shadow-lg": "0 32px 62px rgba(5, 12, 22, 0.58)",
+      "--tool-accent-color": "#5eead4",
+      "--tool-accent-light": "rgba(94, 234, 212, 0.18)",
+      "--tool-accent-gradient": "linear-gradient(135deg, #34d399, #5eead4)",
+      "--tool-icon-bg": "rgba(94, 234, 212, 0.16)",
+      "--tool-shadow": "rgba(5, 12, 22, 0.42)",
+      "--tool-shadow-hover": "rgba(5, 14, 24, 0.5)",
+      "--bg-input": "#2d3348",
+      "--theme-card-bg": "#202a3c",
+      "--theme-card-border": "rgba(94, 234, 212, 0.28)",
+      "--theme-card-shadow": "0 22px 48px rgba(5, 12, 22, 0.52)",
+      "--theme-primary-text": "rgba(236, 244, 255, 0.92)",
+      "--theme-secondary-text": "rgba(203, 213, 225, 0.72)",
+      "--theme-accent-color": "#5eead4",
+      "--theme-progress-bar-bg": "linear-gradient(135deg, #34d399, #5eead4)",
+      "--theme-accent-gradient": "linear-gradient(135deg, #34d399, #5eead4)",
+      "--theme-accent-soft-bg": "rgba(94, 234, 212, 0.16)",
+      "--theme-accent-border-strong": "rgba(94, 234, 212, 0.35)",
+      "--theme-accent-shadow": "0 24px 52px rgba(5, 14, 24, 0.45)",
+      "--navigator-accent": "#5eead4",
+      "--navigator-accent-24": "rgba(94, 234, 212, 0.24)",
+      "--pk-surface-1": "#1d2535",
+      "--pk-surface-2": "#202a3c",
+      "--pk-surface-3": "#263449",
+      "--pk-surface-4": "#2f3f57",
+      "--pk-surface-soft": "rgba(32, 42, 60, 0.72)",
+      "--pk-border-subtle": "rgba(148, 163, 184, 0.18)",
+      "--pk-border-strong": "rgba(94, 234, 212, 0.35)",
+      "--pk-border-dim": "rgba(15, 23, 42, 0.5)",
+      "--pk-chip-bg": "rgba(45, 212, 191, 0.16)",
+      "--pk-chip-text": "#b8fdea",
+      "--pk-chip-border": "rgba(94, 234, 212, 0.32)",
+      "--pk-shadow-soft": "0 18px 36px rgba(7, 12, 22, 0.55)",
+      "--pk-shadow-focus": "0 0 0 1px rgba(94, 234, 212, 0.4)",
+      "--pk-glow": "0 22px 46px rgba(94, 234, 212, 0.22)",
+    },
+  },
+});
+
+// Sztuka Optymizmu -----------------------------------------------
+const sztukaOptymizmuThemes = buildPathThemes("sztuka_optymizmu", {
+  light: {
+    colors: {
+      primary: "#f97316",
+      primaryDark: "#ea580c",
+      primaryLight: "#fb923c",
+      accent: "#fb923c",
+      accentLight: "#fdba74",
+      background: "#ffffff",
+      backgroundGradient: "linear-gradient(180deg, #fff7ed 0%, #ffffff 100%)",
+      backgroundSubtle: "#fff7ed",
+      cardBackground: "#ffffff",
+      cardBorder: "rgba(249, 115, 22, 0.2)",
+      cardBorderHover: "rgba(249, 115, 22, 0.4)",
+      cardShadow: "0 1px 3px rgba(249, 115, 22, 0.1)",
+      cardShadowHover: "0 4px 12px rgba(249, 115, 22, 0.15)",
+      textPrimary: "#9a3412",
+      textSecondary: "#475569",
+      textMuted: "rgba(154, 52, 18, 0.65)",
+      textLight: "#94a3b8",
+      textOnPrimary: "#ffffff",
+      success: "#10b981",
+      warning: "#f59e0b",
+      error: "#ef4444",
+      info: "#f97316",
+      overlay: "rgba(0, 0, 0, 0.5)",
+      divider: "rgba(249, 115, 22, 0.1)",
+      hover: "rgba(249, 115, 22, 0.08)",
+      active: "rgba(249, 115, 22, 0.16)",
+      focus: "rgba(249, 115, 22, 0.24)",
+      xpBar: "#fb923c",
+      levelBadge: "#f97316",
+      achievementGold: "#fbbf24",
+    },
+    cssVariables: {
+      "--bg-primary": "#ffffff",
+      "--bg-secondary": "#fff7ed",
+      "--bg-tertiary": "#ffe8d5",
+      "--bg-card": "#ffffff",
+      "--bg-card-hover": "#fff4e6",
+      "--bg-page": "linear-gradient(180deg, #fff7ed 0%, #ffffff 100%)",
+      "--text-primary": "#9a3412",
+      "--text-secondary": "#475569",
+      "--text-muted": "#9f704f",
+      "--border-color": "rgba(249, 115, 22, 0.18)",
+      "--border-color-hover": "rgba(249, 115, 22, 0.32)",
+      "--accent": "#f97316",
+      "--accent-hover": "#ea580c",
+      "--accent-light": "rgba(249, 115, 22, 0.12)",
+      "--accent-gradient": "linear-gradient(135deg, #f97316, #fb923c)",
+      "--shadow-sm": "0 1px 3px rgba(154, 52, 18, 0.1)",
+      "--shadow-md": "0 8px 20px rgba(234, 88, 12, 0.16)",
+      "--shadow-lg": "0 18px 32px rgba(234, 88, 12, 0.18)",
+      "--tool-accent-color": "#ea580c",
+      "--tool-accent-light": "rgba(234, 88, 12, 0.1)",
+      "--tool-accent-gradient": "linear-gradient(135deg, #fb923c, #ea580c)",
+      "--tool-icon-bg": "rgba(234, 88, 12, 0.14)",
+      "--tool-shadow": "rgba(249, 115, 22, 0.24)",
+      "--tool-shadow-hover": "rgba(217, 119, 6, 0.3)",
+      "--bg-input": "#fff4e6",
+      "--theme-card-bg": "#ffffff",
+      "--theme-card-border": "rgba(249, 115, 22, 0.18)",
+      "--theme-card-shadow": "0 10px 24px rgba(234, 88, 12, 0.18)",
+      "--theme-primary-text": "#9a3412",
+      "--theme-secondary-text": "#475569",
+      "--theme-accent-color": "#f97316",
+      "--theme-progress-bar-bg": "linear-gradient(135deg, #fb923c, #f97316)",
+      "--theme-accent-gradient": "linear-gradient(135deg, #fb923c, #f97316)",
+      "--theme-accent-soft-bg": "rgba(249, 115, 22, 0.12)",
+      "--theme-accent-border-strong": "rgba(249, 115, 22, 0.35)",
+      "--theme-accent-shadow": "0 14px 32px rgba(179, 64, 14, 0.24)",
+      "--navigator-accent": "#f97316",
+      "--navigator-accent-24": "rgba(249, 115, 22, 0.24)",
+    },
+  },
+  dark: {
+    colors: {
+      primary: "#fb923c",
+      primaryDark: "#f97316",
+      primaryLight: "#fdba74",
+      accent: "#fb923c",
+      accentLight: "rgba(251, 146, 60, 0.35)",
+      background: "#1b0f0a",
+      backgroundGradient: "linear-gradient(170deg, #1b0f0a 0%, #2c1a14 45%, #140802 100%)",
+      backgroundSubtle: "#2c1a14",
+      cardBackground: "#2f1d14",
+      cardBorder: "rgba(251, 146, 60, 0.28)",
+      cardBorderHover: "rgba(251, 146, 60, 0.4)",
+      cardShadow: "0 18px 38px rgba(41, 18, 6, 0.55)",
+      cardShadowHover: "0 28px 64px rgba(41, 18, 6, 0.65)",
+      textPrimary: "#fde68a",
+      textSecondary: "rgba(252, 211, 77, 0.72)",
+      textMuted: "rgba(250, 204, 21, 0.58)",
+      textLight: "#fed7aa",
+      textOnPrimary: "#2c1a14",
+      success: "#22c55e",
+      warning: "#facc15",
+      error: "#f87171",
+      info: "#fb923c",
+      overlay: "rgba(17, 10, 7, 0.7)",
+      divider: "rgba(251, 146, 60, 0.24)",
+      hover: "rgba(251, 146, 60, 0.18)",
+      active: "rgba(251, 146, 60, 0.28)",
+      focus: "rgba(251, 146, 60, 0.38)",
+      xpBar: "#fb923c",
+      levelBadge: "#ea580c",
+      achievementGold: "#fbbf24",
+    },
+    cssVariables: {
+      "--bg-primary": "#1b0f0a",
+      "--bg-secondary": "#2c1a14",
+      "--bg-tertiary": "#3b251b",
+      "--bg-card": "#2f1d14",
+      "--bg-card-hover": "#3d261c",
+      "--bg-page": "linear-gradient(170deg, #1b0f0a 0%, #2c1a14 45%, #140802 100%)",
+      "--text-primary": "#fde68a",
+      "--text-secondary": "rgba(252, 211, 77, 0.72)",
+      "--text-muted": "rgba(251, 191, 36, 0.62)",
+      "--border-color": "rgba(251, 146, 60, 0.28)",
+      "--border-color-hover": "rgba(251, 146, 60, 0.42)",
+      "--accent": "#fb923c",
+      "--accent-hover": "#f97316",
+      "--accent-light": "rgba(251, 146, 60, 0.22)",
+      "--accent-gradient": "linear-gradient(135deg, #f97316, #fb923c)",
+      "--shadow-sm": "0 10px 26px rgba(41, 18, 6, 0.4)",
+      "--shadow-md": "0 20px 40px rgba(41, 18, 6, 0.5)",
+      "--shadow-lg": "0 34px 66px rgba(41, 18, 6, 0.6)",
+      "--tool-accent-color": "#fb923c",
+      "--tool-accent-light": "rgba(251, 146, 60, 0.2)",
+      "--tool-accent-gradient": "linear-gradient(135deg, #f97316, #fb923c)",
+      "--tool-icon-bg": "rgba(251, 146, 60, 0.16)",
+      "--tool-shadow": "rgba(58, 23, 7, 0.45)",
+      "--tool-shadow-hover": "rgba(64, 26, 8, 0.55)",
+      "--bg-input": "#3b251b",
+      "--theme-card-bg": "#2f1d14",
+      "--theme-card-border": "rgba(251, 146, 60, 0.28)",
+      "--theme-card-shadow": "0 22px 52px rgba(38, 16, 4, 0.6)",
+      "--theme-primary-text": "#fde68a",
+      "--theme-secondary-text": "rgba(252, 211, 77, 0.72)",
+      "--theme-accent-color": "#fb923c",
+      "--theme-progress-bar-bg": "linear-gradient(135deg, #f97316, #fb923c)",
+      "--theme-accent-gradient": "linear-gradient(135deg, #f97316, #fb923c)",
+      "--theme-accent-soft-bg": "rgba(251, 146, 60, 0.22)",
+      "--theme-accent-border-strong": "rgba(251, 146, 60, 0.38)",
+      "--theme-accent-shadow": "0 24px 54px rgba(53, 20, 6, 0.48)",
+      "--navigator-accent": "#fb923c",
+      "--navigator-accent-24": "rgba(251, 146, 60, 0.24)",
+    },
+  },
+});
+
+const themesByPath = {
+  OAZA_SPOKOJU: oazaSpokojuThemes,
+  PEWNY_KROK: pewnyKrokThemes,
+  SZTUKA_OPTYMIZMU: sztukaOptymizmuThemes,
+};
+
+themesByPath.DEFAULT = oazaSpokojuThemes;
+
+export const availableThemeModes = ["light", "dark"];
+
+export const oazaSpokojuThemeSet = oazaSpokojuThemes;
+export const oazaSpokojuTheme = oazaSpokojuThemes.light;
+export const oazaSpokojuThemeDark = oazaSpokojuThemes.dark;
+
+export const pewnyKrokThemeSet = pewnyKrokThemes;
+export const pewnyKrokTheme = pewnyKrokThemes.light;
+export const pewnyKrokThemeDark = pewnyKrokThemes.dark;
+
+export const sztukaOptymizmuThemeSet = sztukaOptymizmuThemes;
+export const sztukaOptymizmuTheme = sztukaOptymizmuThemes.light;
+export const sztukaOptymizmuThemeDark = sztukaOptymizmuThemes.dark;
+
+export const defaultThemeSet = themesByPath.DEFAULT;
+export const defaultTheme = defaultThemeSet.light;
+
+export const getThemeVariantsByPathCode = (pathCodeName) => {
+  if (!pathCodeName) {
+    return themesByPath.DEFAULT;
+  }
+
+  const normalizedPath = pathCodeName.toUpperCase();
+  return themesByPath[normalizedPath] ?? themesByPath.DEFAULT;
+};
+
+export const getThemeByPathCode = (pathCodeName, mode = "light") => {
+  const variants = getThemeVariantsByPathCode(pathCodeName);
+  return mode === "dark" ? variants.dark : variants.light;
+};
+
+export const mediaQueries = mediaBreakpoints;
+export const media = mediaBreakpoints;
