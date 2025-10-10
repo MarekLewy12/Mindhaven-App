@@ -1,4 +1,18 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useMemo,
+} from "react";
+import { ThemeProvider as StyledThemeProvider } from "styled-components";
+import { getThemeByPathCode, defaultTheme } from "../theme";
+import { useAuth } from "./AuthContext";
+
+/**
+ * ThemeContext - zarządzanie motywem aplikacji
+ * Automatycznie dobiera motyw na podstawie ścieżki użytkownika
+ */
 
 const ThemeContext = createContext();
 
@@ -11,8 +25,11 @@ export const useTheme = () => {
 };
 
 export const ThemeProvider = ({ children }) => {
+  const auth = useAuth();
+  const profile = auth?.profile;
+
+  // Dark mode
   const [isDarkMode, setIsDarkMode] = useState(() => {
-    // Inicjalizacja z localStorage lub false jako domyślne
     try {
       const saved = localStorage.getItem("mindhaven.theme.darkMode");
       return saved === "true";
@@ -22,14 +39,12 @@ export const ThemeProvider = ({ children }) => {
   });
 
   useEffect(() => {
-    // Zapisz preferencję w localStorage
     try {
       localStorage.setItem("mindhaven.theme.darkMode", isDarkMode.toString());
     } catch {
-      // ignoruj błędy localStorage
+      // błędy localStorage
     }
 
-    // Dodaj/usuń klasę do body
     if (isDarkMode) {
       document.body.classList.add("dark-mode");
     } else {
@@ -41,9 +56,32 @@ export const ThemeProvider = ({ children }) => {
     setIsDarkMode((prev) => !prev);
   };
 
+  // motyw na podstawie ścieżki użytkownika
+  const theme = useMemo(() => {
+    const pathCode = profile?.path_code_name;
+    const selectedTheme = getThemeByPathCode(pathCode);
+
+    // dark mode do motywu
+    return {
+      ...selectedTheme,
+      isDarkMode,
+    };
+  }, [profile?.path_code_name, isDarkMode]);
+
+  // Wartość kontekstu
+  const contextValue = useMemo(
+    () => ({
+      currentTheme: theme.name,
+      theme,
+      isDarkMode,
+      toggleDarkMode,
+    }),
+    [theme, isDarkMode]
+  );
+
   return (
-    <ThemeContext.Provider value={{ isDarkMode, toggleDarkMode }}>
-      {children}
+    <ThemeContext.Provider value={contextValue}>
+      <StyledThemeProvider theme={theme}>{children}</StyledThemeProvider>
     </ThemeContext.Provider>
   );
 };

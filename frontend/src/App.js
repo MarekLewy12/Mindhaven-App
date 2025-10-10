@@ -37,6 +37,8 @@ import AppLayout from "./components/layout/AppLayout";
 import AnimatedOutlet from "./components/layout/AnimatedOutlet";
 import NotificationContainer from "./components/notifications/NotificationContainer";
 import ScrollToTop from "./components/layout/ScrollToTop";
+import { ThemeProvider } from "./context/ThemeContext";
+import GlobalStyles from "./GlobalStyles";
 import "./App.css";
 import { useAuth } from "./context/AuthContext";
 
@@ -286,7 +288,10 @@ function AppContent() {
 function App() {
   return (
     <Router>
-      <AppContent />
+      <ThemeProvider>
+        <GlobalStyles />
+        <AppContent />
+      </ThemeProvider>
     </Router>
   );
 }
