@@ -27,6 +27,10 @@ import {
   GroupContainer,
   GroupHeader,
   EmptyState,
+  RitualCard,
+  RitualContent,
+  RitualTitle,
+  RitualDescription,
 } from "./styles/DashboardToolsPanel.styles";
 
 // Helper do konwersji hex na rgba
@@ -117,7 +121,7 @@ const DashboardToolsPanel = ({ pathTools }) => {
         </Subtitle>
 
         {safePathTools.length > 0 ? (
-          <ToolsGrid>
+          <ToolsGrid $primary>
             {safePathTools.map((tool, index) => {
               const Icon = toolIconMap[tool.name] || toolIconMap.default;
               const accent = tool.color || "#3b82f6";
@@ -130,16 +134,21 @@ const DashboardToolsPanel = ({ pathTools }) => {
                 null;
 
               return (
-                <ToolCard key={`path-tool-${index}`} to={tool.url || "/tools"}>
+                <ToolCard
+                  key={`path-tool-${index}`}
+                  to={tool.url || "/tools"}
+                  $variant="primary"
+                >
                   <ToolIcon
                     $color={accent}
-                    $bgColor={withAlpha(accent, 0.12)}
+                    $bgColor={withAlpha(accent, 0.14)}
+                    $variant="primary"
                     aria-hidden
                   >
-                    <Icon size={20} />
+                    <Icon size={24} />
                   </ToolIcon>
-                  <ToolTitle>{tool.name}</ToolTitle>
-                  <ToolDescription>
+                  <ToolTitle $variant="primary">{tool.name}</ToolTitle>
+                  <ToolDescription $variant="primary">
                     {tool.short_description ||
                       tool.description ||
                       "Otwórz i zacznij działać"}
@@ -162,16 +171,23 @@ const DashboardToolsPanel = ({ pathTools }) => {
           </GroupHeader>
           <ToolsGrid $secondary>
             {universalTools.map((tool, index) => (
-              <ToolCard key={`universal-${index}`} to={tool.link}>
+              <ToolCard
+                key={`universal-${index}`}
+                to={tool.link}
+                $variant="secondary"
+              >
                 <ToolIcon
                   $color={tool.color}
                   $bgColor={withAlpha(tool.color, 0.12)}
+                  $variant="secondary"
                   aria-hidden
                 >
                   <tool.icon size={20} />
                 </ToolIcon>
-                <ToolTitle>{tool.title}</ToolTitle>
-                <ToolDescription>{tool.description}</ToolDescription>
+                <ToolTitle $variant="secondary">{tool.title}</ToolTitle>
+                <ToolDescription $variant="secondary">
+                  {tool.description}
+                </ToolDescription>
               </ToolCard>
             ))}
           </ToolsGrid>
@@ -181,19 +197,22 @@ const DashboardToolsPanel = ({ pathTools }) => {
           <GroupHeader>
             <SectionHeader title="Codzienne rytuały" Icon={Heart} />
           </GroupHeader>
-          <ToolsGrid $secondary>
+          <ToolsGrid $compact>
             {ritualTools.map((tool, index) => (
-              <ToolCard key={`ritual-${index}`} to={tool.link}>
+              <RitualCard key={`ritual-${index}`} to={tool.link}>
                 <ToolIcon
                   $color={tool.color}
                   $bgColor={withAlpha(tool.color, 0.15)}
+                  $variant="ritual"
                   aria-hidden
                 >
                   <tool.icon size={20} />
                 </ToolIcon>
-                <ToolTitle>{tool.title}</ToolTitle>
-                <ToolDescription>{tool.description}</ToolDescription>
-              </ToolCard>
+                <RitualContent>
+                  <RitualTitle>{tool.title}</RitualTitle>
+                  <RitualDescription>{tool.description}</RitualDescription>
+                </RitualContent>
+              </RitualCard>
             ))}
           </ToolsGrid>
         </GroupContainer>
