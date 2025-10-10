@@ -1215,121 +1215,7 @@
   gap: 16px;
 }
 
-.dashboard-tools-panel {
-  background: transparent;
-}
-
-.dashboard-tools-panel .card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: clamp(20px, 4vw, 28px);
-}
-
-.dashboard-tools-panel__subtitle {
-  margin: -4px 0 4px;
-  font-size: 0.95rem;
-}
-
-.dashboard-tools-panel__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.dashboard-tools-panel__grid--secondary {
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-}
-
-.tools-panel-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  text-decoration: none;
-  border: 1px solid var(--theme-card-border, rgba(15, 23, 42, 0.08));
-  border-radius: 16px;
-  padding: 16px 18px;
-  background: linear-gradient(
-    140deg,
-    var(--theme-card-bg, #ffffff) 0%,
-    var(--theme-background-secondary, #f9fbff) 100%
-  );
-  color: var(--theme-primary-text, #0f172a);
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.tools-panel-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(15, 23, 42, 0.16);
-  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
-}
-
-.tools-panel-card__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  font-size: 1.1rem;
-}
-
-.tools-panel-card__title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--theme-primary-text, #374151);
-}
-
-.tools-panel-card__desc {
-  font-size: 0.88rem;
-  color: var(--theme-secondary-text, #64748b);
-}
-
-.tools-panel-card__badge {
-  margin-top: 4px;
-  align-self: flex-start;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(59, 130, 246, 0.12);
-  color: rgba(30, 64, 175, 0.92);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.2px;
-}
-
-.theme-pewny_krok .tools-panel-card__badge {
-  background: rgba(16, 185, 129, 0.12);
-  color: #0f766e;
-}
-
-.theme-sztuka_optymizmu .tools-panel-card__badge {
-  background: rgba(244, 161, 97, 0.14);
-  color: #8c4f28;
-}
-
-.dashboard-tools-panel__group {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.dashboard-tools-panel__group-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.tools-panel-empty {
-  padding: 16px;
-  border-radius: 14px;
-  border: 1px dashed rgba(148, 163, 184, 0.45);
-  background: rgba(227, 233, 243, 0.2);
-  font-size: 0.9rem;
-}
+/* DashboardToolsPanel styles przeniesione do DashboardToolsPanel.styles.js */
 
 /* Dostosowanie odstępów na mobilnych */
 
@@ -3402,11 +3288,7 @@ body.dark-mode .hero-full-tagline {
 }
 
 /* body.dark-mode .meta-chip przeniesione do GlobalStyles.js */
-/* DashboardToolsPanel - "Twoje narzędzia" */
-body.dark-mode .dashboard-tools-panel {
-  background-color: var(--bg-card);
-  border-color: var(--border-color);
-}
+/* DashboardToolsPanel dark mode przeniesione do DashboardToolsPanel.styles.js */
 
 body.dark-mode .dh-section-header {
   color: var(--text-primary);
@@ -3738,53 +3620,7 @@ body.dark-mode.theme-pewny_krok .bg-oasis-icon {
   opacity: 0.18;
 }
 
-/* Tools Panel */
-body.dark-mode.theme-pewny_krok .dashboard-tools-panel.card {
-  background: linear-gradient(
-    150deg,
-    rgba(27, 34, 50, 0.88),
-    rgba(20, 27, 42, 0.94)
-  );
-  border: 1px solid var(--pk-border-dim);
-  box-shadow: var(--pk-shadow-soft);
-}
-
-body.dark-mode.theme-pewny_krok .dashboard-tools-panel__subtitle,
-body.dark-mode.theme-pewny_krok
-  .dashboard-tools-panel__group-header
-  .dh-section-title {
-  color: rgba(226, 232, 240, 0.86);
-}
-
-body.dark-mode.theme-pewny_krok .tools-panel-card {
-  background: linear-gradient(
-    155deg,
-    var(--pk-surface-2),
-    rgba(17, 24, 39, 0.92)
-  );
-  border: 1px solid var(--pk-border-subtle);
-  box-shadow: 0 18px 36px rgba(8, 13, 22, 0.45);
-  color: var(--text-primary);
-}
-
-body.dark-mode.theme-pewny_krok .tools-panel-card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 26px 56px rgba(5, 14, 24, 0.55);
-}
-
-body.dark-mode.theme-pewny_krok .tools-panel-card__icon {
-  background: rgba(94, 234, 212, 0.16);
-  color: var(--accent);
-  box-shadow: 0 12px 28px rgba(45, 212, 191, 0.28);
-}
-
-body.dark-mode.theme-pewny_krok .tools-panel-card__title {
-  color: rgba(226, 232, 240, 0.95);
-}
-
-body.dark-mode.theme-pewny_krok .tools-panel-card__desc {
-  color: rgba(209, 213, 219, 0.7);
-}
+/* Tools Panel - dark mode dla Pewny Krok przeniesione do DashboardToolsPanel.styles.js */
 
 body.dark-mode.theme-pewny_krok .tools-panel-card__badge {
   background: rgba(94, 234, 212, 0.15);

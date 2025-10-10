@@ -1,5 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import {
   Wrench,
   Trophy,
@@ -15,7 +14,37 @@ import {
   Target,
 } from "lucide-react";
 import SectionHeader from "./SectionHeader";
-import "./styles/Dashboard.css";
+import {
+  PanelContainer,
+  PanelBody,
+  Subtitle,
+  ToolsGrid,
+  ToolCard,
+  ToolIcon,
+  ToolTitle,
+  ToolDescription,
+  ToolBadge,
+  GroupContainer,
+  GroupHeader,
+  EmptyState,
+} from "./styles/DashboardToolsPanel.styles";
+
+// Helper do konwersji hex na rgba
+const withAlpha = (color, alpha = 1) => {
+  if (!color) return `rgba(59, 130, 246, ${alpha})`;
+  if (color.startsWith("rgba")) return color;
+  if (color.startsWith("rgb")) {
+    return color.replace("rgb(", "rgba(").replace(")", `, ${alpha})`);
+  }
+  if (color.startsWith("#")) {
+    const hex = color.replace("#", "");
+    const r = parseInt(hex.substring(0, 2), 16);
+    const g = parseInt(hex.substring(2, 4), 16);
+    const b = parseInt(hex.substring(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+  return color;
+};
 
 const toolIconMap = {
   "Navigator Spokoju": Compass,
@@ -60,14 +89,16 @@ const ritualTools = [
   {
     icon: CloudRain,
     title: "Strefa Detoksu",
-    description: "Szybki reset i chwila ulgi dzięki dźwiękom i mikro-praktykom.",
+    description:
+      "Szybki reset i chwila ulgi dzięki dźwiękom i mikro-praktykom.",
     color: "#22d3ee",
     link: "/detox",
   },
   {
     icon: Heart,
     title: "Dziennik Wdzięczności",
-    description: "Zapisz trzy dobre rzeczy z dziś i wzmacniaj pozytywne nawyki.",
+    description:
+      "Zapisz trzy dobre rzeczy z dziś i wzmacniaj pozytywne nawyki.",
     color: "#ef4444",
     link: "/tools/gratitude-journal",
   },
@@ -77,19 +108,19 @@ const DashboardToolsPanel = ({ pathTools }) => {
   const safePathTools = Array.isArray(pathTools) ? pathTools : [];
 
   return (
-    <section className="dashboard-tools-panel card border-0 shadow-sm">
-      <div className="card-body">
+    <PanelContainer>
+      <PanelBody>
         <SectionHeader title="Twoje narzędzia" Icon={Wrench} />
-        <p className="dashboard-tools-panel__subtitle text-muted">
+        <Subtitle>
           Wybierz kolejną akcję: zacznij od narzędzia ścieżki, sięgnij po
           uniwersalne wsparcie lub odpal krótki rytuał.
-        </p>
+        </Subtitle>
 
         {safePathTools.length > 0 ? (
-          <div className="dashboard-tools-panel__grid">
+          <ToolsGrid>
             {safePathTools.map((tool, index) => {
               const Icon = toolIconMap[tool.name] || toolIconMap.default;
-              const accent = tool.color || "var(--theme-accent-color, #3b82f6)";
+              const accent = tool.color || "#3b82f6";
               const badgeText =
                 (typeof tool.xp_reward === "number" && tool.xp_reward > 0
                   ? `+${tool.xp_reward} XP`
@@ -99,96 +130,75 @@ const DashboardToolsPanel = ({ pathTools }) => {
                 null;
 
               return (
-                <Link
-                  key={`path-tool-${index}`}
-                  to={tool.url || "/tools"}
-                  className="tools-panel-card"
-                >
-                  <span
-                    className="tools-panel-card__icon"
-                    style={{
-                      backgroundColor: `${accent}1a`,
-                      color: accent,
-                    }}
+                <ToolCard key={`path-tool-${index}`} to={tool.url || "/tools"}>
+                  <ToolIcon
+                    $color={accent}
+                    $bgColor={withAlpha(accent, 0.12)}
                     aria-hidden
                   >
                     <Icon size={20} />
-                  </span>
-                  <span className="tools-panel-card__title">{tool.name}</span>
-                  <span className="tools-panel-card__desc">
-                    {tool.short_description || tool.description || "Otwórz i zacznij działać"}
-                  </span>
-                  {badgeText && (
-                    <span className="tools-panel-card__badge">{badgeText}</span>
-                  )}
-                </Link>
+                  </ToolIcon>
+                  <ToolTitle>{tool.name}</ToolTitle>
+                  <ToolDescription>
+                    {tool.short_description ||
+                      tool.description ||
+                      "Otwórz i zacznij działać"}
+                  </ToolDescription>
+                  {badgeText && <ToolBadge>{badgeText}</ToolBadge>}
+                </ToolCard>
               );
             })}
-          </div>
+          </ToolsGrid>
         ) : (
-          <div className="tools-panel-empty text-muted">
+          <EmptyState>
             Dostępne narzędzia ścieżki pojawią się tutaj, gdy zostaną Ci
             przypisane.
-          </div>
+          </EmptyState>
         )}
 
-        <div className="dashboard-tools-panel__group">
-          <div className="dashboard-tools-panel__group-header">
+        <GroupContainer>
+          <GroupHeader>
             <SectionHeader title="Uniwersalne wsparcie" Icon={Sparkles} />
-          </div>
-          <div className="dashboard-tools-panel__grid dashboard-tools-panel__grid--secondary">
+          </GroupHeader>
+          <ToolsGrid $secondary>
             {universalTools.map((tool, index) => (
-              <Link
-                key={`universal-${index}`}
-                to={tool.link}
-                className="tools-panel-card"
-              >
-                <span
-                  className="tools-panel-card__icon"
-                  style={{
-                    backgroundColor: `${tool.color}12`,
-                    color: tool.color,
-                  }}
+              <ToolCard key={`universal-${index}`} to={tool.link}>
+                <ToolIcon
+                  $color={tool.color}
+                  $bgColor={withAlpha(tool.color, 0.12)}
                   aria-hidden
                 >
                   <tool.icon size={20} />
-                </span>
-                <span className="tools-panel-card__title">{tool.title}</span>
-                <span className="tools-panel-card__desc">{tool.description}</span>
-              </Link>
+                </ToolIcon>
+                <ToolTitle>{tool.title}</ToolTitle>
+                <ToolDescription>{tool.description}</ToolDescription>
+              </ToolCard>
             ))}
-          </div>
-        </div>
+          </ToolsGrid>
+        </GroupContainer>
 
-        <div className="dashboard-tools-panel__group">
-          <div className="dashboard-tools-panel__group-header">
+        <GroupContainer>
+          <GroupHeader>
             <SectionHeader title="Codzienne rytuały" Icon={Heart} />
-          </div>
-          <div className="dashboard-tools-panel__grid dashboard-tools-panel__grid--secondary">
+          </GroupHeader>
+          <ToolsGrid $secondary>
             {ritualTools.map((tool, index) => (
-              <Link
-                key={`ritual-${index}`}
-                to={tool.link}
-                className="tools-panel-card"
-              >
-                <span
-                  className="tools-panel-card__icon"
-                  style={{
-                    backgroundColor: `${tool.color}15`,
-                    color: tool.color,
-                  }}
+              <ToolCard key={`ritual-${index}`} to={tool.link}>
+                <ToolIcon
+                  $color={tool.color}
+                  $bgColor={withAlpha(tool.color, 0.15)}
                   aria-hidden
                 >
                   <tool.icon size={20} />
-                </span>
-                <span className="tools-panel-card__title">{tool.title}</span>
-                <span className="tools-panel-card__desc">{tool.description}</span>
-              </Link>
+                </ToolIcon>
+                <ToolTitle>{tool.title}</ToolTitle>
+                <ToolDescription>{tool.description}</ToolDescription>
+              </ToolCard>
             ))}
-          </div>
-        </div>
-      </div>
-    </section>
+          </ToolsGrid>
+        </GroupContainer>
+      </PanelBody>
+    </PanelContainer>
   );
 };
 
