@@ -964,15 +964,6 @@ a:hover {
   background: #6366f1;
 }
 
-.hero-features-block {
-  margin-top: clamp(2.5rem, 4.5vw, 4rem);
-  padding: 0 clamp(0.5rem, 2vw, 1.75rem);
-}
-
-.hero-features-section {
-  padding-top: clamp(1.75rem, 3.5vw, 3.5rem);
-  padding-bottom: clamp(4.5rem, 9vw, 7rem);
-}
 
 .hero-features-grid {
   max-width: min(1140px, 100%);

@@ -255,10 +255,9 @@ const HeroSection = () => {
         </Container>
       </section>
 
-      <section id="intro" className="hero-features-section">
+      <section id="intro" className="hero-features-section py-4">
         <Container className="hero-container">
           <motion.div
-            className="hero-features-block"
             variants={featuresContainerVariants}
             initial="hidden"
             animate="visible"
