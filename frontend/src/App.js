@@ -40,6 +40,9 @@ import ScrollToTop from "./components/layout/ScrollToTop";
 import { ThemeProvider } from "./context/ThemeContext";
 import GlobalStyles from "./GlobalStyles";
 import "./App.css";
+import "./styles/themes/dark-mode/oaza-spokoju-dark.css";
+import "./styles/themes/dark-mode/pewny-krok-dark.css";
+import "./styles/themes/dark-mode/sztuka-optymizmu-dark.css";
 import { useAuth } from "./context/AuthContext";
 
 const LandingRoute = ({
