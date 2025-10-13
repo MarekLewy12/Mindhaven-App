@@ -8,8 +8,8 @@
 
 const baseTheme = {
   fonts: {
-    body: "'Nunito', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-    heading: "'Nunito', 'Inter', sans-serif",
+    body: "'Figtree', 'Nunito', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    heading: "'Figtree', 'Nunito', 'Inter', sans-serif",
     monospace: "'Fira Code', 'Courier New', monospace",
   },
   fontSizes: {
