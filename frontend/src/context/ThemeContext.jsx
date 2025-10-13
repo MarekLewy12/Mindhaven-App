@@ -32,6 +32,8 @@ export const ThemeProvider = ({ children }) => {
   const auth = useAuth();
   const profile = auth?.profile;
 
+  const userIsLoggedIn = !!auth?.authTokens;
+
   // Dark mode
   const [isDarkMode, setIsDarkMode] = useState(() => {
     try {
@@ -49,12 +51,12 @@ export const ThemeProvider = ({ children }) => {
       // błędy localStorage
     }
 
-    if (isDarkMode) {
+    if (isDarkMode && userIsLoggedIn) {
       document.body.classList.add("dark-mode");
     } else {
       document.body.classList.remove("dark-mode");
     }
-  }, [isDarkMode]);
+  }, [isDarkMode, userIsLoggedIn]);
 
   const toggleDarkMode = () => {
     setIsDarkMode((prev) => !prev);
@@ -67,7 +69,7 @@ export const ThemeProvider = ({ children }) => {
     [pathCode]
   );
 
-  const mode = isDarkMode ? "dark" : "light";
+  const mode = isDarkMode && userIsLoggedIn ? "dark" : "light";
 
   const selectedVariant = themeVariants[mode] ?? defaultTheme;
 

@@ -62,7 +62,10 @@ const ProgressHighlightCard = ({ stats = {}, gamification = {} }) => {
     const xpLevelEnd = gamification?.xp_for_next_level ?? xpCurrent + 1;
     const xpProgress = Math.max(0, xpCurrent - xpLevelStart);
     const xpRequired = Math.max(1, xpLevelEnd - xpLevelStart);
-    const xpPercent = Math.min(100, Math.round((xpProgress / xpRequired) * 100));
+    const xpPercent = Math.min(
+      100,
+      Math.round((xpProgress / xpRequired) * 100)
+    );
     const xpToNext = Math.max(0, xpLevelEnd - xpCurrent);
 
     const seriesLabel = streak > 0 ? formatDays(streak) : "Brak serii";
@@ -185,7 +188,9 @@ const ProgressHighlightCard = ({ stats = {}, gamification = {} }) => {
 
         <LevelSection>
           <LevelMeta>
-            <LevelLabel $palette={palette}>Postęp do kolejnej odznaki</LevelLabel>
+            <LevelLabel $palette={palette}>
+              Postęp do kolejnej odznaki
+            </LevelLabel>
             <LevelInfo>
               Pozostało {remainingBadges}{" "}
               {remainingBadges === 1 ? "odznaka" : "odznak"}
@@ -205,7 +210,7 @@ const ProgressHighlightCard = ({ stats = {}, gamification = {} }) => {
           <FooterText>
             {nextBadgeName
               ? `Kolejna odznaka na horyzoncie: ${nextBadgeName}.`
-              : "Zgarnij kolejną odznakę wykonując dzisiejsze ćwiczenie."}
+              : "Korzystaj z aplikacji żeby zdobywać odznaki!"}
           </FooterText>
         </Footer>
       </>
