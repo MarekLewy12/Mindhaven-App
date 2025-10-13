@@ -3,6 +3,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Hammer, ShieldCheck, BrainCircuit, Anchor } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Container, Row, Col, Button, Badge } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -59,18 +60,72 @@ const HeroSection = () => {
 
   const carouselImages = ["/dashboard.png", "/dashboard.png", "/dashboard.png"];
 
+  const PrevArrow = ({ onClick }) => (
+    <button
+      type="button"
+      aria-label="Poprzedni slajd"
+      className="carousel-arrow left"
+      onClick={onClick}
+    >
+      <ChevronLeft aria-hidden="true" />
+    </button>
+  );
+
+  const NextArrow = ({ onClick }) => (
+    <button
+      type="button"
+      aria-label="Następny slajd"
+      className="carousel-arrow right"
+      onClick={onClick}
+    >
+      <ChevronRight aria-hidden="true" />
+    </button>
+  );
+
   const sliderSettings = {
     dots: true,
+    dotsClass: "slick-dots carousel-dots",
+    arrows: true,
     infinite: true,
     speed: 600,
     slidesToShow: 1,
     slidesToScroll: 1,
     centerMode: true,
-    centerPadding: "20%",
+    centerPadding: "10%",
     autoplay: true,
     autoplaySpeed: 4000,
+    waitForAnimate: false,
     pauseOnHover: true,
+    pauseOnFocus: true,
+    lazyLoad: "ondemand",
+    prevArrow: <PrevArrow />,
+    nextArrow: <NextArrow />,
+    customPaging: (index) => (
+      <button
+        type="button"
+        className="carousel-dot"
+        aria-label={`Przejdź do slajdu ${index + 1}`}
+      />
+    ),
     responsive: [
+      {
+        breakpoint: 1400,
+        settings: {
+          centerPadding: "8%",
+        },
+      },
+      {
+        breakpoint: 1200,
+        settings: {
+          centerPadding: "6%",
+        },
+      },
+      {
+        breakpoint: 992,
+        settings: {
+          centerPadding: "4%",
+        },
+      },
       {
         breakpoint: 768,
         settings: {
@@ -156,15 +211,21 @@ const HeroSection = () => {
                 <motion.div
                   className="hero-carousel-wrapper"
                   variants={itemVariants}
+                  role="region"
+                  aria-roledescription="karuzela"
+                  aria-label="Podgląd aplikacji MindHaven"
                 >
                   <Slider {...sliderSettings}>
                     {carouselImages.map((src, index) => (
                       <div key={index} className="carousel-slide">
-                        <img
-                          src={src}
-                          alt={`Podgląd aplikacji MindHaven - slajd ${index + 1}`}
-                          className="hero-visual-image"
-                        />
+                        <div className="carousel-frame">
+                          <img
+                            src={src}
+                            alt={`Podgląd aplikacji MindHaven - slajd ${index + 1}`}
+                            className="hero-visual-image"
+                            loading="lazy"
+                          />
+                        </div>
                       </div>
                     ))}
                   </Slider>
