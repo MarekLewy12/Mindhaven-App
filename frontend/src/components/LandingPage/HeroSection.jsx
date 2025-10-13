@@ -2,8 +2,19 @@ import React from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { Hammer, ShieldCheck, BrainCircuit, Anchor } from "lucide-react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Hammer,
+  ShieldCheck,
+  BrainCircuit,
+  Anchor,
+  Trophy,
+  Map,
+  Sparkles,
+  Heart,
+  Sun,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { Container, Row, Col, Button, Badge } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -36,25 +47,37 @@ const HeroSection = () => {
       icon: Hammer,
       title: "Praktyczne narzędzia, realne efekty",
       description:
-        "Otrzymujesz zestaw połączonych narzędzi, które krok po kroku pomagają odzyskać spokój i budować wewnętrzną siłę.",
+        "Zestaw połączonych narzędzi prowadzi Cię krok po kroku i przekłada wglądy na działanie.",
     },
     {
       icon: ShieldCheck,
       title: "Prywatność, na której możesz polegać",
       description:
-        "Twoje dane służą tylko Tobie. Wrażliwe zapiski, rozmowy i pamięć są szyfrowane, a dostęp do nich masz wyłącznie Ty.",
+        "Wrażliwe zapiski i rozmowy są szyfrowane. Dostęp do nich masz wyłącznie Ty.",
     },
     {
       icon: BrainCircuit,
       title: "AI, które naprawdę Cię rozumie",
       description:
-        "Asystent uczy się Twoich potrzeb i podsuwa trafne kroki. Twoja osobista Pamięć sprawia, że każda interakcja ma głębszy sens.",
+        "Asystent uczy się Twoich potrzeb i podsuwa trafne kroki — z osobistą Pamięcią.",
     },
     {
       icon: Anchor,
       title: "Przystań bez ocen i presji",
       description:
-        "To bezpieczne miejsce dla Twojego umysłu. Stworzone, by każdy mógł znaleźć wsparcie i zrozumienie we własnym tempie.",
+        "Bezpieczne miejsce dla umysłu. Wsparcie i zrozumienie we własnym tempie.",
+    },
+    {
+      icon: Trophy,
+      title: "Grywalizacja, która nagradza postępy",
+      description:
+        "Punkty, odznaki i rozdziały historii — postęp widać i czuć, a motywacja rośnie.",
+    },
+    {
+      icon: Map,
+      title: "Ścieżki dopasowane do Ciebie",
+      description:
+        "Oaza Spokoju, Pewny Krok lub Sztuka Optymizmu. Wybierz drogę i idź swoim rytmem.",
     },
   ];
 
@@ -176,9 +199,8 @@ const HeroSection = () => {
                     className="hero-subtext mx-auto"
                     variants={itemVariants}
                   >
-                    Odzyskaj spokój i zbuduj wewnętrzną siłę z pomocą prywatnego
-                    Asystenta AI, który uczy się Ciebie i dla Ciebie. Bezpieczne
-                    miejsce do refleksji, bez reklam i lęku o dane.
+                    Odzyskaj spokój i wzmacniaj się każdego dnia z prywatnym Asystentem AI,
+                    który uczy się Twojego stylu i działa po Twojej stronie. Bez reklam. Z troską o Twoje dane.
                   </motion.p>
 
                   <motion.div
@@ -235,6 +257,14 @@ const HeroSection = () => {
 
           </motion.div>
         </Container>
+        {/* Dekoracyjne, „latające” ikony – bez interakcji */}
+        <div className="hero-floating-icons" aria-hidden="true">
+          <span className="float-icon fi-1"><BrainCircuit size={22} /></span>
+          <span className="float-icon fi-2"><ShieldCheck size={22} /></span>
+          <span className="float-icon fi-3"><Sparkles size={20} /></span>
+          <span className="float-icon fi-4"><Heart size={20} /></span>
+          <span className="float-icon fi-5"><Sun size={20} /></span>
+        </div>
       </section>
 
       <section id="intro" className="hero-features-section">
@@ -253,7 +283,7 @@ const HeroSection = () => {
                 <Col
                   xs={12}
                   md={6}
-                  xl={6}
+                  lg={4}
                   key={index}
                   className="feature-card-column"
                 >
