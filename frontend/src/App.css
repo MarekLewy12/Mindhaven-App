@@ -4362,13 +4362,17 @@ body.dark-mode .theme-pewny_krok {
 }
 
 .success-entry-card {
-  border: 1px solid #e2e8f0;
-  border-top: 4px solid transparent;
+  border: 1px solid var(--success-card-border, #e2e8f0);
+  border-top: 4px solid var(--success-card-border-top, transparent);
   border-radius: 18px;
-  background: #ffffff;
-  box-shadow: 0 8px 24px rgba(30, 41, 59, 0.08) !important;
+  background: var(--success-card-bg, #ffffff);
+  box-shadow: var(
+    --success-card-shadow,
+    0 8px 24px rgba(30, 41, 59, 0.08)
+  ) !important;
   padding: 1rem 1.1rem;
   width: 100%;
+  color: var(--success-card-text, inherit);
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease;
@@ -4376,19 +4380,22 @@ body.dark-mode .theme-pewny_krok {
 
 .success-entry-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 14px 36px rgba(30, 41, 59, 0.14) !important;
+  box-shadow: var(
+    --success-card-shadow-hover,
+    0 14px 36px rgba(30, 41, 59, 0.14)
+  ) !important;
 }
 
 .theme-pewny_krok .success-entry-card {
-  border-top-color: #10b981;
+  border-top-color: var(--success-card-border-top, #10b981);
 }
 
 .theme-oaza_spokoju .success-entry-card {
-  border-top-color: #0ea5e9;
+  border-top-color: var(--success-card-border-top, #0ea5e9);
 }
 
 .theme-sztuka_optymizmu .success-entry-card {
-  border-top-color: #f4a261;
+  border-top-color: var(--success-card-border-top, #f4a261);
 }
 
 .success-entry-header {
@@ -4420,6 +4427,11 @@ body.dark-mode .theme-pewny_krok {
 .success-entry-card h6 {
   font-weight: 700;
   margin-bottom: 0.25rem;
+  color: var(--success-card-title, inherit);
+}
+
+.success-entry-card .entry-meta {
+  color: var(--success-card-meta, rgba(71, 85, 105, 0.8));
 }
 
 .success-entry-card .entry-meta span + span::before {
@@ -4443,19 +4455,19 @@ body.dark-mode .theme-pewny_krok {
 .success-section {
   border-radius: 14px;
   padding: 0.75rem;
-  background: rgba(15, 118, 110, 0.06);
+  background: var(--success-section-bg, rgba(15, 118, 110, 0.06));
 }
 
 .success-section.section-affirmation {
-  background: rgba(99, 102, 241, 0.12);
+  background: var(--success-section-affirmation-bg, rgba(99, 102, 241, 0.12));
 }
 
 .success-section.section-micro {
-  background: rgba(249, 115, 22, 0.12);
+  background: var(--success-section-micro-bg, rgba(249, 115, 22, 0.12));
 }
 
 .success-section.section-question {
-  background: rgba(14, 165, 233, 0.12);
+  background: var(--success-section-question-bg, rgba(14, 165, 233, 0.12));
 }
 
 .success-section .section-header {
@@ -4466,7 +4478,7 @@ body.dark-mode .theme-pewny_krok {
   text-transform: uppercase;
   font-size: 0.72rem;
   margin-bottom: 0.35rem;
-  color: rgba(15, 23, 42, 0.7);
+  color: var(--success-section-header, rgba(15, 23, 42, 0.7));
 }
 
 .success-section .section-header svg {
@@ -4480,6 +4492,7 @@ body.dark-mode .theme-pewny_krok {
   font-size: 0.9rem;
   white-space: pre-wrap;
   word-break: break-word;
+  color: var(--success-section-text, inherit);
 }
 
 .pinned-slider {
@@ -4498,12 +4511,12 @@ body.dark-mode .theme-pewny_krok {
 }
 
 .pinned-track::-webkit-scrollbar-thumb {
-  background: rgba(15, 118, 110, 0.4);
+  background: var(--success-scrollbar-thumb, rgba(15, 118, 110, 0.4));
   border-radius: 4px;
 }
 
 .pinned-track::-webkit-scrollbar-thumb:hover {
-  background: rgba(15, 118, 110, 0.6);
+  background: var(--success-scrollbar-thumb-hover, rgba(15, 118, 110, 0.6));
 }
 
 .pinned-item {
@@ -4516,7 +4529,10 @@ body.dark-mode .theme-pewny_krok {
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #34d399, #fbbf24, #60a5fa, #f472b6);
+  background: var(
+    --success-confetti-gradient,
+    linear-gradient(90deg, #34d399, #fbbf24, #60a5fa, #f472b6)
+  );
   animation: confettiFlash 1.2s ease;
 }
 
@@ -4536,33 +4552,52 @@ body.dark-mode .theme-pewny_krok {
 }
 
 .empty-state-card {
-  background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  background: var(
+    --success-empty-card-bg,
+    linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%)
+  );
+  border: 1px solid var(--success-empty-card-border, rgba(16, 185, 129, 0.2));
   border-radius: 20px;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06) !important;
+  box-shadow: var(
+    --success-empty-card-shadow,
+    0 12px 32px rgba(15, 23, 42, 0.06)
+  ) !important;
 }
 
 /* Tematyczne style dla karty empty state */
 .theme-oaza_spokoju .empty-state-card {
-  background: linear-gradient(135deg, #ecfeff 0%, #ffffff 100%);
-  border: 1px solid rgba(14, 165, 233, 0.2);
+  background: var(
+    --success-empty-card-bg,
+    linear-gradient(135deg, #ecfeff 0%, #ffffff 100%)
+  );
+  border: 1px solid var(--success-empty-card-border, rgba(14, 165, 233, 0.2));
 }
 
 .theme-pewny_krok .empty-state-card {
-  background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  background: var(
+    --success-empty-card-bg,
+    linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%)
+  );
+  border: 1px solid var(--success-empty-card-border, rgba(16, 185, 129, 0.2));
 }
 
 .theme-sztuka_optymizmu .empty-state-card {
-  background: linear-gradient(135deg, #fffaf4 0%, #ffffff 100%);
-  border: 1px solid rgba(244, 161, 97, 0.2);
+  background: var(
+    --success-empty-card-bg,
+    linear-gradient(135deg, #fffaf4 0%, #ffffff 100%)
+  );
+  border: 1px solid var(--success-empty-card-border, rgba(244, 161, 97, 0.2));
 }
 
 .success-form-card {
-  background: #ffffff;
+  background: var(--success-form-bg, #ffffff);
   border-radius: 24px;
-  box-shadow: 0 16px 40px rgba(30, 41, 59, 0.12) !important;
-  border: 2px solid #e5e7eb;
+  box-shadow: var(
+    --success-form-shadow,
+    0 16px 40px rgba(30, 41, 59, 0.12)
+  ) !important;
+  border: 2px solid var(--success-form-border, #e5e7eb);
+  color: var(--success-form-text, inherit);
 }
 
 .success-form-body {
@@ -4581,37 +4616,46 @@ body.dark-mode .theme-pewny_krok {
   position: relative;
 }
 
+
 .success-textarea {
   border-radius: 18px;
-  border: 2px solid #dde1e6;
-  background-color: #f9fafb;
+  border: 2px solid var(--success-textarea-border, #dde1e6);
+  background-color: var(--success-textarea-bg, #f9fafb);
   padding: 2.4rem 1.2rem 1.2rem;
   font-size: 0.98rem;
-  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.08);
+  color: var(--success-textarea-text, inherit);
+  box-shadow: var(
+    --success-textarea-shadow,
+    inset 0 0 0 1px rgba(16, 185, 129, 0.08)
+  );
   transition:
     border-color 0.25s ease,
     box-shadow 0.25s ease,
     opacity 0.25s ease;
 }
 
+.success-textarea::placeholder {
+  color: var(--success-textarea-placeholder, rgba(71, 85, 105, 0.5));
+}
+
 .success-textarea:focus {
-  border-color: rgba(16, 185, 129, 0.7);
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+  border-color: var(--success-textarea-focus-border, rgba(16, 185, 129, 0.7));
+  box-shadow: 0 0 0 4px var(--success-textarea-focus-ring, rgba(16, 185, 129, 0.15));
 }
 
 .theme-pewny_krok .success-textarea:focus {
-  border-color: #0f766e;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+  border-color: var(--success-textarea-focus-border, #0f766e);
+  box-shadow: 0 0 0 4px var(--success-textarea-focus-ring, rgba(16, 185, 129, 0.2));
 }
 
 .theme-oaza_spokoju .success-textarea:focus {
-  border-color: #0e7490;
-  box-shadow: 0 0 0 4px rgba(14, 116, 144, 0.2);
+  border-color: var(--success-textarea-focus-border, #0e7490);
+  box-shadow: 0 0 0 4px var(--success-textarea-focus-ring, rgba(14, 116, 144, 0.2));
 }
 
 .theme-sztuka_optymizmu .success-textarea:focus {
-  border-color: #f4a261;
-  box-shadow: 0 0 0 4px rgba(244, 161, 97, 0.2);
+  border-color: var(--success-textarea-focus-border, #f4a261);
+  box-shadow: 0 0 0 4px var(--success-textarea-focus-ring, rgba(244, 161, 97, 0.2));
 }
 
 .success-textarea.placeholder-off {
@@ -4628,7 +4672,7 @@ body.dark-mode .theme-pewny_krok {
   top: 1.1rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: rgba(16, 185, 129, 0.85);
+  color: var(--success-placeholder-hint, rgba(16, 185, 129, 0.85));
   transition:
     opacity 0.3s ease,
     transform 0.3s ease;
@@ -4637,15 +4681,15 @@ body.dark-mode .theme-pewny_krok {
 }
 
 .theme-oaza_spokoju .placeholder-hint {
-  color: rgba(14, 116, 144, 0.85);
+  color: var(--success-placeholder-hint, rgba(14, 116, 144, 0.85));
 }
 
 .theme-pewny_krok .placeholder-hint {
-  color: rgba(16, 185, 129, 0.85);
+  color: var(--success-placeholder-hint, rgba(16, 185, 129, 0.85));
 }
 
 .theme-sztuka_optymizmu .placeholder-hint {
-  color: rgba(244, 161, 97, 0.85);
+  color: var(--success-placeholder-hint, rgba(244, 161, 97, 0.85));
 }
 
 .placeholder-hint.hint-on {
@@ -4658,29 +4702,45 @@ body.dark-mode .theme-pewny_krok {
   transform: translateY(-6px);
 }
 
+
 .success-form-card .btn-success {
   border-radius: 999px;
   padding: 0.75rem 1.8rem;
   font-weight: 700;
-  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
+  background: var(--success-button-bg, #0f766e);
+  border-color: var(--success-button-border, #0f766e);
+  box-shadow: var(
+    --success-button-shadow,
+    0 10px 24px rgba(16, 185, 129, 0.25)
+  );
+  color: var(--success-button-text, #ffffff);
 }
 
 .theme-oaza_spokoju .success-form-card .btn-success {
-  background-color: #0e7490;
-  border-color: #0e7490;
-  box-shadow: 0 10px 24px rgba(14, 116, 144, 0.25);
+  background: var(--success-button-bg, #0e7490);
+  border-color: var(--success-button-border, #0e7490);
+  box-shadow: var(
+    --success-button-shadow,
+    0 10px 24px rgba(14, 116, 144, 0.25)
+  );
 }
 
 .theme-pewny_krok .success-form-card .btn-success {
-  background-color: #0f766e;
-  border-color: #0f766e;
-  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
+  background: var(--success-button-bg, #0f766e);
+  border-color: var(--success-button-border, #0f766e);
+  box-shadow: var(
+    --success-button-shadow,
+    0 10px 24px rgba(16, 185, 129, 0.25)
+  );
 }
 
 .theme-sztuka_optymizmu .success-form-card .btn-success {
-  background-color: #f4a261;
-  border-color: #f4a261;
-  box-shadow: 0 10px 24px rgba(244, 161, 97, 0.25);
+  background: var(--success-button-bg, #f4a261);
+  border-color: var(--success-button-border, #f4a261);
+  box-shadow: var(
+    --success-button-shadow,
+    0 10px 24px rgba(244, 161, 97, 0.25)
+  );
 }
 
 .success-form-card .btn-success:disabled {
@@ -4689,38 +4749,55 @@ body.dark-mode .theme-pewny_krok {
 }
 
 .success-form-card .btn-success:not(:disabled):hover {
-  box-shadow: 0 16px 38px rgba(16, 185, 129, 0.4);
+  box-shadow: var(
+    --success-button-shadow-hover,
+    0 16px 38px rgba(16, 185, 129, 0.4)
+  );
+  background: var(--success-button-hover-bg, var(--success-button-bg, #0f766e));
+  border-color: var(
+    --success-button-hover-border,
+    var(--success-button-border, #0f766e)
+  );
 }
 
 .theme-oaza_spokoju .success-form-card .btn-success:not(:disabled):hover {
-  background-color: #0ea5e9;
-  border-color: #0ea5e9;
-  box-shadow: 0 16px 38px rgba(14, 116, 144, 0.4);
+  background: var(--success-button-hover-bg, #0ea5e9);
+  border-color: var(--success-button-hover-border, #0ea5e9);
+  box-shadow: var(
+    --success-button-shadow-hover,
+    0 16px 38px rgba(14, 116, 144, 0.4)
+  );
 }
 
 .theme-pewny_krok .success-form-card .btn-success:not(:disabled):hover {
-  background-color: #10b981;
-  border-color: #10b981;
-  box-shadow: 0 16px 38px rgba(16, 185, 129, 0.4);
+  background: var(--success-button-hover-bg, #10b981);
+  border-color: var(--success-button-hover-border, #10b981);
+  box-shadow: var(
+    --success-button-shadow-hover,
+    0 16px 38px rgba(16, 185, 129, 0.4)
+  );
 }
 
 .theme-sztuka_optymizmu .success-form-card .btn-success:not(:disabled):hover {
-  background-color: #e98b42;
-  border-color: #e98b42;
-  box-shadow: 0 16px 38px rgba(244, 161, 97, 0.35);
+  background: var(--success-button-hover-bg, #e98b42);
+  border-color: var(--success-button-hover-border, #e98b42);
+  box-shadow: var(
+    --success-button-shadow-hover,
+    0 16px 38px rgba(244, 161, 97, 0.35)
+  );
 }
 
 /* Tematyczne kolory dla elementów success w Success Vault */
 .theme-oaza_spokoju .success-vault-page .text-success {
-  color: #0e7490 !important;
+  color: var(--success-highlight, #0e7490) !important;
 }
 
 .theme-pewny_krok .success-vault-page .text-success {
-  color: #10b981 !important;
+  color: var(--success-highlight, #10b981) !important;
 }
 
 .theme-sztuka_optymizmu .success-vault-page .text-success {
-  color: #f4a261 !important;
+  color: var(--success-highlight, #f4a261) !important;
 }
 
 .success-vault-page .hero-full-tagline {
@@ -4729,6 +4806,7 @@ body.dark-mode .theme-pewny_krok {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  color: var(--success-hero-tagline, inherit);
 }
 
 .monthly-group {
@@ -4738,27 +4816,169 @@ body.dark-mode .theme-pewny_krok {
 }
 
 .monthly-group h5 {
-  color: #0f766e;
+  color: var(--success-monthly-title, #0f766e);
   font-size: 1.1rem;
   font-weight: 700;
-  border-bottom: 2px solid;
+  border-bottom: 2px solid var(--success-monthly-divider, rgba(16, 185, 129, 0.25));
   padding-bottom: 0.75rem;
   margin-bottom: 1.5rem;
 }
 
+body.dark-mode .success-entry-card {
+  background: var(--success-card-bg, rgba(15, 23, 42, 0.85));
+  border-color: var(--success-card-border, rgba(148, 163, 184, 0.24));
+  color: var(--success-card-text, rgba(226, 232, 240, 0.92));
+  box-shadow: var(
+    --success-card-shadow,
+    0 16px 36px rgba(2, 6, 23, 0.45)
+  ) !important;
+}
+
+body.dark-mode .success-entry-card:hover {
+  box-shadow: var(
+    --success-card-shadow-hover,
+    0 26px 54px rgba(2, 6, 23, 0.55)
+  ) !important;
+}
+
+body.dark-mode .success-entry-card h6 {
+  color: var(--success-card-title, rgba(236, 244, 255, 0.95));
+}
+
+body.dark-mode .success-entry-card .entry-meta {
+  color: var(--success-card-meta, rgba(203, 213, 225, 0.75));
+}
+
+body.dark-mode .success-section {
+  background: var(--success-section-bg, rgba(59, 130, 246, 0.12));
+}
+
+body.dark-mode .success-section.section-affirmation {
+  background: var(--success-section-affirmation-bg, rgba(168, 85, 247, 0.18));
+}
+
+body.dark-mode .success-section.section-micro {
+  background: var(--success-section-micro-bg, rgba(249, 115, 22, 0.18));
+}
+
+body.dark-mode .success-section.section-question {
+  background: var(--success-section-question-bg, rgba(14, 165, 233, 0.16));
+}
+
+body.dark-mode .success-section .section-header {
+  color: var(--success-section-header, rgba(224, 231, 255, 0.85));
+}
+
+body.dark-mode .success-section p {
+  color: var(--success-section-text, rgba(226, 232, 240, 0.95));
+}
+
+body.dark-mode .success-confetti {
+  background: var(
+    --success-confetti-gradient,
+    linear-gradient(90deg, rgba(94, 234, 212, 0.65), rgba(129, 140, 248, 0.75), rgba(56, 189, 248, 0.7))
+  );
+}
+
+body.dark-mode .pinned-track::-webkit-scrollbar-thumb {
+  background: var(--success-scrollbar-thumb, rgba(94, 234, 212, 0.4));
+}
+
+body.dark-mode .pinned-track::-webkit-scrollbar-thumb:hover {
+  background: var(--success-scrollbar-thumb-hover, rgba(94, 234, 212, 0.55));
+}
+
+body.dark-mode .empty-state-card {
+  background: var(
+    --success-empty-card-bg,
+    linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%)
+  );
+  border-color: var(--success-empty-card-border, rgba(94, 234, 212, 0.25));
+  box-shadow: var(
+    --success-empty-card-shadow,
+    0 18px 48px rgba(2, 6, 23, 0.45)
+  ) !important;
+}
+
+body.dark-mode .success-form-card {
+  background: var(--success-form-bg, rgba(15, 23, 42, 0.92));
+  border-color: var(--success-form-border, rgba(148, 163, 184, 0.18));
+  box-shadow: var(
+    --success-form-shadow,
+    0 28px 60px rgba(2, 6, 23, 0.5)
+  ) !important;
+  color: var(--success-form-text, rgba(226, 232, 240, 0.95));
+}
+
+body.dark-mode .success-form-header h2 {
+  color: var(--success-form-text, rgba(236, 244, 255, 0.95));
+}
+
+body.dark-mode .success-textarea {
+  background-color: var(--bg-input);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--accent-light, rgba(59, 130, 246, 0.2));
+}
+
+body.dark-mode .success-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+body.dark-mode .success-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-light, rgba(59, 130, 246, 0.2));
+}
+
+body.dark-mode .placeholder-hint {
+  color: var(--accent);
+}
+
+body.dark-mode .success-form-card .btn-success {
+  background: var(--success-button-bg, linear-gradient(135deg, #14b8a6, #0ea5e9));
+  border-color: var(--success-button-border, #14b8a6);
+  box-shadow: var(
+    --success-button-shadow,
+    0 14px 34px rgba(14, 165, 233, 0.35)
+  );
+  color: var(--success-button-text, #f8fafc);
+}
+
+body.dark-mode .success-form-card .btn-success:not(:disabled):hover {
+  background: var(--success-button-hover-bg, linear-gradient(135deg, #0ea5e9, #14b8a6));
+  border-color: var(--success-button-hover-border, #0ea5e9);
+  box-shadow: var(
+    --success-button-shadow-hover,
+    0 20px 46px rgba(20, 184, 166, 0.45)
+  );
+}
+
+body.dark-mode .success-vault-page .text-success {
+  color: var(--success-highlight, #5eead4) !important;
+}
+
+body.dark-mode .success-vault-page .hero-full-tagline {
+  color: var(--success-hero-tagline, rgba(226, 232, 240, 0.85));
+}
+
+body.dark-mode .monthly-group h5 {
+  color: var(--success-monthly-title, rgba(94, 234, 212, 0.92));
+  border-color: var(--success-monthly-divider, rgba(94, 234, 212, 0.32));
+}
+
 .theme-pewny_krok .monthly-group h5 {
-  color: #0f766e;
-  border-color: rgba(16, 185, 129, 0.25);
+  color: var(--success-monthly-title, #0f766e);
+  border-color: var(--success-monthly-divider, rgba(16, 185, 129, 0.25));
 }
 
 .theme-oaza_spokoju .monthly-group h5 {
-  color: #0e7490;
-  border-color: rgba(14, 165, 233, 0.25);
+  color: var(--success-monthly-title, #0e7490);
+  border-color: var(--success-monthly-divider, rgba(14, 165, 233, 0.25));
 }
 
 .theme-sztuka_optymizmu .monthly-group h5 {
-  color: #f4a261;
-  border-color: rgba(244, 161, 97, 0.25);
+  color: var(--success-monthly-title, #f4a261);
+  border-color: var(--success-monthly-divider, rgba(244, 161, 97, 0.25));
 }
 
 @media (max-width: 768px) {
