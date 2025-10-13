@@ -82,12 +82,12 @@ const AchievementsPage = () => {
 
       {!loading && !error && (
         <>
-          <div className="mb-4">
-            <h2 className="d-flex align-items-center gap-3">
-              <Award size={32} className="text-warning" />
-              Osiągnięcia
-            </h2>
-            <p className="text-muted">
+          <div className="achievements-header">
+            <div className="achievements-icon" aria-hidden="true">
+              <Award size={36} />
+            </div>
+            <h2 className="achievements-title">Osiągnięcia</h2>
+            <p className="achievements-subtitle">
               Kolekcja Twoich odznak i nagród za aktywność
             </p>
           </div>

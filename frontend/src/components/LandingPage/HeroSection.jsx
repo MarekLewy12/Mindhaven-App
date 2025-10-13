@@ -78,7 +78,12 @@ const HeroSection = () => {
     },
   ];
 
-  const carouselImages = ["/dashboard.png", "/dashboard.png", "/dashboard.png"];
+  const carouselImages = [
+    "/dashboard.png",
+    "/badges.png",
+    "/vault.png",
+    "/gratitude.png",
+  ];
 
   const PrevArrow = ({ onClick }) => (
     <button
@@ -114,7 +119,7 @@ const HeroSection = () => {
     centerPadding: "5%",
     autoplay: true,
     autoplaySpeed: 4000,
-    waitForAnimate: false,
+    waitForAnimate: true,
     pauseOnHover: true,
     pauseOnFocus: true,
     lazyLoad: "ondemand",
@@ -188,7 +193,9 @@ const HeroSection = () => {
 
                   <motion.h1 className="hero-heading" variants={itemVariants}>
                     Miejsce, w którym{" "}
-                    <span className="brand-name-gradient">możesz być sobą</span>
+                    <span className="brand-name-gradient">
+                      możesz być sobą.
+                    </span>
                   </motion.h1>
 
                   <motion.p
@@ -242,7 +249,6 @@ const HeroSection = () => {
                             src={src}
                             alt={`Podgląd aplikacji MindHaven - slajd ${index + 1}`}
                             className="hero-visual-image"
-                            loading="lazy"
                           />
                         </div>
                       </div>
