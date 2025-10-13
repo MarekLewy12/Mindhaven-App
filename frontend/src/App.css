@@ -696,7 +696,11 @@ a:hover {
   position: relative;
   border-bottom: 4px solid transparent;
   border-image-slice: 1;
-  border-image-source: linear-gradient(90deg, rgba(59,130,246,0.28), rgba(139,92,246,0.28));
+  border-image-source: linear-gradient(
+    90deg,
+    rgba(59, 130, 246, 0.28),
+    rgba(139, 92, 246, 0.28)
+  );
   min-height: 100vh;
   min-height: 100svh;
   padding-top: calc(var(--header-offset) + 4rem);
@@ -1768,7 +1772,7 @@ a:hover {
   font-size: 3.75rem;
   margin-bottom: 1.5rem;
   letter-spacing: -0.02em;
-  color: #1e3a8a;
+  color: #4c1d95;
   text-shadow: none;
   max-width: clamp(920px, 90vw, 1320px);
   margin-left: auto;
@@ -1776,14 +1780,13 @@ a:hover {
 }
 
 .brand-name-gradient {
-  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #a855f7 100%);
+  background: linear-gradient(135deg, #667eea 0%, #8b5cf6 50%, #a37ff0 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   font-weight: 900;
   display: inline-block;
 }
-
 @keyframes pulse-border {
   0%,
   100% {
@@ -5560,9 +5563,9 @@ body.dark-mode.theme-pewny_krok .action-plan-page .btn-outline-secondary:hover {
   }
 }
 
-
 @keyframes aurora-flow {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate(-50%, -50%) scale(1) rotate(0deg);
   }
   25% {
@@ -5584,6 +5587,10 @@ body.dark-mode.theme-pewny_krok .action-plan-page .btn-outline-secondary:hover {
 }
 
 @media (min-width: 1600px) {
-  .hero-heading { font-size: 4rem; }
-  .hero-subtext { font-size: 1.25rem; }
+  .hero-heading {
+    font-size: 4rem;
+  }
+  .hero-subtext {
+    font-size: 1.25rem;
+  }
 }

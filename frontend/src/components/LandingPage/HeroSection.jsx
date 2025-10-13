@@ -187,17 +187,17 @@ const HeroSection = () => {
                   </motion.div>
 
                   <motion.h1 className="hero-heading" variants={itemVariants}>
-                    <span className="brand-name-gradient">Miejsce, w którym</span>
-                    <br />
-                    możesz być sobą
+                    Miejsce, w którym{" "}
+                    <span className="brand-name-gradient">możesz być sobą</span>
                   </motion.h1>
 
                   <motion.p
                     className="hero-subtext mx-auto"
                     variants={itemVariants}
                   >
-                    Odzyskaj spokój i wzmacniaj się każdego dnia z prywatnym Asystentem AI,
-                    który uczy się Twojego stylu i działa po Twojej stronie. Bez reklam. Z troską o Twoje dane.
+                    Odzyskaj spokój i wzmacniaj się każdego dnia, dzięki
+                    prywatnej sztucznej inteligencji. Bez reklam. Z troską o
+                    Twoje dane.
                   </motion.p>
 
                   <motion.div
@@ -251,7 +251,6 @@ const HeroSection = () => {
                 </motion.div>
               </Col>
             </Row>
-
           </motion.div>
         </Container>
       </section>
@@ -264,7 +263,10 @@ const HeroSection = () => {
             initial="hidden"
             animate="visible"
           >
-            <motion.h2 className="hero-features-heading" variants={itemVariants}>
+            <motion.h2
+              className="hero-features-heading"
+              variants={itemVariants}
+            >
               Twoja prywatna przestrzeń do wzrostu
             </motion.h2>
             <Row className="g-4 g-xl-5 justify-content-center hero-features-grid">
