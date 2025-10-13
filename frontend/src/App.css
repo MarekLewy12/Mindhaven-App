@@ -546,8 +546,8 @@ a:hover {
 --------------------------------------------------------------*/
 
 .hero-main-logo {
-  width: 124px;
-  height: 124px;
+  width: clamp(128px, 10.5vw, 156px);
+  height: clamp(128px, 10.5vw, 156px);
   object-fit: contain;
   filter: drop-shadow(0 4px 12px rgba(59, 130, 246, 0.15));
   transition: all 0.4s ease;
@@ -784,7 +784,7 @@ a:hover {
   border-radius: clamp(14px, 2vw, 22px);
   overflow: hidden;
   background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 2px solid rgba(139, 92, 246, 0.4);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
 }
 
@@ -931,7 +931,7 @@ a:hover {
 }
 
 .hero-features-section {
-  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(1.75rem, 3.5vw, 3.5rem);
   padding-bottom: clamp(4.5rem, 9vw, 7rem);
 }
 
@@ -1735,6 +1735,9 @@ a:hover {
   letter-spacing: -0.02em;
   color: #1e3a8a;
   text-shadow: none;
+  max-width: clamp(760px, 80vw, 1120px);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .brand-name-gradient {
@@ -1784,7 +1787,7 @@ a:hover {
 }
 
 .hero-subtext {
-  max-width: 560px;
+  max-width: 640px;
   margin-top: 1.5rem;
   margin-bottom: 2rem;
   color: #475569;
@@ -5522,79 +5525,61 @@ body.dark-mode.theme-pewny_krok .action-plan-page .btn-outline-secondary:hover {
   }
 }
 
-/* --- Hero: pływające ikony --- */
+
+/* --- Hero: Efekt Zorzy (Aurora Effect) --- */
 .hero-section {
   position: relative;
   overflow: hidden;
 }
 
-.hero-floating-icons {
+.hero-section::before,
+.hero-section::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  pointer-events: none;
   z-index: 1;
-}
-
-.float-icon {
-  position: absolute;
-  display: inline-grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
+  top: 50%;
+  left: 50%;
+  width: 120vw;
+  height: 120vw;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(231, 233, 255, 0.9);
-  box-shadow: 0 8px 24px rgba(30, 41, 59, 0.12);
-  animation: floatY 6s ease-in-out infinite;
+  opacity: 0.15;
+  filter: blur(120px);
+  will-change: transform;
 }
 
-.float-icon svg {
-  opacity: 0.9;
+.hero-section::before {
+  background-image: radial-gradient(circle, rgba(201, 216, 255, 0.45), rgba(139, 92, 246, 0.2) 45%, rgba(255, 255, 255, 0) 75%);
+  animation: aurora-flow 22s linear infinite;
 }
 
-.fi-1 {
-  left: 4%;
-  top: 26%;
-  animation-duration: 7.2s;
+.hero-section::after {
+  background-image: radial-gradient(circle, rgba(228, 216, 255, 0.4), rgba(244, 114, 182, 0.18) 55%, rgba(255, 255, 255, 0) 85%);
+  animation: aurora-flow 28s linear infinite reverse;
+  animation-delay: -8s;
 }
 
-.fi-2 {
-  right: 6%;
-  top: 22%;
-  animation-duration: 6.4s;
-}
-
-.fi-3 {
-  left: 8%;
-  bottom: 18%;
-  animation-duration: 7.6s;
-}
-
-.fi-4 {
-  right: 10%;
-  bottom: 24%;
-  animation-duration: 6.8s;
-}
-
-.fi-5 {
-  left: 14%;
-  top: 12%;
-  animation-duration: 7.8s;
-}
-
-@keyframes floatY {
+@keyframes aurora-flow {
   0%,
   100% {
-    transform: translateY(-6px);
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(-40%, -60%) scale(1.1) rotate(90deg);
   }
 
   50% {
-    transform: translateY(6px);
+    transform: translate(-50%, -45%) scale(1) rotate(180deg);
+  }
+
+  75% {
+    transform: translate(-60%, -40%) scale(1.1) rotate(270deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .float-icon {
+  .hero-section::before,
+  .hero-section::after {
     animation: none;
   }
 }

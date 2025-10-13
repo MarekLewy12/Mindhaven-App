@@ -9,9 +9,6 @@ import {
   Anchor,
   Trophy,
   Map,
-  Sparkles,
-  Heart,
-  Sun,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
@@ -169,11 +166,11 @@ const HeroSection = () => {
             animate="visible"
           >
             <Row className="justify-content-center">
-              <Col lg={11} xl={10} xxl={9}>
+              <Col lg={12} xl={11} xxl={10}>
                 <div className="text-center">
                   <motion.div variants={itemVariants} className="mb-4">
                     <img
-                      src="/mindhaven_no_text.png"
+                      src="/mindhaven_full.png"
                       alt="MindHaven logo"
                       className="hero-main-logo"
                     />
@@ -257,14 +254,6 @@ const HeroSection = () => {
 
           </motion.div>
         </Container>
-        {/* Dekoracyjne, „latające” ikony – bez interakcji */}
-        <div className="hero-floating-icons" aria-hidden="true">
-          <span className="float-icon fi-1"><BrainCircuit size={22} /></span>
-          <span className="float-icon fi-2"><ShieldCheck size={22} /></span>
-          <span className="float-icon fi-3"><Sparkles size={20} /></span>
-          <span className="float-icon fi-4"><Heart size={20} /></span>
-          <span className="float-icon fi-5"><Sun size={20} /></span>
-        </div>
       </section>
 
       <section id="intro" className="hero-features-section">
