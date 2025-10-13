@@ -399,6 +399,193 @@ body.dark-mode.theme-oaza_spokoju .activity-description {
   color: rgba(209, 213, 219, 0.7);
 }
 
+/* ===== DETOX ZONE STYLES ===== */
+
+body.dark-mode.theme-oaza_spokoju .detox-zone-page,
+body.dark-mode .theme-oaza_spokoju .detox-zone-page {
+  background:
+    radial-gradient(
+      circle at 4% -20%,
+      rgba(96, 165, 250, 0.16),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 102% -10%,
+      rgba(148, 197, 255, 0.12),
+      transparent 60%
+    ),
+    linear-gradient(150deg, #0f172a 0%, #111c32 55%, #0b1220 100%);
+  color: var(--text-primary);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-quickstart-card,
+body.dark-mode .theme-oaza_spokoju .detox-quickstart-card {
+  background:
+    linear-gradient(160deg, rgba(24, 36, 58, 0.94), rgba(17, 24, 39, 0.96))
+      padding-box,
+    linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(96, 165, 250, 0.32))
+      border-box;
+  border: 1px solid transparent;
+  box-shadow: var(--oaza-shadow-soft);
+  color: var(--theme-primary-text);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-quickstart-card .card-body,
+body.dark-mode .theme-oaza_spokoju .detox-quickstart-card .card-body {
+  background: transparent;
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-quickstart-card .qs-sub,
+body.dark-mode .theme-oaza_spokoju .detox-quickstart-card .qs-sub,
+body.dark-mode.theme-oaza_spokoju .detox-hero-sub,
+body.dark-mode .theme-oaza_spokoju .detox-hero-sub {
+  color: var(--text-secondary);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-quickstart-card .chip,
+body.dark-mode.theme-oaza_spokoju .detox-info-chips .chip,
+body.dark-mode .theme-oaza_spokoju .detox-quickstart-card .chip,
+body.dark-mode .theme-oaza_spokoju .detox-info-chips .chip {
+  color: var(--theme-primary-text);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-quickstart-card .chip svg,
+body.dark-mode.theme-oaza_spokoju .detox-info-chips .chip svg,
+body.dark-mode .theme-oaza_spokoju .detox-quickstart-card .chip svg,
+body.dark-mode .theme-oaza_spokoju .detox-info-chips .chip svg {
+  color: var(--accent);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-quickstart-card .btn-light,
+body.dark-mode .theme-oaza_spokoju .detox-quickstart-card .btn-light {
+  background: linear-gradient(135deg, #93c5fd, #60a5fa);
+  color: #0b1220;
+  border: none;
+  box-shadow: 0 14px 32px rgba(13, 21, 40, 0.38);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-quickstart-card .btn-light:hover,
+body.dark-mode.theme-oaza_spokoju .detox-quickstart-card .btn-light:focus-visible,
+body.dark-mode .theme-oaza_spokoju .detox-quickstart-card .btn-light:hover,
+body.dark-mode .theme-oaza_spokoju .detox-quickstart-card .btn-light:focus-visible {
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  box-shadow: 0 18px 42px rgba(13, 21, 40, 0.5);
+  color: #0b1220;
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-zone-card,
+body.dark-mode .theme-oaza_spokoju .detox-zone-card {
+  background: linear-gradient(160deg, rgba(24, 36, 58, 0.92), rgba(17, 24, 39, 0.96));
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  box-shadow: var(--oaza-shadow-soft);
+  color: var(--theme-primary-text);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-zone-card .dzc-icon,
+body.dark-mode .theme-oaza_spokoju .detox-zone-card .dzc-icon {
+  color: var(--accent);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-zone-card .dzc-title,
+body.dark-mode .theme-oaza_spokoju .detox-zone-card .dzc-title {
+  color: var(--theme-primary-text);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-zone-card .dzc-sub,
+body.dark-mode .theme-oaza_spokoju .detox-zone-card .dzc-sub {
+  color: var(--theme-secondary-text);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-zone-card .dzc-hint,
+body.dark-mode .theme-oaza_spokoju .detox-zone-card .dzc-hint {
+  color: var(--text-muted);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-zone-card:hover,
+body.dark-mode.theme-oaza_spokoju .detox-zone-card:focus-visible,
+body.dark-mode .theme-oaza_spokoju .detox-zone-card:hover,
+body.dark-mode .theme-oaza_spokoju .detox-zone-card:focus-visible {
+  border-color: rgba(147, 197, 253, 0.7);
+  box-shadow: 0 22px 46px rgba(12, 21, 40, 0.55);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-zone-card.disabled,
+body.dark-mode .theme-oaza_spokoju .detox-zone-card.disabled {
+  background: rgba(17, 24, 39, 0.65);
+  border-color: rgba(96, 165, 250, 0.18);
+  color: rgba(148, 163, 184, 0.6);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-zone-card.disabled .dzc-icon,
+body.dark-mode .theme-oaza_spokoju .detox-zone-card.disabled .dzc-icon {
+  color: rgba(96, 165, 250, 0.35);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-preview,
+body.dark-mode .theme-oaza_spokoju .detox-preview {
+  background: linear-gradient(155deg, rgba(24, 36, 58, 0.92), rgba(17, 24, 39, 0.96));
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  box-shadow: var(--oaza-shadow-soft);
+  color: var(--theme-primary-text);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-preview .pi.sub,
+body.dark-mode .theme-oaza_spokoju .detox-preview .pi.sub {
+  color: var(--theme-secondary-text);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-preview .pi.hint,
+body.dark-mode .theme-oaza_spokoju .detox-preview .pi.hint {
+  color: var(--text-muted);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-preview:hover,
+body.dark-mode.theme-oaza_spokoju .detox-preview:focus-visible,
+body.dark-mode .theme-oaza_spokoju .detox-preview:hover,
+body.dark-mode .theme-oaza_spokoju .detox-preview:focus-visible {
+  border-color: rgba(147, 197, 253, 0.45);
+  box-shadow: 0 20px 44px rgba(12, 21, 40, 0.52);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-tags .tag,
+body.dark-mode .theme-oaza_spokoju .detox-tags .tag {
+  background: rgba(96, 165, 250, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  color: var(--theme-primary-text);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-tags .tag svg,
+body.dark-mode .theme-oaza_spokoju .detox-tags .tag svg {
+  color: var(--accent);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-affirmation,
+body.dark-mode .theme-oaza_spokoju .detox-affirmation {
+  color: rgba(147, 197, 253, 0.85);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-enter-btn,
+body.dark-mode .theme-oaza_spokoju .detox-enter-btn {
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  color: #0b1220;
+  border: 1px solid rgba(96, 165, 250, 0.38);
+  box-shadow:
+    inset 0 0 0 1px rgba(13, 21, 40, 0.35),
+    0 16px 32px rgba(12, 21, 40, 0.48);
+}
+
+body.dark-mode.theme-oaza_spokoju .detox-enter-btn:hover,
+body.dark-mode.theme-oaza_spokoju .detox-enter-btn:focus-visible,
+body.dark-mode .theme-oaza_spokoju .detox-enter-btn:hover,
+body.dark-mode .theme-oaza_spokoju .detox-enter-btn:focus-visible {
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  border-color: rgba(147, 197, 253, 0.65);
+  box-shadow:
+    inset 0 0 0 1px rgba(13, 21, 40, 0.45),
+    0 22px 44px rgba(12, 21, 40, 0.55);
+  color: #0b1220;
+}
+
 /* Sekcje i nagłówki */
 body.dark-mode.theme-oaza_spokoju .dh-section-header::before,
 body.dark-mode.theme-oaza_spokoju .dh-section-icon {

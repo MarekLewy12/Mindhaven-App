@@ -974,7 +974,6 @@
 .theme-oaza_spokoju .detox-tags .tag {
   color: #1e3a8a;
   background: rgba(59, 130, 246, 0.1);
-  border-color: rgba(59, 130, 246, 0.35);
 }
 .theme-oaza_spokoju .detox-affirmation {
   color: var(--theme-accent-contrast, #8c4f28);
@@ -1033,7 +1032,6 @@
 .theme-pewny_krok .detox-tags .tag {
   color: #065f46;
   background: rgba(45, 212, 191, 0.1);
-  border-color: rgba(45, 212, 191, 0.35);
 }
 .theme-pewny_krok .detox-affirmation {
   color: #0f766e;
@@ -1089,12 +1087,10 @@
 .theme-sztuka_optymizmu .detox-badge {
   color: var(--theme-accent-contrast, #8c4f28);
   background: rgba(244, 161, 97, 0.12);
-  border-color: rgba(244, 161, 97, 0.45);
 }
 .theme-sztuka_optymizmu .detox-tags .tag {
   color: var(--theme-accent-contrast, #8c4f28);
   background: rgba(246, 189, 96, 0.12);
-  border-color: rgba(244, 161, 97, 0.35);
 }
 .theme-sztuka_optymizmu .detox-affirmation {
   color: var(--theme-accent-contrast, #8c4f28);
@@ -1116,7 +1112,6 @@
   box-shadow: 0 10px 22px rgba(244, 161, 97, 0.18);
 }
 .theme-sztuka_optymizmu .detox-preview {
-  border-color: rgba(244, 161, 97, 0.45);
 }
 .theme-sztuka_optymizmu .detox-promo-bg {
   background: radial-gradient(
@@ -2494,24 +2489,20 @@
   border-radius: 999px;
   background: rgba(72, 202, 228, 0.12);
   color: #0b7285;
-  border: 1px solid rgba(72, 202, 228, 0.45);
   font-weight: 700;
   font-size: 0.88rem;
 }
 .theme-oaza_spokoju .detox-info-chips .chip {
   background: rgba(59, 130, 246, 0.1);
   color: #1e3a8a;
-  border-color: rgba(59, 130, 246, 0.35);
 }
 .theme-pewny_krok .detox-info-chips .chip {
   background: rgba(45, 212, 191, 0.1);
   color: #065f46;
-  border-color: rgba(45, 212, 191, 0.35);
 }
 .theme-sztuka_optymizmu .detox-info-chips .chip {
   background: rgba(244, 161, 97, 0.12);
   color: var(--theme-accent-contrast, #8c4f28);
-  border-color: rgba(244, 161, 97, 0.35);
 }
 .detox-zone-grid {
   display: grid;
@@ -3061,24 +3052,20 @@
   border-radius: 999px;
   background: rgba(72, 202, 228, 0.12);
   color: #0b7285;
-  border: 1px solid rgba(72, 202, 228, 0.45);
   font-weight: 700;
   font-size: 0.88rem;
 }
 .theme-oaza_spokoju .shortcuts-chips .chip {
   background: rgba(147, 197, 253, 0.12);
   color: #1e3a8a;
-  border-color: rgba(147, 197, 253, 0.45);
 }
 .theme-pewny_krok .shortcuts-chips .chip {
   background: rgba(153, 246, 228, 0.12);
   color: #065f46;
-  border-color: rgba(153, 246, 228, 0.45);
 }
 .theme-sztuka_optymizmu .shortcuts-chips .chip {
   background: rgba(244, 161, 97, 0.12);
   color: var(--theme-accent-contrast, #8c4f28);
-  border-color: rgba(244, 161, 97, 0.35);
 }
 
 /* Callout zachęty */

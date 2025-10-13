@@ -28,10 +28,10 @@ const Notification = ({ notification }) => {
     >
       <Alert
         variant={variants[notification.type]}
-        className="d-flex align-items-center shadow-lg border-0 w-100"
+        className="notification-alert d-flex align-items-center shadow-lg border-0 w-100"
       >
-        <div className="me-3">{icons[notification.type]}</div>
-        <div>{notification.message}</div>
+        <div className="notification-icon me-3">{icons[notification.type]}</div>
+        <div className="notification-message">{notification.message}</div>
       </Alert>
     </motion.div>
   );

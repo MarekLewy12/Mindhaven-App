@@ -1471,6 +1471,192 @@ body.dark-mode .theme-sztuka_optymizmu .affirmation-generator-page .text-muted {
   color: rgba(252, 211, 77, 0.75) !important;
 }
 
+/* ===== DETOX ZONE STYLES ===== */
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-page,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-page {
+  background:
+    radial-gradient(
+      circle at -5% -18%,
+      rgba(249, 115, 22, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 112% -12%,
+      rgba(251, 146, 60, 0.12),
+      transparent 60%
+    ),
+    linear-gradient(155deg, #2c1a14 0%, #1b0f0a 60%, #130904 100%);
+  color: var(--theme-primary-text, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card {
+  background:
+    linear-gradient(160deg, rgba(47, 29, 20, 0.94), rgba(27, 15, 10, 0.96))
+      padding-box,
+    linear-gradient(135deg, rgba(251, 146, 60, 0.32), rgba(249, 115, 22, 0.34))
+      border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 22px 48px rgba(20, 8, 2, 0.55);
+  color: var(--theme-primary-text, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card .card-body,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card .card-body {
+  background: transparent;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card .qs-sub,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card .qs-sub,
+body.dark-mode.theme-sztuka_optymizmu .detox-hero-sub,
+body.dark-mode .theme-sztuka_optymizmu .detox-hero-sub {
+  color: rgba(252, 211, 77, 0.78);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card .chip,
+body.dark-mode.theme-sztuka_optymizmu .detox-info-chips .chip,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card .chip,
+body.dark-mode .theme-sztuka_optymizmu .detox-info-chips .chip {
+  color: rgba(253, 230, 138, 0.94);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card .chip svg,
+body.dark-mode.theme-sztuka_optymizmu .detox-info-chips .chip svg,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card .chip svg,
+body.dark-mode .theme-sztuka_optymizmu .detox-info-chips .chip svg {
+  color: var(--accent, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card .btn-light,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card .btn-light {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+  color: rgba(44, 24, 14, 0.96);
+  border: none;
+  box-shadow: 0 16px 38px rgba(41, 18, 6, 0.55);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card .btn-light:hover,
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card .btn-light:focus-visible,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card .btn-light:hover,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card .btn-light:focus-visible {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  box-shadow: 0 22px 48px rgba(41, 18, 6, 0.65);
+  color: rgba(44, 24, 14, 0.96);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card {
+  background: linear-gradient(160deg, rgba(47, 29, 20, 0.94), rgba(27, 15, 10, 0.96));
+  border: 1px solid rgba(251, 146, 60, 0.35);
+  box-shadow: 0 24px 52px rgba(20, 8, 2, 0.55);
+  color: var(--theme-primary-text, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card .dzc-icon,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card .dzc-icon {
+  color: var(--accent, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card .dzc-title,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card .dzc-title {
+  color: var(--theme-primary-text, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card .dzc-sub,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card .dzc-sub {
+  color: rgba(252, 211, 77, 0.78);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card .dzc-hint,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card .dzc-hint {
+  color: rgba(251, 191, 36, 0.72);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card:hover,
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card:focus-visible,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card:hover,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card:focus-visible {
+  border-color: rgba(253, 186, 116, 0.68);
+  box-shadow: 0 28px 60px rgba(20, 8, 2, 0.65);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card.disabled,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card.disabled {
+  background: rgba(27, 15, 10, 0.7);
+  border-color: rgba(251, 146, 60, 0.2);
+  color: rgba(251, 191, 36, 0.55);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card.disabled .dzc-icon,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card.disabled .dzc-icon {
+  color: rgba(251, 146, 60, 0.32);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-preview,
+body.dark-mode .theme-sztuka_optymizmu .detox-preview {
+  background: linear-gradient(155deg, rgba(47, 29, 20, 0.9), rgba(27, 15, 10, 0.94));
+  border: 1px solid rgba(251, 146, 60, 0.28);
+  box-shadow: 0 22px 48px rgba(20, 8, 2, 0.55);
+  color: var(--theme-primary-text, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-preview .pi.sub,
+body.dark-mode .theme-sztuka_optymizmu .detox-preview .pi.sub {
+  color: rgba(252, 211, 77, 0.78);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-preview .pi.hint,
+body.dark-mode .theme-sztuka_optymizmu .detox-preview .pi.hint {
+  color: rgba(251, 191, 36, 0.68);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-preview:hover,
+body.dark-mode.theme-sztuka_optymizmu .detox-preview:focus-visible,
+body.dark-mode .theme-sztuka_optymizmu .detox-preview:hover,
+body.dark-mode .theme-sztuka_optymizmu .detox-preview:focus-visible {
+  border-color: rgba(253, 186, 116, 0.45);
+  box-shadow: 0 26px 58px rgba(20, 8, 2, 0.62);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-tags .tag,
+body.dark-mode .theme-sztuka_optymizmu .detox-tags .tag {
+  background: rgba(251, 146, 60, 0.18);
+  color: rgba(253, 230, 138, 0.9);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-tags .tag svg,
+body.dark-mode .theme-sztuka_optymizmu .detox-tags .tag svg {
+  color: var(--accent, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-affirmation,
+body.dark-mode .theme-sztuka_optymizmu .detox-affirmation {
+  color: rgba(253, 230, 138, 0.9);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-enter-btn,
+body.dark-mode .theme-sztuka_optymizmu .detox-enter-btn {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+  color: rgba(44, 24, 14, 0.96);
+  border: 1px solid rgba(251, 146, 60, 0.45);
+  box-shadow:
+    inset 0 0 0 1px rgba(44, 24, 14, 0.45),
+    0 18px 46px rgba(41, 18, 6, 0.6);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-enter-btn:hover,
+body.dark-mode.theme-sztuka_optymizmu .detox-enter-btn:focus-visible,
+body.dark-mode .theme-sztuka_optymizmu .detox-enter-btn:hover,
+body.dark-mode .theme-sztuka_optymizmu .detox-enter-btn:focus-visible {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  border-color: rgba(253, 186, 116, 0.65);
+  box-shadow:
+    inset 0 0 0 1px rgba(44, 24, 14, 0.5),
+    0 22px 54px rgba(41, 18, 6, 0.68);
+  color: rgba(44, 24, 14, 0.96);
+}
+
 /* ===== TOOLS PAGE - TOOL BUTTONS ===== */
 body.dark-mode.theme-sztuka_optymizmu .tool-button,
 body.dark-mode .theme-sztuka_optymizmu .tool-button {
