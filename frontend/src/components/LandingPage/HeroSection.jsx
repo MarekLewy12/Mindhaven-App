@@ -167,9 +167,9 @@ const HeroSection = () => {
                   </motion.div>
 
                   <motion.h1 className="hero-heading" variants={itemVariants}>
-                    <span className="brand-name-gradient">MindHaven</span>
+                    <span className="brand-name-gradient">Miejsce, w którym</span>
                     <br />
-                    Prywatna przystań dla Twojego umysłu
+                    możesz być sobą
                   </motion.h1>
 
                   <motion.p
@@ -233,47 +233,49 @@ const HeroSection = () => {
               </Col>
             </Row>
 
-            <motion.div
-              className="hero-features-block"
-              variants={featuresContainerVariants}
-            >
-              <motion.h2
-                className="hero-features-heading"
-                variants={itemVariants}
-              >
-                Miejsce, w którym możesz być sobą
-              </motion.h2>
-              <Row className="g-4 g-xl-5 justify-content-center hero-features-grid">
-                {features.map((feature, index) => (
-                  <Col
-                    xs={12}
-                    md={6}
-                    xl={6}
-                    key={index}
-                    className="feature-card-column"
+          </motion.div>
+        </Container>
+      </section>
+
+      <section className="hero-features-section">
+        <Container>
+          <motion.div
+            className="hero-features-block"
+            variants={featuresContainerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            <motion.h2 className="hero-features-heading" variants={itemVariants}>
+              Miejsce, w którym możesz być sobą
+            </motion.h2>
+            <Row className="g-4 g-xl-5 justify-content-center hero-features-grid">
+              {features.map((feature, index) => (
+                <Col
+                  xs={12}
+                  md={6}
+                  xl={6}
+                  key={index}
+                  className="feature-card-column"
+                >
+                  <motion.div
+                    className="feature-card h-100"
+                    variants={itemVariants}
+                    whileHover={{
+                      y: -8,
+                      scale: 1.02,
+                    }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
                   >
-                    <motion.div
-                      className="feature-card h-100"
-                      variants={itemVariants}
-                      whileHover={{
-                        y: -8,
-                        scale: 1.02,
-                      }}
-                      whileTap={{ scale: 0.98 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                    >
-                      <div className="hero-feature-icon" aria-hidden="true">
-                        <feature.icon size={28} />
-                      </div>
-                      <h5 className="feature-title">{feature.title}</h5>
-                      <p className="feature-description">
-                        {feature.description}
-                      </p>
-                    </motion.div>
-                  </Col>
-                ))}
-              </Row>
-            </motion.div>
+                    <div className="hero-feature-icon" aria-hidden="true">
+                      <feature.icon size={28} />
+                    </div>
+                    <h5 className="feature-title">{feature.title}</h5>
+                    <p className="feature-description">{feature.description}</p>
+                  </motion.div>
+                </Col>
+              ))}
+            </Row>
           </motion.div>
         </Container>
       </section>
