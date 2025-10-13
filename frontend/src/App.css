@@ -546,8 +546,8 @@ a:hover {
 --------------------------------------------------------------*/
 
 .hero-main-logo {
-  width: clamp(128px, 10.5vw, 156px);
-  height: clamp(128px, 10.5vw, 156px);
+  width: clamp(148px, 12.5vw, 196px);
+  height: clamp(148px, 12.5vw, 196px);
   object-fit: contain;
   filter: drop-shadow(0 4px 12px rgba(59, 130, 246, 0.15));
   transition: all 0.4s ease;
@@ -690,8 +690,13 @@ a:hover {
   }
 }
 
+/* --- NOWA, ANIMOWANA SEKCJA HERO Z EFEKTEM ZORZY --- */
+
 .hero-section {
   position: relative;
+  border-bottom: 4px solid transparent;
+  border-image-slice: 1;
+  border-image-source: linear-gradient(90deg, rgba(59,130,246,0.28), rgba(139,92,246,0.28));
   min-height: 100vh;
   min-height: 100svh;
   padding-top: calc(var(--header-offset) + 4rem);
@@ -700,23 +705,53 @@ a:hover {
   overflow: hidden;
   display: flex;
   align-items: center;
+  background: #f9faff;
+}
 
-  background: radial-gradient(
-      circle at 5% 15%,
-      rgba(125, 211, 252, 0.3),
-      transparent 65%
-    ),
-    radial-gradient(
-      circle at 90% 25%,
-      rgba(255, 182, 193, 0.22),
-      transparent 70%
-    ),
-    radial-gradient(
-      circle at 60% 90%,
-      rgba(167, 139, 250, 0.25),
-      transparent 75%
-    ),
-    linear-gradient(165deg, #f5f8ff 0%, #fff6f8 100%);
+.hero-section::before,
+.hero-section::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 120vw;
+  height: 120vw;
+  border-radius: 9999px;
+  filter: blur(120px);
+  will-change: transform;
+  opacity: 0.15;
+}
+
+.hero-section::before {
+  background-image: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.4) 30%,
+    rgba(59, 130, 246, 0.25) 55%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  animation: aurora-flow 22s linear infinite;
+}
+
+.hero-section::after {
+  background-image: radial-gradient(
+    circle,
+    rgba(244, 114, 182, 0.3) 35%,
+    rgba(228, 216, 255, 0.4) 60%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  animation: aurora-flow 28s linear infinite reverse;
+  animation-delay: -8s;
+}
+
+.hero-section .hero-container {
+  max-width: min(1600px, 92vw);
+}
+
+@media (min-width: 1800px) {
+  .hero-section .hero-container {
+    max-width: min(1720px, 90vw);
+  }
 }
 
 .hero-section .container {
@@ -926,7 +961,7 @@ a:hover {
 }
 
 .hero-features-block {
-  margin-top: clamp(4.5rem, 7vw, 6rem);
+  margin-top: clamp(2.5rem, 4.5vw, 4rem);
   padding: 0 clamp(0.5rem, 2vw, 1.75rem);
 }
 
@@ -1735,7 +1770,7 @@ a:hover {
   letter-spacing: -0.02em;
   color: #1e3a8a;
   text-shadow: none;
-  max-width: clamp(760px, 80vw, 1120px);
+  max-width: clamp(920px, 90vw, 1320px);
   margin-left: auto;
   margin-right: auto;
 }
@@ -5526,52 +5561,16 @@ body.dark-mode.theme-pewny_krok .action-plan-page .btn-outline-secondary:hover {
 }
 
 
-/* --- Hero: Efekt Zorzy (Aurora Effect) --- */
-.hero-section {
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-section::before,
-.hero-section::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  left: 50%;
-  width: 120vw;
-  height: 120vw;
-  border-radius: 9999px;
-  opacity: 0.15;
-  filter: blur(120px);
-  will-change: transform;
-}
-
-.hero-section::before {
-  background-image: radial-gradient(circle, rgba(201, 216, 255, 0.45), rgba(139, 92, 246, 0.2) 45%, rgba(255, 255, 255, 0) 75%);
-  animation: aurora-flow 22s linear infinite;
-}
-
-.hero-section::after {
-  background-image: radial-gradient(circle, rgba(228, 216, 255, 0.4), rgba(244, 114, 182, 0.18) 55%, rgba(255, 255, 255, 0) 85%);
-  animation: aurora-flow 28s linear infinite reverse;
-  animation-delay: -8s;
-}
-
 @keyframes aurora-flow {
-  0%,
-  100% {
+  0%, 100% {
     transform: translate(-50%, -50%) scale(1) rotate(0deg);
   }
-
   25% {
     transform: translate(-40%, -60%) scale(1.1) rotate(90deg);
   }
-
   50% {
     transform: translate(-50%, -45%) scale(1) rotate(180deg);
   }
-
   75% {
     transform: translate(-60%, -40%) scale(1.1) rotate(270deg);
   }
@@ -5582,4 +5581,9 @@ body.dark-mode.theme-pewny_krok .action-plan-page .btn-outline-secondary:hover {
   .hero-section::after {
     animation: none;
   }
+}
+
+@media (min-width: 1600px) {
+  .hero-heading { font-size: 4rem; }
+  .hero-subtext { font-size: 1.25rem; }
 }

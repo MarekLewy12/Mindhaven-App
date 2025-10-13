@@ -111,7 +111,7 @@ const HeroSection = () => {
     slidesToShow: 1,
     slidesToScroll: 1,
     centerMode: true,
-    centerPadding: "8%",
+    centerPadding: "5%",
     autoplay: true,
     autoplaySpeed: 4000,
     waitForAnimate: false,
@@ -159,14 +159,14 @@ const HeroSection = () => {
   return (
     <>
       <section id="hero" className="hero-section">
-        <Container>
+        <Container className="hero-container">
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
           >
             <Row className="justify-content-center">
-              <Col lg={12} xl={11} xxl={10}>
+              <Col lg={12} xl={12} xxl={12} className="hero-col">
                 <div className="text-center">
                   <motion.div variants={itemVariants} className="mb-4">
                     <img
@@ -257,7 +257,7 @@ const HeroSection = () => {
       </section>
 
       <section id="intro" className="hero-features-section">
-        <Container>
+        <Container className="hero-container">
           <motion.div
             className="hero-features-block"
             variants={featuresContainerVariants}
