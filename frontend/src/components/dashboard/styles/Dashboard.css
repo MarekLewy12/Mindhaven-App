@@ -1361,6 +1361,7 @@
 /* Karta sceny Nawigatora – więcej oddechu */
 .navigator-stage-card .card-body {
   padding: 22px 28px 20px;
+  border-radius: 0;
 }
 @media (min-width: 992px) {
   .navigator-stage-card .card-body {
