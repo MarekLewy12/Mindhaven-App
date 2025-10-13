@@ -125,14 +125,11 @@ const HeroSection = () => {
                     className="hero-visual-wrapper"
                     variants={itemVariants}
                   >
-                    <div
-                      className="hero-visual-placeholder"
-                      role="img"
-                      aria-label="Placeholder wizualizacji MindHaven"
-                    >
-                      <div className="hero-visual-placeholder__glow" />
-                      <span>Tu pojawi się wizualizacja MindHaven</span>
-                    </div>
+                    <img
+                      src="/dashboard.png"
+                      alt="Podgląd panelu MindHaven"
+                      className="hero-visual-image"
+                    />
                   </motion.div>
                 </div>
               </Col>
@@ -148,7 +145,7 @@ const HeroSection = () => {
               >
                 Miejsce, w którym możesz być sobą
               </motion.h2>
-              <Row className="g-4 g-xl-5 justify-content-center">
+              <Row className="g-4 g-xl-5 justify-content-center hero-features-grid">
                 {features.map((feature, index) => (
                   <Col
                     xs={12}
