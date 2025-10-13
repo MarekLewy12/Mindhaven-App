@@ -1,4 +1,7 @@
 import React from "react";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 import { Hammer, ShieldCheck, BrainCircuit, Anchor } from "lucide-react";
 import { Container, Row, Col, Button, Badge } from "react-bootstrap";
 import { Link } from "react-router-dom";
@@ -54,6 +57,30 @@ const HeroSection = () => {
     },
   ];
 
+  const carouselImages = ["/dashboard.png", "/dashboard.png", "/dashboard.png"];
+
+  const sliderSettings = {
+    dots: true,
+    infinite: true,
+    speed: 600,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    centerMode: true,
+    centerPadding: "20%",
+    autoplay: true,
+    autoplaySpeed: 4000,
+    pauseOnHover: true,
+    responsive: [
+      {
+        breakpoint: 768,
+        settings: {
+          centerMode: false,
+          centerPadding: "0",
+        },
+      },
+    ],
+  };
+
   return (
     <>
       <section id="hero" className="hero-section">
@@ -95,8 +122,8 @@ const HeroSection = () => {
                     variants={itemVariants}
                   >
                     Jedyna w swoim rodzaju aplikacja łącząca trening odporności
-                    psychicznej, prywatne AI i system pamięci. Bezpieczne miejsce
-                    do refleksji bez reklam i lęku o dane.
+                    psychicznej, prywatne AI i system pamięci. Bezpieczne
+                    miejsce do refleksji bez reklam i lęku o dane.
                   </motion.p>
 
                   <motion.div
@@ -125,16 +152,22 @@ const HeroSection = () => {
             </Row>
 
             <Row className="justify-content-center mt-4">
-              <Col lg={12} xl={11} xxl={11}>
+              <Col lg={12}>
                 <motion.div
-                  className="hero-visual-wrapper"
+                  className="hero-carousel-wrapper"
                   variants={itemVariants}
                 >
-                  <img
-                    src="/dashboard.png"
-                    alt="Podgląd panelu MindHaven"
-                    className="hero-visual-image"
-                  />
+                  <Slider {...sliderSettings}>
+                    {carouselImages.map((src, index) => (
+                      <div key={index} className="carousel-slide">
+                        <img
+                          src={src}
+                          alt={`Podgląd aplikacji MindHaven - slajd ${index + 1}`}
+                          className="hero-visual-image"
+                        />
+                      </div>
+                    ))}
+                  </Slider>
                 </motion.div>
               </Col>
             </Row>
