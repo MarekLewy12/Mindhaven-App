@@ -1,4 +1,5 @@
 .badge-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -68,6 +69,7 @@
   gap: 12px;
   align-items: baseline;
   justify-content: space-between;
+  padding-right: 72px;
 }
 
 .badge-card__title {
@@ -142,10 +144,15 @@
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
   align-items: stretch;
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
 }
 
 /* Rzadkość odznaki – pigułki kolorów */
 .rarity-pill {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   padding: 4px 10px;
