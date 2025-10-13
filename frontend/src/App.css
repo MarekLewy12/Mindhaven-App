@@ -743,6 +743,21 @@ a:hover {
   justify-content: center;
 }
 
+.hero-cta-row .btn-secondary.hero-cta {
+  background: transparent;
+  border: 2px solid #c5cde8;
+  color: #475569;
+  box-shadow: none;
+  transition: all 0.25s ease;
+}
+
+.hero-cta-row .btn-secondary.hero-cta:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: #3b82f6;
+  color: #3b82f6;
+  box-shadow: 0 8px 22px rgba(148, 163, 184, 0.22);
+}
+
 .hero-visual-wrapper {
   display: flex;
   justify-content: center;
@@ -892,6 +907,11 @@ a:hover {
 .hero-features-block {
   margin-top: clamp(4.5rem, 7vw, 6rem);
   padding: 0 clamp(0.5rem, 2vw, 1.75rem);
+}
+
+.hero-features-section {
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(4.5rem, 9vw, 7rem);
 }
 
 .hero-features-grid {

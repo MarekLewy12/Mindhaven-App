@@ -36,25 +36,25 @@ const HeroSection = () => {
       icon: Hammer,
       title: "Praktyczne narzędzia, realne efekty",
       description:
-        "Stworzyłem dla Ciebie zestaw połączonych narzędzi, które pomagają odzyskać spokój i budować wewnętrzną siłę krok po kroku.",
+        "Otrzymujesz zestaw połączonych narzędzi, które krok po kroku pomagają odzyskać spokój i budować wewnętrzną siłę.",
     },
     {
       icon: ShieldCheck,
-      title: "Prywatność przede wszystkim",
+      title: "Prywatność, na której możesz polegać",
       description:
-        "Twoje dane należą do Ciebie i służą tylko Twojemu wsparciu. Wszelkie dane wrażliwe, Twoje pamięci, Twoje rozmowy, Twoje otwieranie serca - wszystko jest szyfrowane i tylko Ty masz do tego dostęp.",
+        "Twoje dane służą tylko Tobie. Wrażliwe zapiski, rozmowy i pamięć są szyfrowane, a dostęp do nich masz wyłącznie Ty.",
     },
     {
       icon: BrainCircuit,
-      title: "AI, które pamięta i wspiera",
+      title: "AI, które naprawdę Cię rozumie",
       description:
-        "Asystent uczy się Twoich potrzeb i podsuwa trafne, mądre kroki. Twoja osobista Pamięć sprawia, że każda interakcja ma głębszy sens.",
+        "Asystent uczy się Twoich potrzeb i podsuwa trafne kroki. Twoja osobista Pamięć sprawia, że każda interakcja ma głębszy sens.",
     },
     {
       icon: Anchor,
-      title: "Przystań dla wszystkich",
+      title: "Przystań bez ocen i presji",
       description:
-        "Bez ocen i presji. To bezpieczne miejsce dla Twojego umysłu, które stworzyłem, by każdy mógł znaleźć wsparcie.",
+        "To bezpieczne miejsce dla Twojego umysłu. Stworzone, by każdy mógł znaleźć wsparcie i zrozumienie we własnym tempie.",
     },
   ];
 
@@ -176,9 +176,9 @@ const HeroSection = () => {
                     className="hero-subtext mx-auto"
                     variants={itemVariants}
                   >
-                    Jedyna w swoim rodzaju aplikacja łącząca trening odporności
-                    psychicznej, prywatne AI i system pamięci. Bezpieczne
-                    miejsce do refleksji bez reklam i lęku o dane.
+                    Odzyskaj spokój i zbuduj wewnętrzną siłę z pomocą prywatnego
+                    Asystenta AI, który uczy się Ciebie i dla Ciebie. Bezpieczne
+                    miejsce do refleksji, bez reklam i lęku o dane.
                   </motion.p>
 
                   <motion.div
@@ -237,7 +237,7 @@ const HeroSection = () => {
         </Container>
       </section>
 
-      <section className="hero-features-section">
+      <section id="intro" className="hero-features-section">
         <Container>
           <motion.div
             className="hero-features-block"
@@ -246,7 +246,7 @@ const HeroSection = () => {
             animate="visible"
           >
             <motion.h2 className="hero-features-heading" variants={itemVariants}>
-              Miejsce, w którym możesz być sobą
+              Twoja prywatna przestrzeń do wzrostu
             </motion.h2>
             <Row className="g-4 g-xl-5 justify-content-center hero-features-grid">
               {features.map((feature, index) => (
