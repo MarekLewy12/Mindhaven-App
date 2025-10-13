@@ -89,9 +89,6 @@ a:hover {
   gap: 0.5rem;
   color: var(--nav-text) !important;
 }
-#header .logo a.brand-link:hover {
-  color: var(--nav-accent) !important;
-}
 .brand-logo {
   width: 24px;
   height: 24px;
@@ -132,13 +129,14 @@ a:hover {
 }
 
 #header .logo a span {
-  color: #2c3e50;
-  font-weight: 700;
+  color: #4c1d95;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   transition: color 0.3s ease;
 }
 
 #header .logo a:hover span {
-  color: #3b82f6;
+  color: #6d28d9;
 }
 
 /*--------------------------------------------------------------
@@ -167,8 +165,8 @@ a:hover {
   margin: 0;
 }
 
-.navbar a,
-.navbar a:focus {
+.navbar .nav-link,
+.navbar .nav-link:focus {
   padding: 8px 0;
   font-size: 0.95rem;
   font-weight: 500;
@@ -181,7 +179,7 @@ a:hover {
   position: relative;
 }
 
-.navbar a::after {
+.navbar .nav-link::after {
   content: "";
   position: absolute;
   bottom: 4px;
@@ -192,23 +190,23 @@ a:hover {
   transition: width 0.3s ease;
 }
 
-.navbar a:hover {
+.navbar .nav-link:hover {
   color: #3b82f6;
   opacity: 1;
 }
 
-.navbar a:hover::after {
+.navbar .nav-link:hover::after {
   width: 100%;
 }
 
-.navbar .active,
-.navbar .active:focus {
+.navbar .nav-link.active,
+.navbar .nav-link.active:focus {
   color: #3b82f6;
   opacity: 1;
   font-weight: 700;
 }
 
-.navbar .active::after {
+.navbar .nav-link.active::after {
   width: 100%;
 }
 
@@ -372,7 +370,7 @@ a:hover {
 .mobile-drawer__brand-text {
   font-size: 1rem;
   font-weight: 800;
-  color: var(--nav-text);
+  color: #4c1d95;
   line-height: 1.25;
 }
 
@@ -748,18 +746,31 @@ a:hover {
   display: flex;
   justify-content: center;
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-left: clamp(1rem, 2vw, 2rem);
+  padding-right: clamp(1rem, 2vw, 2rem);
 }
 
 .hero-visual-image {
   position: relative;
   z-index: 1;
   display: block;
-  width: min(1080px, 100%);
+  width: min(1280px, 100%);
   height: auto;
-  border-radius: clamp(14px, 2.5vw, 20px);
+  border: 6px solid rgba(99, 102, 241, 0.6);
+  border-radius: clamp(14px, 2vw, 22px);
   box-shadow:
-    0 28px 70px rgba(15, 23, 42, 0.18),
-    0 16px 32px rgba(59, 130, 246, 0.12);
+    0 32px 80px -10px rgba(30, 41, 59, 0.22),
+    0 18px 40px -15px rgba(80, 110, 220, 0.2),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-visual-image:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow:
+    0 40px 90px -10px rgba(30, 41, 59, 0.28),
+    0 22px 50px -15px rgba(80, 110, 220, 0.25),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
 }
 
 .hero-features-block {

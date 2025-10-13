@@ -120,18 +120,22 @@ const HeroSection = () => {
                       Dowiedz się więcej
                     </Button>
                   </motion.div>
-
-                  <motion.div
-                    className="hero-visual-wrapper"
-                    variants={itemVariants}
-                  >
-                    <img
-                      src="/dashboard.png"
-                      alt="Podgląd panelu MindHaven"
-                      className="hero-visual-image"
-                    />
-                  </motion.div>
                 </div>
+              </Col>
+            </Row>
+
+            <Row className="justify-content-center mt-4">
+              <Col lg={12} xl={11} xxl={11}>
+                <motion.div
+                  className="hero-visual-wrapper"
+                  variants={itemVariants}
+                >
+                  <img
+                    src="/dashboard.png"
+                    alt="Podgląd panelu MindHaven"
+                    className="hero-visual-image"
+                  />
+                </motion.div>
               </Col>
             </Row>
 
