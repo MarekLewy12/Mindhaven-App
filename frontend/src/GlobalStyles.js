@@ -257,6 +257,25 @@ const GlobalStyles = createGlobalStyle`
     color: var(--text-secondary);
   }
 
+  body.dark-mode .tools-benefit-item {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+  }
+
+  body.dark-mode .tools-benefit-item:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--accent);
+  }
+
+  body.dark-mode .tools-benefit-icon {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-color);
+  }
+
+  body.dark-mode .tools-benefit-text {
+    color: var(--text-primary);
+  }
+
   body.dark-mode .level-name {
     color: var(--text-primary);
   }
@@ -287,7 +306,6 @@ const GlobalStyles = createGlobalStyle`
     color: var(--text-muted);
   }
 
-  body.dark-mode .gratitude-form,
   body.dark-mode .gratitude-journal-page,
   body.dark-mode .journey-page,
   body.dark-mode .progress-page,

@@ -956,7 +956,6 @@ body.dark-mode .compact-stat svg {
 
 /* Form */
 body.dark-mode .gratitude-form {
-  background-color: var(--bg-card);
   border-color: var(--border-color);
 }
 
@@ -1157,17 +1156,6 @@ body.dark-mode .theme-pewny_krok .memory-card:hover {
 body.dark-mode.theme-pewny_krok .gratitude-stat-highlight,
 body.dark-mode .theme-pewny_krok .gratitude-stat-highlight {
   color: var(--accent);
-}
-
-body.dark-mode.theme-pewny_krok .gratitude-form,
-body.dark-mode .theme-pewny_krok .gratitude-form {
-  background: linear-gradient(
-    160deg,
-    rgba(28, 38, 56, 0.92),
-    rgba(18, 24, 39, 0.96)
-  );
-  /* border-color: var(--pk-border-subtle);
-  box-shadow: var(--pk-shadow-soft); */
 }
 
 body.dark-mode.theme-pewny_krok .gratitude-form textarea,
