@@ -55,115 +55,134 @@ const HeroSection = () => {
   ];
 
   return (
-    <section id="hero" className="hero-section">
-      <Container>
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <Row className="align-items-center gx-5">
-            <Col lg={7}>
-              <motion.div variants={itemVariants}>
-                <Badge
-                  bg="light"
-                  text="dark"
-                  className="mb-3 px-3 py-2 rounded-pill animated-badge"
-                >
-                  100% Prywatne • Bez reklam • AI z Pamięcią
-                </Badge>
-              </motion.div>
+    <>
+      <section id="hero" className="hero-section">
+        <Container>
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            <Row className="justify-content-center">
+              <Col lg={11} xl={10} xxl={9}>
+                <div className="text-center">
+                  <motion.div variants={itemVariants} className="mb-4">
+                    <img
+                      src="/mindhaven_no_text.png"
+                      alt="MindHaven logo"
+                      className="hero-main-logo"
+                    />
+                  </motion.div>
 
-              <motion.h1 className="hero-heading" variants={itemVariants}>
-                <span className="brand-name-gradient">MindHaven</span> -
-                prywatna przystań z AI, która pamięta o Tobie
-              </motion.h1>
+                  <motion.div variants={itemVariants}>
+                    <Badge
+                      bg="light"
+                      text="dark"
+                      className="mb-4 px-3 py-2 rounded-pill animated-badge"
+                    >
+                      100% Prywatne • Bez reklam • AI z Pamięcią
+                    </Badge>
+                  </motion.div>
 
-              <motion.p className="hero-subtext" variants={itemVariants}>
-                Jedyna w swoim rodzaju aplikacja łącząca trening odporności
-                psychicznej, prywatne AI i system pamięci. Stworzyłem ją, aby
-                dać Ci w pełni prywatne miejsce do wygadania się i zrozumienia
-                jak wiele znaczysz - a to wszystko bez reklam i lęku o Twoje
-                dane.
-              </motion.p>
+                  <motion.h1 className="hero-heading" variants={itemVariants}>
+                    <span className="brand-name-gradient">MindHaven</span>
+                    <br />
+                    Prywatna przystań dla Twojego umysłu
+                  </motion.h1>
 
-              <motion.div
-                className="features-grid mt-4"
-                variants={featuresContainerVariants}
-              >
-                <Row>
-                  {features.map((feature, index) => (
-                    <Col xs={6} md={6} lg={6} key={index} className="mb-3">
-                      <motion.div
-                        className="feature-card"
-                        variants={itemVariants}
-                        whileHover={{
-                          y: -8,
-                          scale: 1.02,
-                          boxShadow: "0 15px 30px rgba(255,255,255,0.2)",
-                        }}
-                        whileTap={{ scale: 0.98 }}
-                        transition={{ duration: 0.3, ease: "easeOut" }}
-                      >
-                        <div className="hero-feature-icon" aria-hidden="true">
-                          <feature.icon size={26} />
-                        </div>
-                        <h5 className="feature-title">{feature.title}</h5>
-                        <p className="feature-description">
-                          {feature.description}
-                        </p>
-                        <div className="feature-gradient-border"></div>
-                      </motion.div>
-                    </Col>
-                  ))}
-                </Row>
-              </motion.div>
+                  <motion.p
+                    className="hero-subtext mx-auto"
+                    variants={itemVariants}
+                  >
+                    Jedyna w swoim rodzaju aplikacja łącząca trening odporności
+                    psychicznej, prywatne AI i system pamięci. Bezpieczne miejsce
+                    do refleksji bez reklam i lęku o dane.
+                  </motion.p>
 
-              <motion.div
-                className="d-flex flex-wrap gap-3 mt-4 hero-cta-row"
+                  <motion.div
+                    className="d-flex flex-wrap justify-content-center gap-3 hero-cta-row"
+                    variants={itemVariants}
+                  >
+                    <Button
+                      as={Link}
+                      to="/register"
+                      size="lg"
+                      className="btn btn-primary hero-cta"
+                    >
+                      Załóż konto i zacznij podróż
+                    </Button>
+                    <Button
+                      as="a"
+                      href="#intro"
+                      size="lg"
+                      className="btn btn-secondary hero-cta"
+                    >
+                      Dowiedz się więcej
+                    </Button>
+                  </motion.div>
+
+                  <motion.div
+                    className="hero-visual-wrapper"
+                    variants={itemVariants}
+                  >
+                    <div
+                      className="hero-visual-placeholder"
+                      role="img"
+                      aria-label="Placeholder wizualizacji MindHaven"
+                    >
+                      <div className="hero-visual-placeholder__glow" />
+                      <span>Tu pojawi się wizualizacja MindHaven</span>
+                    </div>
+                  </motion.div>
+                </div>
+              </Col>
+            </Row>
+
+            <motion.div
+              className="hero-features-block"
+              variants={featuresContainerVariants}
+            >
+              <motion.h2
+                className="hero-features-heading"
                 variants={itemVariants}
               >
-                <Button
-                  as={Link}
-                  to="/register"
-                  size="lg"
-                  className="btn btn-primary hero-cta"
-                >
-                  <i className="bi bi-rocket"></i>
-                  Załóż konto i zacznij podróż
-                </Button>
-                <Button
-                  as="a"
-                  href="#intro"
-                  size="lg"
-                  className="btn btn-secondary hero-cta"
-                >
-                  <i className="bi bi-info-circle me-2"></i>
-                  Dowiedz się więcej
-                </Button>
-              </motion.div>
-            </Col>
-
-            <Col lg={5} className="text-center mt-5 mt-lg-0">
-              <motion.div
-                className="position-relative hero-logo-anim"
-                variants={itemVariants}
-              >
-                <motion.img
-                  src="/mindhaven_no_text.png"
-                  alt="Logo MindHaven"
-                  className="site_logo"
-                  whileHover={{
-                    rotate: [0, -2, 2, -2, 0],
-                    transition: { duration: 0.5 },
-                  }}
-                />
-              </motion.div>
-            </Col>
-          </Row>
-        </motion.div>
-      </Container>
-    </section>
+                Miejsce, w którym możesz być sobą
+              </motion.h2>
+              <Row className="g-4 g-xl-5 justify-content-center">
+                {features.map((feature, index) => (
+                  <Col
+                    xs={12}
+                    md={6}
+                    xl={6}
+                    key={index}
+                    className="feature-card-column"
+                  >
+                    <motion.div
+                      className="feature-card h-100"
+                      variants={itemVariants}
+                      whileHover={{
+                        y: -8,
+                        scale: 1.02,
+                      }}
+                      whileTap={{ scale: 0.98 }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                    >
+                      <div className="hero-feature-icon" aria-hidden="true">
+                        <feature.icon size={28} />
+                      </div>
+                      <h5 className="feature-title">{feature.title}</h5>
+                      <p className="feature-description">
+                        {feature.description}
+                      </p>
+                    </motion.div>
+                  </Col>
+                ))}
+              </Row>
+            </motion.div>
+          </motion.div>
+        </Container>
+      </section>
+    </>
   );
 };
 

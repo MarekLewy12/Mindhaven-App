@@ -101,12 +101,34 @@ const GlobalStyles = createGlobalStyle`
   body.dark-mode .btn-primary {
     background: var(--accent-gradient);
     border: none;
-    color: #1f2937;
+    color: #f8fafc;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
   }
 
-  body.dark-mode .btn-primary:hover {
-    filter: brightness(1.1);
-    box-shadow: 0 4px 15px rgba(94, 234, 212, 0.3);
+  body.dark-mode .btn-primary:hover,
+  body.dark-mode .btn-primary:focus {
+    filter: brightness(1.08);
+    box-shadow: 0 16px 36px rgba(37, 99, 235, 0.4);
+    color: #ffffff;
+  }
+
+  body.dark-mode .btn-primary i {
+    color: inherit;
+  }
+
+  body.dark-mode .btn-secondary {
+    color: #e2e8f0;
+    border-color: rgba(148, 163, 184, 0.4);
+    background: rgba(15, 23, 42, 0.4);
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.45);
+  }
+
+  body.dark-mode .btn-secondary:hover,
+  body.dark-mode .btn-secondary:focus {
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(96, 165, 250, 0.8), rgba(59, 130, 246, 0.75));
+    border-color: rgba(148, 163, 184, 0.6);
+    box-shadow: 0 14px 32px rgba(37, 99, 235, 0.35);
   }
 
   body.dark-mode .modal-content {
