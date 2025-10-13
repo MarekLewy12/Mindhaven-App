@@ -91,7 +91,7 @@ const HeroSection = () => {
     slidesToShow: 1,
     slidesToScroll: 1,
     centerMode: true,
-    centerPadding: "10%",
+    centerPadding: "8%",
     autoplay: true,
     autoplaySpeed: 4000,
     waitForAnimate: false,
@@ -111,19 +111,19 @@ const HeroSection = () => {
       {
         breakpoint: 1400,
         settings: {
-          centerPadding: "8%",
+          centerPadding: "6%",
         },
       },
       {
         breakpoint: 1200,
         settings: {
-          centerPadding: "6%",
+          centerPadding: "4%",
         },
       },
       {
         breakpoint: 992,
         settings: {
-          centerPadding: "4%",
+          centerPadding: "2%",
         },
       },
       {
