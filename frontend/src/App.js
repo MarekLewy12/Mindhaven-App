@@ -31,6 +31,7 @@ import NavigatorSpokojuPage from "./pages/NavigatorSpokojuPage";
 import SuccessVaultPage from "./pages/SuccessVaultPage";
 import ActionPlanPage from "./pages/ActionPlanPage";
 import AffirmationGeneratorPage from "./pages/AffirmationGeneratorPage";
+import PasswordResetConfirmPage from "./pages/PasswordResetConfirmPage.jsx";
 import RequireOnboarding from "./components/auth/RequireOnboarding";
 import Layout from "./components/layout/Layout";
 import AppLayout from "./components/layout/AppLayout";
@@ -125,6 +126,10 @@ function AppContent() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/onboarding" element={<OnboardingPage />} />
           <Route path="/welcome-panel" element={<WelcomePanelPage />} />
+          <Route
+            path="/reset-password/:uid/:token"
+            element={<PasswordResetConfirmPage />}
+          />
         </Route>
 
         <Route element={<AppLayout />}>
