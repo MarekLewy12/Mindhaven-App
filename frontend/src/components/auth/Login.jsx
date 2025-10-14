@@ -4,11 +4,13 @@ import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, KeyRound, Mail, Sparkles } from "lucide-react";
 import AuthBenefitsDrawer from "./AuthBenefitsDrawer";
+import PasswordResetModal from "./PasswordResetModal";
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [isBenefitsDrawerOpen, setBenefitsDrawerOpen] = useState(false);
+  const [showResetModal, setShowResetModal] = useState(false);
   const { loginUser, error, loading, refreshOnboardingStatus } = useAuth();
   const navigate = useNavigate();
 
@@ -101,9 +103,13 @@ const Login = () => {
         </Form.Group>
 
         <div className="text-end mt-2 mb-4">
-          <a href="#!" className="small text-muted link-primary">
+          <Button
+            variant="link"
+            className="small text-muted p-0"
+            onClick={() => setShowResetModal(true)}
+          >
             Nie pamiętasz hasła?
-          </a>
+          </Button>
         </div>
 
         <Button type="submit" className="w-100 auth-button" disabled={loading}>
@@ -121,6 +127,10 @@ const Login = () => {
           </Button>
         </div>
       </Form>
+      <PasswordResetModal
+        show={showResetModal}
+        onHide={() => setShowResetModal(false)}
+      />
       <AuthBenefitsDrawer
         open={isBenefitsDrawerOpen}
         onClose={() => setBenefitsDrawerOpen(false)}
