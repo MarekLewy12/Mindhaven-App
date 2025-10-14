@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from django.templatetags.static import static
+from django.contrib.auth.password_validation import validate_password
 
 from .models import CustomUser, UserProfile
 from onboarding.models import GamificationUserAssignment, UserPathSelection
@@ -93,3 +94,27 @@ class UserProfileSerializer(serializers.ModelSerializer):
             return obj.user.path_selection.path.code_name
         except UserPathSelection.DoesNotExist:
             return None
+
+class PasswordResetRequestSerializer(serializers.Serializer):
+    """
+    Serializer do walidacji żądania resetu hasła. 
+    Oczekuje tylko adresu e-mail.
+    """
+    email = serializers.EmailField(required=True)
+
+class PasswordResetConfirmSerializer(serializers.Serializer):
+    """
+    Serializer do walidacji potwierdzenia resetu hasła.
+    Oczekuje nowego hasła, jego powtórzenia, UID i tokenu.
+    """
+    new_password1 = serializers.CharField(write_only=True, required=True)
+    new_password2 = serializers.CharField(write_only=True, required=True)
+    uid = serializers.CharField(required=True)
+    token = serializers.CharField(required=True)
+
+    def validate(self, attrs):
+        if attrs['new_password1'] != attrs['new_password2']:
+            raise serializers.ValidationError({"new_password2": "Hasła nie są zgodne."})
+        validate_password(attrs['new_password1'])
+        
+        return attrs

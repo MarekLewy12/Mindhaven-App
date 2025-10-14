@@ -7,6 +7,7 @@ import environ
 from celery.schedules import crontab
 import os
 import environ
+from datetime import timedelta
 
 # Initialize environment variables
 env = environ.Env(
@@ -62,6 +63,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_celery_beat',
+    'django_celery_results',
     
     # Third party apps
     'rest_framework',
@@ -94,10 +96,11 @@ ROOT_URLCONF = 'positive_backend.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
+                'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
@@ -200,17 +203,24 @@ AUTH_USER_MODEL = 'users.CustomUser'
 
 # Celery configuration
 CELERY_BROKER_URL = 'redis://redis:6379/0'
-CELERY_RESULT_BACKEND = 'redis://redis:6379/0'
+CELERY_RESULT_BACKEND = 'django-db'
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_RESULT_SERIALIZER = 'json'
 CELERY_TIMEZONE = 'Europe/Warsaw'
+CELERY_RESULT_EXTENDED = True
 
 # SimpleJWT configuration
 SIMPLE_JWT = {
     'UPDATE_LAST_LOGIN': True,
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=30),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
 }
 
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='noreply@mindhaven.dev')
+
+FRONTEND_URL = env('FRONTEND_URL', default='http://localhost:3000')
 
 
 # Automatyczne zbieranie danych analitycznych
