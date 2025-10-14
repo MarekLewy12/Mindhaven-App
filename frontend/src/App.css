@@ -2412,6 +2412,15 @@ a:hover {
   padding: 2rem;
 }
 
+.password-reset-card {
+  background: #ffffff;
+  transition: box-shadow 0.25s ease;
+}
+
+.password-reset-card:hover {
+  background: #ffffff !important;
+}
+
 /* PathSelection cards: stronger borders + new hover */
 .section-paths .path-card {
   border: 2px solid transparent !important;
