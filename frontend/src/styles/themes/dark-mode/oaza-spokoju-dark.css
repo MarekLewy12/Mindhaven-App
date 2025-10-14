@@ -403,8 +403,7 @@ body.dark-mode.theme-oaza_spokoju .activity-description {
 
 body.dark-mode.theme-oaza_spokoju .detox-zone-page,
 body.dark-mode .theme-oaza_spokoju .detox-zone-page {
-  background:
-    radial-gradient(
+  background: radial-gradient(
       circle at 4% -20%,
       rgba(96, 165, 250, 0.16),
       transparent 55%
@@ -465,9 +464,14 @@ body.dark-mode .theme-oaza_spokoju .detox-quickstart-card .btn-light {
 }
 
 body.dark-mode.theme-oaza_spokoju .detox-quickstart-card .btn-light:hover,
-body.dark-mode.theme-oaza_spokoju .detox-quickstart-card .btn-light:focus-visible,
+body.dark-mode.theme-oaza_spokoju
+  .detox-quickstart-card
+  .btn-light:focus-visible,
 body.dark-mode .theme-oaza_spokoju .detox-quickstart-card .btn-light:hover,
-body.dark-mode .theme-oaza_spokoju .detox-quickstart-card .btn-light:focus-visible {
+body.dark-mode
+  .theme-oaza_spokoju
+  .detox-quickstart-card
+  .btn-light:focus-visible {
   background: linear-gradient(135deg, #60a5fa, #2563eb);
   box-shadow: 0 18px 42px rgba(13, 21, 40, 0.5);
   color: #0b1220;
@@ -475,7 +479,11 @@ body.dark-mode .theme-oaza_spokoju .detox-quickstart-card .btn-light:focus-visib
 
 body.dark-mode.theme-oaza_spokoju .detox-zone-card,
 body.dark-mode .theme-oaza_spokoju .detox-zone-card {
-  background: linear-gradient(160deg, rgba(24, 36, 58, 0.92), rgba(17, 24, 39, 0.96));
+  background: linear-gradient(
+    160deg,
+    rgba(24, 36, 58, 0.92),
+    rgba(17, 24, 39, 0.96)
+  );
   border: 1px solid rgba(96, 165, 250, 0.32);
   box-shadow: var(--oaza-shadow-soft);
   color: var(--theme-primary-text);
@@ -523,7 +531,11 @@ body.dark-mode .theme-oaza_spokoju .detox-zone-card.disabled .dzc-icon {
 
 body.dark-mode.theme-oaza_spokoju .detox-preview,
 body.dark-mode .theme-oaza_spokoju .detox-preview {
-  background: linear-gradient(155deg, rgba(24, 36, 58, 0.92), rgba(17, 24, 39, 0.96));
+  background: linear-gradient(
+    155deg,
+    rgba(24, 36, 58, 0.92),
+    rgba(17, 24, 39, 0.96)
+  );
   border: 1px solid rgba(96, 165, 250, 0.28);
   box-shadow: var(--oaza-shadow-soft);
   color: var(--theme-primary-text);
@@ -616,6 +628,62 @@ body.dark-mode.theme-oaza_spokoju .navigator-note {
 
 body.dark-mode.theme-oaza_spokoju .navigator-section {
   background: transparent;
+}
+
+/* ===== SETTINGS PAGE ===== */
+
+body.dark-mode.theme-oaza_spokoju .settings-title {
+  background: linear-gradient(135deg, #60a5fa, #93c5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.dark-mode.theme-oaza_spokoju .settings-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+body.dark-mode.theme-oaza_spokoju .settings-section-card {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode.theme-oaza_spokoju .settings-section-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode.theme-oaza_spokoju .settings-section-title {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+body.dark-mode.theme-oaza_spokoju .settings-coming-soon {
+  background: linear-gradient(
+    135deg,
+    rgba(96, 165, 250, 0.05),
+    rgba(147, 197, 253, 0.05)
+  );
+}
+
+body.dark-mode.theme-oaza_spokoju .settings-coming-soon-title {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+body.dark-mode.theme-oaza_spokoju .settings-coming-soon-text {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+body.dark-mode.theme-oaza_spokoju .avatar-image {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.dark-mode.theme-oaza_spokoju .avatar-option.selected .avatar-image {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3);
+}
+
+body.dark-mode.theme-oaza_spokoju .settings-card-footer {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-top-color: rgba(255, 255, 255, 0.1);
 }
 
 /* ===== APP LAYOUT & SIDEBAR STYLES ===== */

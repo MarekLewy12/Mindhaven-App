@@ -1,0 +1,275 @@
+/* ===== Settings Page Styles ===== */
+
+.settings-page-wrapper {
+  max-width: 100%;
+  padding: 2rem 0;
+  min-height: calc(100vh - 80px);
+}
+
+/* ===== Settings Header (Professional & Centered) ===== */
+.settings-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 1.5rem 0;
+  position: relative;
+}
+
+.settings-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: var(--bs-primary);
+  border-radius: 2px;
+  opacity: 0.6;
+}
+
+.settings-title-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.settings-title-icon {
+  color: var(--bs-primary);
+  opacity: 0.8;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.settings-title-wrapper:hover .settings-title-icon {
+  transform: rotate(90deg);
+  opacity: 1;
+}
+
+.settings-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 0;
+  background: linear-gradient(135deg, var(--bs-primary), var(--bs-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.settings-subtitle {
+  font-size: 1.125rem;
+  color: var(--bs-secondary);
+  margin: 0;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* Theme-specific gradient overrides */
+.theme-oaza_spokoju .settings-title {
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.theme-pewny_krok .settings-title {
+  background: linear-gradient(135deg, #10b981, #2dd4bf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.theme-sztuka_optymizmu .settings-title {
+  background: linear-gradient(135deg, #f6bd60, #f4a261);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== Settings Section (Modular Container) ===== */
+.settings-section {
+  margin-bottom: 2rem;
+}
+
+.settings-section:last-child {
+  margin-bottom: 0;
+}
+
+.settings-section-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.settings-section-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Section header within cards */
+.settings-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.06);
+}
+
+.settings-section-icon {
+  color: var(--bs-primary);
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.settings-section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--bs-dark);
+  margin: 0;
+}
+
+/* ===== Avatar Selection Grid ===== */
+.avatar-selection-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.avatar-option {
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.avatar-option:hover {
+  transform: scale(1.05);
+}
+
+.avatar-option:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.avatar-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--bs-border-color);
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.avatar-option.selected .avatar-image {
+  border: 4px solid var(--bs-primary);
+  box-shadow: 0 0 0 3px rgba(var(--bs-primary-rgb), 0.3);
+}
+
+/* ===== Coming Soon Section ===== */
+.settings-coming-soon {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: linear-gradient(
+    135deg,
+    rgba(var(--bs-primary-rgb), 0.02),
+    rgba(var(--bs-secondary-rgb), 0.02)
+  );
+  border-radius: 12px;
+}
+
+.settings-coming-soon-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--bs-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.settings-coming-soon-text {
+  font-size: 1rem;
+  color: var(--bs-secondary);
+  opacity: 0.8;
+  margin: 0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ===== Footer Actions ===== */
+.settings-card-footer {
+  background: rgba(var(--bs-light-rgb), 0.5);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 767.98px) {
+  .settings-page-wrapper {
+    padding: 1.5rem 0;
+  }
+
+  .settings-header {
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+  }
+
+  .settings-title {
+    font-size: 2rem;
+  }
+
+  .settings-subtitle {
+    font-size: 1rem;
+  }
+
+  .avatar-selection-grid {
+    justify-content: center;
+  }
+
+  .settings-coming-soon {
+    padding: 2rem 1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .settings-title {
+    font-size: 1.75rem;
+  }
+
+  .settings-title-wrapper {
+    gap: 0.75rem;
+  }
+
+  .avatar-image {
+    width: 70px;
+    height: 70px;
+  }
+
+  .settings-card-footer {
+    flex-direction: column;
+  }
+
+  .settings-card-footer .btn {
+    width: 100%;
+  }
+}
+
+/* ===== Animation Support ===== */
+@media (prefers-reduced-motion: reduce) {
+  .settings-section-card,
+  .avatar-option,
+  .settings-title-icon {
+    transition: none;
+  }
+
+  .settings-title-wrapper:hover .settings-title-icon {
+    transform: none;
+  }
+
+  .avatar-option:hover {
+    transform: none;
+  }
+}
