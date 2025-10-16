@@ -1284,3 +1284,89 @@ body.dark-mode.theme-pewny_krok .affirmation-generator-page .text-muted,
 body.dark-mode .theme-pewny_krok .affirmation-generator-page .text-muted {
   color: rgba(203, 213, 225, 0.75) !important;
 }
+
+/* ===== ACHIEVEMENTS PAGE ===== */
+
+body.dark-mode.theme-pewny_krok .achievements-header {
+  color: var(--achievements-title-color, rgba(236, 244, 255, 0.95));
+}
+
+body.dark-mode.theme-pewny_krok .achievements-title {
+  color: var(--achievements-title-color, rgba(236, 244, 255, 0.95));
+  text-shadow: 0 6px 18px rgba(5, 14, 24, 0.55);
+}
+
+body.dark-mode.theme-pewny_krok .achievements-subtitle {
+  color: var(--achievements-subtitle-color, rgba(203, 213, 225, 0.72));
+}
+
+body.dark-mode.theme-pewny_krok .achievements-icon {
+  background: var(
+    --achievements-icon-bg,
+    linear-gradient(135deg, rgba(94, 234, 212, 0.28), rgba(45, 212, 191, 0.36))
+  );
+  color: var(--achievements-icon-color, #5eead4);
+  box-shadow: var(
+    --achievements-icon-shadow,
+    0 18px 44px rgba(20, 184, 166, 0.45)
+  );
+}
+
+body.dark-mode.theme-pewny_krok .badge-card {
+  background: var(--badge-card-bg, #152238);
+  border-color: var(--badge-card-border, rgba(94, 234, 212, 0.28));
+  box-shadow: var(--badge-card-shadow, 0 18px 38px rgba(5, 14, 24, 0.55));
+}
+
+body.dark-mode.theme-pewny_krok .badge-card:hover {
+  box-shadow: var(--badge-card-shadow-hover, 0 28px 64px rgba(5, 14, 24, 0.65));
+}
+
+body.dark-mode.theme-pewny_krok .badge-card.earned {
+  border-color: var(--badge-card-earned-border, rgba(94, 234, 212, 0.6));
+  box-shadow: var(
+    --badge-card-earned-shadow,
+    0 28px 58px rgba(20, 184, 166, 0.45)
+  );
+}
+
+body.dark-mode.theme-pewny_krok .badge-card__icon {
+  background: var(--badge-card-icon-bg, rgba(94, 234, 212, 0.22));
+}
+
+body.dark-mode.theme-pewny_krok .badge-card__title {
+  color: var(--badge-card-title, rgba(236, 244, 255, 0.95));
+}
+
+body.dark-mode.theme-pewny_krok .badge-card__desc {
+  color: var(--badge-card-desc, rgba(203, 213, 225, 0.78));
+}
+
+body.dark-mode.theme-pewny_krok .badge-card__hint {
+  color: var(--badge-card-hint, rgba(94, 234, 212, 0.72));
+}
+
+body.dark-mode.theme-pewny_krok .rarity-pill.COMMON {
+  background: var(--rarity-common-bg, rgba(203, 213, 225, 0.12));
+  color: var(--rarity-common-text, rgba(236, 244, 255, 0.82));
+}
+
+body.dark-mode.theme-pewny_krok .rarity-pill.UNCOMMON {
+  background: var(--rarity-uncommon-bg, rgba(34, 197, 94, 0.18));
+  color: var(--rarity-uncommon-text, rgba(220, 252, 231, 0.92));
+}
+
+body.dark-mode.theme-pewny_krok .rarity-pill.RARE {
+  background: var(--rarity-rare-bg, rgba(59, 130, 246, 0.22));
+  color: var(--rarity-rare-text, rgba(219, 234, 254, 0.9));
+}
+
+body.dark-mode.theme-pewny_krok .rarity-pill.EPIC {
+  background: var(--rarity-epic-bg, rgba(192, 132, 252, 0.22));
+  color: var(--rarity-epic-text, rgba(237, 233, 254, 0.92));
+}
+
+body.dark-mode.theme-pewny_krok .rarity-pill.LEGENDARY {
+  background: var(--rarity-legendary-bg, rgba(94, 234, 212, 0.24));
+  color: var(--rarity-legendary-text, #5eead4);
+}
