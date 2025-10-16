@@ -191,6 +191,24 @@ const AppLayout = () => {
     ? `theme-${dashboardData.user.path_code_name.toLowerCase()}`
     : "theme-default";
 
+  useEffect(() => {
+    const { classList } = document.body;
+    const previousThemeClasses = Array.from(classList).filter((cls) =>
+      cls.startsWith("theme-")
+    );
+
+    previousThemeClasses.forEach((cls) => classList.remove(cls));
+    if (themeClassName) {
+      classList.add(themeClassName);
+    }
+
+    return () => {
+      if (themeClassName) {
+        classList.remove(themeClassName);
+      }
+    };
+  }, [themeClassName]);
+
   const refreshFragments = useCallback(async () => {
     setMemoryLoading(true);
     try {

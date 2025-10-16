@@ -1,5 +1,17 @@
 import React from "react";
-import { Hammer, ShieldCheck, BrainCircuit, Anchor } from "lucide-react";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import {
+  Hammer,
+  ShieldCheck,
+  BrainCircuit,
+  Anchor,
+  Trophy,
+  Map,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { Container, Row, Col, Button, Badge } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -32,138 +44,268 @@ const HeroSection = () => {
       icon: Hammer,
       title: "Praktyczne narzędzia, realne efekty",
       description:
-        "Stworzyłem dla Ciebie zestaw połączonych narzędzi, które pomagają odzyskać spokój i budować wewnętrzną siłę krok po kroku.",
+        "Zestaw połączonych narzędzi prowadzi Cię krok po kroku i przekłada wglądy na działanie.",
     },
     {
       icon: ShieldCheck,
-      title: "Prywatność przede wszystkim",
+      title: "Prywatność, na której możesz polegać",
       description:
-        "Twoje dane należą do Ciebie i służą tylko Twojemu wsparciu. Wszelkie dane wrażliwe, Twoje pamięci, Twoje rozmowy, Twoje otwieranie serca - wszystko jest szyfrowane i tylko Ty masz do tego dostęp.",
+        "Wrażliwe zapiski i rozmowy są szyfrowane. Dostęp do nich masz wyłącznie Ty.",
     },
     {
       icon: BrainCircuit,
-      title: "AI, które pamięta i wspiera",
+      title: "AI, które naprawdę Cię rozumie",
       description:
-        "Asystent uczy się Twoich potrzeb i podsuwa trafne, mądre kroki. Twoja osobista Pamięć sprawia, że każda interakcja ma głębszy sens.",
+        "Asystent uczy się Twoich potrzeb i podsuwa trafne kroki — z osobistą Pamięcią.",
     },
     {
       icon: Anchor,
-      title: "Przystań dla wszystkich",
+      title: "Przystań bez ocen i presji",
       description:
-        "Bez ocen i presji. To bezpieczne miejsce dla Twojego umysłu, które stworzyłem, by każdy mógł znaleźć wsparcie.",
+        "Bezpieczne miejsce dla umysłu. Wsparcie i zrozumienie we własnym tempie.",
+    },
+    {
+      icon: Trophy,
+      title: "Grywalizacja, która nagradza postępy",
+      description:
+        "Punkty, odznaki i rozdziały historii — postęp widać i czuć, a motywacja rośnie.",
+    },
+    {
+      icon: Map,
+      title: "Ścieżki dopasowane do Ciebie",
+      description:
+        "Oaza Spokoju, Pewny Krok lub Sztuka Optymizmu. Wybierz drogę i idź swoim rytmem.",
     },
   ];
 
+  const carouselImages = [
+    "/dashboard.png",
+    "/badges.png",
+    "/vault.png",
+    "/gratitude.png",
+  ];
+
+  const PrevArrow = ({ onClick }) => (
+    <button
+      type="button"
+      aria-label="Poprzedni slajd"
+      className="carousel-arrow left"
+      onClick={onClick}
+    >
+      <ChevronLeft aria-hidden="true" />
+    </button>
+  );
+
+  const NextArrow = ({ onClick }) => (
+    <button
+      type="button"
+      aria-label="Następny slajd"
+      className="carousel-arrow right"
+      onClick={onClick}
+    >
+      <ChevronRight aria-hidden="true" />
+    </button>
+  );
+
+  const sliderSettings = {
+    dots: true,
+    dotsClass: "slick-dots carousel-dots",
+    arrows: true,
+    infinite: true,
+    speed: 600,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    centerMode: true,
+    centerPadding: "5%",
+    autoplay: true,
+    autoplaySpeed: 4000,
+    waitForAnimate: true,
+    pauseOnHover: true,
+    pauseOnFocus: true,
+    lazyLoad: "ondemand",
+    prevArrow: <PrevArrow />,
+    nextArrow: <NextArrow />,
+    customPaging: (index) => (
+      <button
+        type="button"
+        className="carousel-dot"
+        aria-label={`Przejdź do slajdu ${index + 1}`}
+      />
+    ),
+    responsive: [
+      {
+        breakpoint: 1400,
+        settings: {
+          centerPadding: "6%",
+        },
+      },
+      {
+        breakpoint: 1200,
+        settings: {
+          centerPadding: "4%",
+        },
+      },
+      {
+        breakpoint: 992,
+        settings: {
+          centerPadding: "2%",
+        },
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          centerMode: false,
+          centerPadding: "0",
+        },
+      },
+    ],
+  };
+
   return (
-    <section id="hero" className="hero-section">
-      <Container>
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <Row className="align-items-center gx-5">
-            <Col lg={7}>
-              <motion.div variants={itemVariants}>
-                <Badge
-                  bg="light"
-                  text="dark"
-                  className="mb-3 px-3 py-2 rounded-pill animated-badge"
+    <>
+      <section id="hero" className="hero-section">
+        <Container className="hero-container">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            <Row className="justify-content-center">
+              <Col lg={12} xl={12} xxl={12} className="hero-col">
+                <div className="text-center">
+                  <motion.div variants={itemVariants} className="mb-4">
+                    <img
+                      src="/mindhaven_full.png"
+                      alt="MindHaven logo"
+                      className="hero-main-logo"
+                    />
+                  </motion.div>
+
+                  <motion.div variants={itemVariants}>
+                    <Badge
+                      bg="light"
+                      text="dark"
+                      className="mb-4 px-3 py-2 rounded-pill animated-badge"
+                    >
+                      100% Prywatne • Bez reklam • AI z Pamięcią
+                    </Badge>
+                  </motion.div>
+
+                  <motion.h1 className="hero-heading" variants={itemVariants}>
+                    Miejsce, w którym{" "}
+                    <span className="brand-name-gradient">
+                      możesz być sobą.
+                    </span>
+                  </motion.h1>
+
+                  <motion.p
+                    className="hero-subtext mx-auto"
+                    variants={itemVariants}
+                  >
+                    Odzyskaj spokój i wzmacniaj się każdego dnia, dzięki
+                    prywatnej sztucznej inteligencji. Bez reklam. Z troską o
+                    Twoje dane.
+                  </motion.p>
+
+                  <motion.div
+                    className="d-flex flex-wrap justify-content-center gap-3 hero-cta-row"
+                    variants={itemVariants}
+                  >
+                    <Button
+                      as={Link}
+                      to="/register"
+                      size="lg"
+                      className="btn btn-primary hero-cta"
+                    >
+                      Załóż konto i zacznij podróż
+                    </Button>
+                    <Button
+                      as="a"
+                      href="#intro"
+                      size="lg"
+                      className="btn btn-secondary hero-cta"
+                    >
+                      Dowiedz się więcej
+                    </Button>
+                  </motion.div>
+                </div>
+              </Col>
+            </Row>
+
+            <Row className="justify-content-center mt-4">
+              <Col lg={12}>
+                <motion.div
+                  className="hero-carousel-wrapper"
+                  variants={itemVariants}
+                  role="region"
+                  aria-roledescription="karuzela"
+                  aria-label="Podgląd aplikacji MindHaven"
                 >
-                  100% Prywatne • Bez reklam • AI z Pamięcią
-                </Badge>
-              </motion.div>
-
-              <motion.h1 className="hero-heading" variants={itemVariants}>
-                <span className="brand-name-gradient">MindHaven</span> -
-                prywatna przystań z AI, która pamięta o Tobie
-              </motion.h1>
-
-              <motion.p className="hero-subtext" variants={itemVariants}>
-                Jedyna w swoim rodzaju aplikacja łącząca trening odporności
-                psychicznej, prywatne AI i system pamięci. Stworzyłem ją, aby
-                dać Ci w pełni prywatne miejsce do wygadania się i zrozumienia
-                jak wiele znaczysz - a to wszystko bez reklam i lęku o Twoje
-                dane.
-              </motion.p>
-
-              <motion.div
-                className="features-grid mt-4"
-                variants={featuresContainerVariants}
-              >
-                <Row>
-                  {features.map((feature, index) => (
-                    <Col xs={6} md={6} lg={6} key={index} className="mb-3">
-                      <motion.div
-                        className="feature-card"
-                        variants={itemVariants}
-                        whileHover={{
-                          y: -8,
-                          scale: 1.02,
-                          boxShadow: "0 15px 30px rgba(255,255,255,0.2)",
-                        }}
-                        whileTap={{ scale: 0.98 }}
-                        transition={{ duration: 0.3, ease: "easeOut" }}
-                      >
-                        <div className="hero-feature-icon" aria-hidden="true">
-                          <feature.icon size={26} />
+                  <Slider {...sliderSettings}>
+                    {carouselImages.map((src, index) => (
+                      <div key={index} className="carousel-slide">
+                        <div className="carousel-frame">
+                          <img
+                            src={src}
+                            alt={`Podgląd aplikacji MindHaven - slajd ${index + 1}`}
+                            className="hero-visual-image"
+                          />
                         </div>
-                        <h5 className="feature-title">{feature.title}</h5>
-                        <p className="feature-description">
-                          {feature.description}
-                        </p>
-                        <div className="feature-gradient-border"></div>
-                      </motion.div>
-                    </Col>
-                  ))}
-                </Row>
-              </motion.div>
+                      </div>
+                    ))}
+                  </Slider>
+                </motion.div>
+              </Col>
+            </Row>
+          </motion.div>
+        </Container>
+      </section>
 
-              <motion.div
-                className="d-flex flex-wrap gap-3 mt-4 hero-cta-row"
-                variants={itemVariants}
-              >
-                <Button
-                  as={Link}
-                  to="/register"
-                  size="lg"
-                  className="btn btn-primary hero-cta"
+      <section id="intro" className="hero-features-section py-4">
+        <Container className="hero-container">
+          <motion.div
+            variants={featuresContainerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            <motion.h2
+              className="hero-features-heading"
+              variants={itemVariants}
+            >
+              Twoja prywatna przestrzeń do wzrostu
+            </motion.h2>
+            <Row className="g-4 g-xl-5 justify-content-center hero-features-grid">
+              {features.map((feature, index) => (
+                <Col
+                  xs={12}
+                  md={6}
+                  lg={4}
+                  key={index}
+                  className="feature-card-column"
                 >
-                  <i className="bi bi-rocket"></i>
-                  Załóż konto i zacznij podróż
-                </Button>
-                <Button
-                  as="a"
-                  href="#intro"
-                  size="lg"
-                  className="btn btn-secondary hero-cta"
-                >
-                  <i className="bi bi-info-circle me-2"></i>
-                  Dowiedz się więcej
-                </Button>
-              </motion.div>
-            </Col>
-
-            <Col lg={5} className="text-center mt-5 mt-lg-0">
-              <motion.div
-                className="position-relative hero-logo-anim"
-                variants={itemVariants}
-              >
-                <motion.img
-                  src="/mindhaven_no_text.png"
-                  alt="Logo MindHaven"
-                  className="site_logo"
-                  whileHover={{
-                    rotate: [0, -2, 2, -2, 0],
-                    transition: { duration: 0.5 },
-                  }}
-                />
-              </motion.div>
-            </Col>
-          </Row>
-        </motion.div>
-      </Container>
-    </section>
+                  <motion.div
+                    className="feature-card h-100"
+                    variants={itemVariants}
+                    whileHover={{
+                      y: -8,
+                      scale: 1.02,
+                    }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                  >
+                    <div className="hero-feature-icon" aria-hidden="true">
+                      <feature.icon size={28} />
+                    </div>
+                    <h5 className="feature-title">{feature.title}</h5>
+                    <p className="feature-description">{feature.description}</p>
+                  </motion.div>
+                </Col>
+              ))}
+            </Row>
+          </motion.div>
+        </Container>
+      </section>
+    </>
   );
 };
 

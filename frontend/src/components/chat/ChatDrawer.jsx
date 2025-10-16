@@ -431,10 +431,15 @@ export default function ChatDrawer({
             className={`chat-premium-toggle ${premiumMode ? "active" : ""}`}
             onClick={togglePremiumMode}
             aria-pressed={premiumMode}
+            disabled
+            aria-disabled="true"
           >
             <Crown size={16} aria-hidden />
             TRYB PREMIUM
           </button>
+          <span className="chat-premium-note" aria-live="polite">
+            tryb premium dostępny wkrótce...
+          </span>
           <button
             className="aj-drawer-close"
             onClick={onClose}

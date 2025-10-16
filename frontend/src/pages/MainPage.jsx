@@ -10,38 +10,57 @@ import FinalCTASection from "../components/FinalCTASection";
 
 const MainPage = ({ setActiveSection }) => {
   const observer = useRef(null);
+  const visibilityMap = useRef({});
 
   useEffect(() => {
-    observer.current = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      {
-        rootMargin: "-60px 0px 0px 0px", // wysokość navbara
-        threshold: 0.5,
-      }
-    );
-
     const sections = document.querySelectorAll(
       "main.landing-page > section[id]"
     );
 
-    for (const section of sections) {
-      if (observer.current) {
-        observer.current.observe(section);
+    sections.forEach((section) => {
+      visibilityMap.current[section.id] = 0;
+    });
+
+    observer.current = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (visibilityMap.current[entry.target.id] !== undefined) {
+            visibilityMap.current[entry.target.id] = entry.intersectionRatio;
+          }
+        });
+
+        const [mostVisibleId, mostVisibleRatio] = Object.entries(
+          visibilityMap.current
+        ).reduce(
+          (acc, [id, ratio]) =>
+            ratio > acc[1] ? [id, ratio] : acc,
+          [null, 0]
+        );
+
+        if (mostVisibleId && mostVisibleRatio > 0) {
+          setActiveSection((prev) =>
+            prev !== mostVisibleId ? mostVisibleId : prev
+          );
+        }
+      },
+      {
+        rootMargin: "-60px 0px 0px 0px",
+        threshold: [0, 0.25, 0.5, 0.75, 1],
       }
-    }
+    );
+
+    sections.forEach((section) => {
+      observer.current?.observe(section);
+    });
+
+    setActiveSection("hero");
 
     return () => {
-      for (const section of sections) {
-        if (observer.current) {
-          observer.current.unobserve(section);
-        }
-      }
+      sections.forEach((section) => {
+        observer.current?.unobserve(section);
+      });
+      observer.current?.disconnect();
+      visibilityMap.current = {};
     };
   }, [setActiveSection]);
 

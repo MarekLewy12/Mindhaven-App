@@ -1,5 +1,4 @@
-import React from "react";
-import { Card, ProgressBar } from "react-bootstrap";
+import React, { useMemo } from "react";
 import {
   Flame,
   Target,
@@ -9,18 +8,31 @@ import {
   BookOpen,
   Bookmark,
 } from "lucide-react";
-
-const StatPill = ({ icon, label, value }) => (
-  <div className="progress-pill" role="listitem">
-    <span className="progress-pill__icon" aria-hidden="true">
-      {icon}
-    </span>
-    <div>
-      <div className="progress-pill__value">{value}</div>
-      <div className="progress-pill__label">{label}</div>
-    </div>
-  </div>
-);
+import { useTheme } from "../../context/ThemeContext";
+import {
+  DEFAULT_VARIANT,
+  buildVariantPalette,
+  HighlightCard,
+  CardBody,
+  Header,
+  Badge,
+  HeaderText,
+  Title,
+  Description,
+  StatsGrid,
+  StatPill,
+  LevelSection,
+  LevelMeta,
+  LevelLabel,
+  LevelInfo,
+  StyledProgressBar,
+  Insight,
+  InsightLabel,
+  InsightText,
+  Footer,
+  FooterIcon,
+  FooterText,
+} from "./styles/ProgressHighlightCard.styles";
 
 const formatDays = (value) => {
   const n = Number(value) || 0;
@@ -31,92 +43,97 @@ const formatDays = (value) => {
   return `${n} dni`;
 };
 
-const ProgressHighlightCard = ({
-  stats = {},
-  gamification = {},
-}) => {
-  const variant = gamification?.variant_type || "POINTS_AND_LEVELS";
+const ProgressHighlightCard = ({ stats = {}, gamification = {} }) => {
+  const { theme } = useTheme();
+  const variant = gamification?.variant_type || DEFAULT_VARIANT;
+  const palette = useMemo(
+    () => buildVariantPalette(theme, variant),
+    [theme, variant]
+  );
+
   const streak = stats?.daily_streak ?? 0;
   const completed = stats?.completed_exercises ?? 0;
   const badges = stats?.badges_earned ?? 0;
 
-  const renderPointsCard = () => {
+  const renderPointsContent = () => {
     const level = gamification?.current_level ?? 1;
     const xpCurrent = gamification?.xp_current ?? 0;
     const xpLevelStart = gamification?.xp_for_current_level ?? 0;
     const xpLevelEnd = gamification?.xp_for_next_level ?? xpCurrent + 1;
     const xpProgress = Math.max(0, xpCurrent - xpLevelStart);
     const xpRequired = Math.max(1, xpLevelEnd - xpLevelStart);
-    const xpPercent = Math.min(100, Math.round((xpProgress / xpRequired) * 100));
+    const xpPercent = Math.min(
+      100,
+      Math.round((xpProgress / xpRequired) * 100)
+    );
     const xpToNext = Math.max(0, xpLevelEnd - xpCurrent);
 
     const seriesLabel = streak > 0 ? formatDays(streak) : "Brak serii";
 
     return (
-      <Card
-        className="progress-highlight-card progress-highlight-card--points shadow-sm"
-        aria-labelledby="progress-highlight-title"
-      >
-        <Card.Body>
-          <div className="progress-highlight-header">
-            <div className="progress-highlight-badge" aria-hidden="true">
-              <Flame size={20} />
-            </div>
-            <div>
-              <h5 id="progress-highlight-title" className="mb-1">
-                Twój Poziom i Postęp
-              </h5>
-              <p className="mb-0 text-muted">
-                Każde ćwiczenie przybliża Cię do kolejnego poziomu. Tak trzymaj!
-              </p>
-            </div>
-          </div>
+      <>
+        <Header>
+          <Badge $palette={palette} aria-hidden="true">
+            <Flame size={20} />
+          </Badge>
+          <HeaderText>
+            <Title $palette={palette} id="progress-highlight-title">
+              Twój Poziom i Postęp
+            </Title>
+            <Description $palette={palette}>
+              Każde ćwiczenie przybliża Cię do kolejnego poziomu. Tak trzymaj!
+            </Description>
+          </HeaderText>
+        </Header>
 
-          <div className="progress-highlight-stats" role="list">
-            <StatPill
-              icon={<Flame size={18} />}
-              label="Seria dni"
-              value={seriesLabel}
-            />
-            <StatPill
-              icon={<Target size={18} />}
-              label="XP do awansu"
-              value={`${xpToNext} XP`}
-            />
-            <StatPill
-              icon={<Sparkles size={18} />}
-              label="Ukończone ćwiczenia"
-              value={completed}
-            />
-          </div>
+        <StatsGrid role="list">
+          <StatPill
+            icon={<Flame size={18} />}
+            label="Seria dni"
+            value={seriesLabel}
+            palette={palette}
+          />
+          <StatPill
+            icon={<Target size={18} />}
+            label="XP do awansu"
+            value={`${xpToNext} XP`}
+            palette={palette}
+          />
+          <StatPill
+            icon={<Sparkles size={18} />}
+            label="Ukończone ćwiczenia"
+            value={completed}
+            palette={palette}
+          />
+        </StatsGrid>
 
-          <div className="progress-highlight-level">
-            <div className="d-flex justify-content-between align-items-center mb-2">
-              <span className="progress-level-label">Poziom {level}</span>
-              <span className="progress-level-xp">
-                {xpPercent}% poziomu • {xpToNext} XP do awansu
-              </span>
-            </div>
-            <ProgressBar
-              now={xpPercent}
-              variant="info"
-              className="progress-highlight-bar"
-              aria-label={`Postęp poziomu ${level}`}
-            />
-          </div>
+        <LevelSection>
+          <LevelMeta>
+            <LevelLabel $palette={palette}>Poziom {level}</LevelLabel>
+            <LevelInfo>
+              {xpPercent}% poziomu • {xpToNext} XP do awansu
+            </LevelInfo>
+          </LevelMeta>
+          <StyledProgressBar
+            now={xpPercent}
+            $palette={palette}
+            aria-label={`Postęp poziomu ${level}`}
+          />
+        </LevelSection>
 
-          <div className="progress-highlight-footer">
-            <Target size={16} className="me-1 text-primary" aria-hidden="true" />
-            <span>
-              Każde ukończone ćwiczenie dodaje Ci siły i przybliża do awansu.
-            </span>
-          </div>
-        </Card.Body>
-      </Card>
+        <Footer>
+          <FooterIcon $palette={palette} aria-hidden="true">
+            <Target size={16} />
+          </FooterIcon>
+          <FooterText>
+            Każde ukończone ćwiczenie dodaje Ci siły i przybliża do awansu.
+          </FooterText>
+        </Footer>
+      </>
     );
   };
 
-  const renderBadgesCard = () => {
+  const renderBadgesContent = () => {
     const badgeGoal =
       gamification?.badges_goal ??
       gamification?.total_badges ??
@@ -132,80 +149,81 @@ const ProgressHighlightCard = ({
     const seriesLabel = streak > 0 ? formatDays(streak) : "Rozpocznij serię";
 
     return (
-      <Card
-        className="progress-highlight-card progress-highlight-card--badges shadow-sm"
-        aria-labelledby="progress-highlight-title"
-      >
-        <Card.Body>
-          <div className="progress-highlight-header">
-            <div className="progress-highlight-badge" aria-hidden="true">
-              <Award size={20} />
-            </div>
-            <div>
-              <h5 id="progress-highlight-title" className="mb-1">
-                Twoja Kolekcja i Wyzwania
-              </h5>
-              <p className="mb-0 text-muted">
-                Każda zdobyta odznaka to dowód Twojego zaangażowania. Którą
-                zdobędziesz jako następną?
-              </p>
-            </div>
-          </div>
+      <>
+        <Header>
+          <Badge $palette={palette} aria-hidden="true">
+            <Award size={20} />
+          </Badge>
+          <HeaderText>
+            <Title $palette={palette} id="progress-highlight-title">
+              Twoja Kolekcja i Wyzwania
+            </Title>
+            <Description $palette={palette}>
+              Każda zdobyta odznaka to dowód Twojego zaangażowania. Którą
+              zdobędziesz jako następną?
+            </Description>
+          </HeaderText>
+        </Header>
 
-          <div className="progress-highlight-stats" role="list">
-            <StatPill
-              icon={<Award size={18} />}
-              label="Zebrane odznaki"
-              value={`${badges}/${badgeGoal}`}
-            />
-            <StatPill
-              icon={<Flame size={18} />}
-              label="Seria dni"
-              value={seriesLabel}
-            />
-            <StatPill
-              icon={<CheckCircle size={18} />}
-              label="Ukończone ćwiczenia"
-              value={completed}
-            />
-          </div>
+        <StatsGrid role="list">
+          <StatPill
+            icon={<Award size={18} />}
+            label="Zebrane odznaki"
+            value={`${badges}/${badgeGoal}`}
+            palette={palette}
+          />
+          <StatPill
+            icon={<Flame size={18} />}
+            label="Seria dni"
+            value={seriesLabel}
+            palette={palette}
+          />
+          <StatPill
+            icon={<CheckCircle size={18} />}
+            label="Ukończone ćwiczenia"
+            value={completed}
+            palette={palette}
+          />
+        </StatsGrid>
 
-          <div className="progress-highlight-level">
-            <div className="d-flex justify-content-between align-items-center mb-2">
-              <span className="progress-level-label">
-                Postęp do kolejnej odznaki
-              </span>
-              <span className="progress-level-xp">
-                Pozostało {remainingBadges} {remainingBadges === 1 ? "odznaka" : "odznak"}
-              </span>
-            </div>
-            <ProgressBar
-              now={badgesProgress}
-              variant="warning"
-              className="progress-highlight-bar"
-              aria-label="Postęp kolekcji odznak"
-            />
-          </div>
+        <LevelSection>
+          <LevelMeta>
+            <LevelLabel $palette={palette}>
+              Postęp do kolejnej odznaki
+            </LevelLabel>
+            <LevelInfo>
+              Pozostało {remainingBadges}{" "}
+              {remainingBadges === 1 ? "odznaka" : "odznak"}
+            </LevelInfo>
+          </LevelMeta>
+          <StyledProgressBar
+            now={badgesProgress}
+            $palette={palette}
+            aria-label="Postęp kolekcji odznak"
+          />
+        </LevelSection>
 
-          <div className="progress-highlight-footer">
-            <Award size={16} className="me-1 text-warning" aria-hidden="true" />
-            <span>
-              {nextBadgeName
-                ? `Kolejna odznaka na horyzoncie: ${nextBadgeName}.`
-                : "Zgarnij kolejną odznakę wykonując dzisiejsze ćwiczenie."}
-            </span>
-          </div>
-        </Card.Body>
-      </Card>
+        <Footer>
+          <FooterIcon $palette={palette} aria-hidden="true">
+            <Award size={16} />
+          </FooterIcon>
+          <FooterText>
+            {nextBadgeName
+              ? `Kolejna odznaka na horyzoncie: ${nextBadgeName}.`
+              : "Korzystaj z aplikacji żeby zdobywać odznaki!"}
+          </FooterText>
+        </Footer>
+      </>
     );
   };
 
-  const renderNarrativeCard = () => {
+  const renderNarrativeContent = () => {
     const chapter = gamification?.story_progress?.current_chapter;
     const chapterTitle = chapter?.title || "Nieznany rozdział";
     const chapterNumber = chapter?.chapter_number;
 
-    const insightText = "Wkrótce w tym miejscu pojawi się spersonalizowany przewodnik po Twojej pamięci.";
+    const insightText =
+      "Wkrótce w tym miejscu pojawi się spersonalizowany przewodnik po Twojej pamięci.";
 
     const streakNarration =
       streak > 0
@@ -213,64 +231,74 @@ const ProgressHighlightCard = ({
         : "Rozpocznij dziś nowy rozdział i zbuduj serię.";
 
     return (
-      <Card
-        className="progress-highlight-card progress-highlight-card--narrative shadow-sm"
-        aria-labelledby="progress-highlight-title"
-      >
-        <Card.Body>
-          <div className="progress-highlight-header">
-            <div className="progress-highlight-badge" aria-hidden="true">
-              <BookOpen size={20} />
-            </div>
-            <div>
-              <h5 id="progress-highlight-title" className="mb-1">
-                Dziennik Twojej Podróży
-              </h5>
-              <p className="mb-0 text-muted">
-                Twoja ścieżka rozwija się z każdym dniem. Jaki będzie kolejny
-                krok na Twojej mapie?
-              </p>
-            </div>
-          </div>
+      <>
+        <Header>
+          <Badge $palette={palette} aria-hidden="true">
+            <BookOpen size={20} />
+          </Badge>
+          <HeaderText>
+            <Title $palette={palette} id="progress-highlight-title">
+              Dziennik Twojej Podróży
+            </Title>
+            <Description $palette={palette}>
+              Twoja ścieżka rozwija się z każdym dniem. Jaki będzie kolejny krok
+              na Twojej mapie?
+            </Description>
+          </HeaderText>
+        </Header>
 
-          <div className="progress-highlight-stats" role="list">
-            <StatPill
-              icon={<Bookmark size={18} />}
-              label="Aktualny rozdział"
-              value={chapterNumber ? `#${chapterNumber} ${chapterTitle}` : chapterTitle}
-            />
-            <StatPill
-              icon={<Flame size={18} />}
-              label="Seria dni"
-              value={formatDays(streak)}
-            />
-          </div>
+        <StatsGrid role="list">
+          <StatPill
+            icon={<Bookmark size={18} />}
+            label="Aktualny rozdział"
+            value={
+              chapterNumber ? `#${chapterNumber} ${chapterTitle}` : chapterTitle
+            }
+            palette={palette}
+          />
+          <StatPill
+            icon={<Flame size={18} />}
+            label="Seria dni"
+            value={formatDays(streak)}
+            palette={palette}
+          />
+        </StatsGrid>
 
-          <div className="progress-highlight-insight">
-            <span className="progress-highlight-insight__label">
-              <Sparkles size={14} aria-hidden="true" /> Ostatni wgląd
-            </span>
-            <p className="progress-highlight-insight__text">{insightText}</p>
-          </div>
+        <Insight $palette={palette}>
+          <InsightLabel $palette={palette}>
+            <Sparkles size={14} aria-hidden="true" /> Ostatni wgląd
+          </InsightLabel>
+          <InsightText>{insightText}</InsightText>
+        </Insight>
 
-          <div className="progress-highlight-footer">
-            <Sparkles size={16} className="me-1 text-info" aria-hidden="true" />
-            <span>{streakNarration}</span>
-          </div>
-        </Card.Body>
-      </Card>
+        <Footer>
+          <FooterIcon $palette={palette} aria-hidden="true">
+            <Sparkles size={16} />
+          </FooterIcon>
+          <FooterText>{streakNarration}</FooterText>
+        </Footer>
+      </>
     );
   };
 
+  let content;
   if (variant === "BADGES_AND_ACHIEVEMENTS") {
-    return renderBadgesCard();
+    content = renderBadgesContent();
+  } else if (variant === "NARRATIVE_JOURNEY") {
+    content = renderNarrativeContent();
+  } else {
+    content = renderPointsContent();
   }
 
-  if (variant === "NARRATIVE_JOURNEY") {
-    return renderNarrativeCard();
-  }
-
-  return renderPointsCard();
+  return (
+    <HighlightCard
+      $palette={palette}
+      aria-labelledby="progress-highlight-title"
+      role="region"
+    >
+      <CardBody>{content}</CardBody>
+    </HighlightCard>
+  );
 };
 
 export default ProgressHighlightCard;

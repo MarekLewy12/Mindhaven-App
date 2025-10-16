@@ -52,7 +52,10 @@
 }
 
 .theme-sztuka_optymizmu .user-name-highlight {
-  background: linear-gradient(135deg, #ff7a59, #ffb703);
+  background: var(
+    --theme-accent-gradient,
+    linear-gradient(135deg, #f6bd60, #f4a261)
+  );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -73,7 +76,10 @@
 }
 
 .theme-sztuka_optymizmu .dashboard-greeting {
-  background: linear-gradient(135deg, #ff7a59, #ffb703);
+  background: var(
+    --theme-accent-gradient,
+    linear-gradient(135deg, #f6bd60, #f4a261)
+  );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -238,43 +244,13 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(
-      900px circle at -10% -20%,
-      rgba(59, 130, 246, 0.08),
-      transparent 60%
-    ),
-    radial-gradient(
-      600px circle at 120% -30%,
-      rgba(96, 165, 250, 0.06),
-      transparent 60%
-    ),
-    linear-gradient(160deg, #f8fafc 0%, #eff6ff 100%);
+  background: linear-gradient(160deg, #ffffff 0%, #f5f8ff 100%);
 }
 .theme-pewny_krok .chat-hero-card .chat-hero-bg {
-  background: radial-gradient(
-      900px circle at -10% -20%,
-      rgba(16, 185, 129, 0.12),
-      transparent 60%
-    ),
-    radial-gradient(
-      600px circle at 120% -30%,
-      rgba(153, 246, 228, 0.1),
-      transparent 60%
-    ),
-    linear-gradient(160deg, #f0fff7 0%, #ecfdf5 100%);
+  background: linear-gradient(160deg, #ffffff 0%, #f7fffb 100%);
 }
 .theme-sztuka_optymizmu .chat-hero-card .chat-hero-bg {
-  background: radial-gradient(
-      900px circle at -10% -20%,
-      rgba(251, 146, 60, 0.12),
-      transparent 60%
-    ),
-    radial-gradient(
-      600px circle at 120% -30%,
-      rgba(245, 158, 11, 0.1),
-      transparent 60%
-    ),
-    linear-gradient(160deg, #fff5f0 0%, #fff9e8 100%);
+  background: var(--theme-bg);
 }
 .chat-hero-layout {
   position: relative;
@@ -289,19 +265,9 @@
   border-radius: 16px;
   display: grid;
   place-items: center;
-  color: #1e40af;
-  background: rgba(59, 130, 246, 0.1);
-  box-shadow: 0 8px 18px rgba(59, 130, 246, 0.12);
-}
-.theme-pewny_krok .chat-hero-icon .icon-wrap {
-  color: #065f46;
-  background: rgba(16, 185, 129, 0.14);
-  box-shadow: 0 8px 18px rgba(16, 185, 129, 0.12);
-}
-.theme-sztuka_optymizmu .chat-hero-icon .icon-wrap {
-  color: #7c2d12;
-  background: rgba(251, 146, 60, 0.14);
-  box-shadow: 0 8px 18px rgba(251, 146, 60, 0.12);
+  color: var(--theme-accent-contrast, #1e3a8a);
+  background: var(--theme-accent-soft-bg, rgba(59, 130, 246, 0.1));
+  box-shadow: 0 8px 18px var(--theme-accent-shadow, rgba(59, 130, 246, 0.12));
 }
 .chat-hero-title {
   font-size: 1.4rem;
@@ -334,8 +300,11 @@
   padding: 0.65rem 1.5rem;
   max-width: 220px;
   width: auto;
-  box-shadow: 0 12px 28px rgba(59, 130, 246, 0.18);
-  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  box-shadow: 0 12px 28px var(--theme-accent-shadow, rgba(59, 130, 246, 0.18));
+  background: var(
+    --theme-accent-gradient,
+    linear-gradient(135deg, #3b82f6, #60a5fa)
+  );
   border: none;
   transition:
     transform 0.18s ease,
@@ -345,15 +314,7 @@
 .chat-hero-btn:hover {
   filter: brightness(1.04);
   transform: translateY(-1px);
-  box-shadow: 0 16px 32px rgba(59, 130, 246, 0.22);
-}
-.theme-pewny_krok .chat-hero-btn {
-  background: linear-gradient(135deg, #10b981, #34d399);
-  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.2);
-}
-.theme-sztuka_optymizmu .chat-hero-btn {
-  background: linear-gradient(135deg, #fb923c, #f59e0b);
-  box-shadow: 0 12px 28px rgba(251, 146, 60, 0.22);
+  box-shadow: 0 16px 32px var(--theme-accent-shadow, rgba(59, 130, 246, 0.22));
 }
 .chat-hero-meta {
   margin-top: 6px;
@@ -369,21 +330,11 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(59, 130, 246, 0.08);
-  color: #1e40af;
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: var(--theme-accent-soft-bg, rgba(59, 130, 246, 0.08));
+  color: var(--theme-accent-contrast, #1e40af);
+  border: 1px solid var(--theme-accent-border-strong, rgba(59, 130, 246, 0.25));
   font-weight: 700;
   font-size: 0.78rem;
-}
-.theme-pewny_krok .chat-hero-chip {
-  background: rgba(16, 185, 129, 0.1);
-  color: #065f46;
-  border-color: rgba(16, 185, 129, 0.35);
-}
-.theme-sztuka_optymizmu .chat-hero-chip {
-  background: rgba(251, 146, 60, 0.1);
-  color: #7c2d12;
-  border-color: rgba(251, 146, 60, 0.35);
 }
 
 @media (max-width: 767.98px) {
@@ -625,52 +576,28 @@
 /* ===== Dashboard – Hero pełnej szerokości z gradientem i dolnym borderem ===== */
 .dashboard-hero-full {
   position: relative;
-  margin: calc(-1.25rem) -1rem 0.25rem -1rem;
+  margin: 0 0 0.25rem 0;
   padding: 28px 1.25rem 16px;
-  background: radial-gradient(
-      900px circle at -10% -20%,
-      rgba(59, 130, 246, 0.08),
-      transparent 60%
-    ),
-    radial-gradient(
-      600px circle at 120% -30%,
-      rgba(96, 165, 250, 0.06),
-      transparent 60%
-    ),
-    linear-gradient(160deg, #f8fafc 0%, #eff6ff 100%);
-  border-bottom: 2px solid var(--theme-card-border, rgba(59, 130, 246, 0.15));
+  background: linear-gradient(160deg, #ffffff 0%, #f5f8ff 100%);
+  border-bottom: 2px solid var(--theme-card-border, rgba(59, 130, 246, 0.12));
+}
+
+@media (max-width: 1199.98px) {
+  .dashboard-hero-full {
+    margin: calc(-1.25rem) -1rem 0.25rem -1rem;
+  }
 }
 
 /* Wariant tła nagłówka dla ścieżki Pewny Krok */
 .theme-pewny_krok .dashboard-hero-full {
-  background: radial-gradient(
-      900px circle at -10% -20%,
-      rgba(45, 212, 191, 0.12),
-      transparent 60%
-    ),
-    radial-gradient(
-      600px circle at 120% -30%,
-      rgba(153, 246, 228, 0.1),
-      transparent 60%
-    ),
-    linear-gradient(160deg, #f0fff7 0%, #ecfdf5 100%);
-  border-bottom: 2px solid var(--theme-card-border, rgba(153, 246, 228, 0.9));
+  background: linear-gradient(160deg, #ffffff 0%, #f2fdf7 100%);
+  border-bottom: 2px solid var(--theme-card-border, rgba(16, 185, 129, 0.18));
 }
 
 /* Wariant tła nagłówka dla ścieżki Sztuka Optymizmu */
 .theme-sztuka_optymizmu .dashboard-hero-full {
-  background: radial-gradient(
-      900px circle at -10% -20%,
-      rgba(251, 146, 60, 0.12),
-      transparent 60%
-    ),
-    radial-gradient(
-      600px circle at 120% -30%,
-      rgba(245, 158, 11, 0.1),
-      transparent 60%
-    ),
-    linear-gradient(160deg, #fff5f0 0%, #fff9e8 100%);
-  border-bottom: 2px solid var(--theme-card-border, rgba(253, 186, 116, 0.9));
+  background: linear-gradient(160deg, #ffffff 0%, #fff7ef 100%);
+  border-bottom: 2px solid var(--theme-card-border, rgba(244, 161, 97, 0.18));
 }
 
 /* ===== Detox Promo Card ===== */
@@ -1034,7 +961,7 @@
   border-color: var(--theme-card-border);
 }
 .theme-oaza_spokoju .detox-presets-label {
-  color: #1d4ed8;
+  color: var(--theme-accent-contrast, #8c4f28);
 }
 .theme-oaza_spokoju .detox-promo-card:hover {
   border-color: var(--theme-card-border);
@@ -1047,10 +974,9 @@
 .theme-oaza_spokoju .detox-tags .tag {
   color: #1e3a8a;
   background: rgba(59, 130, 246, 0.1);
-  border-color: rgba(59, 130, 246, 0.35);
 }
 .theme-oaza_spokoju .detox-affirmation {
-  color: #1d4ed8;
+  color: var(--theme-accent-contrast, #8c4f28);
 }
 .theme-oaza_spokoju .detox-enter-btn {
   box-shadow:
@@ -1106,7 +1032,6 @@
 .theme-pewny_krok .detox-tags .tag {
   color: #065f46;
   background: rgba(45, 212, 191, 0.1);
-  border-color: rgba(45, 212, 191, 0.35);
 }
 .theme-pewny_krok .detox-affirmation {
   color: #0f766e;
@@ -1144,60 +1069,59 @@
     linear-gradient(135deg, rgba(0, 0, 0, 0.02), rgba(255, 255, 255, 0.02));
 }
 
-/* Sztuka Optymizmu – pomarańczowy akcent */
 .theme-sztuka_optymizmu .detox-icon {
-  background: linear-gradient(135deg, #fb923c, #f59e0b);
+  background: var(
+    --theme-accent-gradient,
+    linear-gradient(135deg, #f6bd60, #f4a261)
+  );
 }
 .theme-sztuka_optymizmu .detox-promo-card {
-  border-color: var(--theme-card-border);
+  border-color: var(--theme-card-border) !important;
 }
 .theme-sztuka_optymizmu .detox-presets-label {
-  color: #d97706;
+  color: var(--theme-accent-contrast, #8c4f28);
 }
 .theme-sztuka_optymizmu .detox-promo-card:hover {
-  border-color: var(--theme-card-border);
+  border-color: var(--theme-card-border) !important;
 }
 .theme-sztuka_optymizmu .detox-badge {
-  color: #7c2d12;
-  background: rgba(245, 158, 11, 0.12);
-  border-color: rgba(245, 158, 11, 0.5);
+  color: var(--theme-accent-contrast, #8c4f28);
+  background: rgba(244, 161, 97, 0.12);
 }
 .theme-sztuka_optymizmu .detox-tags .tag {
-  color: #7c2d12;
-  background: rgba(251, 146, 60, 0.1);
-  border-color: rgba(251, 146, 60, 0.35);
+  color: var(--theme-accent-contrast, #8c4f28);
+  background: rgba(246, 189, 96, 0.12);
 }
 .theme-sztuka_optymizmu .detox-affirmation {
-  color: #d97706;
+  color: var(--theme-accent-contrast, #8c4f28);
 }
 .theme-sztuka_optymizmu .detox-enter-btn {
   box-shadow:
-    inset 0 0 0 2px rgba(251, 146, 60, 0.55),
-    0 8px 18px rgba(251, 146, 60, 0.12);
+    inset 0 0 0 2px rgba(244, 161, 97, 0.55),
+    0 8px 18px rgba(244, 161, 97, 0.12);
 }
 .theme-sztuka_optymizmu .detox-enter-btn:hover,
 .theme-sztuka_optymizmu .detox-enter-btn:focus-visible {
   box-shadow:
-    inset 0 0 0 2px rgba(251, 146, 60, 0.7),
-    0 12px 22px rgba(251, 146, 60, 0.18);
+    inset 0 0 0 2px rgba(244, 161, 97, 0.7),
+    0 12px 22px rgba(244, 161, 97, 0.18);
 }
 .theme-sztuka_optymizmu .detox-preview:hover,
 .theme-sztuka_optymizmu .detox-preview:focus-visible {
-  border-color: rgba(251, 146, 60, 0.55);
-  box-shadow: 0 10px 22px rgba(251, 146, 60, 0.18);
+  border-color: rgba(244, 161, 97, 0.55);
+  box-shadow: 0 10px 22px rgba(244, 161, 97, 0.18);
 }
 .theme-sztuka_optymizmu .detox-preview {
-  border-color: rgba(251, 146, 60, 0.45);
 }
 .theme-sztuka_optymizmu .detox-promo-bg {
   background: radial-gradient(
       900px circle at -10% -20%,
-      rgba(251, 146, 60, 0.12),
+      rgba(244, 161, 97, 0.12),
       transparent 60%
     ),
     radial-gradient(
       600px circle at 120% -30%,
-      rgba(245, 158, 11, 0.1),
+      rgba(246, 189, 96, 0.1),
       transparent 60%
     ),
     linear-gradient(135deg, rgba(0, 0, 0, 0.02), rgba(255, 255, 255, 0.02));
@@ -1280,6 +1204,14 @@
   gap: 20px;
 }
 
+.dashboard-action-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* DashboardToolsPanel styles przeniesione do DashboardToolsPanel.styles.js */
+
 /* Dostosowanie odstępów na mobilnych */
 
 /* ===== MVP Tools Placeholders ===== */
@@ -1341,6 +1273,13 @@
   padding: 4px 8px;
   border-radius: 12px;
   box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+}
+.theme-sztuka_optymizmu .coming-soon-badge {
+  background: var(
+    --theme-accent-gradient,
+    linear-gradient(135deg, #f6bd60, #f4a261)
+  );
+  box-shadow: 0 2px 6px rgba(244, 161, 97, 0.24);
 }
 
 @media (max-width: 768px) {
@@ -1404,220 +1343,8 @@
 }
 
 .theme-sztuka_optymizmu .dashboard-page-wrapper .dashboard-right-column .card {
-  border: 3px solid rgba(251, 146, 60, 0.5) !important; /* Subtelniejszy pomarańczowy */
-  box-shadow: 0 0 0 1px rgba(251, 146, 60, 0.2) !important;
-}
-
-/* Style dla emoji w MoodCompass */
-.mood-emoji-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
-  gap: 0.9rem;
-  justify-items: center;
-  align-items: stretch;
-  max-width: 520px;
-  margin: 0 auto;
-  width: 100%;
-}
-
-.mood-emoji-container {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  padding: 0.75rem 0.85rem;
-  min-width: 64px;
-  width: clamp(64px, 100%, 120px);
-  border-radius: 18px;
-  border: 2px solid rgba(59, 130, 246, 0.18);
-  background: linear-gradient(
-    140deg,
-    rgba(255, 255, 255, 0.96),
-    rgba(242, 247, 255, 0.88)
-  );
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
-  color: #1f2547;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease,
-    transform 0.2s ease,
-    color 0.2s ease;
-  outline: none;
-}
-
-.mood-emoji-container:hover {
-  transform: translateY(-2px);
-  border-color: rgba(59, 130, 246, 0.4);
-  box-shadow: 0 12px 24px rgba(59, 130, 246, 0.16);
-}
-
-.mood-emoji-container.selected {
-  border-color: rgba(59, 130, 246, 0.68);
-}
-
-.mood-emoji-container:focus-visible {
-  outline: 3px solid rgba(99, 102, 241, 0.35);
-  outline-offset: 3px;
-}
-
-.mood-emoji-container:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
-}
-
-.mood-emoji {
-  font-size: 1.6rem;
-  transition: transform 0.25s ease;
-}
-
-.mood-emoji-container:hover .mood-emoji {
-  transform: translateY(-1px);
-}
-
-.mood-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #3c4a75;
-  text-align: center;
-  line-height: 1.1;
-  letter-spacing: 0.01em;
-  transition: color 0.2s ease;
-}
-
-.mood-emoji-container:hover .mood-label {
-  color: #1d4ed8;
-}
-
-.mood-note-wrapper {
-  background: linear-gradient(
-    140deg,
-    rgba(246, 249, 255, 0.95),
-    rgba(255, 255, 255, 0.92)
-  );
-  border: 1.5px solid rgba(99, 102, 241, 0.18);
-  border-radius: 20px;
-  box-shadow: 0 18px 36px rgba(79, 70, 229, 0.12);
-  padding: 1.25rem 1.5rem;
-  max-width: 520px;
-  margin: 0 auto;
-  text-align: left;
-}
-
-.mood-note-label {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #5b6397;
-  margin-bottom: 0.6rem;
-}
-
-.mood-note-input {
-  width: 100%;
-  min-height: 96px;
-  border-radius: 16px;
-  border: 1.5px solid rgba(99, 102, 241, 0.22);
-  background: rgba(249, 250, 255, 0.85);
-  padding: 0.9rem 1rem;
-  font-size: 0.95rem;
-  color: #1f2a5c;
-  resize: vertical;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
-}
-
-.mood-note-input::placeholder {
-  color: #9098c4;
-}
-
-.mood-note-input:focus {
-  border-color: #6366f1;
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
-  background: rgba(255, 255, 255, 0.98);
-  outline: none;
-}
-
-.mood-note-input:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.mood-action-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.1rem;
-}
-
-.mood-action-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.6rem 1.35rem;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.92rem;
-  border: none;
-  cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease,
-    color 0.2s ease,
-    opacity 0.2s ease;
-}
-
-.mood-action-btn:focus-visible {
-  outline: 3px solid rgba(99, 102, 241, 0.28);
-  outline-offset: 3px;
-}
-
-.mood-action-btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-.mood-action-btn--save {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  color: #ffffff;
-  box-shadow: 0 14px 34px rgba(99, 102, 241, 0.28);
-}
-
-.mood-action-btn--save:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 18px 38px rgba(99, 102, 241, 0.32);
-}
-
-.mood-action-btn--cancel {
-  background: rgba(255, 255, 255, 0.9);
-  color: #384169;
-  border: 1.5px solid rgba(99, 102, 241, 0.28);
-  box-shadow: 0 8px 18px rgba(148, 163, 235, 0.18);
-}
-
-.mood-action-btn--cancel:hover:not(:disabled) {
-  background: rgba(232, 237, 255, 0.95);
-  color: #1e2a59;
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(148, 163, 235, 0.24);
-}
-
-.mood-error-message {
-  margin-top: 0.75rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #dc2626;
+  border: 3px solid rgba(244, 161, 97, 0.4) !important; /* Subtelniejszy granatowy */
+  box-shadow: 0 0 0 1px rgba(244, 161, 97, 0.16) !important;
 }
 
 @media (min-width: 1200px) {
@@ -1626,289 +1353,10 @@
   }
 }
 
-@media (max-width: 575.98px) {
-  .mood-emoji-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem;
-    max-width: 320px;
-  }
-
-  .mood-emoji-container {
-    padding: 0.6rem 0.5rem;
-    border-radius: 16px;
-    width: 100%;
-  }
-
-  .mood-emoji {
-    font-size: 1.4rem;
-  }
-
-  .mood-note-wrapper {
-    padding: 1.05rem 1rem;
-    border-radius: 18px;
-  }
-
-  .mood-action-buttons {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .mood-action-btn {
-    width: 100%;
-  }
-}
-
-@media (min-width: 576px) and (max-width: 991.98px) {
-  .mood-emoji-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 420px;
-    gap: 0.75rem;
-  }
-}
-
-@media (min-width: 992px) {
-  .mood-emoji-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.9rem;
-    max-width: 520px;
-    margin: 0 auto;
-  }
-
-  .mood-emoji-container {
-    width: 100%;
-    max-width: none;
-  }
-}
-
-/* ===== Progress Highlight Card ===== */
-.progress-highlight-card {
-  background: linear-gradient(
-      140deg,
-      rgba(255, 255, 255, 0.96),
-      rgba(239, 246, 255, 0.92)
-    ),
-    radial-gradient(
-      120% 140% at 0% -20%,
-      rgba(125, 211, 252, 0.25),
-      transparent
-    );
-  border: 2px solid rgba(99, 102, 241, 0.22) !important;
-  border-radius: 20px !important;
-  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12) !important;
-  overflow: hidden;
-}
-
-.progress-highlight-card--badges {
-  background: linear-gradient(
-      140deg,
-      rgba(255, 247, 237, 0.95),
-      rgba(255, 251, 235, 0.9)
-    ),
-    radial-gradient(
-      120% 140% at 0% -20%,
-      rgba(253, 186, 116, 0.28),
-      transparent
-    );
-  border-color: rgba(249, 115, 22, 0.28) !important;
-}
-
-.progress-highlight-card--badges .progress-highlight-badge {
-  background: rgba(249, 115, 22, 0.18);
-  color: #c2410c;
-  box-shadow: 0 12px 28px rgba(249, 115, 22, 0.24);
-}
-
-.progress-highlight-card--badges .progress-pill__icon {
-  background: rgba(253, 186, 116, 0.16);
-  color: #c2410c;
-}
-
-.progress-highlight-card--badges .progress-level-label,
-.progress-highlight-card--badges .progress-level-xp {
-  color: #c2410c;
-}
-
-.progress-highlight-card--badges .progress-highlight-footer {
-  border-color: rgba(251, 191, 36, 0.35);
-}
-
-.progress-highlight-card--narrative {
-  background: linear-gradient(
-      140deg,
-      rgba(239, 246, 255, 0.95),
-      rgba(255, 255, 255, 0.92)
-    ),
-    radial-gradient(
-      150% 170% at 0% -30%,
-      rgba(129, 140, 248, 0.25),
-      transparent
-    );
-  border-color: rgba(99, 102, 241, 0.22) !important;
-}
-
-.progress-highlight-card--narrative .progress-highlight-badge {
-  background: rgba(99, 102, 241, 0.16);
-  color: #3730a3;
-  box-shadow: 0 12px 28px rgba(99, 102, 241, 0.22);
-}
-
-.progress-highlight-card--narrative .progress-pill__icon {
-  background: rgba(129, 140, 248, 0.16);
-  color: #312e81;
-}
-
-.progress-highlight-header {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-bottom: 1rem;
-}
-
-.progress-highlight-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  background: rgba(99, 102, 241, 0.12);
-  color: #4338ca;
-  box-shadow: 0 10px 26px rgba(99, 102, 241, 0.18);
-}
-
-.progress-highlight-header h5 {
-  font-weight: 800;
-  letter-spacing: 0.01em;
-}
-
-.progress-highlight-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 1.1rem;
-}
-
-.progress-pill {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1.5px solid rgba(148, 163, 235, 0.35);
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 0.9rem;
-  box-shadow: 0 12px 26px rgba(148, 163, 235, 0.18);
-}
-
-.progress-pill__icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  background: rgba(99, 102, 241, 0.08);
-  color: #3730a3;
-}
-
-.progress-pill__value {
-  font-weight: 800;
-  font-size: 1rem;
-  line-height: 1.2;
-}
-
-.progress-pill__label {
-  margin: 0;
-  font-size: 0.75rem;
-  color: #6b7280;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.progress-highlight-level {
-  margin-bottom: 1.2rem;
-}
-
-.progress-level-label {
-  font-weight: 700;
-  color: #312e81;
-}
-
-.progress-level-xp {
-  font-size: 0.8rem;
-  color: #4c51bf;
-  font-weight: 600;
-}
-
-.progress-highlight-bar .progress-bar {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-}
-
-.progress-highlight-footer {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.85rem;
-  color: #475569;
-  background: rgba(255, 255, 255, 0.65);
-  padding: 0.65rem 0.75rem;
-  border-radius: 14px;
-  border: 1px solid rgba(148, 163, 235, 0.28);
-}
-
-.progress-highlight-insight {
-  background: rgba(255, 255, 255, 0.95);
-  border: 1.5px solid rgba(148, 163, 235, 0.32);
-  border-radius: 18px;
-  padding: 0.95rem 1rem;
-  margin-bottom: 1.2rem;
-  box-shadow: 0 14px 28px rgba(148, 163, 235, 0.22);
-}
-
-.progress-highlight-insight__label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #6366f1;
-  font-weight: 700;
-  margin-bottom: 0.55rem;
-}
-
-.progress-highlight-insight__text {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: #374151;
-}
-
-@media (max-width: 575.98px) {
-  .progress-highlight-card {
-    border-radius: 18px !important;
-  }
-
-  .progress-highlight-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-  }
-
-  .progress-pill {
-    padding: 0.65rem 0.75rem;
-    gap: 0.6rem;
-  }
-
-  .progress-pill__value {
-    font-size: 0.95rem;
-  }
-
-  .progress-pill__label {
-    font-size: 0.7rem;
-  }
-}
-
 /* Karta sceny Nawigatora – więcej oddechu */
 .navigator-stage-card .card-body {
   padding: 22px 28px 20px;
+  border-radius: 0;
 }
 @media (min-width: 992px) {
   .navigator-stage-card .card-body {
@@ -2006,6 +1454,10 @@
   justify-content: center;
   gap: 10px;
 }
+
+.hero-full-title h1 {
+  color: var(--theme-primary-text, #1f2937);
+}
 .hero-full-title .day-icon {
   width: 34px;
   height: 34px;
@@ -2013,7 +1465,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: var(--theme-accent-contrast, #ffffff);
   background: var(
     --theme-progress-bar-bg,
     linear-gradient(135deg, #6a93f8, #b88ffd)
@@ -2024,34 +1476,7 @@
   color: var(--theme-secondary-text, #667085);
   font-size: 1.05rem;
 }
-.hero-full-meta {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.meta-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(59, 130, 246, 0.08);
-  color: #1e40af;
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  font-weight: 700;
-  font-size: 0.82rem;
-}
-.theme-pewny_krok .meta-chip {
-  background: rgba(153, 246, 228, 0.12);
-  color: #065f46;
-  border-color: rgba(153, 246, 228, 0.45);
-}
-.theme-sztuka_optymizmu .meta-chip {
-  background: rgba(253, 186, 116, 0.12);
-  color: #7c2d12;
-  border-color: rgba(253, 186, 116, 0.45);
-}
+/* .hero-full-meta i .meta-chip przeniesione do DashboardHeader.styles.js */
 .hero-full-bg {
   position: absolute;
   inset: 0;
@@ -2086,7 +1511,7 @@
   color: #10b981;
 }
 .theme-sztuka_optymizmu .bg-oasis-icon {
-  color: #ff7a59;
+  color: var(--theme-accent-color);
 }
 .bg-oasis-icon--left {
   left: 14px;
@@ -2104,7 +1529,10 @@
 }
 .theme-sztuka_optymizmu .card-variant-progress .dh-section-header::before,
 .theme-sztuka_optymizmu .card-variant-progress .dh-section-icon {
-  background: linear-gradient(135deg, #ff7a59, #ffb703);
+  background: var(
+    --theme-accent-gradient,
+    linear-gradient(135deg, #f6bd60, #f4a261)
+  );
 }
 .card-variant-tools .dh-section-header::before,
 .card-variant-tools .dh-section-icon {
@@ -2125,7 +1553,10 @@
 }
 .theme-sztuka_optymizmu .card-variant-activity .dh-section-header::before,
 .theme-sztuka_optymizmu .card-variant-activity .dh-section-icon {
-  background: linear-gradient(135deg, #ff7a59, #ffb703);
+  background: var(
+    --theme-accent-gradient,
+    linear-gradient(135deg, #f6bd60, #f4a261)
+  );
 }
 .card-variant-common .dh-section-header::before,
 .card-variant-common .dh-section-icon {
@@ -2141,7 +1572,10 @@
 }
 .theme-sztuka_optymizmu .card-variant-common .dh-section-header::before,
 .theme-sztuka_optymizmu .card-variant-common .dh-section-icon {
-  background: linear-gradient(135deg, #ff7a59, #ffb703);
+  background: var(
+    --theme-accent-gradient,
+    linear-gradient(135deg, #f6bd60, #f4a261)
+  );
 }
 
 /* Dodatkowe różnicowanie tła kart */
@@ -2163,8 +1597,8 @@
 .theme-sztuka_optymizmu .card-variant-progress .card-body::before {
   background: linear-gradient(
     180deg,
-    rgba(253, 186, 116, 0.14),
-    rgba(253, 186, 116, 0)
+    rgba(244, 161, 97, 0.14),
+    rgba(244, 161, 97, 0)
   );
 }
 .card-variant-progress .card-body {
@@ -2220,8 +1654,8 @@
 .theme-sztuka_optymizmu .card-variant-activity .card-body::before {
   background: linear-gradient(
     180deg,
-    rgba(253, 186, 116, 0.14),
-    rgba(253, 186, 116, 0)
+    rgba(244, 161, 97, 0.14),
+    rgba(244, 161, 97, 0)
   );
 }
 .theme-pewny_krok .card-variant-activity .card-body::before {
@@ -2291,8 +1725,8 @@
 .theme-sztuka_optymizmu .card-variant-common .card-body::before {
   background: linear-gradient(
     180deg,
-    rgba(253, 186, 116, 0.14),
-    rgba(253, 186, 116, 0)
+    rgba(244, 161, 97, 0.14),
+    rgba(244, 161, 97, 0)
   );
 }
 .card-variant-common .card-body {
@@ -2347,8 +1781,8 @@
   .mh-common-tools.card-variant-common {
   background: linear-gradient(
       180deg,
-      rgba(253, 186, 116, 0.1),
-      rgba(253, 186, 116, 0.02)
+      rgba(244, 161, 97, 0.1),
+      rgba(244, 161, 97, 0.02)
     ),
     var(--theme-card-bg, #fff);
 }
@@ -2357,8 +1791,8 @@
   .mh-common-tools.card-variant-common::before {
   background: linear-gradient(
     180deg,
-    rgba(253, 186, 116, 0.14),
-    rgba(253, 186, 116, 0)
+    rgba(244, 161, 97, 0.14),
+    rgba(244, 161, 97, 0)
   );
 }
 
@@ -2367,18 +1801,6 @@
 /* Motyw Oaza Spokoju – zmienne i tło tylko na dashboardzie */
 .theme-oaza_spokoju {
   /* ZMIANA: Profesjonalne, subtelne tło z jasnymi odcieniami */
-  --theme-bg: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
-  --theme-primary-text: #1e293b; /* Profesjonalny ciemny slate */
-  --theme-secondary-text: #64748b; /* Neutralny slate dla tekstów pomocniczych */
-  --theme-card-bg: #ffffff; /* Czysta biel dla kart */
-  --theme-card-border: rgba(59, 130, 246, 0.2); /* Subtelny niebieski border */
-  --theme-card-shadow: rgba(59, 130, 246, 0.08);
-  --theme-accent-color: #3b82f6; /* Główny niebieski akcent */
-  --theme-progress-bar-bg: linear-gradient(
-    90deg,
-    #3b82f6 0%,
-    #60a5fa 100%
-  ); /* Profesjonalny niebieski gradient */
 }
 
 .theme-oaza_spokoju .dashboard-page-wrapper {
@@ -2432,21 +1854,7 @@
 
 /* Motyw Pewny Krok – zmienne i tło tylko na dashboardzie */
 .theme-pewny_krok {
-  /* Delikatny, miętowo‑zielony gradient (więcej bieli, mniejsza intensywność) */
-  --theme-bg: radial-gradient(
-      1100px circle at 18% 0%,
-      #f2fffd 0%,
-      #ecfdf5 36%,
-      transparent 62%
-    ),
-    linear-gradient(160deg, #ecfdf5 0%, #f2fffd 52%, #f7fffb 100%);
-  --theme-primary-text: #1e293b; /* neutralny slate */
-  --theme-secondary-text: #64748b; /* neutralny slate */
-  --theme-card-bg: #ffffff; /* więcej bieli */
-  --theme-card-border: rgba(16, 185, 129, 0.2); /* subtelniejszy akcent */
-  --theme-card-shadow: rgba(16, 185, 129, 0.08);
-  --theme-accent-color: #10b981;
-  --theme-progress-bar-bg: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
+  /* Delikatny, miętowo‑zielony akcent na białym tle */
 }
 
 .theme-pewny_krok .dashboard-page-wrapper {
@@ -2457,20 +1865,6 @@
 
 /* Motyw Sztuka Optymizmu – zmienne i tło tylko na dashboardzie (jaśniej, więcej bieli) */
 .theme-sztuka_optymizmu {
-  --theme-bg: radial-gradient(
-      1100px circle at 18% 0%,
-      #fffaf5 0%,
-      #fff5f0 36%,
-      transparent 62%
-    ),
-    linear-gradient(160deg, #fff7ed 0%, #fffaf5 52%, #fffdf7 100%);
-  --theme-primary-text: #1e293b; /* neutralny slate */
-  --theme-secondary-text: #64748b; /* neutralny slate */
-  --theme-card-bg: #ffffff; /* czysta biel */
-  --theme-card-border: rgba(255, 122, 89, 0.2); /* subtelny akcent */
-  --theme-card-shadow: rgba(255, 122, 89, 0.08);
-  --theme-accent-color: #ff7a59;
-  --theme-progress-bar-bg: linear-gradient(90deg, #ff7a59 0%, #ffb703 100%);
 }
 
 .theme-sztuka_optymizmu .dashboard-page-wrapper {
@@ -2688,7 +2082,8 @@
   box-shadow: 0 15px 38px var(--theme-card-shadow);
   background:
     linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(135deg, #ff7a59, #ffb703) border-box; /* akcent Sztuka */
+    var(--theme-accent-gradient, linear-gradient(135deg, #f6bd60, #f4a261))
+      border-box; /* akcent Sztuka */
 }
 
 .dh-tool-icon {
@@ -3094,24 +2489,20 @@
   border-radius: 999px;
   background: rgba(72, 202, 228, 0.12);
   color: #0b7285;
-  border: 1px solid rgba(72, 202, 228, 0.45);
   font-weight: 700;
   font-size: 0.88rem;
 }
 .theme-oaza_spokoju .detox-info-chips .chip {
   background: rgba(59, 130, 246, 0.1);
   color: #1e3a8a;
-  border-color: rgba(59, 130, 246, 0.35);
 }
 .theme-pewny_krok .detox-info-chips .chip {
   background: rgba(45, 212, 191, 0.1);
   color: #065f46;
-  border-color: rgba(45, 212, 191, 0.35);
 }
 .theme-sztuka_optymizmu .detox-info-chips .chip {
-  background: rgba(251, 146, 60, 0.1);
-  color: #7c2d12;
-  border-color: rgba(251, 146, 60, 0.35);
+  background: rgba(244, 161, 97, 0.12);
+  color: var(--theme-accent-contrast, #8c4f28);
 }
 .detox-zone-grid {
   display: grid;
@@ -3155,10 +2546,10 @@
 .theme-sztuka_optymizmu .detox-overlay {
   background: radial-gradient(
       1000px 700px at 50% 30%,
-      rgba(251, 146, 60, 0.12),
+      rgba(244, 161, 97, 0.12),
       transparent 60%
     ),
-    linear-gradient(180deg, rgba(251, 146, 60, 0.2), rgba(124, 45, 18, 0.38));
+    linear-gradient(180deg, rgba(244, 161, 97, 0.2), rgba(30, 64, 175, 0.4));
 }
 
 .detox-overlay-timer {
@@ -3232,9 +2623,8 @@
   box-shadow: 0 10px 26px rgba(16, 185, 129, 0.45);
 }
 .theme-sztuka_optymizmu .detox-overlay .ovl-btn.primary {
-  box-shadow: 0 10px 26px rgba(251, 146, 60, 0.45);
+  box-shadow: 0 10px 26px rgba(244, 161, 97, 0.45);
 }
-
 /* Subtelne tła per preset (opcjonalnie) */
 .detox-overlay.preset-calm {
   background-image: radial-gradient(
@@ -3310,10 +2700,10 @@
   border-color: rgba(153, 246, 228, 0.95);
 }
 .theme-sztuka_optymizmu .detox-zone-card {
-  border-color: rgba(251, 146, 60, 0.9);
+  border-color: rgba(244, 161, 97, 0.75);
 }
 .theme-sztuka_optymizmu .detox-zone-card:hover {
-  border-color: rgba(253, 186, 116, 0.95);
+  border-color: rgba(244, 161, 97, 0.85);
 }
 
 /* Disabled detox cards */
@@ -3411,9 +2801,9 @@
   --qb-ring: rgba(45, 212, 191, 0.45);
 }
 .theme-sztuka_optymizmu .qs-visual-breath {
-  --qb-accent1: rgba(251, 146, 60, 0.7);
-  --qb-accent2: rgba(253, 186, 116, 0.36);
-  --qb-ring: rgba(253, 186, 116, 0.5);
+  --qb-accent1: rgba(244, 161, 97, 0.65);
+  --qb-accent2: rgba(246, 189, 96, 0.32);
+  --qb-ring: rgba(244, 161, 97, 0.45);
 }
 .qb-orb {
   width: 120px;
@@ -3521,7 +2911,10 @@
   background: linear-gradient(135deg, #2dd4bf, #99f6e4);
 }
 .theme-sztuka_optymizmu .benefit-card .b-icon {
-  background: linear-gradient(135deg, #fb923c, #f59e0b);
+  background: var(
+    --theme-accent-gradient,
+    linear-gradient(135deg, #f6bd60, #f4a261)
+  );
 }
 
 /* Kroki */
@@ -3571,7 +2964,10 @@
   background: linear-gradient(135deg, #2dd4bf, #99f6e4);
 }
 .theme-sztuka_optymizmu .detox-steps .s-num {
-  background: linear-gradient(135deg, #fb923c, #f59e0b);
+  background: var(
+    --theme-accent-gradient,
+    linear-gradient(135deg, #f6bd60, #f4a261)
+  );
 }
 
 .detox-info-grid {
@@ -3656,24 +3052,20 @@
   border-radius: 999px;
   background: rgba(72, 202, 228, 0.12);
   color: #0b7285;
-  border: 1px solid rgba(72, 202, 228, 0.45);
   font-weight: 700;
   font-size: 0.88rem;
 }
 .theme-oaza_spokoju .shortcuts-chips .chip {
   background: rgba(147, 197, 253, 0.12);
   color: #1e3a8a;
-  border-color: rgba(147, 197, 253, 0.45);
 }
 .theme-pewny_krok .shortcuts-chips .chip {
   background: rgba(153, 246, 228, 0.12);
   color: #065f46;
-  border-color: rgba(153, 246, 228, 0.45);
 }
 .theme-sztuka_optymizmu .shortcuts-chips .chip {
-  background: rgba(253, 186, 116, 0.12);
-  color: #7c2d12;
-  border-color: rgba(253, 186, 116, 0.45);
+  background: rgba(244, 161, 97, 0.12);
+  color: var(--theme-accent-contrast, #8c4f28);
 }
 
 /* Callout zachęty */
@@ -3716,8 +3108,8 @@
 .theme-sztuka_optymizmu .detox-callout .card-body::before {
   background: linear-gradient(
     180deg,
-    rgba(253, 186, 116, 0.14),
-    rgba(253, 186, 116, 0)
+    rgba(244, 161, 97, 0.14),
+    rgba(244, 161, 97, 0)
   );
 }
 
@@ -3756,15 +3148,15 @@
 .theme-sztuka_optymizmu .detox-zone-page {
   background: radial-gradient(
       1100px circle at 12% -18%,
-      rgba(255, 196, 164, 0.16),
+      rgba(244, 161, 97, 0.14),
       transparent 60%
     ),
     radial-gradient(
       900px circle at 105% -10%,
-      rgba(255, 209, 177, 0.1),
+      rgba(246, 189, 96, 0.12),
       transparent 55%
     ),
-    linear-gradient(180deg, #fff5f0 0%, #ffffff 100%);
+    linear-gradient(180deg, #ffffff 0%, #f3f7ff 100%);
 }
 
 /* Wspólny, mocny border kart w /detox */
@@ -3802,7 +3194,7 @@
 .theme-sztuka_optymizmu .detox-tips-grid .tips,
 .theme-sztuka_optymizmu .detox-tips-grid .shortcuts,
 .theme-sztuka_optymizmu .detox-callout {
-  border-color: rgba(251, 146, 60, 0.9) !important;
+  border-color: rgba(244, 161, 97, 0.75) !important;
 }
 
 /* Afirmacje w overlayu */
@@ -3843,4 +3235,270 @@
   .detox-overlay-affirmation {
     animation: none;
   }
+}
+
+/* =====================================================
+   DARK MODE - DASHBOARD STYLES
+   ===================================================== */
+
+/* Dashboard Background */
+body.dark-mode .dashboard-page-new {
+  background-color: var(--bg-primary);
+}
+
+body.dark-mode .dashboard-page-wrapper {
+  background: none !important;
+}
+
+/* Dashboard Hero/Header */
+body.dark-mode .dashboard-hero-full {
+  background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .hero-full-bg {
+  opacity: 0.3;
+}
+
+body.dark-mode .hero-full-title h1 {
+  color: var(--text-primary);
+}
+
+body.dark-mode .theme-pewny_krok .user-name-highlight {
+  background: linear-gradient(135deg, #5eead4, #2dd4bf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.dark-mode .hero-full-tagline {
+  color: var(--text-secondary);
+}
+
+/* body.dark-mode .meta-chip przeniesione do GlobalStyles.js */
+/* DashboardToolsPanel dark mode przeniesione do DashboardToolsPanel.styles.js */
+
+body.dark-mode .dh-section-header {
+  color: var(--text-primary);
+}
+
+body.dark-mode .dh-section-header::before {
+  background: var(--accent-gradient);
+}
+
+body.dark-mode .dh-section-title {
+  color: var(--text-primary);
+}
+
+body.dark-mode .tool-card,
+body.dark-mode .dh-tool-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+body.dark-mode .tool-card:hover,
+body.dark-mode .dh-tool-card:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px rgba(94, 234, 212, 0.2);
+  transform: translateY(-2px);
+}
+
+body.dark-mode .tool-icon,
+body.dark-mode .dh-tool-icon {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+body.dark-mode .tool-title,
+body.dark-mode .dh-tool-title {
+  color: var(--text-primary);
+}
+
+body.dark-mode .tool-description,
+body.dark-mode .dh-tool-desc {
+  color: var(--text-secondary);
+}
+
+body.dark-mode .tool-status,
+body.dark-mode .dh-chip {
+  background-color: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* RecentActivityWidget - "Ostatnia aktywność" */
+body.dark-mode .recent-activity-widget {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+body.dark-mode .recent-activity-widget .card-body {
+  background-color: var(--bg-card);
+}
+
+body.dark-mode .activity-item {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+}
+
+body.dark-mode .activity-item:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-color-hover);
+}
+
+body.dark-mode .activity-icon {
+  background-color: var(--accent-light);
+  color: var(--accent);
+}
+
+body.dark-mode .activity-title {
+  color: var(--text-primary);
+}
+
+body.dark-mode .activity-description {
+  color: var(--text-secondary);
+}
+
+body.dark-mode .activity-time {
+  color: var(--text-muted);
+}
+
+body.dark-mode .activity-empty {
+  color: var(--text-muted);
+}
+
+/* Chat Hero Card */
+body.dark-mode .chat-hero-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+body.dark-mode .chat-hero-title {
+  color: var(--text-primary);
+}
+
+body.dark-mode .chat-hero-sub {
+  color: var(--text-secondary);
+}
+
+body.dark-mode .chat-hero-btn {
+  background: var(--accent-gradient);
+  color: #1a1f2e;
+  box-shadow: 0 12px 28px rgba(94, 234, 212, 0.25);
+}
+
+body.dark-mode .chat-hero-btn:hover {
+  box-shadow: 0 16px 32px rgba(94, 234, 212, 0.3);
+}
+
+body.dark-mode .chat-hero-chip {
+  background-color: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* MVP Tools Placeholders */
+body.dark-mode .mvp-tool-placeholder {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+body.dark-mode .mvp-tool-placeholder:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--accent);
+}
+
+/* Gratitude Promo */
+body.dark-mode .gratitude-promo-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+body.dark-mode .gratitude-promo-title {
+  color: var(--text-primary);
+}
+
+body.dark-mode .gratitude-promo-desc {
+  color: var(--text-secondary);
+}
+
+body.dark-mode .gratitude-journal-btn {
+  background: var(--accent-gradient);
+  color: #1a1f2e;
+  box-shadow: 0 4px 15px rgba(94, 234, 212, 0.25);
+}
+
+body.dark-mode .gratitude-journal-btn:hover {
+  box-shadow: 0 8px 25px rgba(94, 234, 212, 0.3);
+}
+
+/* Dashboard Two Column Layout */
+body.dark-mode .dashboard-left-column,
+body.dark-mode .dashboard-right-column {
+  background-color: transparent;
+}
+
+/* Section Headers */
+body.dark-mode .dh-section-icon {
+  color: var(--accent);
+}
+
+/* Empty States */
+body.dark-mode .empty-state-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+/* Loading States */
+body.dark-mode .dashboard-skeleton {
+  background-color: var(--bg-primary);
+}
+
+body.dark-mode .skeleton-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+body.dark-mode .skeleton-text {
+  background: linear-gradient(
+    90deg,
+    var(--bg-tertiary) 25%,
+    var(--bg-card-hover) 50%,
+    var(--bg-tertiary) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Detox Zone dark mode */
+body.dark-mode .detox-zone-page {
+  background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+}
+
+body.dark-mode .detox-zone-card,
+body.dark-mode .detox-quickstart-card {
+  background-color: var(--bg-card);
+  border-color: var(--accent) !important;
+}
+
+body.dark-mode .benefit-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+body.dark-mode .detox-overlay {
+  background: rgba(26, 31, 46, 0.95);
 }

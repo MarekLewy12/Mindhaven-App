@@ -1,0 +1,1743 @@
+/**
+ * Dark Mode Styles - Sztuka Optymizmu
+ * 
+ * Centralized dark mode styles for the "Sztuka Optymizmu" path.
+ * Colors: Warm Orange/Gold (#fb923c, #f97316, #fde68a)
+ * Background: Deep browns (#1b0f0a, #2c1a14, #2f1d14)
+ */
+
+/* ===== DASHBOARD STYLES ===== */
+
+body.dark-mode.theme-sztuka_optymizmu .dashboard-greeting,
+body.dark-mode .theme-sztuka_optymizmu .dashboard-greeting {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dashboard-page-new {
+  background: radial-gradient(
+      circle at 16% 12%,
+      rgba(251, 146, 60, 0.08),
+      transparent 55%
+    ),
+    radial-gradient(circle at 84% 8%, rgba(249, 115, 22, 0.05), transparent 60%),
+    linear-gradient(145deg, var(--bg-primary), #2c1a14 65%);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dashboard-page-wrapper {
+  background: radial-gradient(
+      circle at 14% 10%,
+      rgba(251, 146, 60, 0.08),
+      transparent 55%
+    ),
+    radial-gradient(circle at 82% 6%, rgba(249, 115, 22, 0.06), transparent 60%),
+    linear-gradient(150deg, var(--bg-primary), #2c1611 72%) !important;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dashboard-left-column,
+body.dark-mode.theme-sztuka_optymizmu .dashboard-right-column {
+  gap: 22px;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dashboard-page-wrapper .card {
+  background-color: var(--theme-card-bg, #2f1d14) !important;
+  border-color: var(--theme-card-border, rgba(251, 146, 60, 0.28)) !important;
+  box-shadow: 0 18px 38px rgba(41, 18, 6, 0.55) !important;
+  color: var(--theme-primary-text, #fde68a) !important;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dashboard-page-wrapper .card .card-title,
+body.dark-mode.theme-sztuka_optymizmu .dashboard-page-wrapper .card .fw-bold {
+  color: var(--theme-primary-text, #fde68a) !important;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dashboard-page-wrapper .rounded-circle {
+  background: #3b251b;
+  border: 4px solid var(--theme-card-border, rgba(251, 146, 60, 0.28)) !important;
+  padding: 4px;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dashboard-page-wrapper .progress {
+  background: rgba(44, 26, 20, 0.85) !important;
+  border: 1px solid rgba(251, 146, 60, 0.2);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dashboard-page-wrapper .progress-bar {
+  background: var(
+    --accent-gradient,
+    linear-gradient(135deg, #f97316, #fb923c)
+  ) !important;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dashboard-hero-full {
+  background: linear-gradient(
+    160deg,
+    rgba(47, 29, 20, 0.96) 0%,
+    rgba(44, 26, 20, 0.94) 58%,
+    rgba(27, 15, 10, 0.96) 100%
+  );
+  border-bottom: 1px solid rgba(251, 146, 60, 0.18);
+  box-shadow: 0 18px 38px rgba(41, 18, 6, 0.55);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .hero-full-bg {
+  background: radial-gradient(
+      circle at 12% 82%,
+      rgba(251, 146, 60, 0.12),
+      transparent 55%
+    ),
+    radial-gradient(circle at 92% 0%, rgba(249, 115, 22, 0.1), transparent 45%);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .hero-full-title h1 {
+  color: var(--text-primary, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .hero-full-title h1,
+body.dark-mode.theme-sztuka_optymizmu .hero-full-title .day-icon svg {
+  color: rgba(253, 230, 138, 0.95);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .hero-full-tagline {
+  color: var(--text-secondary, rgba(252, 211, 77, 0.72));
+  text-shadow: 0 6px 12px rgba(20, 8, 2, 0.45);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .bg-oasis-icon {
+  color: rgba(251, 146, 60, 0.35);
+  opacity: 0.18;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .tools-panel-card__badge {
+  background: rgba(251, 146, 60, 0.15);
+  color: var(--accent, #fb923c);
+  border: 1px solid rgba(251, 146, 60, 0.32);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .card.card-variant-activity,
+body.dark-mode .theme-sztuka_optymizmu .card.card-variant-activity {
+  background: linear-gradient(
+    155deg,
+    rgba(47, 29, 20, 0.94),
+    rgba(27, 15, 10, 0.98)
+  ) !important;
+  border: 1px solid rgba(251, 146, 60, 0.18) !important;
+  border-radius: 19px;
+  box-shadow: 0 18px 38px rgba(41, 18, 6, 0.55);
+  color: var(--theme-primary-text, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .card.card-variant-activity .card-body,
+body.dark-mode .theme-sztuka_optymizmu .card.card-variant-activity .card-body {
+  background: transparent !important;
+}
+
+body.dark-mode.theme-sztuka_optymizmu
+  .card.card-variant-activity
+  .card-body::before,
+body.dark-mode
+  .theme-sztuka_optymizmu
+  .card.card-variant-activity
+  .card-body::before {
+  background: linear-gradient(
+    180deg,
+    rgba(251, 146, 60, 0.18),
+    rgba(251, 146, 60, 0)
+  );
+}
+
+body.dark-mode.theme-sztuka_optymizmu .card.card-variant-activity .list-group,
+body.dark-mode.theme-sztuka_optymizmu
+  .card.card-variant-activity
+  .list-group-item,
+body.dark-mode .theme-sztuka_optymizmu .card.card-variant-activity .list-group,
+body.dark-mode
+  .theme-sztuka_optymizmu
+  .card.card-variant-activity
+  .list-group-item {
+  background: transparent;
+  border-color: rgba(251, 146, 60, 0.18);
+  color: var(--theme-secondary-text, rgba(252, 211, 77, 0.72));
+}
+
+body.dark-mode.theme-sztuka_optymizmu
+  .card.card-variant-activity
+  .list-group-item
+  + .list-group-item,
+body.dark-mode
+  .theme-sztuka_optymizmu
+  .card.card-variant-activity
+  .list-group-item
+  + .list-group-item {
+  border-top-color: rgba(251, 146, 60, 0.12);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dh-tool-card {
+  background: linear-gradient(155deg, #2f1d14, rgba(27, 15, 10, 0.9));
+  border: 1px solid rgba(251, 146, 60, 0.18);
+  box-shadow: 0 18px 38px rgba(41, 18, 6, 0.55);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dh-tool-card:hover {
+  border-color: var(--accent, #fb923c);
+  box-shadow: 0 28px 64px rgba(41, 18, 6, 0.65);
+  background:
+    linear-gradient(155deg, rgba(59, 37, 27, 0.96), rgba(27, 15, 10, 0.92))
+      padding-box,
+    linear-gradient(135deg, #f97316, #fb923c) border-box;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dh-tool-title {
+  color: rgba(253, 230, 138, 0.92);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dh-tool-desc {
+  color: rgba(252, 211, 77, 0.72);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dh-chip {
+  background: rgba(251, 146, 60, 0.16);
+  color: var(--accent, #fb923c);
+  border-color: var(--accent, #fb923c);
+}
+
+/* ===== ACHIEVEMENTS PAGE ===== */
+
+body.dark-mode.theme-sztuka_optymizmu .achievements-header {
+  color: var(--achievements-title-color, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .achievements-title {
+  color: var(--achievements-title-color, #fde68a);
+  text-shadow: 0 6px 18px rgba(53, 20, 6, 0.55);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .achievements-subtitle {
+  color: var(--achievements-subtitle-color, rgba(252, 211, 77, 0.72));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .achievements-icon {
+  background: var(
+    --achievements-icon-bg,
+    linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(249, 115, 22, 0.36))
+  );
+  color: var(--achievements-icon-color, #fbbf24);
+  box-shadow: var(
+    --achievements-icon-shadow,
+    0 18px 44px rgba(145, 64, 10, 0.45)
+  );
+}
+
+body.dark-mode.theme-sztuka_optymizmu .badge-card {
+  background: var(--badge-card-bg, #2f1d14);
+  border-color: var(--badge-card-border, rgba(251, 146, 60, 0.28));
+  box-shadow: var(--badge-card-shadow, 0 18px 38px rgba(41, 18, 6, 0.55));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .badge-card:hover {
+  box-shadow: var(--badge-card-shadow-hover, 0 28px 64px rgba(41, 18, 6, 0.65));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .badge-card.earned {
+  border-color: var(--badge-card-earned-border, rgba(252, 196, 54, 0.6));
+  box-shadow: var(
+    --badge-card-earned-shadow,
+    0 28px 58px rgba(171, 108, 20, 0.45)
+  );
+}
+
+body.dark-mode.theme-sztuka_optymizmu .badge-card__icon {
+  background: var(--badge-card-icon-bg, rgba(251, 146, 60, 0.22));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .badge-card__title {
+  color: var(--badge-card-title, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .badge-card__desc {
+  color: var(--badge-card-desc, rgba(252, 211, 77, 0.78));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .badge-card__hint {
+  color: var(--badge-card-hint, rgba(251, 191, 36, 0.72));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .rarity-pill.COMMON {
+  background: var(--rarity-common-bg, rgba(203, 213, 225, 0.12));
+  color: var(--rarity-common-text, rgba(236, 244, 255, 0.82));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .rarity-pill.UNCOMMON {
+  background: var(--rarity-uncommon-bg, rgba(34, 197, 94, 0.18));
+  color: var(--rarity-uncommon-text, rgba(220, 252, 231, 0.92));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .rarity-pill.RARE {
+  background: var(--rarity-rare-bg, rgba(59, 130, 246, 0.22));
+  color: var(--rarity-rare-text, rgba(219, 234, 254, 0.9));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .rarity-pill.EPIC {
+  background: var(--rarity-epic-bg, rgba(192, 132, 252, 0.22));
+  color: var(--rarity-epic-text, rgba(237, 233, 254, 0.92));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .rarity-pill.LEGENDARY {
+  background: var(--rarity-legendary-bg, rgba(251, 191, 36, 0.24));
+  color: var(--rarity-legendary-text, #fde68a);
+}
+
+/* Recent activity */
+body.dark-mode.theme-sztuka_optymizmu .recent-activity-widget {
+  background: linear-gradient(
+    150deg,
+    rgba(47, 29, 20, 0.94),
+    rgba(27, 15, 10, 0.98)
+  );
+  border: 1px solid rgba(251, 146, 60, 0.18);
+  box-shadow: 0 18px 38px rgba(41, 18, 6, 0.55);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .recent-activity-widget .card-body {
+  background: transparent;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .activity-item {
+  background: rgba(59, 37, 27, 0.85);
+  border: 1px solid rgba(251, 146, 60, 0.18);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .activity-item:hover {
+  border-color: var(--accent, #fb923c);
+  background: rgba(61, 38, 28, 0.92);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .activity-icon {
+  background: rgba(251, 146, 60, 0.16);
+  color: var(--accent, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .activity-description {
+  color: rgba(252, 211, 77, 0.7);
+}
+
+/* Sekcje i nagłówki */
+body.dark-mode.theme-sztuka_optymizmu .dh-section-header::before,
+body.dark-mode.theme-sztuka_optymizmu .dh-section-icon {
+  background: linear-gradient(
+    135deg,
+    rgba(251, 146, 60, 0.8),
+    rgba(249, 115, 22, 0.6)
+  );
+  box-shadow: 0 10px 24px rgba(249, 115, 22, 0.28);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dh-section-title {
+  color: rgba(253, 230, 138, 0.92);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .dh-section-header .text-muted {
+  color: rgba(252, 211, 77, 0.7) !important;
+}
+
+/* Navigator page and global stepper dark mode support */
+body.dark-mode.theme-sztuka_optymizmu .navigator-page {
+  background: transparent;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .navigator-note {
+  color: rgba(252, 211, 77, 0.75);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .navigator-section {
+  background: transparent;
+}
+
+/* ===== SETTINGS PAGE ===== */
+
+body.dark-mode.theme-sztuka_optymizmu .settings-title {
+  background: linear-gradient(135deg, #fbbf24, #fb923c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .settings-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .settings-section-card {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .settings-section-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .settings-section-title {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .settings-coming-soon {
+  background: linear-gradient(
+    135deg,
+    rgba(251, 191, 36, 0.05),
+    rgba(251, 146, 60, 0.05)
+  );
+}
+
+body.dark-mode.theme-sztuka_optymizmu .settings-coming-soon-title {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .settings-coming-soon-text {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .avatar-image {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .avatar-option.selected .avatar-image {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .settings-card-footer {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== APP LAYOUT & SIDEBAR STYLES ===== */
+
+body.dark-mode.theme-sztuka_optymizmu {
+  background: linear-gradient(170deg, #1b0f0a 0%, #2c1a14 45%, #140802 100%);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .app-layout {
+  background: linear-gradient(170deg, #1b0f0a 0%, #2c1a14 45%, #140802 100%);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .sidebar-wrapper,
+body.dark-mode .theme-sztuka_optymizmu .sidebar-wrapper {
+  background: linear-gradient(
+    165deg,
+    rgba(47, 29, 20, 0.92),
+    rgba(27, 15, 10, 0.98)
+  );
+  border-right-color: rgba(251, 146, 60, 0.28);
+  box-shadow: 6px 0 24px rgba(41, 18, 6, 0.5);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .theme-sztuka_optymizmu {
+  background: transparent;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .sidebar-content,
+body.dark-mode .theme-sztuka_optymizmu .sidebar-content {
+  background: transparent;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .sidebar-username,
+body.dark-mode .theme-sztuka_optymizmu .sidebar-username {
+  color: rgba(253, 230, 138, 0.92);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .sidebar-path-badge,
+body.dark-mode .theme-sztuka_optymizmu .sidebar-path-badge {
+  background: rgba(251, 146, 60, 0.18);
+  color: var(--accent, #fb923c);
+  border: 1px solid rgba(251, 146, 60, 0.28);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .sidebar-theme-toggle .theme-toggle-btn,
+body.dark-mode .theme-sztuka_optymizmu .sidebar-theme-toggle .theme-toggle-btn {
+  background: rgba(251, 146, 60, 0.18);
+  border-color: rgba(251, 146, 60, 0.28);
+  color: var(--accent, #fb923c);
+  box-shadow: 0 12px 26px rgba(41, 18, 6, 0.45);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .sidebar-nav-item,
+body.dark-mode .theme-sztuka_optymizmu .sidebar-nav-item {
+  color: rgba(252, 211, 77, 0.72);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .sidebar-nav-item:hover,
+body.dark-mode .theme-sztuka_optymizmu .sidebar-nav-item:hover {
+  background: rgba(59, 37, 27, 0.9);
+  color: var(--text-primary, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .sidebar-nav-item.active,
+body.dark-mode .theme-sztuka_optymizmu .sidebar-nav-item.active {
+  background: rgba(251, 146, 60, 0.15);
+  color: var(--accent, #fb923c);
+  border: 1px solid rgba(251, 146, 60, 0.25);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .sidebar-nav-item.active::before,
+body.dark-mode .theme-sztuka_optymizmu .sidebar-nav-item.active::before {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-drawer,
+body.dark-mode .theme-sztuka_optymizmu .aj-drawer {
+  background: linear-gradient(
+    165deg,
+    rgba(47, 29, 20, 0.96),
+    rgba(27, 15, 10, 0.98)
+  );
+  border-left-color: rgba(251, 146, 60, 0.28);
+  box-shadow: -12px 0 32px rgba(41, 18, 6, 0.55);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-drawer-header,
+body.dark-mode .theme-sztuka_optymizmu .aj-drawer-header {
+  border-bottom-color: rgba(251, 146, 60, 0.18);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-drawer-title,
+body.dark-mode .theme-sztuka_optymizmu .aj-drawer-title {
+  color: rgba(253, 230, 138, 0.92);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-drawer-action,
+body.dark-mode .theme-sztuka_optymizmu .aj-drawer-action {
+  background: rgba(251, 146, 60, 0.12);
+  border-color: rgba(251, 146, 60, 0.28);
+  color: var(--accent, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-drawer-action:hover,
+body.dark-mode .theme-sztuka_optymizmu .aj-drawer-action:hover {
+  background: rgba(251, 146, 60, 0.2);
+  border-color: var(--accent, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-drawer-close,
+body.dark-mode .theme-sztuka_optymizmu .aj-drawer-close {
+  background: rgba(59, 37, 27, 0.6);
+  border: 1px solid rgba(251, 146, 60, 0.25);
+  border-radius: 12px;
+  color: rgba(252, 211, 77, 0.72);
+  transition: all 0.2s ease;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-drawer-close:hover,
+body.dark-mode .theme-sztuka_optymizmu .aj-drawer-close:hover {
+  background: rgba(251, 146, 60, 0.15);
+  border-color: rgba(251, 146, 60, 0.4);
+  color: var(--accent, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-drawer-content,
+body.dark-mode .theme-sztuka_optymizmu .aj-drawer-content {
+  background: transparent;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-mem-item,
+body.dark-mode .theme-sztuka_optymizmu .aj-mem-item {
+  background: rgba(59, 37, 27, 0.85);
+  border-color: rgba(251, 146, 60, 0.18);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-mem-item:hover,
+body.dark-mode .theme-sztuka_optymizmu .aj-mem-item:hover {
+  border-color: var(--accent, #fb923c);
+  background: rgba(61, 38, 28, 0.92);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-inline-action,
+body.dark-mode .theme-sztuka_optymizmu .aj-inline-action {
+  color: rgba(252, 211, 77, 0.72);
+  background: rgba(251, 146, 60, 0.08);
+  border-color: rgba(251, 146, 60, 0.18);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-inline-action:hover,
+body.dark-mode .theme-sztuka_optymizmu .aj-inline-action:hover {
+  background: rgba(251, 146, 60, 0.15);
+  color: var(--accent, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .mood-history-item,
+body.dark-mode .theme-sztuka_optymizmu .mood-history-item {
+  background: rgba(59, 37, 27, 0.85);
+  border-color: rgba(251, 146, 60, 0.18);
+  color: var(--text-primary, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .mood-history-item:hover,
+body.dark-mode .theme-sztuka_optymizmu .mood-history-item:hover {
+  border-color: var(--accent, #fb923c);
+  background: rgba(61, 38, 28, 0.92);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .mood-history-date,
+body.dark-mode .theme-sztuka_optymizmu .mood-history-date {
+  color: rgba(252, 211, 77, 0.7);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .mood-history-helper-card,
+body.dark-mode .theme-sztuka_optymizmu .mood-history-helper-card {
+  background: rgba(251, 146, 60, 0.08);
+  border-color: rgba(251, 146, 60, 0.22);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .mood-history-helper-text,
+body.dark-mode .theme-sztuka_optymizmu .mood-history-helper-text {
+  color: rgba(252, 211, 77, 0.75);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .sidebar-memory-btn,
+body.dark-mode .theme-sztuka_optymizmu .sidebar-memory-btn {
+  background: rgba(251, 146, 60, 0.12);
+  border-color: rgba(251, 146, 60, 0.28);
+  color: var(--accent, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .sidebar-memory-btn:hover,
+body.dark-mode .theme-sztuka_optymizmu .sidebar-memory-btn:hover {
+  background: rgba(251, 146, 60, 0.2);
+  border-color: var(--accent, #fb923c);
+  box-shadow: 0 2px 8px rgba(251, 146, 60, 0.3);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .progress-fill,
+body.dark-mode .theme-sztuka_optymizmu .progress-fill {
+  background: linear-gradient(90deg, #f97316, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .sidebar-badges-section,
+body.dark-mode .theme-sztuka_optymizmu .sidebar-badges-section {
+  background: rgba(44, 26, 20, 0.6);
+  border-color: rgba(251, 146, 60, 0.18);
+}
+
+/* ===== NAVIGATOR WIZARD STYLES ===== */
+
+body.dark-mode.theme-sztuka_optymizmu .nw-stepper {
+  border-bottom-color: rgba(251, 146, 60, 0.18);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-step-pill {
+  background: rgba(251, 146, 60, 0.08);
+  color: rgba(253, 230, 138, 0.7);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-step-pill.active {
+  background: rgba(251, 146, 60, 0.15);
+  color: #fb923c;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-step-pill.done {
+  background: rgba(249, 115, 22, 0.12);
+  color: #f97316;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-stage-title {
+  color: rgba(253, 230, 138, 0.95);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-subtext {
+  color: rgba(252, 211, 77, 0.75);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-btn.ghost {
+  background: transparent;
+  color: rgba(252, 211, 77, 0.8);
+  border-color: rgba(251, 146, 60, 0.22);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-btn.ghost:hover {
+  background: rgba(251, 146, 60, 0.08);
+  border-color: rgba(251, 146, 60, 0.3);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-btn.link {
+  color: #fb923c;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-btn.primary {
+  background: linear-gradient(180deg, #f97316, #ea580c);
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.3);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-btn.primary:hover {
+  box-shadow: 0 8px 18px rgba(249, 115, 22, 0.4);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-textarea {
+  background: rgba(44, 26, 20, 0.6);
+  border-color: rgba(251, 146, 60, 0.2);
+  color: rgba(253, 230, 138, 0.92);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-textarea:focus {
+  border-color: rgba(251, 146, 60, 0.5);
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.15);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-paragraph {
+  color: rgba(252, 211, 77, 0.85);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-diagnosis-code {
+  background: rgba(251, 146, 60, 0.12);
+  color: #fb923c;
+  border-color: rgba(251, 146, 60, 0.25);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-card {
+  border-color: rgba(251, 146, 60, 0.2);
+  background: rgba(59, 37, 27, 0.8);
+  box-shadow: 0 8px 20px rgba(41, 18, 6, 0.4);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-card:hover {
+  border-color: rgba(251, 146, 60, 0.4);
+  box-shadow: 0 10px 22px rgba(251, 146, 60, 0.25);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-card.active {
+  border-color: rgba(251, 146, 60, 0.6);
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.2);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-card-title {
+  color: rgba(253, 230, 138, 0.95);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-tk-item {
+  border-color: rgba(251, 146, 60, 0.2);
+  background: rgba(59, 37, 27, 0.6);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-tk-text {
+  color: rgba(252, 211, 77, 0.85);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-error {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-how-card {
+  border-color: rgba(251, 146, 60, 0.18);
+  background: rgba(59, 37, 27, 0.7);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-how-card .title {
+  color: rgba(253, 230, 138, 0.95);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-how-card .text {
+  color: rgba(252, 211, 77, 0.8);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-hero-card {
+  border-color: rgba(251, 146, 60, 0.2);
+  background: rgba(59, 37, 27, 0.8);
+  box-shadow: 0 10px 22px rgba(41, 18, 6, 0.45);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-hero-title {
+  color: rgba(253, 230, 138, 0.95);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-hero-tech .label {
+  color: rgba(253, 230, 138, 0.9);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-hero-tech .text {
+  color: rgba(252, 211, 77, 0.85);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-hero-exp .label {
+  color: #fb923c;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-hero-exp .text {
+  color: rgba(253, 230, 138, 0.92);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-hero-note {
+  color: rgba(252, 211, 77, 0.8);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-support-card {
+  border-color: rgba(251, 146, 60, 0.2);
+  background: rgba(59, 37, 27, 0.5);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-support-label {
+  color: rgba(253, 230, 138, 0.95);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-support-text {
+  color: rgba(252, 211, 77, 0.85);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-btn.text {
+  color: rgba(252, 211, 77, 0.75);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .nw-btn.text:hover {
+  color: rgba(253, 230, 138, 0.9);
+}
+
+/* ===== WORRY TRANSFORMER STYLES ===== */
+
+body.dark-mode.theme-sztuka_optymizmu .wt-card,
+body.dark-mode .theme-sztuka_optymizmu .wt-card {
+  background: var(--theme-card-bg, #2f1d14);
+  border-color: rgba(251, 146, 60, 0.35);
+  box-shadow: 0 18px 38px rgba(41, 18, 6, 0.55);
+  color: var(--theme-primary-text, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-card-sub,
+body.dark-mode .theme-sztuka_optymizmu .wt-card-sub {
+  color: var(--theme-secondary-text, rgba(252, 211, 77, 0.72));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-origin-card,
+body.dark-mode .theme-sztuka_optymizmu .wt-origin-card {
+  background: #2c1a14;
+  border-color: rgba(251, 146, 60, 0.18);
+  box-shadow: 0 18px 38px rgba(41, 18, 6, 0.55);
+  color: var(--theme-primary-text, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-origin-text,
+body.dark-mode .theme-sztuka_optymizmu .wt-origin-text {
+  color: var(--theme-secondary-text, rgba(252, 211, 77, 0.72));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-textarea,
+body.dark-mode .theme-sztuka_optymizmu .wt-textarea {
+  background-color: #3b251b;
+  border-color: rgba(251, 146, 60, 0.18);
+  color: var(--theme-primary-text, #fde68a);
+  box-shadow: none;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-textarea:hover,
+body.dark-mode .theme-sztuka_optymizmu .wt-textarea:hover {
+  box-shadow: 0 18px 38px rgba(41, 18, 6, 0.55);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-textarea:focus,
+body.dark-mode .theme-sztuka_optymizmu .wt-textarea:focus {
+  border-color: var(--accent, #fb923c);
+  box-shadow: 0 0 0 2px var(--accent, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-magic-hint,
+body.dark-mode .theme-sztuka_optymizmu .wt-magic-hint {
+  color: var(--theme-secondary-text, rgba(252, 211, 77, 0.72));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-item,
+body.dark-mode .theme-sztuka_optymizmu .wt-item {
+  background: var(--theme-card-bg, #2f1d14);
+  border-color: rgba(251, 146, 60, 0.18);
+  box-shadow: 0 18px 38px rgba(41, 18, 6, 0.55);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-item.mantra-card,
+body.dark-mode .theme-sztuka_optymizmu .wt-item.mantra-card {
+  background: #3b251b;
+  border-color: rgba(251, 146, 60, 0.35);
+  box-shadow: 0 18px 38px rgba(41, 18, 6, 0.55);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-item-title,
+body.dark-mode .theme-sztuka_optymizmu .wt-item-title {
+  color: var(--theme-primary-text, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-item-text,
+body.dark-mode .theme-sztuka_optymizmu .wt-item-text {
+  color: var(--theme-secondary-text, rgba(252, 211, 77, 0.72));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-result-actions .wt-reset-btn,
+body.dark-mode .theme-sztuka_optymizmu .wt-result-actions .wt-reset-btn {
+  color: var(--theme-secondary-text, rgba(252, 211, 77, 0.72));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-result-actions .wt-reset-btn:hover,
+body.dark-mode .theme-sztuka_optymizmu .wt-result-actions .wt-reset-btn:hover {
+  color: var(--accent, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-link-line,
+body.dark-mode .theme-sztuka_optymizmu .wt-link-line {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--accent, rgba(251, 146, 60, 0.9)) 0 8px,
+    transparent 8px 16px
+  );
+}
+
+body.dark-mode.theme-sztuka_optymizmu .wt-link-icon,
+body.dark-mode .theme-sztuka_optymizmu .wt-link-icon {
+  box-shadow: 0 12px 28px rgba(41, 18, 6, 0.55);
+}
+
+/* ===== AI JOURNAL STYLES ===== */
+
+body.dark-mode.theme-sztuka_optymizmu .aj-page {
+  --aj-bg: linear-gradient(170deg, #1b0f0a 0%, #2c1a14 45%, #140802 100%);
+  --aj-card: rgba(59, 37, 27, 0.85);
+  --aj-border: rgba(251, 146, 60, 0.18);
+  --aj-primary: #fb923c;
+  --aj-primary-600: #f97316;
+  --aj-text: rgba(253, 230, 138, 0.95);
+  --aj-muted: rgba(252, 211, 77, 0.75);
+  --aj-green: #22c55e;
+  --aj-start-grad-from: #f97316;
+  --aj-start-grad-to: #fb923c;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-hero {
+  background: transparent;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-hero-title {
+  color: rgba(253, 230, 138, 0.95);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-hero-sub {
+  color: rgba(252, 211, 77, 0.8);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-hero-icon {
+  color: #fb923c;
+  filter: drop-shadow(0 2px 8px rgba(251, 146, 60, 0.35));
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-card {
+  background: rgba(59, 37, 27, 0.85);
+  border-color: rgba(251, 146, 60, 0.18);
+  box-shadow: 0 12px 28px rgba(41, 18, 6, 0.4);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-persp-title {
+  color: rgba(252, 211, 77, 0.9);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-persp-card {
+  border-color: rgba(251, 146, 60, 0.2);
+  background: rgba(59, 37, 27, 0.6);
+  color: rgba(252, 211, 77, 0.85);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-persp-card:hover {
+  border-color: rgba(251, 146, 60, 0.4);
+  box-shadow: 0 6px 16px rgba(41, 18, 6, 0.35);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-persp-card.active {
+  border-color: rgba(251, 146, 60, 0.6);
+  box-shadow: 0 10px 22px rgba(41, 18, 6, 0.45);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-persp-icon {
+  background: rgba(251, 146, 60, 0.12);
+  color: #fb923c;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-persp-label {
+  color: rgba(253, 230, 138, 0.95);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-persp-desc {
+  color: rgba(252, 211, 77, 0.7);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-step-pill {
+  border-color: rgba(251, 146, 60, 0.2);
+  background: rgba(59, 37, 27, 0.6);
+  color: rgba(252, 211, 77, 0.75);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-step-pill.active {
+  color: rgba(253, 230, 138, 0.95);
+  border-color: rgba(251, 146, 60, 0.35);
+  background: rgba(251, 146, 60, 0.12);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-step-pill.done {
+  color: #22c55e;
+  border-color: rgba(34, 197, 94, 0.3);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-diag-summary {
+  color: rgba(253, 230, 138, 0.92);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-diag-signals-title {
+  color: rgba(252, 211, 77, 0.9);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-diag-signals ul {
+  color: rgba(252, 211, 77, 0.85);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-challenge,
+body.dark-mode.theme-sztuka_optymizmu .aj-assist {
+  background: rgba(251, 146, 60, 0.08);
+  border-color: rgba(251, 146, 60, 0.2);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-ch-label,
+body.dark-mode.theme-sztuka_optymizmu .aj-tk-label {
+  color: #fb923c;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-ch-text,
+body.dark-mode.theme-sztuka_optymizmu .aj-tk-text {
+  color: rgba(253, 230, 138, 0.9);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-ch-list {
+  color: rgba(252, 211, 77, 0.85);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-toolkit {
+  background: rgba(251, 146, 60, 0.1);
+  border-color: rgba(251, 146, 60, 0.2);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .sj-chip {
+  border-color: rgba(251, 146, 60, 0.3);
+  background: rgba(251, 146, 60, 0.1);
+  color: rgba(252, 211, 77, 0.9);
+}
+
+/* ===== FORM CONTROLS & INPUTS ===== */
+
+body.dark-mode.theme-sztuka_optymizmu input,
+body.dark-mode.theme-sztuka_optymizmu textarea,
+body.dark-mode.theme-sztuka_optymizmu select,
+body.dark-mode.theme-sztuka_optymizmu .form-control,
+body.dark-mode .theme-sztuka_optymizmu input,
+body.dark-mode .theme-sztuka_optymizmu textarea,
+body.dark-mode .theme-sztuka_optymizmu select,
+body.dark-mode .theme-sztuka_optymizmu .form-control {
+  background-color: #4a3228;
+  border: 1px solid rgba(251, 146, 60, 0.35);
+  color: rgba(253, 230, 138, 0.95);
+  box-shadow: 0 2px 8px rgba(41, 18, 6, 0.4);
+}
+
+body.dark-mode.theme-sztuka_optymizmu input:hover,
+body.dark-mode.theme-sztuka_optymizmu textarea:hover,
+body.dark-mode.theme-sztuka_optymizmu select:hover,
+body.dark-mode.theme-sztuka_optymizmu .form-control:hover,
+body.dark-mode .theme-sztuka_optymizmu input:hover,
+body.dark-mode .theme-sztuka_optymizmu textarea:hover,
+body.dark-mode .theme-sztuka_optymizmu select:hover,
+body.dark-mode .theme-sztuka_optymizmu .form-control:hover {
+  background-color: #523729;
+  border-color: rgba(251, 146, 60, 0.45);
+  box-shadow: 0 4px 12px rgba(41, 18, 6, 0.5);
+}
+
+body.dark-mode.theme-sztuka_optymizmu input:focus,
+body.dark-mode.theme-sztuka_optymizmu textarea:focus,
+body.dark-mode.theme-sztuka_optymizmu select:focus,
+body.dark-mode.theme-sztuka_optymizmu .form-control:focus,
+body.dark-mode .theme-sztuka_optymizmu input:focus,
+body.dark-mode .theme-sztuka_optymizmu textarea:focus,
+body.dark-mode .theme-sztuka_optymizmu select:focus,
+body.dark-mode .theme-sztuka_optymizmu .form-control:focus {
+  background-color: #5a3d2b;
+  border-color: rgba(251, 146, 60, 0.6);
+  color: rgba(253, 230, 138, 1);
+  box-shadow:
+    0 0 0 3px rgba(251, 146, 60, 0.2),
+    0 4px 16px rgba(41, 18, 6, 0.6);
+}
+
+body.dark-mode.theme-sztuka_optymizmu input::placeholder,
+body.dark-mode.theme-sztuka_optymizmu textarea::placeholder,
+body.dark-mode .theme-sztuka_optymizmu input::placeholder,
+body.dark-mode .theme-sztuka_optymizmu textarea::placeholder {
+  color: rgba(252, 211, 77, 0.55);
+}
+
+/* Success Vault specific textarea */
+body.dark-mode.theme-sztuka_optymizmu .success-textarea,
+body.dark-mode .theme-sztuka_optymizmu .success-textarea {
+  background-color: #4a3228;
+  border: 1px solid rgba(251, 146, 60, 0.35);
+  color: rgba(253, 230, 138, 0.95);
+  box-shadow: 0 2px 8px rgba(41, 18, 6, 0.4);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .success-textarea:focus,
+body.dark-mode .theme-sztuka_optymizmu .success-textarea:focus {
+  background-color: #5a3d2b;
+  border-color: rgba(251, 146, 60, 0.6);
+  box-shadow:
+    0 0 0 3px rgba(251, 146, 60, 0.2),
+    0 4px 16px rgba(41, 18, 6, 0.6);
+}
+
+/* Action Plan Generator textarea */
+body.dark-mode.theme-sztuka_optymizmu .ap-textarea,
+body.dark-mode .theme-sztuka_optymizmu .ap-textarea {
+  background-color: #4a3228;
+  border: 1px solid rgba(251, 146, 60, 0.35);
+  color: rgba(253, 230, 138, 0.95);
+  box-shadow: 0 2px 8px rgba(41, 18, 6, 0.4);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .ap-textarea:focus,
+body.dark-mode .theme-sztuka_optymizmu .ap-textarea:focus {
+  background-color: #5a3d2b;
+  border-color: rgba(251, 146, 60, 0.6);
+  box-shadow:
+    0 0 0 3px rgba(251, 146, 60, 0.2),
+    0 4px 16px rgba(41, 18, 6, 0.6);
+}
+
+/* ===== CHAT DRAWER & PATH CHAT STYLES ===== */
+
+body.dark-mode.theme-sztuka_optymizmu .chat-drawer,
+body.dark-mode .theme-sztuka_optymizmu .chat-drawer {
+  --chat-surface: rgba(47, 29, 20, 0.96);
+  --chat-border: rgba(251, 146, 60, 0.28);
+  --chat-text: rgba(253, 230, 138, 0.95);
+  --chat-note-text: rgba(252, 211, 77, 0.7);
+  --chat-shell-shadow: -12px 0 32px rgba(41, 18, 6, 0.55);
+  --chat-header-bg: rgba(59, 37, 27, 0.5);
+  --chat-header-border: rgba(251, 146, 60, 0.22);
+  --chat-close-bg: rgba(251, 146, 60, 0.12);
+  --chat-close-border: rgba(251, 146, 60, 0.28);
+  --chat-close-color: rgba(253, 230, 138, 0.92);
+  --chat-close-bg-hover: rgba(251, 146, 60, 0.2);
+  --chat-footer-bg: rgba(44, 26, 20, 0.85);
+  --chat-footer-border: rgba(251, 146, 60, 0.22);
+  --chat-bubble-me: linear-gradient(
+    180deg,
+    rgba(74, 50, 40, 0.96),
+    rgba(59, 37, 27, 0.92)
+  );
+  --chat-bubble-me-text: rgba(253, 230, 138, 0.95);
+  --chat-bubble-me-border: rgba(251, 146, 60, 0.35);
+  --chat-bubble-ai: rgba(59, 37, 27, 0.9);
+  --chat-bubble-ai-border: rgba(251, 146, 60, 0.22);
+  --chat-bubble-ai-text: rgba(253, 230, 138, 0.92);
+  --chat-bubble-shadow: 0 4px 12px rgba(41, 18, 6, 0.4);
+  --chat-surface-muted: rgba(44, 26, 20, 0.5);
+  --chat-textarea-bg: #4a3228;
+  --chat-textarea-border: rgba(251, 146, 60, 0.35);
+  --chat-textarea-shadow: 0 2px 8px rgba(41, 18, 6, 0.4);
+  --chat-text-muted: rgba(252, 211, 77, 0.65);
+  --chat-send-gradient: linear-gradient(180deg, #f97316, #ea580c);
+  --chat-send-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
+  --chat-surface-alt: rgba(59, 37, 27, 0.85);
+  --chat-pill-bg: rgba(251, 146, 60, 0.12);
+  --chat-pill-text: rgba(252, 211, 77, 0.9);
+  --chat-pill-active-bg: rgba(251, 146, 60, 0.2);
+  --chat-pill-active-border: rgba(251, 146, 60, 0.4);
+  --chat-pill-active-text: #fb923c;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .chat-drawer .pc-textarea,
+body.dark-mode .theme-sztuka_optymizmu .chat-drawer .pc-textarea {
+  background-color: #4a3228;
+  border-color: rgba(251, 146, 60, 0.35);
+  color: rgba(253, 230, 138, 0.95);
+  box-shadow: 0 2px 8px rgba(41, 18, 6, 0.4);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .chat-drawer .pc-textarea:focus,
+body.dark-mode .theme-sztuka_optymizmu .chat-drawer .pc-textarea:focus {
+  background-color: #5a3d2b;
+  border-color: rgba(251, 146, 60, 0.6);
+  box-shadow:
+    0 0 0 3px rgba(251, 146, 60, 0.2),
+    0 4px 16px rgba(41, 18, 6, 0.6);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .chat-drawer.premium-mode,
+body.dark-mode .theme-sztuka_optymizmu .chat-drawer.premium-mode {
+  background: linear-gradient(135deg, #2c1a14, #1b0f0a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu
+  .chat-drawer.premium-mode
+  .aj-drawer-header,
+body.dark-mode
+  .theme-sztuka_optymizmu
+  .chat-drawer.premium-mode
+  .aj-drawer-header {
+  background: rgba(44, 26, 20, 0.5);
+}
+
+body.dark-mode.theme-sztuka_optymizmu
+  .chat-drawer.premium-mode
+  .aj-drawer-title,
+body.dark-mode
+  .theme-sztuka_optymizmu
+  .chat-drawer.premium-mode
+  .aj-drawer-title {
+  color: #fbbf24 !important;
+}
+
+body.dark-mode.theme-sztuka_optymizmu
+  .chat-drawer.premium-mode
+  .aj-drawer-title
+  svg,
+body.dark-mode
+  .theme-sztuka_optymizmu
+  .chat-drawer.premium-mode
+  .aj-drawer-title
+  svg {
+  color: #fbbf24;
+}
+
+body.dark-mode.theme-sztuka_optymizmu
+  .chat-drawer.premium-mode
+  .chat-input-footer,
+body.dark-mode
+  .theme-sztuka_optymizmu
+  .chat-drawer.premium-mode
+  .chat-input-footer {
+  background: rgba(27, 15, 10, 0.85);
+  border-top-color: rgba(251, 146, 60, 0.22);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .chat-premium-toggle,
+body.dark-mode .theme-sztuka_optymizmu .chat-premium-toggle {
+  background: rgba(251, 146, 60, 0.12);
+  border-color: rgba(251, 146, 60, 0.28);
+  color: #fb923c;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .chat-premium-toggle:hover,
+body.dark-mode .theme-sztuka_optymizmu .chat-premium-toggle:hover {
+  background: rgba(251, 146, 60, 0.18);
+  border-color: rgba(251, 146, 60, 0.4);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .chat-premium-toggle.active,
+body.dark-mode .theme-sztuka_optymizmu .chat-premium-toggle.active {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: #fbbf24;
+  color: #fbbf24;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .premium-intent-btn,
+body.dark-mode .theme-sztuka_optymizmu .premium-intent-btn {
+  background: rgba(59, 37, 27, 0.8);
+  border-color: rgba(251, 146, 60, 0.25);
+  color: rgba(253, 230, 138, 0.92);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .premium-intent-btn:hover,
+body.dark-mode .theme-sztuka_optymizmu .premium-intent-btn:hover {
+  background: rgba(74, 50, 40, 0.9);
+  border-color: rgba(251, 146, 60, 0.4);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .premium-intent-btn.selected,
+body.dark-mode .theme-sztuka_optymizmu .premium-intent-btn.selected {
+  background: rgba(251, 146, 60, 0.18);
+  border-color: #fb923c;
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.2);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .premium-intent-selected,
+body.dark-mode .theme-sztuka_optymizmu .premium-intent-selected {
+  color: #fbbf24;
+}
+
+/* ===== FRAGMENTS DRAWER STYLES ===== */
+
+body.dark-mode.theme-sztuka_optymizmu .aj-fragments-list,
+body.dark-mode .theme-sztuka_optymizmu .aj-fragments-list {
+  gap: 12px;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-fragment-item,
+body.dark-mode .theme-sztuka_optymizmu .aj-fragment-item {
+  background: rgba(59, 37, 27, 0.85);
+  border: 1px solid rgba(251, 146, 60, 0.22);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(41, 18, 6, 0.4);
+  transition: all 0.2s ease;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-fragment-item:hover,
+body.dark-mode .theme-sztuka_optymizmu .aj-fragment-item:hover {
+  background: rgba(74, 50, 40, 0.9);
+  border-color: rgba(251, 146, 60, 0.4);
+  box-shadow: 0 4px 12px rgba(41, 18, 6, 0.5);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-fragment-icon,
+body.dark-mode .theme-sztuka_optymizmu .aj-fragment-icon {
+  background: rgba(251, 146, 60, 0.15);
+  color: #fb923c;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-fragment-icon.type-insight,
+body.dark-mode .theme-sztuka_optymizmu .aj-fragment-icon.type-insight {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-fragment-icon.type-mantra,
+body.dark-mode .theme-sztuka_optymizmu .aj-fragment-icon.type-mantra {
+  background: rgba(251, 146, 60, 0.18);
+  color: #fb923c;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-fragment-icon.type-worry,
+body.dark-mode .theme-sztuka_optymizmu .aj-fragment-icon.type-worry {
+  background: rgba(148, 163, 184, 0.15);
+  color: rgba(203, 213, 225, 0.8);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-fragment-icon.type-success,
+body.dark-mode .theme-sztuka_optymizmu .aj-fragment-icon.type-success {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-fragment-icon.type-achievement,
+body.dark-mode .theme-sztuka_optymizmu .aj-fragment-icon.type-achievement {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-fragment-icon.type-mood_log,
+body.dark-mode .theme-sztuka_optymizmu .aj-fragment-icon.type-mood_log {
+  background: rgba(251, 146, 60, 0.12);
+  color: #fb923c;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-fragment-title,
+body.dark-mode .theme-sztuka_optymizmu .aj-fragment-title {
+  color: rgba(253, 230, 138, 0.95);
+  font-weight: 600;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-fragment-meta,
+body.dark-mode .theme-sztuka_optymizmu .aj-fragment-meta {
+  color: rgba(252, 211, 77, 0.7);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-fragment-delete,
+body.dark-mode .theme-sztuka_optymizmu .aj-fragment-delete {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+  border-radius: 6px;
+  padding: 6px 8px;
+  transition: all 0.2s ease;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .aj-fragment-delete:hover,
+body.dark-mode .theme-sztuka_optymizmu .aj-fragment-delete:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+  color: #fef2f2;
+}
+
+/* ===== AFFIRMATION GENERATOR STYLES ===== */
+
+body.dark-mode.theme-sztuka_optymizmu .affirmation-generator-page,
+body.dark-mode .theme-sztuka_optymizmu .affirmation-generator-page {
+  background: transparent;
+}
+
+body.dark-mode.theme-sztuka_optymizmu
+  .affirmation-generator-page
+  .tools-hero-title,
+body.dark-mode
+  .theme-sztuka_optymizmu
+  .affirmation-generator-page
+  .tools-hero-title {
+  color: rgba(253, 230, 138, 0.95);
+}
+
+body.dark-mode.theme-sztuka_optymizmu
+  .affirmation-generator-page
+  .tools-hero-description,
+body.dark-mode
+  .theme-sztuka_optymizmu
+  .affirmation-generator-page
+  .tools-hero-description {
+  color: rgba(252, 211, 77, 0.8);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .generator-intro,
+body.dark-mode .theme-sztuka_optymizmu .generator-intro {
+  padding: 24px;
+  background: linear-gradient(
+    155deg,
+    rgba(59, 37, 27, 0.5),
+    rgba(47, 29, 20, 0.6)
+  );
+  border: 1px solid rgba(251, 146, 60, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(41, 18, 6, 0.4);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .generator-intro h3,
+body.dark-mode .theme-sztuka_optymizmu .generator-intro h3 {
+  color: rgba(253, 230, 138, 0.95);
+  margin-bottom: 12px;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .generator-intro .text-muted,
+body.dark-mode .theme-sztuka_optymizmu .generator-intro .text-muted {
+  color: rgba(252, 211, 77, 0.75) !important;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .generator-main-button,
+body.dark-mode .theme-sztuka_optymizmu .generator-main-button {
+  background: linear-gradient(180deg, #f97316, #ea580c);
+  border: none;
+  color: #fef2f2;
+  font-weight: 600;
+  padding: 14px 32px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.4);
+  transition: all 0.3s ease;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .generator-main-button:hover,
+body.dark-mode .theme-sztuka_optymizmu .generator-main-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(249, 115, 22, 0.5);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .generator-main-button:disabled,
+body.dark-mode .theme-sztuka_optymizmu .generator-main-button:disabled {
+  background: rgba(148, 163, 184, 0.3);
+  box-shadow: none;
+  transform: none;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .affirmations-grid,
+body.dark-mode .theme-sztuka_optymizmu .affirmations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .affirmation-card,
+body.dark-mode .theme-sztuka_optymizmu .affirmation-card {
+  background: linear-gradient(
+    155deg,
+    rgba(74, 50, 40, 0.9),
+    rgba(59, 37, 27, 0.95)
+  );
+  border: 1px solid rgba(251, 146, 60, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(41, 18, 6, 0.5);
+  transition: all 0.3s ease;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .affirmation-card:hover,
+body.dark-mode .theme-sztuka_optymizmu .affirmation-card:hover {
+  border-color: rgba(251, 146, 60, 0.5);
+  box-shadow: 0 12px 28px rgba(41, 18, 6, 0.6);
+  transform: translateY(-4px);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .affirmation-card .card-body,
+body.dark-mode .theme-sztuka_optymizmu .affirmation-card .card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .affirmation-icon,
+body.dark-mode .theme-sztuka_optymizmu .affirmation-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(251, 146, 60, 0.2),
+    rgba(249, 115, 22, 0.3)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fbbf24;
+  box-shadow: 0 4px 12px rgba(251, 146, 60, 0.3);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .affirmation-text,
+body.dark-mode .theme-sztuka_optymizmu .affirmation-text {
+  color: rgba(253, 230, 138, 0.95);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  font-weight: 500;
+  font-style: italic;
+  margin: 0;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .affirmation-generator-page .alert,
+body.dark-mode .theme-sztuka_optymizmu .affirmation-generator-page .alert {
+  background: rgba(59, 37, 27, 0.8);
+  border-color: rgba(251, 146, 60, 0.3);
+  color: rgba(253, 230, 138, 0.95);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .affirmation-generator-page .alert strong,
+body.dark-mode
+  .theme-sztuka_optymizmu
+  .affirmation-generator-page
+  .alert
+  strong {
+  color: #fb923c;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .affirmation-generator-page h5,
+body.dark-mode .theme-sztuka_optymizmu .affirmation-generator-page h5 {
+  color: rgba(253, 230, 138, 0.95);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .affirmation-generator-page .text-muted,
+body.dark-mode .theme-sztuka_optymizmu .affirmation-generator-page .text-muted {
+  color: rgba(252, 211, 77, 0.75) !important;
+}
+
+/* ===== DETOX ZONE STYLES ===== */
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-page,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-page {
+  background: radial-gradient(
+      circle at -5% -18%,
+      rgba(249, 115, 22, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 112% -12%,
+      rgba(251, 146, 60, 0.12),
+      transparent 60%
+    ),
+    linear-gradient(155deg, #2c1a14 0%, #1b0f0a 60%, #130904 100%);
+  color: var(--theme-primary-text, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card {
+  background:
+    linear-gradient(160deg, rgba(47, 29, 20, 0.94), rgba(27, 15, 10, 0.96))
+      padding-box,
+    linear-gradient(135deg, rgba(251, 146, 60, 0.32), rgba(249, 115, 22, 0.34))
+      border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 22px 48px rgba(20, 8, 2, 0.55);
+  color: var(--theme-primary-text, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card .card-body,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card .card-body {
+  background: transparent;
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card .qs-sub,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card .qs-sub,
+body.dark-mode.theme-sztuka_optymizmu .detox-hero-sub,
+body.dark-mode .theme-sztuka_optymizmu .detox-hero-sub {
+  color: rgba(252, 211, 77, 0.78);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card .chip,
+body.dark-mode.theme-sztuka_optymizmu .detox-info-chips .chip,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card .chip,
+body.dark-mode .theme-sztuka_optymizmu .detox-info-chips .chip {
+  color: rgba(253, 230, 138, 0.94);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card .chip svg,
+body.dark-mode.theme-sztuka_optymizmu .detox-info-chips .chip svg,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card .chip svg,
+body.dark-mode .theme-sztuka_optymizmu .detox-info-chips .chip svg {
+  color: var(--accent, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card .btn-light,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card .btn-light {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+  color: rgba(44, 24, 14, 0.96);
+  border: none;
+  box-shadow: 0 16px 38px rgba(41, 18, 6, 0.55);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-quickstart-card .btn-light:hover,
+body.dark-mode.theme-sztuka_optymizmu
+  .detox-quickstart-card
+  .btn-light:focus-visible,
+body.dark-mode .theme-sztuka_optymizmu .detox-quickstart-card .btn-light:hover,
+body.dark-mode
+  .theme-sztuka_optymizmu
+  .detox-quickstart-card
+  .btn-light:focus-visible {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  box-shadow: 0 22px 48px rgba(41, 18, 6, 0.65);
+  color: rgba(44, 24, 14, 0.96);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card {
+  background: linear-gradient(
+    160deg,
+    rgba(47, 29, 20, 0.94),
+    rgba(27, 15, 10, 0.96)
+  );
+  border: 1px solid rgba(251, 146, 60, 0.35);
+  box-shadow: 0 24px 52px rgba(20, 8, 2, 0.55);
+  color: var(--theme-primary-text, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card .dzc-icon,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card .dzc-icon {
+  color: var(--accent, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card .dzc-title,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card .dzc-title {
+  color: var(--theme-primary-text, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card .dzc-sub,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card .dzc-sub {
+  color: rgba(252, 211, 77, 0.78);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card .dzc-hint,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card .dzc-hint {
+  color: rgba(251, 191, 36, 0.72);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card:hover,
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card:focus-visible,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card:hover,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card:focus-visible {
+  border-color: rgba(253, 186, 116, 0.68);
+  box-shadow: 0 28px 60px rgba(20, 8, 2, 0.65);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card.disabled,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card.disabled {
+  background: rgba(27, 15, 10, 0.7);
+  border-color: rgba(251, 146, 60, 0.2);
+  color: rgba(251, 191, 36, 0.55);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-zone-card.disabled .dzc-icon,
+body.dark-mode .theme-sztuka_optymizmu .detox-zone-card.disabled .dzc-icon {
+  color: rgba(251, 146, 60, 0.32);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-preview,
+body.dark-mode .theme-sztuka_optymizmu .detox-preview {
+  background: linear-gradient(
+    155deg,
+    rgba(47, 29, 20, 0.9),
+    rgba(27, 15, 10, 0.94)
+  );
+  border: 1px solid rgba(251, 146, 60, 0.28);
+  box-shadow: 0 22px 48px rgba(20, 8, 2, 0.55);
+  color: var(--theme-primary-text, #fde68a);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-preview .pi.sub,
+body.dark-mode .theme-sztuka_optymizmu .detox-preview .pi.sub {
+  color: rgba(252, 211, 77, 0.78);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-preview .pi.hint,
+body.dark-mode .theme-sztuka_optymizmu .detox-preview .pi.hint {
+  color: rgba(251, 191, 36, 0.68);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-preview:hover,
+body.dark-mode.theme-sztuka_optymizmu .detox-preview:focus-visible,
+body.dark-mode .theme-sztuka_optymizmu .detox-preview:hover,
+body.dark-mode .theme-sztuka_optymizmu .detox-preview:focus-visible {
+  border-color: rgba(253, 186, 116, 0.45);
+  box-shadow: 0 26px 58px rgba(20, 8, 2, 0.62);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-tags .tag,
+body.dark-mode .theme-sztuka_optymizmu .detox-tags .tag {
+  background: rgba(251, 146, 60, 0.18);
+  color: rgba(253, 230, 138, 0.9);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-tags .tag svg,
+body.dark-mode .theme-sztuka_optymizmu .detox-tags .tag svg {
+  color: var(--accent, #fb923c);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-affirmation,
+body.dark-mode .theme-sztuka_optymizmu .detox-affirmation {
+  color: rgba(253, 230, 138, 0.9);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-enter-btn,
+body.dark-mode .theme-sztuka_optymizmu .detox-enter-btn {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+  color: rgba(44, 24, 14, 0.96);
+  border: 1px solid rgba(251, 146, 60, 0.45);
+  box-shadow:
+    inset 0 0 0 1px rgba(44, 24, 14, 0.45),
+    0 18px 46px rgba(41, 18, 6, 0.6);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .detox-enter-btn:hover,
+body.dark-mode.theme-sztuka_optymizmu .detox-enter-btn:focus-visible,
+body.dark-mode .theme-sztuka_optymizmu .detox-enter-btn:hover,
+body.dark-mode .theme-sztuka_optymizmu .detox-enter-btn:focus-visible {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  border-color: rgba(253, 186, 116, 0.65);
+  box-shadow:
+    inset 0 0 0 1px rgba(44, 24, 14, 0.5),
+    0 22px 54px rgba(41, 18, 6, 0.68);
+  color: rgba(44, 24, 14, 0.96);
+}
+
+/* ===== TOOLS PAGE - TOOL BUTTONS ===== */
+body.dark-mode.theme-sztuka_optymizmu .tool-button,
+body.dark-mode .theme-sztuka_optymizmu .tool-button {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+  color: #1b0f0a;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.4);
+}
+
+body.dark-mode.theme-sztuka_optymizmu .tool-button:hover,
+body.dark-mode .theme-sztuka_optymizmu .tool-button:hover {
+  color: #0f0804;
+  background: linear-gradient(135deg, #fbbf24, #fb923c);
+  box-shadow: 0 12px 32px rgba(251, 146, 60, 0.5);
+  transform: translateY(-2px);
+}

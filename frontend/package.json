@@ -22,8 +22,11 @@
     "react-icons": "^5.5.0",
     "react-intersection-observer": "^9.10.3",
     "react-scripts": "^5.0.1",
+    "react-slick": "^0.31.0",
     "react-transition-group": "^4.4.5",
     "reactstrap": "^9.2.2",
+    "slick-carousel": "^1.8.1",
+    "styled-components": "^6.1.19",
     "web-vitals": "^2.1.4"
   },
   "scripts": {

@@ -37,7 +37,12 @@ import AppLayout from "./components/layout/AppLayout";
 import AnimatedOutlet from "./components/layout/AnimatedOutlet";
 import NotificationContainer from "./components/notifications/NotificationContainer";
 import ScrollToTop from "./components/layout/ScrollToTop";
+import { ThemeProvider } from "./context/ThemeContext";
+import GlobalStyles from "./GlobalStyles";
 import "./App.css";
+import "./styles/themes/dark-mode/oaza-spokoju-dark.css";
+import "./styles/themes/dark-mode/pewny-krok-dark.css";
+import "./styles/themes/dark-mode/sztuka-optymizmu-dark.css";
 import { useAuth } from "./context/AuthContext";
 
 const LandingRoute = ({
@@ -286,7 +291,10 @@ function AppContent() {
 function App() {
   return (
     <Router>
-      <AppContent />
+      <ThemeProvider>
+        <GlobalStyles />
+        <AppContent />
+      </ThemeProvider>
     </Router>
   );
 }

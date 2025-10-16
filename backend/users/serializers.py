@@ -68,7 +68,7 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
 class UserProfileSerializer(serializers.ModelSerializer):
     variant_type = serializers.SerializerMethodField()
     path_code_name = serializers.SerializerMethodField()
-
+    avatar_id = serializers.IntegerField(write_only=True, required=False, allow_null=True)
     class Meta:
         model = UserProfile
         fields = (
@@ -79,6 +79,8 @@ class UserProfileSerializer(serializers.ModelSerializer):
             'has_seen_welcome_panel',
             'path_code_name',
             'variant_type',
+            'avatar_url',
+            'avatar_id',
         )
         read_only_fields = ['display_name', 'birth_year', 'study_consent', 'ai_model_preference']
 
@@ -93,3 +95,13 @@ class UserProfileSerializer(serializers.ModelSerializer):
             return obj.user.path_selection.path.code_name
         except UserPathSelection.DoesNotExist:
             return None
+    
+    def update(self, instance, validated_data):
+        if 'avatar_id' in validated_data:
+            avatar_id = validated_data.pop('avatar_id')
+            if avatar_id:
+                instance.avatar_url = static(f"avatars/avatar_{avatar_id}.png")
+            else:
+                instance.avatar_url = None
+
+        return super().update(instance, validated_data)

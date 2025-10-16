@@ -57,7 +57,7 @@ const MoodHistoryDrawer = ({ open, onClose, moodHistory, loading }) => {
           <div className="text-center py-4 text-muted">
             <Calendar size={48} className="mb-3 opacity-50" />
             <div>Brak zapisanych nastrojów z ostatniego miesiąca.</div>
-            <div className="mt-2" style={{ fontSize: "0.9rem" }}>
+            <div className="mt-2 mood-history-empty-hint">
               Zacznij zapisywać swoje nastroje już dziś!
             </div>
           </div>
@@ -65,14 +65,14 @@ const MoodHistoryDrawer = ({ open, onClose, moodHistory, loading }) => {
 
         {!loading && moodHistory && moodHistory.length > 0 && (
           <div>
-            <div className="mb-3">
+            <div className="mb-3 mood-history-section">
               <div className="d-flex align-items-center gap-2 mb-2">
                 <TrendingUp size={16} className="text-primary" />
-                <strong style={{ fontSize: "0.95rem" }}>
+                <strong className="mood-history-count">
                   Ostatnie {moodHistory.length} wpisów
                 </strong>
               </div>
-              <div style={{ fontSize: "0.85rem", color: "#6b7280" }}>
+              <div className="mood-history-subtitle">
                 Dane z ostatniego miesiąca
               </div>
             </div>
@@ -111,13 +111,9 @@ const MoodHistoryDrawer = ({ open, onClose, moodHistory, loading }) => {
 
             {moodHistory.length >= 10 && (
               <div
-                className="mt-3 p-3 rounded-3"
-                style={{
-                  background: "#f1f5f9",
-                  border: "1px solid #e2e8f0",
-                }}
+                className="mt-3 p-3 rounded-3 mood-history-helper-card"
               >
-                <div style={{ fontSize: "0.85rem", color: "#64748b" }}>
+                <div className="mood-history-helper-text">
                   💡 Regularnie zapisuj swoje nastroje, aby lepiej poznać swoje
                   wzorce emocjonalne.
                 </div>

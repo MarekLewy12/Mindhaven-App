@@ -1,19 +1,44 @@
 import React, { useState } from "react";
-import { Card, Spinner } from "react-bootstrap";
+import { Spinner } from "react-bootstrap";
 import { Compass, Calendar } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import axiosInstance from "../../api/axiosInstance";
 import { useOutletContext } from "react-router-dom";
 import { useNotification } from "../../context/NotificationContext";
+import {
+  CompassCard,
+  CompassBody,
+  HeaderRow,
+  HistoryButton,
+  HeroSubtitle,
+  CenteredSection,
+  Prompt,
+  MoodGrid,
+  MoodButton,
+  MoodEmoji,
+  MoodLabel,
+  NoteWrapper,
+  NoteHeader,
+  NoteEmoji,
+  NoteLabel,
+  NoteTextarea,
+  ActionButtons,
+  PrimaryAction,
+  SecondaryAction,
+  ErrorMessage,
+  ResultBanner,
+  ResultMeta,
+  ResultText,
+  CooldownInfo,
+} from "./styles/SimpleMoodCompass.styles";
 
-const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
+const SimpleMoodCompass = ({ userName = "użytkowniku", variant = "card" }) => {
   const [selected, setSelected] = useState(null);
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
 
-  // Funkcja otwierania historii nastrojów z AppLayout
   const outlet = useOutletContext();
   const { openMoodHistory, refetchDashboardDataSilent, dashboardData } =
     outlet || {};
@@ -53,33 +78,30 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
         "/tools/mood-checkin/",
         payload
       );
-      // oczekiwane pola: xp_awarded, streak_days, micro_intervention
+
       setResult(data);
 
-      // Pokaż notyfikację zależnie od wariantu
       if (variantType === "POINTS_AND_LEVELS") {
         addNotification(
-          `Nastrój zapisany! Zdobyłeś/aś XP za refleksję nad nastrojem.`,
+          "Nastrój zapisany! Zdobyłeś/aś XP za refleksję nad nastrojem.",
           "success",
           4000
         );
       } else if (variantType === "BADGES_AND_ACHIEVEMENTS") {
         addNotification(
-          `Nastrój zapisany! Każda refleksja przybliża Cię do kolejnych osiągnięć.`,
+          "Nastrój zapisany! Każda refleksja przybliża Cię do kolejnych osiągnięć.",
           "success",
           4000
         );
       } else if (variantType === "NARRATIVE_JOURNEY") {
         addNotification(
-          `Nastrój zapisany! Twoja podróż ku równowadze emocjonalnej trwa dalej.`,
+          "Nastrój zapisany! Twoja podróż ku równowadze emocjonalnej trwa dalej.",
           "success",
           4000
         );
       }
 
-      // Odśwież dashboard
       refreshDashboard();
-
       setNote("");
     } catch (e) {
       setError("Nie udało się zapisać nastroju. Spróbuj ponownie.");
@@ -88,77 +110,65 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
     }
   };
 
+  const isHero = variant === "hero";
+
   return (
-    <Card
-      className="simple-mood-compass shadow-sm"
-      style={{
-        border: `4px solid var(--path-primary-color)`,
-        boxShadow: `0 0 0 1px var(--path-primary-color, rgba(0,0,0,0.08))`,
-        borderRadius: "12px",
-      }}
-    >
-      <Card.Body className="p-3">
-        <div className="mood-compass-header">
+    <CompassCard $variant={variant}>
+      <CompassBody $variant={variant}>
+        <HeaderRow>
           <SectionHeader title="🧭 Jak się czujesz?" Icon={Compass} />
-          <button
+          <HistoryButton
             type="button"
-            className="mood-history-btn"
             onClick={() => openMoodHistory && openMoodHistory()}
             title="Zobacz historię nastrojów"
+            disabled={!openMoodHistory}
           >
             <Calendar size={14} />
             Historia
-          </button>
-        </div>
+          </HistoryButton>
+        </HeaderRow>
 
-        <div className="text-center mb-3">
-          <p className="mb-3 text-muted" style={{ fontSize: "0.9rem" }}>
-            Wybierz nastrój:
-          </p>
+        {isHero && (
+          <HeroSubtitle>
+            Krótki check-in każdego dnia pozwoli Ci lepiej zrozumieć swoje stany
+            emocjonalne na przestrzeni czasu. Warto!
+          </HeroSubtitle>
+        )}
 
-          <div
-            className="mood-emoji-grid"
-            role="radiogroup"
-            aria-label="Wybór nastroju"
-          >
+        <CenteredSection>
+          <Prompt>Wybierz nastrój:</Prompt>
+          <MoodGrid role="radiogroup" aria-label="Wybór nastroju">
             {moods.map((m) => {
               const isSelected = selected?.value === m.value;
               return (
-                <button
+                <MoodButton
                   key={m.value}
                   type="button"
-                  className={`mood-emoji-container${isSelected ? " selected" : ""}`}
+                  $selected={isSelected}
                   onClick={() => setSelected(m)}
                   aria-pressed={isSelected}
                   aria-label={m.label}
                   disabled={submitting}
                 >
-                  <span className="mood-emoji" style={{ fontSize: 24 }}>
-                    {m.emoji}
-                  </span>
-                  <div className="mood-label" style={{ fontSize: 12 }}>
-                    {m.label}
-                  </div>
-                </button>
+                  <MoodEmoji>{m.emoji}</MoodEmoji>
+                  <MoodLabel>{m.label}</MoodLabel>
+                </MoodButton>
               );
             })}
-          </div>
+          </MoodGrid>
 
           {selected && (
-            <div className="mt-3 mood-note-wrapper">
-              <div className="d-flex align-items-center mb-2">
-                <span style={{ fontSize: "1.5rem", marginRight: 8 }}>
-                  {selected.emoji}
-                </span>
+            <NoteWrapper>
+              <NoteHeader>
+                <NoteEmoji>{selected.emoji}</NoteEmoji>
                 <strong>{selected.label}</strong>
-              </div>
+              </NoteHeader>
 
-              <label htmlFor="mood-note" className="mood-note-label">
+              <NoteLabel htmlFor="mood-note">
                 Krótka notatka (opcjonalnie)
-              </label>
-              <textarea
+              </NoteLabel>
+              <NoteTextarea
                 id="mood-note"
-                className="mood-note-input"
                 placeholder="np. niewyspany, ale dzień lepszy niż wczoraj"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
@@ -166,10 +176,9 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
                 rows={3}
               />
 
-              <div className="mood-action-buttons">
-                <button
+              <ActionButtons>
+                <PrimaryAction
                   type="button"
-                  className="mood-action-btn mood-action-btn--save"
                   onClick={submitMood}
                   disabled={submitting}
                 >
@@ -178,10 +187,9 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
                   ) : (
                     "Zapisz nastrój"
                   )}
-                </button>
-                <button
+                </PrimaryAction>
+                <SecondaryAction
                   type="button"
-                  className="mood-action-btn mood-action-btn--cancel"
                   onClick={() => {
                     setSelected(null);
                     setNote("");
@@ -191,24 +199,16 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
                   disabled={submitting}
                 >
                   Anuluj
-                </button>
-              </div>
+                </SecondaryAction>
+              </ActionButtons>
 
-              {error && <div className="mood-error-message">{error}</div>}
-            </div>
+              {error && <ErrorMessage>{error}</ErrorMessage>}
+            </NoteWrapper>
           )}
 
           {result && (
-            <div
-              className="mt-3 p-3 rounded-3"
-              style={{
-                background: "#f6fff9",
-                border: "1px solid #d8f3dc",
-                maxWidth: 520,
-                margin: "0 auto",
-              }}
-            >
-              <div className="mb-1">
+            <ResultBanner>
+              <ResultMeta>
                 <strong>Zapisane.</strong>{" "}
                 {Number(result?.xp_awarded) > 0 && (
                   <>+{Number(result.xp_awarded)} XP</>
@@ -216,24 +216,23 @@ const SimpleMoodCompass = ({ userName = "użytkowniku" }) => {
                 {Number(result?.streak_days) > 0 && (
                   <>• seria {Number(result.streak_days)} dni</>
                 )}
-              </div>
+              </ResultMeta>
               {result?.micro_intervention?.text && (
-                <div style={{ fontSize: 14 }} className="text-muted">
-                  {result.micro_intervention.text}
-                </div>
+                <ResultText>{result.micro_intervention.text}</ResultText>
               )}
-            </div>
+            </ResultBanner>
           )}
+
           {result?.cooldown?.active && (
-            <div className="mt-2 text-muted" style={{ fontSize: 12 }}>
-              nagrody za check-in są naliczane raz na {result.cooldown.minutes}{" "}
-              min. Następny bonus po:{" "}
-              {new Date(result.cooldown.next_award_at).toLocaleTimeString()}
-            </div>
+            <CooldownInfo aria-live="polite">
+              Nagrody za check-in naliczamy raz na {result.cooldown.minutes} min.
+              Następny bonus o {" "}
+              {new Date(result.cooldown.next_award_at).toLocaleTimeString()}.
+            </CooldownInfo>
           )}
-        </div>
-      </Card.Body>
-    </Card>
+        </CenteredSection>
+      </CompassBody>
+    </CompassCard>
   );
 };
 
