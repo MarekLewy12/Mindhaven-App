@@ -6,6 +6,8 @@ db.sqlite3
 .env.*
 !backend/.env.dev.example
 !backend/.env.prod.example
+*.dump
+*.backup
 
 # Node / React / Frontend
 node_modules/
