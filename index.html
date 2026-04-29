@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindHaven – Wracamy wkrótce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-light: #c8d8f8;
+      --blue-mid: #a8c4f5;
+      --purple-soft: #d4c8f8;
+      --purple-mid: #b8a8f5;
+      --white: #ffffff;
+      --text-dark: #2d3561;
+      --text-mid: #5a6494;
+      --text-soft: #8892c8;
+      --accent: #6c63e8;
+      --accent-light: #ede9fd;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-dark);
+      overflow: hidden;
+    }
+
+    body {
+      background: linear-gradient(135deg,
+        #dce8fb 0%,
+        #e8e2fb 25%,
+        #d6e6fa 50%,
+        #e4dcfa 75%,
+        #d0e4f8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Soft floating blobs */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .blob-1 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, #b8d4fc, transparent 70%);
+      top: -120px; left: -100px;
+      animation-duration: 14s;
+    }
+    .blob-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #cbb8fc, transparent 70%);
+      bottom: -80px; right: -60px;
+      animation-duration: 10s;
+      animation-delay: -4s;
+    }
+    .blob-3 {
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, #a8d8fc, transparent 70%);
+      top: 40%; left: 60%;
+      animation-duration: 16s;
+      animation-delay: -7s;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.07); }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(255,255,255,0.62);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.85);
+      border-radius: 32px;
+      padding: 56px 64px 52px;
+      max-width: 520px;
+      width: calc(100% - 40px);
+      text-align: center;
+      box-shadow:
+        0 8px 40px rgba(108, 99, 232, 0.10),
+        0 2px 8px rgba(108, 99, 232, 0.06),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Logo */
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      animation: fadeUp 0.9s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .logo-icon {
+      width: 72px;
+      height: 72px;
+      filter: drop-shadow(0 4px 16px rgba(108,99,232,0.22));
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(108,99,232,0.15);
+      animation: fadeUp 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    /* Heading */
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.1rem;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      animation: fadeUp 0.9s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    h1 em {
+      font-style: italic;
+      background: linear-gradient(90deg, var(--accent), #9b8ff5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Description */
+    p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-mid);
+      font-weight: 300;
+      margin-bottom: 36px;
+      animation: fadeUp 0.9s 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin-bottom: 36px;
+      animation: fadeUp 0.9s 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-soft);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: rgba(108,99,232,0.10);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6c63e8, #a89bf5);
+      border-radius: 100px;
+      animation: fillBar 2s 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fillBar {
+      to { width: 68%; }
+    }
+
+    /* Features list */
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 36px;
+      text-align: left;
+      animation: fadeUp 0.9s 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-mid);
+      font-weight: 400;
+    }
+
+    .feature-icon {
+      width: 28px; height: 28px;
+      background: var(--accent-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(108,99,232,0.15), transparent);
+      margin-bottom: 24px;
+      animation: fadeUp 0.9s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Footer note */
+    .footer-note {
+      font-size: 13px;
+      color: var(--text-soft);
+      font-weight: 300;
+      animation: fadeUp 0.9s 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .footer-note strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="card">
+
+    <div class="logo-wrap">
+      <!-- MindHaven heart-wave SVG logo -->
+      <svg class="logo-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="heartGrad" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#a8c4f5"/>
+            <stop offset="100%" stop-color="#b8a8f5"/>
+          </linearGradient>
+          <linearGradient id="sunGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffe98a"/>
+            <stop offset="100%" stop-color="#ffb347"/>
+          </linearGradient>
+        </defs>
+        <!-- Heart shape -->
+        <path d="M40 68 C40 68 10 50 10 30 C10 20 18 12 28 14 C33 15 37 18 40 22 C43 18 47 15 52 14 C62 12 70 20 70 30 C70 50 40 68 40 68Z" fill="url(#heartGrad)" opacity="0.9"/>
+        <!-- Wave inside heart -->
+        <path d="M24 36 Q28 30 32 36 Q36 42 40 36 Q44 30 48 36 Q52 42 56 36" stroke="white" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.85"/>
+        <!-- Sun dot -->
+        <circle cx="40" cy="24" r="4" fill="url(#sunGrad)" opacity="0.9"/>
+      </svg>
+    </div>
+
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Chwilowa przerwa
+    </div>
+
+    <h1>Każde dobre miejsce<br>potrzebuje <em>chwili ciszy</em></h1>
+
+    <p>
+      MindHaven jest teraz niedostępny.<br>
+      Wróci - spokojniejszy, silniejszy i gotowy,<br>
+      żeby znów być Twoją oazą spokoju.
+    </p>
+
+    <p style="font-size: 0.9rem; color: var(--text-soft); font-weight: 300; margin-bottom: 0;">
+      Dziękuję za cierpliwość. 🩷
+    </p>
+
+
+
+  </div>
+
+</body>
+</html>
